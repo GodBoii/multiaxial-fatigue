@@ -62,3 +62,8 @@ tau_scale
 # Plane search (eval/plane_search.py, explore_conjugates): the pooled (damage, metric) arrays of the
 # search, extended with the conjugate planes.
 pooled
+# Plane search (eval/plane_search.py, decision d135): a method's own tie rule between planes tied on
+# the metric. key_of(normals) evaluates tie_key_on_planes on prepared planes; selection_tie_key is
+# that key on the selectable planes (-inf where not tied).
+key_of
+selection_tie_key

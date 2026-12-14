@@ -57,6 +57,11 @@ _OFFSETS_RING = np.array(
     ]
 )
 _N_ITER_RING = 40
+# tie-key exploration (methods with ``tie_key_on_planes``): ridge projection and its tolerance
+_N_ITER_PROJECT = 12
+_RIDGE_RTOL = 1e-9
+_STEP_MIN = 1e-6
+_N_ITER_TIE = 120
 
 
 def frames_from_normals(normals: np.ndarray) -> np.ndarray:
@@ -227,6 +232,80 @@ def _refine_metric(evaluate_normals, starts):
     return pool_damage + [fin_damage], pool_metric + [fin_metric], fin_damage, fin_metric, cur
 
 
+def _project_on_ridge(evaluate_normals, normals, step):
+    """Short metric pattern search from ``normals`` (start step ``step``): back onto the ridge."""
+    cur = normals / np.linalg.norm(normals, axis=1, keepdims=True)
+    best = evaluate_normals(cur)[1]
+    for _ in range(_N_ITER_PROJECT):
+        trial = (cur[:, None, :] + step * _OFFSETS_RING[None]).reshape(-1, 3)
+        trial /= np.linalg.norm(trial, axis=1, keepdims=True)
+        values = evaluate_normals(trial)[1].reshape(len(cur), -1)
+        pick = np.argmax(values, axis=1)
+        improved = values[np.arange(len(cur)), pick] > best
+        trial = trial.reshape(len(cur), -1, 3)
+        cur = np.where(improved[:, None], trial[np.arange(len(cur)), pick], cur)
+        best = np.where(improved, values[np.arange(len(cur)), pick], best)
+        step *= _SHRINK
+    return cur, best
+
+
+def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals):
+    """Add the tied planes of largest tie key to the pooled and selectable planes.
+
+    For a method with its own tie rule (``tie_key_on_planes``) the planes tying the maximum
+    metric can form a continuum (a cone of maximum shear amplitude), of which the search samples
+    only a few points. When the tied planes differ in key and lie in at least three separate
+    basins (a continuum, not a conjugate pair), a pattern search moves along the tie
+    set from the tied planes of largest key in distinct basins: each trial step is projected
+    back onto the metric maximum, and accepted if it still ties the peak (``_RIDGE_RTOL``) and
+    raises the key. A final metric refinement polishes the points; those tying the peak within
+    ``TIE_RTOL`` are added, the others discarded.
+    """
+    all_damage, all_metric, selection_damage, selection_metric = pooled
+    if len(selection_normals) != len(selection_metric):
+        raise ValueError("selectable planes and metric differ in length")
+    if not np.all(np.isfinite(selection_metric)):
+        return pooled, selection_normals
+    unit = selection_normals / np.linalg.norm(selection_normals, axis=1, keepdims=True)
+    peak = float(np.max(selection_metric))
+    tied = np.flatnonzero(selection_metric >= peak - TIE_RTOL * abs(peak) - 1e-14)
+    key = key_of(unit[tied])
+    top = float(np.max(key))
+    if top - float(np.min(key)) <= TIE_RTOL * abs(top) + 1e-14:
+        return pooled, selection_normals  # one key on every tied plane: nothing to choose
+    if len(_best_per_basin(unit[tied], key, 3, [])) < 3:
+        return pooled, selection_normals  # isolated tied planes (e.g. a conjugate pair)
+    floor = peak - _RIDGE_RTOL * abs(peak) - 1e-14
+    cur = unit[tied][_best_per_basin(unit[tied], key, _N_BASINS, [])]
+    best = key_of(cur)
+    step = _STEP0
+    for _ in range(_N_ITER_TIE):
+        trial = (cur[:, None, :] + step * _OFFSETS_RING[None]).reshape(-1, 3)
+        trial, metric = _project_on_ridge(evaluate_normals, trial, 0.5 * step)
+        values = np.where(metric >= floor, key_of(trial), -np.inf).reshape(len(cur), -1)
+        pick = np.argmax(values, axis=1)
+        improved = values[np.arange(len(cur)), pick] > best
+        trial = trial.reshape(len(cur), -1, 3)
+        cur = np.where(improved[:, None], trial[np.arange(len(cur)), pick], cur)
+        best = np.where(improved, values[np.arange(len(cur)), pick], best)
+        if not improved.any():
+            step *= _SHRINK
+            if step < _STEP_MIN:
+                break
+    pool_damage, pool_metric, fin_damage, fin_metric, fin = _refine_metric(evaluate_normals, cur)
+    # only points that tie the peak and raise the key beyond the tie tolerance: otherwise the
+    # sampled planes already hold the largest key, and a refined neighbour would only add noise
+    keep = (fin_metric >= peak - TIE_RTOL * abs(peak) - 1e-14) & (
+        key_of(fin) > top + TIE_RTOL * abs(top) + 1e-14
+    )
+    return (
+        np.concatenate([all_damage, *pool_damage]),
+        np.concatenate([all_metric, *pool_metric]),
+        np.concatenate([selection_damage, fin_damage[keep]]),
+        np.concatenate([selection_metric, fin_metric[keep]]),
+    ), np.concatenate([selection_normals, fin[keep]])
+
+
 def explore_conjugates(evaluate_normals, pooled, selection_normals):
     """Add the refined conjugates of the best planes to the pooled and selectable planes."""
     all_damage, all_metric, selection_damage, selection_metric = pooled
@@ -285,11 +364,14 @@ def select_with_ties(
     selection_metric,
     BestCP,
     critical_only=False,
+    selection_tie_key=None,
 ):
     """Largest damage overall; among the selectable planes, the largest damage among those
     tying the maximum metric (``TIE_RTOL``). With ``critical_only`` (methods defining damage
     only on the selected plane, ``ext_variant = False``) the damage may be +inf away from it
-    and ``ext`` repeats ``by_metric``."""
+    and ``ext`` repeats ``by_metric``. With ``selection_tie_key`` (a method's own tie rule,
+    ``tie_key_on_planes``) the tied planes are first narrowed to those of the largest key
+    (same tolerance); the larger damage then decides among those."""
     if critical_only:
         if not np.all(np.isfinite(all_metric)) or np.any(np.isnan(all_damage)):
             raise ValueError(f"{name}: nonfinite selection metric or NaN plane damage")
@@ -299,6 +381,10 @@ def select_with_ties(
                 raise ValueError(f"{name}: nonfinite plane damage or selection metric")
     peak = float(np.max(selection_metric))
     tied = selection_metric >= peak - TIE_RTOL * abs(peak) - 1e-14
+    if selection_tie_key is not None:
+        key = np.asarray(selection_tie_key, dtype=float)
+        top = float(np.max(key[tied]))
+        tied = tied & (key >= top - TIE_RTOL * abs(top) - 1e-14)
     at_peak = float(np.max(selection_damage[tied]))
     ext = at_peak if critical_only else float(np.max(all_damage))
     return BestCP(ext=ext, by_metric=at_peak)
@@ -338,7 +424,37 @@ def refined_best(
     pooled, selection_normals = explore_conjugates(
         evaluate_normals, tuple(pooled), selection_normals
     )
-    best = select_with_ties(method.name, *pooled, BestCP, critical_only=critical_only(method))
+    key = None
+    key_fn = getattr(method, "tie_key_on_planes", None)
+    if key_fn is not None:
+
+        def key_of(normals):
+            planes = prepare(R_list=frames_from_normals(normals), **tensors, **options)
+            return np.asarray(key_fn(S0r=planes.S0r, S1r=planes.S1r), dtype=float)
+
+        pooled, selection_normals = explore_tie_key(
+            evaluate_normals, key_of, tuple(pooled), selection_normals
+        )
+        # the method's own tie rule, evaluated on the planes tied on the metric only
+        selection_metric = pooled[3]
+        peak = float(np.max(selection_metric))
+        tied = selection_metric >= peak - TIE_RTOL * abs(peak) - 1e-14
+        key = np.full(len(selection_metric), -np.inf)
+        tied_idx = np.flatnonzero(tied)
+        tied_unit = selection_normals[tied_idx]
+        tied_unit = tied_unit / np.linalg.norm(tied_unit, axis=1, keepdims=True)
+        tied_key = key_of(tied_unit)
+        # one plane per basin, the one of largest key: near a flat key maximum, neighbouring
+        # points must not tie on the key and let the damage choose among them
+        keep = _best_per_basin(tied_unit, tied_key, len(tied_idx), [])
+        key[tied_idx[keep]] = tied_key[keep]
+    best = select_with_ties(
+        method.name,
+        *pooled,
+        BestCP,
+        critical_only=critical_only(method),
+        selection_tie_key=key,
+    )
     if return_normals:
         return best, selection_normals
     return best

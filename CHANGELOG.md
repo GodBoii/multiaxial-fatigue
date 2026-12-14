@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### LIU2025 ties go to the larger normal stress peak (d135)
+
+- Planes tied on the shear amplitude are resolved towards the larger normal stress peak, as in
+  the paper, also on a 3-D cone of tied planes. New optional method hook `tie_key_on_planes`.
+  Life datasets move by at most 4e-9 (relative); on the 34Cr4 fatigue-limit datasets a few
+  fatigue indices change (largest: 34Cr4 Zenner 1983 0.235 -> 0.079).
+
 ### Dataset-level paired bootstrap of the ranking (d137)
 
 - `multifat-rank` and `multifat-compare --rank` also write `ranking_paired_se.csv` (SE of Z over

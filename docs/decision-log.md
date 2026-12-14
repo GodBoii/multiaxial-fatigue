@@ -806,3 +806,11 @@ ledgers.
 * **Rationale:** the cell bootstrap ignores the choice of datasets and the correlation of methods scored on the same datasets. Pairs are compared on their shared datasets (a repository refinement of the d125 prototype, which differenced the two Z over their own coverages): otherwise the difficulty of the datasets each method covers enters the comparison, as for SIH (on its six datasets Böhme-Papuga is better in 28 % of resamples, while the difference of the two Z would say 5 %).
 * **Effect:** new output files only; every existing output is unchanged. On the d133 ranking the median SE is 0.046 (cells) and 0.106 (datasets); Böhme-Papuga - CAIM: dZ = -0.033 +- 0.016 over 15 shared datasets, P = 0.99.
 
+### d135
+* **Date:** 2026-12-14
+* **Topic:** LIU2025 tie rule in three dimensions (d125 item 2)
+* **Status:** Active
+* **Decision (maintainer):** planes tied on the shear amplitude are resolved, as in Liu, Xie & Hao (2025), towards the larger normal stress peak sigma_n,m + dsigma_n/2; the larger damage decides only between planes tied on that peak too. New extension point: a critical-plane method may define `tie_key_on_planes(*, S0r, S1r)`; `plane_search` narrows the tied planes to the largest key (one plane per basin) and, when the tied planes form a continuum with different keys, follows it towards the largest key (`explore_tie_key`). `best_from_pool` applies the key as well.
+* **Rationale:** it is the paper's own rule. In 3-D the tied planes can form a cone (alternating uniaxial component), on which the former larger-damage rule chose planes up to 2.2 % higher in DP, out of the surface the paper considers.
+* **Effect:** LIU2025 only. Life datasets: DP moves by at most 4e-9 (relative). Fatigue-limit datasets: where the surface planes of maximum shear amplitude form a continuum (90 deg out-of-phase tension-torsion with sigma_a = 2 tau_a) or the larger-damage plane changed with the trial load of the load-scaling search, FI changes: 34Cr4 0.092 -> 0.055 (one case, now equal to the paper's surface-plane rule, DP 432.94 against 451.13), 34Cr4 FKM-105 -0.067 -> -0.112, 34Cr4 Zenner 1983 0.235 -> 0.079; elsewhere FI moves by at most 4e-5 (relative), the precision of the plane on a flat key. LIU2025 runs about six times slower on the fatigue-limit datasets (exploration in every trial load).
+

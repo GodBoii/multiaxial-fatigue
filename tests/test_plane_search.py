@@ -111,3 +111,19 @@ def test_selected_plane_damage_independent_of_grid():
         for n in (20, 40)
     ]
     assert vals[0] == pytest.approx(vals[1], rel=1e-8)
+
+
+def test_tie_key_narrows_the_tied_planes_before_the_damage():
+    """A method's own tie rule (``tie_key_on_planes``, d135) decides among planes tied on the
+    metric; the damage decides only among planes tied on the key as well."""
+    from multifat.eval.evaluator import BestCP
+    from multifat.eval.plane_search import select_with_ties
+
+    damage = np.array([5.0, 9.0, 7.0, 1.0])
+    metric = np.array([2.0, 2.0, 2.0, 1.0])
+    key = np.array([3.0, 1.0, 3.0, 9.0])  # the off-peak plane's large key is ignored
+    plain = select_with_ties("M", damage, metric, damage, metric, BestCP)
+    keyed = select_with_ties("M", damage, metric, damage, metric, BestCP, selection_tie_key=key)
+    assert plain.by_metric == 9.0
+    assert keyed.by_metric == 7.0
+    assert keyed.ext == plain.ext == 9.0

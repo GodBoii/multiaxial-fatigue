@@ -849,7 +849,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Validation / evidence | reference_examples_reproduced; tests/methods/test_liu2025.py: Fig. 3 plane amplitudes (lambda = 0.866 all phases; lambda = sqrt(3) shear all phases, normal at 0 and 90 deg; 30 and 60 deg strict xfails), Eq. (24)-(26) branches, Gerber, reversed tension/torsion. Life results are figures only. |
 | Python implementation | [src/multifat/models/cp_methods/liu2025.py](../../src/multifat/models/cp_methods/liu2025.py); Liu2025 |
 | Automated tests | [tests/methods/test_liu2025.py](../../tests/methods/test_liu2025.py) |
-| Limitations | Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27). |
+| Limitations | Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); ties go to the larger normal stress peak also on a 3-D cone of tied planes (d135); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. |
