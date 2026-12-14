@@ -782,6 +782,38 @@ ledgers.
 * **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
 * **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
 
+### d134
+* **Date:** 2026-12-14
+* **Topic:** CARSPA frame dependence out of phase (d125 item 1)
+* **Status:** Active
+* **Decision (maintainer):** CARSPA stays as published and is applied only in the specimen frame of Carpinteri et al. (Y = specimen axis, Z = free-surface normal), the frame of every workbook. The model declares `requires_specimen_frame = True`; `fe.bridge.check_eligibility` (`IneligibleMethodError`) and `history.eligibility.check_event_eligibility` (`IneligibleHistoryError`) refuse it, since FE and history inputs declare no surface normal and reference axis. A declared local surface frame (d125 option b) may come with the FE surface frames.
+* **Rationale:** averaging Euler angles in a fixed frame is not frame-invariant, so out of phase sigma_eq depends on the frame (up to 377 -> 312 MPa for a 90 deg rotation about the surface normal). The frame-invariant variant (principal frame at the largest sigma_1) is not the published method: the index I of Tables 2-4 moves by 32-34 points against 2, i.e. the empirical angle of Eq. (24) and the validation belong to the specimen-frame averaging.
+* **Effect:** no dataset number changes; CARSPA is refused on FE histories and load histories.
+
+### d136
+* **Date:** 2026-12-14
+* **Topic:** Life-suppression threshold on the stress-equivalent slope (d125 item 4)
+* **Status:** Active
+* **Decision (maintainer):** lives are suppressed when `dp_degree * k > K_SLOPE_MAX` (15), with `dp_degree` the degree of DP in the stress amplitude on the design loading: 2 for SWT, VSE, MGSE_YU, MGSE_ZHU, MSWT, LI, GSE, GSA, KUJAWSKI2021, SWTD, EK and PDS_FS, 4 for PDS_SWT (Eq. 12 integrates D_SWT^2), 1 by default. New capability attribute `dp_degree`, forwarded by `CPModelAdapter`. Criteria whose DP mixes powers of the stress (GOLOS 1.54, KHALIJ 1.67, MDC 1.11, ZHANGYAO 0.63, PI and VHN 0.84, measured as log2 DP(2s)/DP(s) under R = -1 tension) keep 1; `tests/test_dp_degree.py` checks every declared degree against that measurement.
+* **Rationale:** an energy DP is quadratic in the stress, so its k is half the stress slope; the same threshold on k meant k_sigma = 30 for energy criteria and 15 for stress criteria.
+* **Effect:** no output changes on the supplied workbooks: the largest stress-equivalent slope of a criterion with `dp_degree` > 1 is 13.0 (42CrMo4_Santus), every curve keeps its life mode.
+
+### d137
+* **Date:** 2026-12-14
+* **Topic:** Dataset-level paired bootstrap of Z (d125 item 3)
+* **Status:** Active
+* **Decision (maintainer):** the cell bootstrap stays the SE of Z, of the 1-SE selection and of lambda; a dataset-level paired bootstrap is reported beside it (`report.ranking.paired_dataset_bootstrap`, 2000 resamples, seed 0): `SE_dataset` per method and, for each pair, the mean difference of z over the shared datasets, its SE and the share of resamples in which the first method is better. `multifat-rank` and `multifat-compare --rank` write `ranking_paired_se.csv` and `ranking_paired_pairs.csv`.
+* **Rationale:** the cell bootstrap ignores the choice of datasets and the correlation of methods scored on the same datasets. Pairs are compared on their shared datasets (a repository refinement of the d125 prototype, which differenced the two Z over their own coverages): otherwise the difficulty of the datasets each method covers enters the comparison, as for SIH (on its six datasets Böhme-Papuga is better in 28 % of resamples, while the difference of the two Z would say 5 %).
+* **Effect:** new output files only; every existing output is unchanged. On the d133 ranking the median SE is 0.046 (cells) and 0.106 (datasets); Böhme-Papuga - CAIM: dZ = -0.033 +- 0.016 over 15 shared datasets, P = 0.99.
+
+### d135
+* **Date:** 2026-12-14
+* **Topic:** LIU2025 tie rule in three dimensions (d125 item 2)
+* **Status:** Active
+* **Decision (maintainer):** planes tied on the shear amplitude are resolved, as in Liu, Xie & Hao (2025), towards the larger normal stress peak sigma_n,m + dsigma_n/2; the larger damage decides only between planes tied on that peak too. New extension point: a critical-plane method may define `tie_key_on_planes(*, S0r, S1r)`; `plane_search` narrows the tied planes to the largest key (one plane per basin) and, when the tied planes form a continuum with different keys, follows it towards the largest key (`explore_tie_key`). `best_from_pool` applies the key as well.
+* **Rationale:** it is the paper's own rule. In 3-D the tied planes can form a cone (alternating uniaxial component), on which the former larger-damage rule chose planes up to 2.2 % higher in DP, out of the surface the paper considers.
+* **Effect:** LIU2025 only. Life datasets: DP moves by at most 4e-9 (relative). Fatigue-limit datasets: where the surface planes of maximum shear amplitude form a continuum (90 deg out-of-phase tension-torsion with sigma_a = 2 tau_a) or the larger-damage plane changed with the trial load of the load-scaling search, FI changes: 34Cr4 0.092 -> 0.055 (one case, now equal to the paper's surface-plane rule, DP 432.94 against 451.13), 34Cr4 FKM-105 -0.067 -> -0.112, 34Cr4 Zenner 1983 0.235 -> 0.079; elsewhere FI moves by at most 4e-5 (relative), the precision of the plane on a flat key. LIU2025 runs about six times slower on the fatigue-limit datasets (exploration in every trial load).
+
 ### d138
 * **Date:** 2026-12-14
 * **Topic:** Direction of the master-curve regression (d125 item 5)

@@ -12,8 +12,11 @@
     `report/paired-bootstrap`, new files only;
   - d138 regression direction kept (ln DP on ln N); ASTM E739 sensitivity reported in
     `docs/research/d125-open-items.md` (this branch).
-- Next action: merge the PRs in order when green; article v14 with the paired table and the
-  ASTM sensitivity.
+- Merged: #157 (d134), #158 (d136), #159 (d137), #160 (d135, revision 2026-12-14; LIU2025 FI
+  changes on the 34Cr4 fatigue-limit datasets, life datasets <= 4e-9). This PR (#151) closes
+  d125 with the decisions and the ASTM sensitivity rerun after d133.
+- Next action: article v14 (LIU2025 numbers of revision 2026-12-14, paired-bootstrap table,
+  ASTM sensitivity sentence).
 
 ## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
 

@@ -9,7 +9,9 @@ not reach the two-step interface; extending the criteria to those histories is i
 
 Every registered model takes the tensors of one material point, so all are eligible on local FE
 data. A method that needs more (gradients, volume) declares ``requires_nonlocal = True`` and is
-refused with a diagnostic; no model file is edited for this.
+refused with a diagnostic; no model file is edited for this. A method defined in the specimen
+frame of its paper (free-surface normal and specimen axis) declares ``requires_specimen_frame =
+True``; FE histories declare no such frame, so the bridge refuses it (decision d134).
 """
 
 from __future__ import annotations
@@ -46,6 +48,13 @@ def check_eligibility(meta: HistoryMeta, method) -> None:
         raise IneligibleMethodError(
             f"{name} requires nonlocal data (gradients or volume), but this FE history holds "
             "only local tensors; it cannot be evaluated on it"
+        )
+    if getattr(method, "requires_specimen_frame", False):
+        name = getattr(method, "name", type(method).__name__)
+        raise IneligibleMethodError(
+            f"{name} is defined in the specimen frame of its paper (free-surface normal and "
+            f"specimen axis); this FE history declares no such frame ({meta.source_frame!r}), and "
+            "the criterion depends on the frame out of phase, so it lies outside its loading scope"
         )
 
 

@@ -170,6 +170,23 @@ To pick the best criteria within each family (Critical plane, Invariant, Integra
 4. Select the candidate with the lowest complexity: sort by $p_{\mathrm{in}}$, then $p_{\mathrm{fit}}$, then $Z_m$.
 5. Test pick stability via leave-one-material-out replication.
 
+### 4. Dataset-level paired bootstrap (decision d137)
+
+The cell bootstrap of $\mathrm{SE}(Z_m)$ resamples the tests within fixed datasets: it measures
+the test-to-test noise, not the choice of datasets. `paired_dataset_bootstrap` (2000 resamples,
+seed 0) also draws the datasets with replacement, jointly for every method with
+$K_m \ge K_{\min}$, and reports:
+
+- `ranking_paired_se.csv`: $Z_m$ and its dataset-level standard error `SE_dataset`;
+- `ranking_paired_pairs.csv`: for each pair of methods sharing datasets, the mean difference
+  $\Delta Z = \frac{1}{K_{AB}}\sum_{k} (z_{Ak} - z_{Bk})$ over the $K_{AB}$ shared datasets, its
+  standard error and `P_A_better`, the share of resamples with $\Delta Z < 0$.
+
+A pair is compared on its shared datasets: the difference of the two $Z_m$, each over its own
+coverage, would mix accuracy with the difficulty of the datasets each criterion covers. These
+tables are reported beside the ranking; $Z_m$, the cell $\mathrm{SE}(Z_m)$, the 1-SE selection and
+$\lambda$ are unchanged. `multifat-rank` and `multifat-compare --rank` write both files.
+
 ## Error statistics and observation roles
 
 For a valid DP comparison, `Error_log10_dp = log10(DP_fit / CP_value)`.

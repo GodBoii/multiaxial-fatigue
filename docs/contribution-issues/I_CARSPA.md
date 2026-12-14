@@ -28,7 +28,7 @@ Reuse: Physical harmonic tensors; direct FatigueModel interface; original-law-sp
 
 Expected inputs: Sigm1, Taum1; m_sigma (or b_fat) when the principal directions rotate within the weighted window; c_CARSPA = 0.5 by default. Expected output: Equivalent stress amplitude sigma_eq (Eq. 27) and error index; fitted life through the shared master curve.
 
-Known restrictions: Hard metals only (source scope); mirror-and-return orientation of the fixed frame (repository choice); m_sigma from -1/b_fat when not supplied; right-limit directions at equal principal stresses; peak-instant directions when sigma_1 < c sigma_af everywhere.
+Known restrictions: Hard metals only (source scope); mirror-and-return orientation of the fixed frame (repository choice); m_sigma from -1/b_fat when not supplied; right-limit directions at equal principal stresses; peak-instant directions when sigma_1 < c sigma_af everywhere; specimen frame only, refused on FE and load-history inputs (the averaging depends on the frame out of phase; d134).
 
 ## Acceptance criteria
 

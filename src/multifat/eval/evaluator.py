@@ -143,6 +143,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
     from multifat.eval import plane_search
 
     damage, metric = evaluate_planes(method, pool, params)
+    key_fn = getattr(method, "tie_key_on_planes", None)
     return plane_search.select_with_ties(
         method.name,
         damage,
@@ -151,6 +152,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
         metric,
         BestCP,
         critical_only=plane_search.critical_only(method),
+        selection_tie_key=None if key_fn is None else key_fn(S0r=pool.S0r, S1r=pool.S1r),
     )
 
 

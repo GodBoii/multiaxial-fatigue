@@ -154,7 +154,8 @@ the generators after touching the catalogue or a model's declared parameters.
    - `Flag`: 0 = design, 1 = assessed, 2 = run-out.
    - Error columns: `Error_ln`, `Error_log10_dp` and `Error_load`, the load-equivalent error
      from `eval/load_error.py`.
-   - Life predictions are suppressed when the curve is too flat (k > 15); only DP errors remain.
+   - Life predictions are suppressed when the curve is too flat (`dp_degree * k > 15`, with
+     `dp_degree` 2 for energy criteria, d136); only DP errors remain.
 6. **Compare** (`cli/compare.py`). Writes `Comparison/`: statistics, plots, LaTeX tables and the
    eligibility matrix.
 
