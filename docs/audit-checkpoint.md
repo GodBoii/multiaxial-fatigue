@@ -10,10 +10,10 @@
 - Revision 2026-12-11; load-error ranking, NP errors, J2 manifest regenerated (e308658); batch
   comparison and gallery being regenerated.
 - Article v13: with SIH on six datasets (K = 6 >= 4) it becomes the best integral criterion
-  (Z = -0.77) and first for lambda < 0.30; on its six datasets BP scores -0.72. Text states the
-  coverage caveat; the user decides how to present it.
-- Next action: commit batch comparison and gallery, full suite, open the d133 PR, merge when
-  green; deliver zip v13.
+  (Z = -0.77) and first for lambda < 0.30; on its six datasets BP scores -0.72. Maintainer
+  decision (14 December 2026): SIH stays first, with the coverage caveat in the text.
+- d133 merged (#155); zip v13 delivered.
+- Next action: decisions on the open d125 items (#151).
 
 ## MDC mean-stress scope (d130), MGSE_ZHU plane rule (d131) (10 December 2026)
 
