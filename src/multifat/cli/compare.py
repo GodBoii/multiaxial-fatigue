@@ -2303,7 +2303,7 @@ def main(argv=None) -> None:
 
     if cli_args.rank and "Error_load" in frame.columns:
         from multifat.cli.rank import format_ranking_summary
-        from multifat.report.ranking import evaluate_ranking
+        from multifat.report.ranking import evaluate_ranking, write_paired_bootstrap
 
         rank_res = evaluate_ranking(
             frame,
@@ -2316,6 +2316,7 @@ def main(argv=None) -> None:
             rank_res.cell_stats.drop(columns=["_errors"]).to_csv(
                 output_root / "ranking_cell_stats.csv", index=False
             )
+            write_paired_bootstrap(rank_res.paired_bootstrap, output_root)
             print("\n" + format_ranking_summary(rank_res))
 
     materials = sorted(frame["Material"].dropna().unique().tolist())

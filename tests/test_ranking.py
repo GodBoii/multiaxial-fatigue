@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from multifat.cli.rank import format_ranking_summary, main as rank_main
 from multifat.models.complexity import get_model_complexity
@@ -225,3 +226,45 @@ def test_evaluate_ranking_full(tmp_path):
     )
     assert (comp_out / "summary_ranking.csv").exists()
     assert (comp_out / "family_selection.csv").exists()
+
+
+def _synthetic_cells(seed=1):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for k in range(8):
+        base = rng.uniform(0.08, 0.2)  # difficulty of the dataset, shared by every method
+        for m, scale in (("A", 0.9), ("B", 1.0), ("C", 1.1), ("D", 1.3)):
+            if m == "D" and k > 4:
+                continue  # D covers five datasets
+            rms = scale * base * (1.0 + 0.02 * rng.standard_normal())
+            rows.append({"Method": m, "Material": f"M{k}", "rms": abs(rms)})
+    cells = pd.DataFrame(rows)
+    cells["z"] = np.log(cells["rms"] / cells.groupby("Material")["rms"].transform("median"))
+    return cells
+
+
+def test_paired_dataset_bootstrap():
+    """d137: Z on the full sample equals the ranking Z; pairs are antisymmetric and P in [0, 1]."""
+    from multifat.report.ranking import paired_dataset_bootstrap
+
+    cells = _synthetic_cells()
+    paired = paired_dataset_bootstrap(cells, min_coverage=5, seed=0, n_boot=500)
+    se = paired.se.set_index("Method")
+    assert list(se.index) == ["A", "B", "C", "D"]
+    expected = cells.groupby("Method")["z"].mean()
+    assert np.allclose(se["Z"], expected.loc[se.index])
+    assert (se["SE_dataset"] > 0).all() and se.loc["D", "K"] == 5
+    ab = paired.pairs.set_index(["Method_A", "Method_B"]).loc[("A", "B")]
+    assert ab["dZ"] == pytest.approx(se.loc["A", "Z"] - se.loc["B", "Z"])  # same datasets
+    # D covers five datasets: its pairs are compared on those five only
+    cd = paired.pairs.set_index(["Method_A", "Method_B"]).loc[("C", "D")]
+    zc = cells[cells.Method == "C"].set_index("Material")["z"]
+    zd = cells[cells.Method == "D"].set_index("Material")["z"]
+    assert cd["K_shared"] == 5 and cd["dZ"] == pytest.approx((zc.loc[zd.index] - zd).mean())
+    assert 0.0 <= ab["P_A_better"] <= 1.0 and ab["K_shared"] == 8
+    # A is better than B on every dataset by construction (0.9 vs 1.0 scale, small noise)
+    assert ab["P_A_better"] > 0.9
+    # the same seed gives the same resamples
+    again = paired_dataset_bootstrap(cells, min_coverage=5, seed=0, n_boot=500)
+    assert again.se.equals(paired.se) and again.pairs.equals(paired.pairs)
+    assert paired_dataset_bootstrap(cells, min_coverage=9).se.empty
