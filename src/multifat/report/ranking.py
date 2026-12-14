@@ -7,6 +7,9 @@ Implements the cross-material ranking KPI:
     statistically indistinguishable from the family best (Z <= Z_best + SE_best).
   - Leave-one-material-out stability check.
   - Equivalence class detection.
+  - Dataset-level paired bootstrap (decision d137): SE(Z) over the choice of datasets and the
+    pairwise probability that one criterion scores better than another, reported beside the
+    cell bootstrap SE, which stays the SE of the ranking and of lambda.
 """
 
 from __future__ import annotations
@@ -24,6 +27,22 @@ LN11 = math.log(1.1)
 
 
 @dataclass(frozen=True)
+class PairedBootstrap:
+    """Dataset-level paired bootstrap of Z (decision d137).
+
+    ``se``: one row per ranked method, columns ``Method``, ``Z``, ``SE_dataset``, ``K``.
+    ``pairs``: one row per pair (``Method_A`` before ``Method_B`` alphabetically) sharing at least
+    one dataset, columns ``dZ`` (mean of z_A - z_B over the shared datasets), ``SE_dZ``,
+    ``P_A_better`` (share of resamples with dZ < 0) and ``K_shared`` (datasets scored by both).
+    """
+
+    se: pd.DataFrame
+    pairs: pd.DataFrame
+    n_boot: int
+    seed: int
+
+
+@dataclass(frozen=True)
 class RankingResult:
     """Complete results from the ranking evaluation."""
 
@@ -32,6 +51,7 @@ class RankingResult:
     family_selection: pd.DataFrame
     equivalence_classes: list[list[str]]
     lomo_stability: dict[str, dict[str, int]]
+    paired_bootstrap: PairedBootstrap | None = None
 
 
 def _get_model_family(method_name: str) -> str:
@@ -194,6 +214,96 @@ def compute_method_ranking(
     return out.sort_values(["Family", "Z"]).reset_index(drop=True)
 
 
+def paired_dataset_bootstrap(
+    cell_df: pd.DataFrame,
+    *,
+    min_coverage: int = 4,
+    seed: int = 0,
+    n_boot: int = 2000,
+) -> PairedBootstrap:
+    """Resample the datasets with replacement, jointly for all methods, and recompute Z.
+
+    The cell scores ``z = ln(rms / median of the dataset)`` are those of the ranking (median over
+    every method scored on the dataset), so Z on the full sample equals the ranking's Z. Each
+    resample draws as many datasets as there are, with replacement; Z_m is the mean of the drawn
+    cells of method m (a method absent from every drawn dataset is left out of that resample).
+    Unlike the cell bootstrap of ``compute_method_ranking``, which resamples the tests within
+    fixed datasets, this SE includes the choice of datasets. A pair is compared on the datasets
+    both methods score, in the same resamples: the difference of the two Z over their own
+    coverages would mix accuracy with the difficulty of the datasets each one covers. Only
+    methods with ``K >= min_coverage`` enter.
+    """
+    empty = PairedBootstrap(pd.DataFrame(), pd.DataFrame(), n_boot, seed)
+    if cell_df.empty:
+        return empty
+    coverage = cell_df.groupby("Method")["Material"].nunique()
+    methods = sorted(str(m) for m in coverage[coverage >= min_coverage].index)
+    if not methods:
+        return empty
+    materials = sorted(str(m) for m in cell_df["Material"].unique())
+    z = (
+        cell_df[cell_df["Method"].isin(methods)]
+        .pivot(index="Method", columns="Material", values="z")
+        .reindex(index=methods, columns=materials)
+        .to_numpy(dtype=float)
+    )
+    present = np.isfinite(z)
+    z0 = np.where(present, z, 0.0)
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(materials), size=(n_boot, len(materials)))
+    counts = np.zeros((n_boot, len(materials)))
+    np.add.at(counts, (np.arange(n_boot)[:, None], draws), 1.0)  # multiplicity of each dataset
+    weight = counts @ present.T.astype(float)  # (B, M): drawn cells per method
+    with np.errstate(invalid="ignore", divide="ignore"):
+        zb = (counts @ z0.T) / weight
+    zb[weight == 0] = np.nan
+    with np.errstate(invalid="ignore"):
+        z_full = np.nanmean(np.where(present, z, np.nan), axis=1)
+    se = pd.DataFrame(
+        {
+            "Method": methods,
+            "Z": z_full,
+            "SE_dataset": np.nanstd(zb, axis=0),
+            "K": present.sum(axis=1),
+        }
+    )
+    rows = []
+    for i, a in enumerate(methods):
+        for j in range(i + 1, len(methods)):
+            shared = present[i] & present[j]
+            if not shared.any():
+                continue
+            diff = np.where(shared, z0[i] - z0[j], 0.0)
+            n_shared = counts @ shared.astype(float)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                d = (counts @ diff) / n_shared
+            d = d[n_shared > 0]
+            rows.append(
+                {
+                    "Method_A": a,
+                    "Method_B": methods[j],
+                    "dZ": float(np.mean(diff[shared])),
+                    "SE_dZ": float(np.std(d)),
+                    "P_A_better": float(np.mean(d < 0.0)),
+                    "K_shared": int(shared.sum()),
+                }
+            )
+    return PairedBootstrap(se, pd.DataFrame(rows), n_boot, seed)
+
+
+def write_paired_bootstrap(paired: PairedBootstrap | None, out_dir) -> list:
+    """Write ``ranking_paired_se.csv`` and ``ranking_paired_pairs.csv``; returns the paths."""
+    from pathlib import Path
+
+    if paired is None or paired.se.empty:
+        return []
+    out = Path(out_dir)
+    paths = [out / "ranking_paired_se.csv", out / "ranking_paired_pairs.csv"]
+    paired.se.to_csv(paths[0], index=False)
+    paired.pairs.to_csv(paths[1], index=False)
+    return paths
+
+
 def find_equivalence_classes(
     cell_df: pd.DataFrame,
     *,
@@ -323,6 +433,7 @@ def evaluate_ranking(
     stability = leave_one_material_out_stability(
         cell_stats, min_coverage=min_coverage, seed=seed, n_boot=min(n_boot, 500)
     )
+    paired = paired_dataset_bootstrap(cell_stats, min_coverage=min_coverage, seed=seed)
 
     return RankingResult(
         cell_stats=cell_stats,
@@ -330,4 +441,5 @@ def evaluate_ranking(
         family_selection=family_selection,
         equivalence_classes=equivalence,
         lomo_stability=stability,
+        paired_bootstrap=paired,
     )

@@ -798,6 +798,14 @@ ledgers.
 * **Rationale:** an energy DP is quadratic in the stress, so its k is half the stress slope; the same threshold on k meant k_sigma = 30 for energy criteria and 15 for stress criteria.
 * **Effect:** no output changes on the supplied workbooks: the largest stress-equivalent slope of a criterion with `dp_degree` > 1 is 13.0 (42CrMo4_Santus), every curve keeps its life mode.
 
+### d137
+* **Date:** 2026-12-14
+* **Topic:** Dataset-level paired bootstrap of Z (d125 item 3)
+* **Status:** Active
+* **Decision (maintainer):** the cell bootstrap stays the SE of Z, of the 1-SE selection and of lambda; a dataset-level paired bootstrap is reported beside it (`report.ranking.paired_dataset_bootstrap`, 2000 resamples, seed 0): `SE_dataset` per method and, for each pair, the mean difference of z over the shared datasets, its SE and the share of resamples in which the first method is better. `multifat-rank` and `multifat-compare --rank` write `ranking_paired_se.csv` and `ranking_paired_pairs.csv`.
+* **Rationale:** the cell bootstrap ignores the choice of datasets and the correlation of methods scored on the same datasets. Pairs are compared on their shared datasets (a repository refinement of the d125 prototype, which differenced the two Z over their own coverages): otherwise the difficulty of the datasets each method covers enters the comparison, as for SIH (on its six datasets Böhme-Papuga is better in 28 % of resamples, while the difference of the two Z would say 5 %).
+* **Effect:** new output files only; every existing output is unchanged. On the d133 ranking the median SE is 0.046 (cells) and 0.106 (datasets); Böhme-Papuga - CAIM: dZ = -0.033 +- 0.016 over 15 shared datasets, P = 0.99.
+
 ### d135
 * **Date:** 2026-12-14
 * **Topic:** LIU2025 tie rule in three dimensions (d125 item 2)

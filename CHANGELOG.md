@@ -13,6 +13,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   Life datasets move by at most 4e-9 (relative); on the 34Cr4 fatigue-limit datasets a few
   fatigue indices change (largest: 34Cr4 Zenner 1983 0.235 -> 0.079).
 
+### Dataset-level paired bootstrap of the ranking (d137)
+
+- `multifat-rank` and `multifat-compare --rank` also write `ranking_paired_se.csv` (SE of Z over
+  the choice of datasets) and `ranking_paired_pairs.csv` (each pair compared on its shared
+  datasets: difference, SE, probability that one is better). The ranking itself is unchanged.
+
 ### Flat-curve threshold on the stress-equivalent slope (d136)
 
 - Lives are suppressed when `dp_degree * k > 15`; `dp_degree` (new capability attribute) is 2 for
