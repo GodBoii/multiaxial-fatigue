@@ -376,7 +376,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | ID | Method / scope | Implementation | Validation | Priority | Counted |
 | --- | --- | --- | --- | --- | --- |
 | [I_SWT](#i_swt) | Smith–Watson–Topper (repository plane extension) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (repository damage-plane adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MGSE_ZHU](#i_mgse_zhu) | Zhu weighted generalized strain energy | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_MSWT](#i_mswt) | Scalar modified SWT reported by Zhu (2018) | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_LI](#i_li) | Li et al. (2021) improved strain energy density | Requires review | basic_numerical_tests | Existing | Yes |
@@ -422,7 +422,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### I_MGSE_YU
 
-**Yu generalized strain energy (repository damage-plane adaptation)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
 
 | Field | Evidence / task |
 | --- | --- |

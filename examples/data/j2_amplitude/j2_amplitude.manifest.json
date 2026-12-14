@@ -1,9 +1,9 @@
 {
  "csv": "j2_amplitude.csv",
  "csv_sha256": "aa0378d5cb627f7508ebf606cc897c1de6b6a08e4ccb8522ec017d69e933451e",
- "created_utc": "2026-12-10T17:08:11+00:00",
- "git_commit": "6da633d59446c68e263cb987093a4bc835974c36",
- "implementation_revision": "2026-12-10",
+ "created_utc": "2026-12-11T10:26:59+00:00",
+ "git_commit": "ee0e1f8893d906da780c7ced3d9cd3bbf521d40b",
+ "implementation_revision": "2026-12-11",
  "registered_models": [
   "BOLCHOUN",
   "BP",
@@ -80,10 +80,10 @@
   "Ti6Al4V_Delahay"
  ],
  "dataset_fingerprints": {
-  "25CrMo4": "90d514b34f62dfe94352f28c426c98e2c6eb38ad89fe466951e3569d4518418b",
+  "25CrMo4": "72a4cf1d9f7c69b14472ca4ec538a832d96201865e6e84c268f14c052ef92c05",
   "30NCD16": "7c893c601289d03d1acbbfd2ede1acfe582573dff1aca621ad24ce9d7c31303a",
-  "34Cr4": "0be1f0b0efc51312b9401d83fa25e7bf09443597319eb5e14a73de091c5d22e3",
-  "34Cr4_FKM105": "605ee8a0fdb0ddfff96a3763e8c680992865ee5072d478d4b4f667cf67c7aa62",
+  "34Cr4": "a050608975c29fdd057391b77a8b1b9798484c64578a96ed629f87078dd2ba42",
+  "34Cr4_FKM105": "abab5dfec1df526793c756afdf9a7c3aabf6a6545306dcf6036e8e47668a9906",
   "34Cr4_Zenner1983": "ae705b0101423a20ecdf2af1b1700c1fd22cb6686ce3c24c9ddd9f5617fcee7d",
   "34CrNiMo6_Pallares": "80c44e90b1cc821043cbb408f4f83a51fcee1910ef452c8bba0855a3038bf5c9",
   "42CrMo4_FABEST": "7f9f7d14d4460376ce190ad7de2ce21528450df1fe0b6172129f6a7039c234b8",

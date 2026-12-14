@@ -42,6 +42,8 @@ OVERLAID = [
     "13_S65A",
     "14_42CrMo4_Reis",
     "1_Ti6Al4V_Meneghetti",
+    "5_34Cr4",
+    "22_34Cr4_FKM105",
 ]
 
 
@@ -434,3 +436,17 @@ def test_set_case_by_row_checks_authors_and_specimen():
     with pytest.raises(OverlayError, match="Specimen name"):
         _apply_one(wb, op)
     _apply_one(wb, op | {"specimen": "SPECIMEN_1"})
+
+
+@pytest.mark.parametrize(
+    "stem, sig0, tau0",
+    [("3_25CrMo4", 600.0, None), ("5_34Cr4", 640.0, None), ("22_34Cr4_FKM105", 530.0, 350.0)],
+)
+def test_fatlim_repeated_load_limits(stem, sig0, tau0):
+    """d133: s_0 and t_0 of Boehme & Papuga (2024), Table 2 (maximum stress of the R = 0 cycle)."""
+    (block,) = load_material_workbook(FOLDER / f"{stem}.xlsx").values()
+    material = block["material"]
+    assert material["Tensile_fatigue_R0_MPa"] == sig0
+    assert material["Torsional_fatigue_R0_MPa"] == tau0
+    # a maximum stress, not an amplitude: s_0 / 2 below s_-1
+    assert sig0 / 2 < material["Tensile_fatigue_limit_MPa"] < sig0

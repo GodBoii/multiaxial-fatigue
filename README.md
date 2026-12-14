@@ -175,9 +175,9 @@ Browse contribution opportunities by family: [Critical plane](docs/METHOD_INDEX.
 
 Most registered methods have a paper-reproduction test in `tests/methods/` that checks them against
 their original publication (transcribed tables in `tests/data/papers/`, each citing DOI, table and
-page). MGSE_YU, MSWT and LI have none: their guides and the method audit state what their
-formulation rests on. MGSE_ZHU's test checks $k_{MGSE}$ against Eq. (12) with the Table 1
-constants; its Table 3 values are not reproduced (strict `xfail`, decision d131).
+page). For MGSE_YU, LI, MGSE_ZHU and MSWT, whose sources print no per-test predictions, the tests
+check the implemented equations against the life relations and constants of the papers; part of
+Zhu et al.'s Table 3 is not reproduced (strict `xfail`, decision d131 and the MSWT guide).
 Departures from the source (shear-amplitude rule, elastic strains, repository adaptations) are
 listed per method in the [method audit](docs/method-audit.md) and the
 [complete catalogue](METHODS.md).

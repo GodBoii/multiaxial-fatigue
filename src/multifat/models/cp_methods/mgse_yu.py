@@ -1,18 +1,23 @@
-"""MGSE (Yu et al.) critical-plane damage parameter.
+"""MGSE_YU: Yu, Zhu, Liu & Liu (2017) modified generalized strain energy critical-plane parameter.
 
-From Yu et al. (Materials 2017) a modified generalized strain energy (MGSE)
-parameter on a plane close to the maximum shear strain plane:
+Z.-Y. Yu, S.-P. Zhu, Q. Liu, Y. Liu, Materials 10 (2017) 923, doi:10.3390/ma10080923, Eq. (11),
+p. 4, on a critical plane "close to the maximum shear strain plane"::
 
-    MGSE = τ_max * (Δγ/2) + σ_{n,max} * (Δε/2)
+    MGSE = tau_max dgamma/2 + sigma_n,max deps/2
+         = tau_f'^2/G (2 N_f)^(2 b0) + tau_f' gamma_f' (2 N_f)^(b0 + c0)
 
-where Δγ is the shear strain range on the candidate plane, Δε is the normal
-strain range on that plane, τ_max is the maximum shear stress magnitude on
-that plane, and σ_{n,max} is the maximum normal stress on that plane.
+dgamma and deps are the shear and normal strain ranges on the plane, tau_max and sigma_n,max the
+maximum shear and normal stresses on it (in fully reversed torsion tau_max = dtau/2, Eq. 9).
 
 Repository choices:
-  - Candidate plane normal = local z
-  - Normal stress/strain uses zz component
-  - Shear components use (xz, yz)
+  - candidate plane normal = local z; normal stress/strain zz, shear (xz, yz);
+  - critical plane (d132): the plane of maximum shear strain amplitude, the plane the paper
+    names ("close to the maximum shear strain plane", p. 4), ties resolved towards the larger MGSE;
+    ``MGSE_YU_ext`` keeps the maximum MGSE over all planes (the rule before d132, which made
+    MGSE_YU equal to GSE of Ince & Glinka 2014);
+  - sigma_n,max is clipped at zero (a compressive peak adds no damage); the paper does not say;
+  - elastic workbook strains; life from the shared master curve DP = A N^b instead of the
+    torsional strain-life relation of Eq. (11).
 """
 
 from __future__ import annotations
@@ -59,9 +64,8 @@ class MGSE_Yu:
         d_gam = 2.0 * float(np.hypot(d_gam_xz, d_gam_yz))
 
         damage = float(tau_max * (0.5 * d_gam) + sigma_n_max * (0.5 * d_eps))
-        # In Yu's work the plane is chosen near maximum shear; in practice we
-        # select the plane maximizing the MGSE value.
-        metric = damage
+        # Critical plane: maximum shear strain amplitude (Yu et al. 2017, p. 4; d132)
+        metric = 0.5 * d_gam
         return CPPlaneResult(damage=damage, metric=metric)
 
     def evaluate_on_planes(
@@ -74,4 +78,4 @@ class MGSE_Yu:
         d_eps = np.abs(E0r[:, 2, 2] - E1r[:, 2, 2])
         d_gam = 2.0 * np.hypot(E0r[:, 0, 2] - E1r[:, 0, 2], E0r[:, 1, 2] - E1r[:, 1, 2])
         damage = tau_max_plane * (0.5 * d_gam) + sigma_n_max * (0.5 * d_eps)
-        return damage, damage
+        return damage, 0.5 * d_gam

@@ -2,15 +2,19 @@
 
 Range form of Jiang's plastic-work increment dY = a sigma d eps^p + (1-a)/2 tau d gamma^p
 (Jiang 2000, Eq. 6; Jiang et al. 2007, Eq. 4) as written in Zhu et al., Int. J. Fatigue
-113 (2018), Eq. (13), p. 8::
+112 (2018) 279-288, Eq. (13), p. 281::
 
     DP_MSWT = 2 * a * Delta_eps * <sigma_max> + (1 - a) / 2 * Delta_gamma * Delta_tau
 
+with the life law of Eq. (15), p. 281 (Eq. 13 on the axial plane of a fully reversed test)::
+
+    DP_MSWT = 4 a sigma_f'^2 / E (2 N_f)^(2b) + 4 a sigma_f' eps_f' (2 N_f)^(b + c)
+
 Assuming a plastic Poisson ratio of 0.5 recovers Jiang's crack-mode bounds (shear for
 a <= 0.375, mixed for 0.375-0.5, tensile for a >= 0.5). Up to 2026-10-18 the
-implementation evaluated sigma_max d_eps/2 + (1-a) d_gam d_tau/4, which gave the shear
-term twice its intended weight (finding U2); the former a carries over as a' = a/(2 - a)
-and yields identical lives.
+implementation evaluated a sigma_max d_eps/2 + (1-a) d_gam d_tau/4, which gave the shear
+term twice its intended weight relative to the normal term (finding U2); the former a carries
+over as a' = a/(2 - a) and yields identical lives.
 
 Repository choices:
   - Implements the scalar range form of Zhu et al. (2018) Eq. (13) on elastic workbook
@@ -18,10 +22,14 @@ Repository choices:
   - Candidate plane normal is the local z-axis; shear uses (xz, yz) and normal uses zz.
   - Peak normal stress sigma_max is Macaulay-bracketed at zero (<x> = max(x, 0)).
   - Non-proportional plane shear range uses the default root-sum-square (rss) rule.
-  - Critical plane maximises the full DP, so standard and ``_ext`` variants coincide.
+  - Critical plane maximises the full DP, as in the source, so standard and ``_ext`` variants
+    coincide.
   - ``a_MSWT`` is optional, validated in [0, 1], and defaults to 0.5 (with a warning)
-    when omitted; ``multifat-pipeline`` calibrates it by scatter minimisation.
-  - Life prediction uses the shared power-law master curve.
+    when omitted; ``multifat-pipeline`` calibrates it by minimising the life scatter of the
+    R = -1 tension and torsion failures, the data form of the source's rule (Section 4.1,
+    pp. 283-284: bring the tension and torsion DP-N curves together).
+  - Life prediction uses the shared power-law master curve instead of Eq. (15), which needs
+    the strain-life constants (sigma_f', eps_f', b, c) that HCF workbooks rarely provide.
 """
 
 from __future__ import annotations

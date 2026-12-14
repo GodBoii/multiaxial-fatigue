@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "5_34Cr4.xlsx",
  "base_sha256": "7f3e60c008e6449beb3f13ce0306f004c0e413ae2c8211f14ca895b648987edf",
- "expected_fingerprint": "41d24d86f11237cb7b0705cf137a6f045b17e4ba75a4267b1812f493777136f3",
+ "expected_fingerprint": "e36c0acbdf3d10bd4fc2dd0f49389411ee3e2f2575d25b90c8c240fa2fa1c368",
  "operations": [
   {
    "op": "drop_case",
@@ -427,6 +427,36 @@
    "to": 1.6015625,
    "decision": "d129",
    "source": "Average row of the 1984 batch only (decision d129): the other batches are separate workbooks; their Summary rows 3-4 are cleared from the R = -1 source list"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Tensile fatigue limit R=0 (MPa)",
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset HRZ (Heidenreich, Richter, Zenner 1984): s_0 = 640 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 640,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset HRZ (Heidenreich, Richter, Zenner 1984): s_0 = 640 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 7,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 640,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset HRZ (Heidenreich, Richter, Zenner 1984): s_0 = 640 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
   }
  ]
 }

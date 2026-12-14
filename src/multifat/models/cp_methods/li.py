@@ -1,21 +1,25 @@
-"""Li et al. (2021) generalized strain-energy-density critical-plane parameter.
+"""LI: Li, Wang, Li & Qiu (2021) improved strain-energy-density critical-plane criterion.
 
-Li et al. propose (Eq.(3) / Eq.(25)):
+J. Li, X. Wang, R.-T. Li, Y.-Y. Qiu, Eur. J. Mech. A/Solids 90 (2021) 104353,
+doi:10.1016/j.euromechsol.2021.104353, Eqs. (3) and (25), pp. 4-5::
 
-  (Δτ_t/2 + |τ_m|) * (Δγ_max/2) + L * σ_{n,max} * (Δε_n/2) = f(N_f)
+  (dtau/2 + |tau_m|) dgamma_max/2 + L sigma_n,max deps_n/2
+      = tau_f'^2/G (2 N_f)^(2 b0) + tau_f' gamma_f' (2 N_f)^(b0 + c0)
 
-where the critical plane is defined as the *maximum shear strain energy density*
-plane with the larger normal strain energy density.
-
-The left-hand scalar is returned as the damage parameter; the main pipeline
-calibrates it to fatigue life on the uniaxial subset.
+on the plane of maximum shear strain energy density; among several such planes the one with the
+larger normal strain energy density (Fig. 5). L weights the normal term; Eqs. (31)-(32) fit it on
+fully reversed uniaxial tests by least squares against the torsional curve.
 
 Repository choices:
-  - candidate plane normal is local z-axis
-  - shear traction vector is (xz, yz) and its 2-norm is used
-  - shear strain vector is (xz, yz) and its 2-norm is used
-  - σ_{n,max} uses Szz, clipped to tension-only (>=0)
-  - material constant L is read from params key "L_LI" (default 1.0)
+  - candidate plane normal is the local z-axis; shear traction and strain vectors (xz, yz);
+  - out-of-phase shear range: longest chord of the shear path (Eqs. 17-18 range over the cycle);
+    mean shear: norm of the mean shear vector (Eq. 19 on surface planes);
+  - sigma_n,max uses Szz, clipped to tension-only (>= 0);
+  - elastic workbook strains with the elastic Poisson ratio, not the effective ratio of Eq. (6)
+    on stabilised elastic-plastic stresses;
+  - L is read from ``L_LI`` (default 1.0); ``multifat-pipeline`` calibrates it by minimising the
+    life scatter of the R = -1 tension and torsion failures (the data form of Eq. 32);
+  - life from the shared master curve DP = A N^b instead of the torsional curve of Eq. (25).
 """
 
 from __future__ import annotations

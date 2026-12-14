@@ -6,6 +6,51 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
+
+- Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4
+  1984 640, 34Cr4 FKM-105 530 / 350 MPa. The criteria that read `Sig0`/`Tau0` use them instead
+  of their estimates; dataset fingerprints of the three workbooks change.
+- Regression snapshot against d132: on these three workbooks BP, CAIM, MMMH, MMP, OTT, RFB (and
+  WANG2018 on 34Cr4) change, and SIH now runs on them (its mean-stress cases need `Sig0`); every
+  other output is unchanged. KAKUNO stays out of scope (non-proportional paths).
+- Implementation revision 2026-12-11 (d132 and d133); load-error ranking, NP errors, batch
+  comparison and J2 manifests regenerated.
+
+### MGSE_YU on the maximum shear strain plane (d132)
+
+- Critical plane: the plane of maximum shear strain amplitude, as in Yu et al. (2017, p. 4), ties
+  towards the larger MGSE; `MGSE_YU_ext` keeps the maximum MGSE (equal to GSE, the former rule).
+  MGSE_YU numbers change; `_ext` values do not.
+
+### MGSE_YU, LI and MKBM checked on their original articles
+
+- New paper tests: `tests/methods/test_mgse_yu.py` (Yu et al. 2017, Eq. 11 torsion life relation,
+  Table 1 of TC4), `tests/methods/test_li.py` (Li, Wang, Li & Qiu 2021, uniaxial Eq. 31 and torsion
+  Eq. 24 with the Table 1 constants of eight materials) and the elastic life relation Eqs. (33)-(38)
+  of Li et al. (2011) in `tests/methods/test_mkbm.py`. Numbers unchanged.
+- Findings: the LI weights L of Table 1 need uniaxial tests the paper does not print; MGSE_YU's
+  maximum-damage plane (repository choice) makes it equal to GSE, whereas the paper places the
+  plane close to the maximum shear strain plane.
+- Documentation: LI authors corrected (J. Li, X. Wang, R.-T. Li, Y.-Y. Qiu), module docstrings with
+  equations and repository choices, audit rows and catalogue evidence.
+
+### Optional statistics on lives above a cut (issue #14)
+
+- `multifat-compare --min-measured-life CYCLES` also writes `summary_error_stats_min_life.csv`
+  (and `_by_role`) on the failures with a measured life of at least CYCLES, with
+  `min_life_definition.txt`. Off by default; every existing output is unchanged.
+
+### MSWT checked on the original article
+
+- Zhu et al. (2018) Eq. (13) and its maximum-damage plane are implemented as published; numbers
+  unchanged. New `tests/methods/test_mswt.py`: Eq. (13) on the axial plane equals the life law
+  Eq. (15) with the Table 1 constants, and Table 3 `a` is reproduced from the Table 1 curves for
+  wrought Ti-6Al-4V (TC4 and GH4169 not: strict xfail).
+- Documentation: citation corrected to IJF 112 (2018) 279-288, Eq. (13) p. 281; the U2 history
+  stated correctly (the pre-2026-10-18 form gave the shear term twice its weight relative to the
+  normal term; a' = a/(2 - a)); the master curve replacing Eq. (15) listed as a repository choice.
+
 ### MGSE_ZHU checked on the original article (d131)
 
 - Critical plane: the plane of maximum shear strain amplitude, as in Zhu et al. (2018), instead

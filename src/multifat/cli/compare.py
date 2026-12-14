@@ -1880,6 +1880,42 @@ def compute_stats_table_by_role(df: pd.DataFrame, plot_kind: str = "both") -> pd
     )
 
 
+def measured_life_subset(df: pd.DataFrame, min_life: float) -> pd.DataFrame:
+    """Rows whose measured life ``Nf_exp`` is at least ``min_life`` cycles (issue #14).
+
+    Only the statistics use this subset: calibration, design sets and predictions are those of
+    the full data, and the cut is applied to the measured life, never to the predicted one.
+    """
+    if not np.isfinite(min_life) or min_life <= 0.0:
+        raise ValueError("the minimum measured life must be a positive number of cycles")
+    if "Nf_exp" not in df:
+        raise ValueError("the results have no measured-life column (Nf_exp)")
+    Nf = pd.to_numeric(df["Nf_exp"], errors="coerce")
+    return df.loc[Nf >= min_life].copy()
+
+
+def write_min_life_stats(
+    frame: pd.DataFrame, output_root: Path, min_life: float, plot_kind: str = "both"
+) -> pd.DataFrame:
+    """Write the error statistics restricted to measured lives >= min_life, beside the full ones."""
+    subset = measured_life_subset(frame, min_life)
+    stats = compute_stats_table(subset, plot_kind)
+    stats.insert(3, "Min_measured_life", float(min_life))
+    stats.to_csv(output_root / "summary_error_stats_min_life.csv", index=False)
+    by_role = compute_stats_table_by_role(subset, plot_kind)
+    by_role.insert(4, "Min_measured_life", float(min_life))
+    by_role.to_csv(output_root / "summary_error_stats_min_life_by_role.csv", index=False)
+    dropped = int(len(frame) - len(subset))
+    (output_root / "min_life_definition.txt").write_text(
+        f"minimum measured life: {min_life:g} cycles (Nf_exp, failures only)\n"
+        f"rows kept: {len(subset)} of {len(frame)} ({dropped} below the cut)\n"
+        "applies to: summary_error_stats_min_life*.csv only; calibration, design sets,\n"
+        "predictions and every other output use all failures (issue #14)\n",
+        encoding="utf-8",
+    )
+    return stats
+
+
 def write_stats_table_with_styles(
     stats: pd.DataFrame,
     method_styles: Dict[str, Dict[str, str]],
@@ -2026,6 +2062,15 @@ def main(argv=None) -> None:
         "(upstream 904c619); writes selected_common_observations.csv and the subset reports.",
     )
     parser.add_argument("--comparison-metric", choices=["life", "damage"], default="life")
+    parser.add_argument(
+        "--min-measured-life",
+        type=float,
+        default=None,
+        metavar="CYCLES",
+        help="Also write the error statistics of the failures with a measured life of at least "
+        "CYCLES (e.g. 1e4), as summary_error_stats_min_life*.csv; all other outputs are "
+        "unchanged (issue #14).",
+    )
     parser.add_argument(
         "--plot-kind",
         choices=["life", "damage", "both"],
@@ -2247,6 +2292,8 @@ def main(argv=None) -> None:
     compute_stats_table_by_role(frame, cli_args.plot_kind).to_csv(
         output_root / "summary_error_stats_by_role.csv", index=False
     )
+    if cli_args.min_measured_life is not None:
+        write_min_life_stats(frame, output_root, cli_args.min_measured_life, cli_args.plot_kind)
     write_stats_table_with_styles(
         stats=stats,
         method_styles=method_styles,

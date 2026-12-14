@@ -112,6 +112,36 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## Cross-check with FatLim (Böhme & Papuga 2024, Table 2), 11 December 2026
+
+Böhme & Papuga, Fatigue Fract Eng Mater Struct 47 (2024) 2139-2155, doi:10.1111/ffe.14281
+(PDF supplied by the maintainer), Table 2 lists the FatLim subsets with their static and
+fatigue-limit constants (Papuga et al., Int J Fatigue 145 (2021) 106093). The FatLim data
+itself is not public, so only the constants and the item counts can be compared.
+
+| Workbook | FatLim subset | FatLim: Rm, Re, s_-1, s_0, t_-1, t_0 [MPa]; items (no mean stress / total) | Workbook Summary | Agreement |
+|---|---|---|---|---|
+| `3_25CrMo4` | TAK (Troost, Akin, Klubberg 1987) | 801, 672, 340, 600, 228, –; 0/9 | Rm 801, Re 672, 340 / 228; E 127000; 11 rows | constants agree; FatLim has 9 items against 11 rows; no E in FatLim |
+| `5_34Cr4` | HRZ (Heidenreich, Richter, Zenner 1984) | 795, –, 410, 640, 256, –; 5/12 | Rm 795, Re 657, 560 / 410 (supplied); 410 / 256 since d129 | confirms d129 (410 / 256); the supplied 560 / 410 and Re 657 are not in FatLim |
+| `22_34Cr4_FKM105` | Hei (Heidenreich, FKM-Heft 105, 1983) | 710, 550, 343, 530, 204, 350; 0/8 | Rm 710, Re 550, 343 / 204; 15 rows | constants agree; FatLim has 8 items against 15 rows |
+| `21_34Cr4_Zenner1983` | not in FatLim | – | Rm 858, Re 700, 415 / 256 | no cross-check |
+
+Findings:
+
+- The Troost, Akin & Klubberg (1987) tests combine three phase-shifted loads (axial, torsion and
+  internal pressure: "drei phasenverschoben schwingende Lastspannungen"), so the radial (pressure)
+  channel of `3_25CrMo4` belongs to the source design. Its amplitudes and phases remain unchecked
+  against the paper.
+- FatLim counts fewer items than the workbooks for TAK (9 against 11) and Hei (8 against 15), and
+  for HRZ (12 against the 20 rows of `5_34Cr4`, which include its two pure R = -1 limits). The
+  difference may be duplicates or tests FatLim excludes; it cannot be resolved without the FatLim
+  data or the original papers.
+- FatLim gives repeated-load limits s_0 and t_0 (TAK 600; HRZ 640; Hei 530 / 350 MPa, maximum
+  stress of the R = 0 cycle). Added by the overlays as `Sig0`/`Tau0` (decision d133, 11 December
+  2026); `22_34Cr4_FKM105` gets its own overlay.
+- FatLim also holds a second 25CrMo4 batch (Mie, Mielke 1980: Rm 780, Re 660, 361 / 228 MPa,
+  2/15 items) that is not in the repository.
+
 ## 16_42CrMo4_FABEST.xlsx (FABEST database, added 2026-11-09)
 
 **Source.** The FABEST database: A benchmark fatigue dataset on 42CrMo4 +QT steel, version

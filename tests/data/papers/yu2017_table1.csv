@@ -1,0 +1,5 @@
+# Yu Z-Y, Zhu S-P, Liu Q, Liu Y (2017) Materials 10:923, doi:10.3390/ma10080923.
+# Table 1 p.5: monotonic and fatigue properties of TC4 at room temperature (E, G in GPa as printed).
+# Transcribed from the PDF supplied by the maintainer (2026-12-11).
+material,E_GPa,G_GPa,sigma_y,nu_e,sigma_f,b,epsilon_f,c,tau_f,b0,gamma_f,c0
+TC4,108.4,43.2,942.5,0.25,1116.9,-0.049,0.579,-0.679,716.9,-0.06,2.24,-0.8

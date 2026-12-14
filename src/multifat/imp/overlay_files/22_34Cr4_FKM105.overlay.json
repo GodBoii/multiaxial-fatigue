@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "workbook": "22_34Cr4_FKM105.xlsx",
+ "base_sha256": "6bbd5911d8ec47fcbcc1e4a430f63dcb6deb7d7e8ffa9f9bf3cd0fce1bde7281",
+ "expected_fingerprint": "866a95f75920144433274cecd777902b747541cdad436da085b060f57daeac0e",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Tensile fatigue limit R=0 (MPa)",
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): s_0 = 530 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 4,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 530,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): s_0 = 530 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 7,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 530,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): s_0 = 530 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Torsional fatigue limit R=0 (MPa)",
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): t_0 = 350 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 4,
+   "column": "O",
+   "field": "Torsional fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 350,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): t_0 = 350 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 7,
+   "column": "O",
+   "field": "Torsional fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 350,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): t_0 = 350 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  }
+ ]
+}

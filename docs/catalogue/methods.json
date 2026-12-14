@@ -641,7 +641,7 @@
         },
         {
             "id": "I_MGSE_YU",
-            "name": "Yu generalized strain energy (repository damage-plane adaptation)",
+            "name": "Yu generalized strain energy (maximum shear strain plane)",
             "authors_year": "Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)",
             "primary_family": "Energy based",
             "secondary_classifications": [
@@ -665,13 +665,14 @@
             "enabled": true,
             "registry_name": "MGSE_YU",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures.",
             "module": "src/multifat/models/cp_methods/mgse_yu.py",
             "symbol": "MGSE_Yu",
             "test_files": [
+                "tests/methods/test_mgse_yu.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Maximum-damage scan is an explicit adaptation of the near-maximum-shear plane description; RSS ellipse convention. Original restricted search is outside the declared scope.",
+            "limitations": "Maximum shear strain plane (d132), ties to the larger MGSE; _ext keeps the maximum-damage plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11).",
             "missing_tasks": "No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",
@@ -782,14 +783,15 @@
             "enabled": true,
             "registry_name": "MSWT",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures).",
             "module": "src/multifat/models/cp_methods/mswt.py",
             "symbol": "MSWT",
             "test_files": [
+                "tests/methods/test_mswt.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity.",
-            "missing_tasks": "Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete.",
+            "limitations": "Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15).",
+            "missing_tasks": "Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",
             "priority": "Existing",
@@ -840,10 +842,11 @@
             "enabled": true,
             "registry_name": "MKBM",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures.",
             "module": "src/multifat/models/cp_methods/mkbm.py",
             "symbol": "MKBM",
             "test_files": [
+                "tests/methods/test_mkbm.py",
                 "tests/test_method_audit.py"
             ],
             "limitations": "Source reproduction and plane rule not fully established; no cyclic plasticity input from importer.",
@@ -956,13 +959,14 @@
             "enabled": true,
             "registry_name": "LI",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear.",
             "module": "src/multifat/models/cp_methods/li.py",
             "symbol": "LI",
             "test_files": [
+                "tests/methods/test_li.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Exact coefficient formulation remains provisional pending original full text.",
+            "limitations": "Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25).",
             "missing_tasks": "Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",

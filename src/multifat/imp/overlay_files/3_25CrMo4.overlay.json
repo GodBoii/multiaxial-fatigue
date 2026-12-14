@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "3_25CrMo4.xlsx",
  "base_sha256": "3fcc36daf35c12806b467b1005d4d5450d4284b618b758597705cc34c3afe17b",
- "expected_fingerprint": "75af4a6143a08a9000ba6df062b33141eb0625daf0523f6037193bcdf088d69c",
+ "expected_fingerprint": "b87ef73a8d676845750d048345d5b270fe96e4e8c485024e665342b2994f48c4",
  "operations": [
   {
    "op": "set_summary",
@@ -33,6 +33,36 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Tensile fatigue limit R=0 (MPa)",
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 600,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 600,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
   }
  ]
 }

@@ -210,7 +210,10 @@ MKBM is skipped on a workbook without `Sy`, `E` or `nu`; the reason is written t
 - the harmonic evaluator against Eqs. (15)–(16);
 - the critical-plane angle of Eq. (13);
 - the normal-stress factor of Eq. (27), including clipping of compression;
-- the longest-chord shear range of Eq. (19).
+- the longest-chord shear range of Eq. (19);
+- the life relation, Eqs. (33)–(38): in fully reversed tension the repository value is
+  $A\,\sigma_a/E + C\,\sigma_a^2/(E\sigma_y)$ with $A = 1 + \nu + 0.5(1-\nu)$ and
+  $C = (1-\nu)/4$, and in torsion it has no normal term.
 
 The paper swaps the mean-strain terms of Eqs. (9) and (10); this misprint is recorded in the test
 module.

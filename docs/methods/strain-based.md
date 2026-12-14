@@ -113,9 +113,9 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | Sy |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures. |
 | Python implementation | [src/multifat/models/cp_methods/mkbm.py](../../src/multifat/models/cp_methods/mkbm.py); MKBM |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Automated tests | [tests/methods/test_mkbm.py](../../tests/methods/test_mkbm.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
 | Limitations | Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |

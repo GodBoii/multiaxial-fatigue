@@ -1,7 +1,7 @@
 # Zhu, Yu, Correia, De Jesus, Berto (2018) Int J Fatigue 112:279-288, doi:10.1016/j.ijfatigue.2018.03.028.
-# Table 1 p.282 (static and fatigue properties; E, G in GPa as printed, converted to MPa by the test) and Table 3 p.284 (k_MGSE).
+# Table 1 p.282 (static and fatigue properties; E, G in GPa as printed, converted to MPa by the test) and Table 3 p.284 (k_MGSE, a_MSWT).
 # Transcribed from the publisher PDF supplied by the maintainer (2026-12-10). Sintered porous iron left out: no torsional constants in Table 1.
-material,E_GPa,sigma_f,b,epsilon_f,c,nu_e,G_GPa,tau_f,b0,gamma_f,c0,k_MGSE_table3
-TC4,108.4,1116.9,-0.049,0.579,-0.679,0.25,43.2,716.9,-0.06,2.24,-0.8,0.84
-GH4169,198.5,1815.5,-0.06,0.45,-0.63,0.48,67,1091.6,-0.07,4.46,-0.77,0.583
-Wrought Ti-6Al-4V,108.2,987,-0.034,0.569,-0.636,0.29,42,647,-0.044,0.352,-0.502,0.64
+material,E_GPa,sigma_f,b,epsilon_f,c,nu_e,G_GPa,tau_f,b0,gamma_f,c0,k_MGSE_table3,a_MSWT_table3
+TC4,108.4,1116.9,-0.049,0.579,-0.679,0.25,43.2,716.9,-0.06,2.24,-0.8,0.84,0.35
+GH4169,198.5,1815.5,-0.06,0.45,-0.63,0.48,67,1091.6,-0.07,4.46,-0.77,0.583,0.38
+Wrought Ti-6Al-4V,108.2,987,-0.034,0.569,-0.636,0.29,42,647,-0.044,0.352,-0.502,0.64,0.32

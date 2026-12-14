@@ -1,21 +1,34 @@
 # Development continuation checkpoint
 
-## Night session after d130/d131 (10-11 December 2026)
+## d125 decisions d134-d138 (14 December 2026)
 
-- Merged: #147 (MDC, d130) and #148 (MGSE_ZHU, d131; `IMPLEMENTATION_REVISION` 2026-12-10, ranking,
-  NP errors, batch comparison, J2 manifest, homepage figures). Overleaf zip v12 delivered.
-- Open PRs, not merged (waiting for the maintainer):
-  - #149 MSWT checked on Zhu et al. (2018): Eqs. (13)/(15) test, Table 3 `a` (Ti-6Al-4V reproduced,
-    TC4/GH4169 strict xfail), citation and U2 history fixed; no numerical change. Closes the d125
-    item "MSWT history".
-  - #150 `multifat-compare --min-measured-life` (issue #14 proposal); off by default.
-  - this branch: `docs/research/d125-open-items.md`, analysis with options for CARSPA frame, LIU2025
-    3-D tie, paired bootstrap of Z, k > 15 threshold, regression direction (sensitivity run done).
-- Decisions needed (see the note): CARSPA FE/frame scope, LIU2025 tie rule, SE/λ definition, k > 15
-  on the stress-equivalent slope, regression direction.
-- Still needing material from the maintainer: MGSE_YU and LI sources (no paper-reproduction test),
-  MKBM (Li 2011), 34Cr4 Summary row 2, FKM row 33, pressure columns, FABEST_bar sigma_-1.
-- Next action: maintainer review of #149, #150 and the note; then implement the chosen options.
+- Maintainer decisions on the five d125 items, one branch and PR each:
+  - d134 CARSPA specimen frame only (`requires_specimen_frame`, refused on FE and history
+    inputs): `methods/carspa-specimen-frame`;
+  - d135 LIU2025 ties to the larger normal stress peak, also on a 3-D cone (`tie_key_on_planes`,
+    `explore_tie_key`): `methods/liu2025-tie`; LIU2025 moves by at most 4e-9 on the workbooks;
+  - d136 flat-curve threshold on `dp_degree * k`: `eval/k-threshold-dp-degree`, no output change;
+  - d137 dataset-level paired bootstrap beside the ranking (pairs on shared datasets):
+    `report/paired-bootstrap`, new files only;
+  - d138 regression direction kept (ln DP on ln N); ASTM E739 sensitivity reported in
+    `docs/research/d125-open-items.md` (this branch).
+- Next action: merge the PRs in order when green; article v14 with the paired table and the
+  ASTM sensitivity.
+
+## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
+
+- d132 merged (#154): MGSE_YU critical plane = maximum shear strain amplitude. Snapshot
+  `snap_mgse -> snap_d132`: only MGSE_YU (not `_ext`) changes.
+- d133 on `data/fatlim-s0-t0`: overlays add s0 (and t0 for FKM-105) of Böhme & Papuga (2024),
+  Table 2. Snapshot `snap_d132 -> snap_d133`: on 25CrMo4, 34Cr4, 34Cr4_FKM105 only BP, CAIM, MMMH,
+  MMP, OTT, RFB (and WANG2018 on 34Cr4) change; SIH now runs there (mean-stress cases need Sig0).
+- Revision 2026-12-11; load-error ranking, NP errors, J2 manifest regenerated (e308658); batch
+  comparison and gallery being regenerated.
+- Article v13: with SIH on six datasets (K = 6 >= 4) it becomes the best integral criterion
+  (Z = -0.77) and first for lambda < 0.30; on its six datasets BP scores -0.72. Maintainer
+  decision (14 December 2026): SIH stays first, with the coverage caveat in the text.
+- d133 merged (#155); zip v13 delivered.
+- Next action: decisions on the open d125 items (#151).
 
 ## MDC mean-stress scope (d130), MGSE_ZHU plane rule (d131) (10 December 2026)
 

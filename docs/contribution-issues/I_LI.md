@@ -22,13 +22,13 @@ External source discovery: no_accessible_source_identified; not integrated or in
 
 Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete.
 
-Existing implementation: [src/multifat/models/cp_methods/li.py](../../src/multifat/models/cp_methods/li.py); symbol `LI`. Existing tests: [tests/test_method_audit.py](../../tests/test_method_audit.py).
+Existing implementation: [src/multifat/models/cp_methods/li.py](../../src/multifat/models/cp_methods/li.py); symbol `LI`. Existing tests: [tests/methods/test_li.py](../../tests/methods/test_li.py), [tests/test_method_audit.py](../../tests/test_method_audit.py).
 
 Reuse: Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.
 
 Expected inputs: L_LI optional (default 1). Expected output: Damage parameter; empirical fitted life only where curve inversion is valid.
 
-Known restrictions: Exact coefficient formulation remains provisional pending original full text.
+Known restrictions: Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25).
 
 ## Acceptance criteria
 
@@ -42,7 +42,7 @@ Known restrictions: Exact coefficient formulation remains provisional pending or
 - [ ] Update `docs/catalogue/methods.json`, attach Issue/PR and validation evidence, regenerate documentation and pass `python tools/generate_method_docs.py --check`.
 - [ ] Review implementation completeness separately from validation; never promote validation merely because numerical tests pass.
 
-Validation lead: docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.
+Validation lead: tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear.
 
 Dependencies: confirm source/version and measured parameters first; consult [ROADMAP.md](../../ROADMAP.md) for shared cycle, quadrature, native-life and data prerequisites. G01/G02 share a paper but retain distinct laws; other candidate dependencies require specification, not automatic coupling.
 
