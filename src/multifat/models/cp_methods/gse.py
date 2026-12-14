@@ -46,6 +46,7 @@ def _elastic_strain_from_stress_iso(sig: np.ndarray, *, E: float, nu: float) -> 
 
 class GSE:
     name = "GSE"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
 
     def required_params(self) -> set[str]:
         # Needed for elastic/plastic strain decomposition.

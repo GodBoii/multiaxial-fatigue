@@ -65,6 +65,8 @@ SURVIVAL_PROBABILITY = 0.5
 # Master-curve (S-N) model, see multifat.eval.sn_curves (issue #38); basquin is the default
 SN_MODEL = "basquin"
 MAKE_PLOTS = True
+# Largest stress-equivalent inverse slope k_sigma = dp_degree * k of a master curve that still
+# gives lives (d136): a DP of degree d in the stress amplitude has k = k_sigma / d.
 K_SLOPE_MAX = 15.0
 
 # Workbook material keys -> model parameter names.
@@ -917,10 +919,12 @@ def design_identities(ev: Evaluation, variant_key: str, n_rows: int) -> list[dic
     return [ev.observations[("case", i)] for i in case_ids]
 
 
-def metric_mode(exponent_b) -> tuple[str, float]:
+def metric_mode(exponent_b, dp_degree: float = 1.0) -> tuple[str, float]:
     """("Nf", k) when the master curve DP = A N^b can be inverted for life, else ("DP_DIFF", k).
 
-    k = -1/b; a non-negative, nonfinite or flat slope (k > K_SLOPE_MAX) gives no usable life.
+    k = -1/b; a non-negative, nonfinite or flat slope gives no usable life. Flat means a
+    stress-equivalent slope dp_degree * k > K_SLOPE_MAX, with dp_degree the degree of DP in the
+    stress amplitude (2 for an energy criterion, decision d136).
     """
     try:
         b_float = float(exponent_b)
@@ -929,7 +933,7 @@ def metric_mode(exponent_b) -> tuple[str, float]:
     if (not np.isfinite(b_float)) or b_float >= 0.0:
         return "DP_DIFF", np.inf
     slope_k = -1.0 / b_float
-    if np.isfinite(slope_k) and slope_k > K_SLOPE_MAX:
+    if np.isfinite(slope_k) and dp_degree * slope_k > K_SLOPE_MAX:
         return "DP_DIFF", slope_k
     return "Nf", slope_k
 
@@ -938,10 +942,15 @@ def _is_basquin(curve: dict) -> bool:
     return curve.get("sn_model", "basquin") == "basquin"
 
 
-def life_mode(curve: dict) -> tuple[str, float]:
+def dp_degree_of(model) -> float:
+    """Degree of the model's DP in the stress amplitude on its design loading (default 1)."""
+    return float(getattr(model, "dp_degree", 1))
+
+
+def life_mode(curve: dict, dp_degree: float = 1.0) -> tuple[str, float]:
     """metric_mode for any master-curve model; a valid non-Basquin curve is always invertible."""
     if _is_basquin(curve):
-        return metric_mode(curve["b"])
+        return metric_mode(curve["b"], dp_degree)
     return ("Nf", np.nan) if curve.get("valid") else ("DP_DIFF", np.nan)
 
 
@@ -990,7 +999,7 @@ def write_variant(
     # When k gets very large (nearly flat curve), the predicted N is meaningless.
     # Then switch to the DP log-ratio metric:
     #   Error_ln_dp = ln(DP_point / DP_fit(Nf_exp))
-    error_mode, slope_k = life_mode(curve)
+    error_mode, slope_k = life_mode(curve, dp_degree_of(ev.model))
 
     if verbose:
         print(

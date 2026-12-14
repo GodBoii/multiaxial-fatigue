@@ -42,6 +42,7 @@ from ..utils.param_utils import get_param
 
 class MGSE_Zhu:
     name = "MGSE_ZHU"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     fitted_constants = ("k_MGSE",)
     input_classes = ("elastic constants",)
     optional_params = {"k_MGSE": "1.0"}

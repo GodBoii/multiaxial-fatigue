@@ -6,6 +6,11 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Flat-curve threshold on the stress-equivalent slope (d136)
+
+- Lives are suppressed when `dp_degree * k > 15`; `dp_degree` (new capability attribute) is 2 for
+  the energy criteria and 4 for PDS_SWT. No output changes on the supplied workbooks.
+
 ### CARSPA in the specimen frame only (d134)
 
 - CARSPA declares `requires_specimen_frame`: the FE bridge and the load-history assessment refuse

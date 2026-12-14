@@ -481,12 +481,15 @@ def test_run_report_notes_flat_curve_and_bound_constant():
 
     (model,) = get_models(["LI"])
     flat = SimpleNamespace(fit=lambda suffix: {"b": -0.04})
-    steep = SimpleNamespace(fit=lambda suffix: {"b": -0.1})
+    steep = SimpleNamespace(fit=lambda suffix: {"b": -0.2})
     bound = {"at_bound": {"L_LI": [0.0, 20.0]}}
     notes = _life_notes(model, flat, "", {"L_LI"}, bound)
     assert "no life predictions" in notes and "k = -1/b = 25" in notes
     assert "L_LI at the search bound" in notes
     assert _life_notes(model, steep, "", set(), bound) == ""
+    # d136: LI's DP is quadratic in the stress, so k = 10 is a stress-equivalent 20 > 15
+    middle = SimpleNamespace(fit=lambda suffix: {"b": -0.1})
+    assert "stress-equivalent 2 k = 20" in _life_notes(model, middle, "", set(), bound)
 
 
 def test_loading_outside_a_criterion_scope_is_skipped_not_failed(tmp_path):
