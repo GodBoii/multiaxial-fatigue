@@ -141,6 +141,14 @@ $\mathrm{Error\_ln} = \ln(N_{f,\exp}/\hat N_f)$ and the damage-space error is
 $\mathrm{Error\_log10\_dp} = \log_{10}(\mathrm{DP\_fit}/\mathrm{CP\_value})$ (see
 [comparison capabilities](../comparison-capabilities.md#error-statistics-and-observation-roles)).
 
+Lives are not predicted when the curve is too flat: when the stress-equivalent inverse slope
+$k_\sigma = d\,k$, with $k = -1/b$, exceeds 15 (`K_SLOPE_MAX`); only the DP errors remain. $d$
+(`dp_degree`) is the degree of DP in the stress amplitude on the design loading: 2 for the
+energy criteria (SWT, VSE, MGSE_YU, MGSE_ZHU, MSWT, LI, GSE, GSA, KUJAWSKI2021, SWTD, EK, PDS_FS),
+4 for PDS_SWT (an integral of $D_{SWT}^2$), 1 otherwise, also for criteria whose DP mixes powers
+of the stress (decision d136). The same threshold thus means the same S–N slope in stress for
+every criterion.
+
 ### Calibration of method constants
 
 Method constants come, in this order of precedence, from

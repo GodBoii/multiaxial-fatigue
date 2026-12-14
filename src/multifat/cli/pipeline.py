@@ -370,7 +370,8 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
 
     notes = []
     if capabilities_for_model(model).life_prediction != "native":
-        mode, slope_k = runmod.life_mode(evaluation.fit(suffix))
+        degree = runmod.dp_degree_of(model)
+        mode, slope_k = runmod.life_mode(evaluation.fit(suffix), degree)
         curve = evaluation.fit(suffix)
         if mode == "Nf" and curve.get("sn_model", "basquin") != "basquin":
             dp = np.array([v.get(suffix, np.nan) for v in evaluation.values], dtype=float)
@@ -381,11 +382,15 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
                     f"{curve['sn_model']} fatigue limit; their life errors are undefined"
                 )
         if mode == "DP_DIFF":
-            shape = (
-                f"k = -1/b = {slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
-                if math.isfinite(slope_k)
-                else "b >= 0"
-            )
+            if not math.isfinite(slope_k):
+                shape = "b >= 0"
+            elif degree == 1:
+                shape = f"k = -1/b = {slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
+            else:
+                shape = (
+                    f"k = -1/b = {slope_k:.3g}, stress-equivalent {degree:g} k = "
+                    f"{degree * slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
+                )
             notes.append(f"no life predictions: master curve too flat ({shape}); DP errors only")
     for name in sorted(set(adopted) & set(calibration.get("at_bound", {}))):
         low, high = calibration["at_bound"][name]

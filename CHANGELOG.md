@@ -6,6 +6,11 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Flat-curve threshold on the stress-equivalent slope (d136)
+
+- Lives are suppressed when `dp_degree * k > 15`; `dp_degree` (new capability attribute) is 2 for
+  the energy criteria and 4 for PDS_SWT. No output changes on the supplied workbooks.
+
 ### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
 
 - Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4

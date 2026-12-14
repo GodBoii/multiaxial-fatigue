@@ -28,6 +28,7 @@ class CPModelAdapter:
             "design_loading",
             "fitted_constants",
             "input_classes",
+            "dp_degree",
         ):
             if hasattr(method, attr):
                 setattr(self, attr, getattr(method, attr))

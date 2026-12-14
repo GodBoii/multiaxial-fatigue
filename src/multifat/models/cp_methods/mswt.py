@@ -45,6 +45,7 @@ from ..utils.param_utils import get_param
 
 class MSWT:
     name = "MSWT"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     fitted_constants = ("a_MSWT",)
     input_classes = ("elastic constants",)
     optional_params = {"a_MSWT": "0.5"}

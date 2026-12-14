@@ -133,6 +133,8 @@ class EllyinKujawski:
     """Ellyin & Kujawski (1993) Eq. (16): elastic form, with the plastic Masing term via K', n'."""
 
     name = "EK"
+
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     optional_params = {
         "alpha_EK": "0.5 (per the paper, Eq. 18)",
         "n_EK": "1.0 (per the paper, p.61)",
