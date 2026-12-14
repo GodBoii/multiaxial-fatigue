@@ -135,7 +135,52 @@ Before changing the production calibration, run a focused, reproducible comparis
 
 For the methods whose original calibration is verified, evaluate (a) the authors' prescribed calibration, (b) `all_eligible` with a declared alternative objective, and (c) at least one predefined subset. Save selected observation IDs and grouped hold-out IDs for every fit. Compare fitted constants, fit residuals, independent prediction errors, sensitivity to the selection, eligibility failures and computation time. Never fabricate a validation result when all observations are used for fitting.
 
-**This comparison remains to be executed.** No numerical comparison, scientific approval or new user-facing calibration mode is claimed in this first documentation phase.
+### 7a. First comparison: author procedures against scatter minimisation (decision d140)
+
+`multifat-pipeline --calibration-mode author` calibrates the two constants whose original
+procedure differs from production: `k_FI` by Findley (1959) Eq. (30) from the ratio of the R = -1
+limits, and `L_LI` by Li et al. (2021) Eqs. (31)-(32) with the elastic torsion curve (lives still
+from the master curve). `examples/calibration_experiment.py` runs FIN and LI with both strategies,
+within batch and across batches (d139 levels); results in
+`examples/data/calibration_experiment/` (revision 2026-12-14).
+
+Constants:
+
+| Run | k_FI scatter | k_FI author | L_LI scatter | L_LI author |
+|---|---|---|---|---|
+| 42CrMo4_Santus | 0.896 | 0.735 | 7.07 | 6.70 |
+| Ti6Al4V_Berto | 0.451 | 0.816 | 3.73 | 3.24 |
+| Ti6Al4V_Meneghetti | infeasible | 0.953 | infeasible | unavailable (torsion curve: 4 tests, 0.79 decades) |
+| AISI316L | 0.098 | 0.060 | 0.78 | unavailable (torsion curve not identifiable) |
+
+RMS of the load-equivalent error on the tests assessed under both strategies (n tests):
+
+| Method | Level | Design -> target | n | scatter | author |
+|---|---|---|---|---|---|
+| FIN | within batch | Santus | 9 | 0.286 | 0.260 |
+| FIN | within batch | Berto | 31 | 0.132 | 0.101 |
+| FIN | cross batch | Santus -> FABEST | 79 | 0.271 | 0.280 |
+| FIN | cross batch | Santus -> Reis | 25 | 0.232 | 0.242 |
+| FIN | cross batch | Berto -> Meneghetti | 10 | 0.202 | 0.179 |
+| LI | within batch | Santus | 9 | 0.179 | 0.196 |
+| LI | within batch | Berto | 31 | 0.146 | 0.163 |
+| LI | cross batch | Santus -> FABEST | 79 | 0.446 | 0.443 |
+| LI | cross batch | Santus -> Reis | 25 | 0.406 | 0.404 |
+| LI | cross batch | Berto -> Meneghetti | 10 | 0.201 | 0.212 |
+
+Reading:
+
+- Findley's own procedure uses no fatigue test, so under it the torsion failures are assessed
+  too (Santus 18 against 9, Berto 39 against 31). On the tests both assess it is at least as
+  accurate within batch, and within 0.01-0.02 across batches, in both directions. Its constant
+  depends only on the R = -1 limits, whose provenance `<MATERIAL>_validation.json` records.
+- Li's procedure gives a slightly larger error within batch (+0.017) and the same across batches
+  (within 0.011); it needs an identifiable torsion curve, which Meneghetti and AISI316L lack.
+- AISI316L and Meneghetti have no identifiable master curve, so neither criterion is assessed on
+  them; only the constants are compared.
+- Five assessments per method on two material families are not enough to choose a production
+  default: the differences are of the order of the batch-to-batch differences of the same steel
+  (see the batch comparison). Production keeps scatter minimisation until the maintainer decides.
 
 ## 8. Required calibration record
 

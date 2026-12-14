@@ -833,8 +833,15 @@ def calibrate_workbook(
     constants: bool = True,
     stdnum: float = 2.0,
     plane_stride: int = 1,
+    calibration_mode: str = "scatter",
 ) -> dict:
     """Calibrate one workbook's constants; JSON-ready, and the workbook is left untouched.
+
+    calibration_mode "scatter" (production) fits the plane constants by scatter minimisation;
+    "author" (issue #14, d140) replaces k_FI and L_LI by the procedures of Findley (1959) and Li
+    et al. (2021) (``multifat.eval.author_calibration``), keeps the scatter values under
+    "scatter_alternative" and records "calibration_mode"; where a procedure is unavailable the
+    constant is left out ("unidentified"), never filled by the scatter fit.
 
     planes: critical-plane constants k_FS, k_FI, L_LI, k_MGSE, a_MSWT and the polar-sum constant
     k_PDS (scatter minimisation
@@ -962,16 +969,22 @@ def calibrate_workbook(
                 "diagnostic": exc.diagnostic,
             }
             out["errors"].append(f"plane-constant calibration: {exc}")
+            if calibration_mode == "author":  # the papers' procedures do not need the scatter fit
+                _apply_author_calibration(out, data, material)
             return out
         except RuntimeError as exc:
             out["status"] = "infeasible"
             out["reason"] = str(exc)
             out["errors"].append(f"plane-constant calibration: {exc}")
+            if calibration_mode == "author":  # the papers' procedures do not need the scatter fit
+                _apply_author_calibration(out, data, material)
             return out
         except (KeyError, ValueError) as exc:
             out["status"] = "error"
             out["reason"] = f"{type(exc).__name__}: {exc}"
             out["errors"].append(f"plane-constant calibration: {exc}")
+            if calibration_mode == "author":  # the papers' procedures do not need the scatter fit
+                _apply_author_calibration(out, data, material)
             return out
         out["scatter_STD"], out["plateau"] = {}, {}
         for block, name in CALIBRATED.items():
@@ -1021,7 +1034,83 @@ def calibrate_workbook(
         for name in out["scatter_STD"]:
             if out["source"].get(name, "").startswith("scatter minimisation"):
                 out["design_case_ids"][name] = objective_ids
+        if calibration_mode == "author":
+            _apply_author_calibration(out, data, material)
+    elif calibration_mode == "author":
+        _apply_author_calibration(out, data, material)
     return out
+
+
+def _apply_author_calibration(out: dict, data: dict, material: str) -> None:
+    """Replace k_FI and L_LI by the original papers' procedures (issue #14, decision d140)."""
+    from multifat.eval.author_calibration import (
+        AuthorCalibrationUnavailable,
+        findley_author,
+        li_author,
+    )
+    from multifat.eval.evaluator import best_cp_for_case
+    from multifat.eval.material_fits import basquin_fill, reversed_uniaxial_tests
+    from multifat.models.cp_methods.li import LI
+
+    out["calibration_mode"] = "author"
+    out.setdefault("author", {})
+    out.setdefault("unidentified", {})
+    scatter = out.setdefault("scatter_alternative", {})
+    block = data[material]
+    props = block["material"]
+    for name in ("k_FI", "L_LI"):
+        if name in out["params"]:
+            scatter[name] = out["params"].pop(name)
+        out["design_case_ids"].pop(name, None)
+        out["source"].pop(name, None)
+    try:
+        rec = findley_author(
+            block.get("fatigue_limit_sources") or {},
+            props.get("Tensile_fatigue_limit_MPa"),
+            props.get("Torsional_fatigue_limit_MPa"),
+        )
+        out["params"]["k_FI"] = rec["k_FI"]
+        out["source"]["k_FI"] = rec["procedure"]
+        out["design_case_ids"]["k_FI"] = []  # from the R = -1 limits, material properties
+        out["author"]["k_FI"] = rec
+    except AuthorCalibrationUnavailable as exc:
+        out["unidentified"]["k_FI"] = f"author procedure unavailable: {exc}"
+    try:
+        E, nu = props.get("E_MPa"), props.get("nu")
+        if E is None or nu is None:
+            raise AuthorCalibrationUnavailable("Li Eq. (32) needs E and nu")
+        fits = basquin_fill(data, material)
+        if not {"tau_f", "b0"} <= set(fits["params"]):
+            raise AuthorCalibrationUnavailable(
+                "Li Eq. (31) needs an identifiable R = -1 torsion curve: "
+                + str(fits["fits"]["torsion"].get("reason", ""))
+            )
+        ids, _, lives = reversed_uniaxial_tests(data, material)["tension"]
+        R_list = _make_plane_frames()
+        lhs = {0.0: [], 1.0: []}
+        for case_id in ids:
+            s0, e0, s1, e1, harm = exp.extract_tensor(
+                data, material, int(case_id), node=1, include_harmonics=True
+            )
+            for L in lhs:
+                best = best_cp_for_case(
+                    S0=s0, E0=e0, S1=s1, E1=e1, R_list=R_list, method=LI(),
+                    params={"L_LI": L}, S_sin=harm.get("S_sin"), S_cos=harm.get("S_cos"),
+                    E_sin=harm.get("E_sin"), E_cos=harm.get("E_cos"),
+                )  # fmt: skip
+                lhs[L].append(best.by_metric)
+        rec = li_author(
+            lhs[0.0], lhs[1.0], lives, fits["params"]["tau_f"], fits["params"]["b0"], E, nu
+        )
+        out["params"]["L_LI"] = rec["L_LI"]
+        out["source"]["L_LI"] = rec["procedure"]
+        torsion_ids = fits["design_case_ids"].get("torsion", [])
+        out["design_case_ids"]["L_LI"] = sorted({int(i) for i in ids} | set(torsion_ids))
+        out["author"]["L_LI"] = rec
+        if rec["at_bound"]:
+            out.setdefault("at_bound", {})["L_LI"] = [0.0, 10.0]
+    except AuthorCalibrationUnavailable as exc:
+        out["unidentified"]["L_LI"] = f"author procedure unavailable: {exc}"
 
 
 def r_fallback_text(selection: dict) -> str:
