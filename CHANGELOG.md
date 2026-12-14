@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### CARSPA in the specimen frame only (d134)
+
+- CARSPA declares `requires_specimen_frame`: the FE bridge and the load-history assessment refuse
+  it, because out of phase its Euler-angle averaging depends on the frame and their inputs declare
+  no free-surface normal and specimen axis. Workbook results are unchanged.
+
 ### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
 
 - Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4

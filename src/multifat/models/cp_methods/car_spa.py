@@ -54,7 +54,14 @@ Repository choices:
     MaterialScopeError; a compressive mean normal stress N_m < -N_a on the critical plane is
     excluded by the source and raises LoadingScopeError. The mean shear stress is not used.
   - sigma_eq is the damage parameter of the shared master curve DP = A N^b for finite-life
-    comparisons (not part of the criterion).
+    comparisons (not part of the criterion);
+  - frame (decision d134): the averaged Euler angles, hence sigma_eq out of phase, depend on the
+    fixed frame, a property of the published averaging. The method is applied only in the frame
+    of the paper (Y = specimen axis, Z = free-surface normal), the frame of every workbook. It
+    declares ``requires_specimen_frame``: the FE bridge and the history assessment refuse it,
+    since their inputs declare no surface normal and reference axis. A frame-invariant variant
+    (principal frame at the largest sigma_1) is not the published method: it moves the index I
+    of Tables 2-4 by 32-34 points.
 
 User guide: docs/method-guides/CARSPA.md.
 """
@@ -269,6 +276,8 @@ def carspa_critical_plane(S_mean, S_sin, S_cos, params: Mapping[str, float]) -> 
 
 class CarSpa:
     name = "CARSPA"
+    # Euler-angle averaging in the specimen frame (decision d134): no FE or history input
+    requires_specimen_frame = True
     optional_params = {
         "m_sigma": "-1/b_fat; needed only when the principal directions rotate within the window",
         "b_fat": "only to estimate m_sigma",

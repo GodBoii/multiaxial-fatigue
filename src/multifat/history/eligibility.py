@@ -40,14 +40,20 @@ def is_native_life(model) -> bool:
 def check_event_eligibility(model, *, has_strain: bool) -> None:
     """Raise ``IneligibleHistoryError`` unless ``model`` can give damage parameters for a history.
 
-    Refused: a model that declares ``requires_nonlocal`` (the history is local) and a strain-needing
-    model when the history has no strain. Native-life models pass: their damage parameters per event
+    Refused: a model that declares ``requires_nonlocal`` (the history is local), a model that
+    declares ``requires_specimen_frame`` (a history declares no free-surface normal and specimen
+    axis, decision d134) and a strain-needing model when the history has no strain. Native-life models pass: their damage parameters per event
     are available even though they cannot accumulate through a Basquin curve.
     """
     name = getattr(model, "name", type(model).__name__)
     if getattr(model, "requires_nonlocal", False):
         raise IneligibleHistoryError(
             f"{name} requires nonlocal data (gradients or volume); a history of one point is local"
+        )
+    if getattr(model, "requires_specimen_frame", False):
+        raise IneligibleHistoryError(
+            f"{name} is defined in the specimen frame of its paper (free-surface normal and "
+            "specimen axis), which a history does not declare; outside its loading scope"
         )
     if not has_strain and name not in stress_only_models():
         raise IneligibleHistoryError(
@@ -158,7 +164,8 @@ def scope_restricted_methods() -> frozenset[str]:
 def method_matrix() -> list[dict]:
     """One row per enabled registered method.
 
-    Keys: ``method``, ``strain_needed``, ``native_life``, ``requires_nonlocal``, ``scope_restricted``
+    Keys: ``method``, ``strain_needed``, ``native_life``, ``requires_nonlocal``,
+    ``requires_specimen_frame``, ``scope_restricted``
     (the criterion rejects general loads, see ``scope_restricted_methods``), ``accumulation``
     (``"yes"`` or ``"refused"``) and ``reason``.
     """
@@ -169,17 +176,21 @@ def method_matrix() -> list[dict]:
         (model,) = get_models([name])
         native = is_native_life(model)
         nonlocal_ = bool(getattr(model, "requires_nonlocal", False))
+        specimen = bool(getattr(model, "requires_specimen_frame", False))
         reasons = []
         if native:
             reasons.append("native life law")
         if nonlocal_:
             reasons.append("needs nonlocal data")
+        if specimen:
+            reasons.append("needs the specimen frame")
         rows.append(
             {
                 "method": name,
                 "strain_needed": name not in stress_only,
                 "native_life": native,
                 "requires_nonlocal": nonlocal_,
+                "requires_specimen_frame": specimen,
                 "scope_restricted": name in restricted,
                 "accumulation": "refused" if reasons else "yes",
                 "reason": ", ".join(reasons),

@@ -108,7 +108,8 @@ Infinite values are written as the string `"inf"`.
 `IneligibleHistoryError` names the reason. Refused: a curve of another method or variant; a method
 with a **native life law** (`native_life`), because accumulation through a single Basquin curve of its
 damage parameter is not its formulation; a strain-needing method on a history without strain; a method
-declaring `requires_nonlocal`; an event outside a criterion's loading scope (`LoadingScopeError`, for
+declaring `requires_nonlocal`; a method declaring `requires_specimen_frame` (CARSPA, defined in the
+specimen frame of its paper, which a history does not declare; decision d134); an event outside a criterion's loading scope (`LoadingScopeError`, for
 example GOLOS, defined for fully reversed in-phase plane stress only), reported with the method and
 the event; a missing variant; a non-proportional history (unless allowed). Native-life methods stay
 usable for damage parameters per event through `event_damage_parameters(history, model, params,
@@ -152,7 +153,7 @@ Matrix of the enabled registered methods (`python -m multifat.history.eligibilit
 | `TVEIT2025` | no | yes | no | refused | native life law |
 | `LIUMAHADEVAN` | no | yes | no | refused | native life law |
 | `DANGVAN` | no | no | no | yes |  |
-| `CARSPA` | no | no | no | yes |  |
+| `CARSPA` | no | no | no | refused | needs the specimen frame |
 | `CROSSLAND` | no | no | no | yes |  |
 | `SIH` | no | no | no | yes |  |
 | `WANG2018` | no | no | yes | yes |  |
