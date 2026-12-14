@@ -1,5 +1,29 @@
 # Development continuation checkpoint
 
+## State after d134-d138 and article v14 (14 December 2026)
+
+- `main` = fbe7058: #157 (d134), #158 (d136), #159 (d137), #160 (d135) and #151 (d125 note,
+  d138) merged; `IMPLEMENTATION_REVISION` 2026-12-14; load-error ranking, NP errors, J2 and
+  batch-comparison manifests and homepage figures regenerated. No open PR of ours; #114 (TVEIT2025,
+  another contributor) is not ours to touch.
+- Evidence: d135 was checked by running LIU2025 on every workbook, on the branch and on `main`
+  (life datasets <= 4e-9; FI changes on 34Cr4, FKM-105 and Zenner 1983, one 34Cr4 case equal to
+  the paper's surface-plane rule). The other PRs do not change outputs: d134 and d136 by
+  construction, verified on the d133 snapshot for d136; d137 only adds files. No full regression
+  snapshot has been run on revision 2026-12-14 yet.
+- Article: zip v14 delivered (LIU2025 numbers, Table 5 paired comparison, ASTM sentence); the
+  maintainer applies it on Overleaf. Shared files unchanged since v12.
+- Known costs and limits: LIU2025 takes about six times longer on the fatigue-limit datasets
+  (tie exploration at every trial load); on a flat tie key the plane is located to about 1e-4 rad
+  (DP to about 1e-5).
+- Open, needing material or a decision from the maintainer: FABEST_bar sigma_-1 (torsion strength
+  from the tube specimen), the pressure columns of 25CrMo4 and 34Cr4, the FatLim item counts below
+  the workbook rows (TAK 9 vs 11, Hei 8 vs 15, HRZ 12 vs 20), the Li et al. (2021) L weights not
+  reproducible from Table 1, Yu et al. (2017) without tabulated predictions; issues #13, #14, #24,
+  #37, #61, #65.
+- Next action: run the full regression snapshot on `main` (new baseline for revision 2026-12-14),
+  then the plan agreed with the maintainer.
+
 ## d125 decisions d134-d138 (14 December 2026)
 
 - Maintainer decisions on the five d125 items, one branch and PR each:
@@ -15,8 +39,7 @@
 - Merged: #157 (d134), #158 (d136), #159 (d137), #160 (d135, revision 2026-12-14; LIU2025 FI
   changes on the 34Cr4 fatigue-limit datasets, life datasets <= 4e-9). This PR (#151) closes
   d125 with the decisions and the ASTM sensitivity rerun after d133.
-- Next action: article v14 (LIU2025 numbers of revision 2026-12-14, paired-bootstrap table,
-  ASTM sensitivity sentence).
+- Done: article v14 delivered (see the section above).
 
 ## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
 
