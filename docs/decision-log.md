@@ -782,3 +782,11 @@ ledgers.
 * **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
 * **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
 
+### d137
+* **Date:** 2026-12-14
+* **Topic:** Dataset-level paired bootstrap of Z (d125 item 3)
+* **Status:** Active
+* **Decision (maintainer):** the cell bootstrap stays the SE of Z, of the 1-SE selection and of lambda; a dataset-level paired bootstrap is reported beside it (`report.ranking.paired_dataset_bootstrap`, 2000 resamples, seed 0): `SE_dataset` per method and, for each pair, the mean difference of z over the shared datasets, its SE and the share of resamples in which the first method is better. `multifat-rank` and `multifat-compare --rank` write `ranking_paired_se.csv` and `ranking_paired_pairs.csv`.
+* **Rationale:** the cell bootstrap ignores the choice of datasets and the correlation of methods scored on the same datasets. Pairs are compared on their shared datasets (a repository refinement of the d125 prototype, which differenced the two Z over their own coverages): otherwise the difficulty of the datasets each method covers enters the comparison, as for SIH (on its six datasets Böhme-Papuga is better in 28 % of resamples, while the difference of the two Z would say 5 %).
+* **Effect:** new output files only; every existing output is unchanged. On the d133 ranking the median SE is 0.046 (cells) and 0.106 (datasets); Böhme-Papuga - CAIM: dZ = -0.033 +- 0.016 over 15 shared datasets, P = 0.99.
+

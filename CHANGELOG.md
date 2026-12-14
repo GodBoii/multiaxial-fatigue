@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Dataset-level paired bootstrap of the ranking (d137)
+
+- `multifat-rank` and `multifat-compare --rank` also write `ranking_paired_se.csv` (SE of Z over
+  the choice of datasets) and `ranking_paired_pairs.csv` (each pair compared on its shared
+  datasets: difference, SE, probability that one is better). The ranking itself is unchanged.
+
 ### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
 
 - Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4
