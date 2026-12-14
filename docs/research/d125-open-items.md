@@ -8,6 +8,26 @@ workbook) and from the article ranking built from it.
 The MSWT item is closed separately: its U2 conversion $a' = a/(2-a)$ is correct, and the
 documentation is fixed in PR #149.
 
+## Decisions (14 December 2026)
+
+The maintainer decided the five items; each has its own decision record and pull request.
+
+| Item | Decision | Record | Effect on the numbers |
+|---|---|---|---|
+| 1. CARSPA frame | (a) published method in the specimen frame only; refused on FE and load-history inputs (`requires_specimen_frame`) | d134 | none |
+| 2. LIU2025 tie | (b) larger normal stress peak, also on a 3-D cone (`tie_key_on_planes`) | d135 | at most 4e-9 (relative) |
+| 3. SE of Z | (a) cell SE and lambda kept; dataset-level paired bootstrap reported beside them, pairs on their shared datasets | d137 | new files only |
+| 4. k > 15 | (b) threshold on the stress-equivalent slope `dp_degree * k` | d136 | none |
+| 5. Regression direction | (c) ln DP on ln N kept; the ASTM E739 sensitivity is reported (section 5) | d138 | none |
+
+On item 1 the maintainer asked whether the frame dependence is a property of the method or a
+defect that a frame-invariant variant could remove. The free-surface normal is physical (cracks
+start at the surface), but averaging Euler angles in a fixed frame is not frame-invariant. The
+frame-invariant variant is a different criterion that its own paper does not support (index $I$
+of Tables 2-4 off by 32-34 points), so the published method is kept within its frame.
+
+The analysis below is the state before the decisions (10 December 2026, before d133).
+
 ## 1. CARSPA depends on the frame out of phase
 
 **Finding.** CARSPA averages Euler angles of the principal directions in a fixed frame and folds

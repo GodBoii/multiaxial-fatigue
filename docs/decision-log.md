@@ -782,3 +782,11 @@ ledgers.
 * **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
 * **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
 
+### d138
+* **Date:** 2026-12-14
+* **Topic:** Direction of the master-curve regression (d125 item 5)
+* **Status:** Active
+* **Decision (maintainer):** the master curve keeps regressing ln DP on ln N (`fit_power_law_with_survival_std`); the ASTM E739 direction (ln N on ln DP) is reported as a sensitivity in `docs/research/d125-open-items.md`, section 5.
+* **Rationale:** the ranking metric is a load error, for which DP on life is the natural direction, and run-outs are placed in DP. The ASTM direction is unstable when DP barely varies over the design set (AISI316L) and would need its own identifiability test.
+* **Effect:** none on the outputs; the sensitivity is documentation.
+
