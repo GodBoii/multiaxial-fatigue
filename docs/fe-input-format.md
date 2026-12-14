@@ -41,7 +41,9 @@ experimental observations are imported or calibrated.
 A local stress result is not sufficient for nonlocal, gradient, volume-integral or structural
 methods. A history declares `local_only = True`, and a method that needs more declares
 `requires_nonlocal = True`; the bridge then refuses it with a diagnostic. All registered models take
-the tensors of one material point, so none is refused today.
+the tensors of one material point, so none is refused for this. A method defined in the specimen
+frame of its paper (free-surface normal and specimen axis) declares `requires_specimen_frame =
+True`; an FE history declares no such frame, so the bridge refuses it (CARSPA, decision d134).
 
 ## The universal file (HDF5, format 1.1)
 
