@@ -66,6 +66,25 @@ For fatigue-life methods, report native-life errors when the model predicts life
 
 **If `all_eligible` uses every failure observation available for one material, no independent within-material failure set remains.** Report training fit and, if possible, validation against a separate campaign, material batch or external dataset. Otherwise state that independent validation was unavailable.
 
+### 5a. Independence levels in the outputs (decision d139)
+
+Every result CSV ends with `Validation_level`:
+
+| Level | Rows | Meaning |
+|---|---|---|
+| `design` | Flag = 0 | master-curve design set, tests behind a fitted constant, and the R = -1 reference limit states of a fatigue-limit dataset: in-sample |
+| `within_batch` | Flag = 1 | assessed rows of the batch whose constants and master curve are used: unused by any fit of the result, but from the same batch |
+| `cross_batch` | Flag = 1 of a transfer | assessed failures of another batch, with constants, design set and master curve of the design batch (`--design-material`, issue #71) |
+| `runout` | Flag = 2 | censored, outside every error statistic |
+
+The R = -1 fatigue limits are material properties, used as the original papers use them; they
+may come from the same campaign as the assessed tests. `<MATERIAL>_validation.json` records the
+level of the run, the definitions above and the source rows and references of the limits, so
+this shared origin is disclosed rather than hidden. The tests behind each fitted constant are in
+`<MATERIAL>_calibration.json` (`design_case_ids`). The ranking uses `within_batch`; a
+`cross_batch` comparison is reported where independent batches exist (42CrMo4, Ti6Al4V; see
+[the batch comparison](batch-comparison.md)).
+
 ## 6. Source-review inventory
 
 The following entries describe the **current repository implementation or literature link**, not a completed verification of the original authors' calibration rules.

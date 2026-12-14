@@ -331,6 +331,9 @@ class Evaluation:
     life_curve: Any = None
     # Design set of the master curve: "tension" (default) or "torsion" (model.design_loading)
     design_loading: str = "tension"
+    # Independence of the assessed rows (issue #14, d139): "within_batch", or "cross_batch" when
+    # the constants, design set and master curve come from another batch (design_data)
+    validation_level: str = "within_batch"
     # Aux values of the design points (native-life fit), lined up with cal["series"]["N"]
     design_aux: list[dict] = field(default_factory=list)
     # Cases that fed the material-constant fit: reported as design points (Flag = 0)
@@ -574,6 +577,7 @@ def evaluate_model(
         sn_model=sn_model,
     )
     result.design_loading = design_loading
+    result.validation_level = "within_batch" if design_data is None else "cross_batch"
     result.observations = observation_index(data[material])
     result.data = data
     if require_variant is not None and not native_prediction:
@@ -774,6 +778,7 @@ def write_native_variant(
         out_dir=str(results_dir),
         survival_probability=ev.survival_probability,
         sn_model=ev.sn_model,
+        validation_level=ev.validation_level,
         method_name=method_name,
         material_name=ev.material,
         metric_mode="Nf_direct",
@@ -1148,6 +1153,7 @@ def write_variant(
         out_dir=str(results_dir),
         survival_probability=ev.survival_probability,
         sn_model=ev.sn_model,
+        validation_level=ev.validation_level,
         method_name=model_name,  # keep filename compatibility
         result_label=label,
         material_name=ev.material,

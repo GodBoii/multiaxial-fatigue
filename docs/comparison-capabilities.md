@@ -204,7 +204,9 @@ and other assessment observations and must not be labelled independent
 validation. `summary_error_stats_by_role.csv` reports the same metrics
 separately for `Flag=0` design observations and `Flag=1` other assessed
 failures. Rows without a recognised flag are labelled `unclassified`;
-`Flag=2` run-outs contribute to neither ordinary error table. The
+`Flag=2` run-outs contribute to neither ordinary error table. Every result row also carries
+`Validation_level` (`design`, `within_batch`, `cross_batch` or `runout`, decision d139; see
+[the validation protocol](calibration-validation-protocol.md#5a-independence-levels-in-the-outputs-decision-d139)). The
 `--common-methods` option restricts comparison to finite metrics on matched
 failed observations assessed by every selected method. Tests behind a constant
 fitted by the pipeline (Basquin constants and the plane constants `k_FI`, `k_FS`,
