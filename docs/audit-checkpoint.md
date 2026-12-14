@@ -1,5 +1,23 @@
 # Development continuation checkpoint
 
+## d125 decisions d134-d138 (14 December 2026)
+
+- Maintainer decisions on the five d125 items, one branch and PR each:
+  - d134 CARSPA specimen frame only (`requires_specimen_frame`, refused on FE and history
+    inputs): `methods/carspa-specimen-frame`;
+  - d135 LIU2025 ties to the larger normal stress peak, also on a 3-D cone (`tie_key_on_planes`,
+    `explore_tie_key`): `methods/liu2025-tie`; LIU2025 moves by at most 4e-9 on the workbooks;
+  - d136 flat-curve threshold on `dp_degree * k`: `eval/k-threshold-dp-degree`, no output change;
+  - d137 dataset-level paired bootstrap beside the ranking (pairs on shared datasets):
+    `report/paired-bootstrap`, new files only;
+  - d138 regression direction kept (ln DP on ln N); ASTM E739 sensitivity reported in
+    `docs/research/d125-open-items.md` (this branch).
+- Merged: #157 (d134), #158 (d136), #159 (d137), #160 (d135, revision 2026-12-14; LIU2025 FI
+  changes on the 34Cr4 fatigue-limit datasets, life datasets <= 4e-9). This PR (#151) closes
+  d125 with the decisions and the ASTM sensitivity rerun after d133.
+- Next action: article v14 (LIU2025 numbers of revision 2026-12-14, paired-bootstrap table,
+  ASTM sensitivity sentence).
+
 ## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
 
 - d132 merged (#154): MGSE_YU critical plane = maximum shear strain amplitude. Snapshot

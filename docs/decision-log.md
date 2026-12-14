@@ -814,3 +814,11 @@ ledgers.
 * **Rationale:** it is the paper's own rule. In 3-D the tied planes can form a cone (alternating uniaxial component), on which the former larger-damage rule chose planes up to 2.2 % higher in DP, out of the surface the paper considers.
 * **Effect:** LIU2025 only. Life datasets: DP moves by at most 4e-9 (relative). Fatigue-limit datasets: where the surface planes of maximum shear amplitude form a continuum (90 deg out-of-phase tension-torsion with sigma_a = 2 tau_a) or the larger-damage plane changed with the trial load of the load-scaling search, FI changes: 34Cr4 0.092 -> 0.055 (one case, now equal to the paper's surface-plane rule, DP 432.94 against 451.13), 34Cr4 FKM-105 -0.067 -> -0.112, 34Cr4 Zenner 1983 0.235 -> 0.079; elsewhere FI moves by at most 4e-5 (relative), the precision of the plane on a flat key. LIU2025 runs about six times slower on the fatigue-limit datasets (exploration in every trial load).
 
+### d138
+* **Date:** 2026-12-14
+* **Topic:** Direction of the master-curve regression (d125 item 5)
+* **Status:** Active
+* **Decision (maintainer):** the master curve keeps regressing ln DP on ln N (`fit_power_law_with_survival_std`); the ASTM E739 direction (ln N on ln DP) is reported as a sensitivity in `docs/research/d125-open-items.md`, section 5.
+* **Rationale:** the ranking metric is a load error, for which DP on life is the natural direction, and run-outs are placed in DP. The ASTM direction is unstable when DP barely varies over the design set (AISI316L) and would need its own identifiability test.
+* **Effect:** none on the outputs; the sensitivity is documentation.
+
