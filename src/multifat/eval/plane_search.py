@@ -28,6 +28,7 @@ et al. (2023), Eq. (12), share the same metric but have different normal stress.
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from typing import Mapping
 
 import numpy as np
@@ -249,7 +250,33 @@ def _project_on_ridge(evaluate_normals, normals, step):
     return cur, best
 
 
-def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals):
+_TIE_CACHE_SIZE = 512
+_TIE_CACHE: "OrderedDict[tuple, np.ndarray]" = OrderedDict()
+
+
+def tie_cache_key(name: str, params: Mapping[str, float], case: Mapping) -> tuple | None:
+    """Key of a case up to a positive scale factor of its whole load history.
+
+    A load-scaling search (fatigue index, load-equivalent error) evaluates the same case at many
+    factors. The planes tied on a metric that is homogeneous of degree one in the stress, and the
+    order of a tie key of degree one, do not change with the factor, so the exploration of the
+    tie set is done once per scale-free case (``explore_tie_key``). The key holds the method,
+    its parameters, the shear rule and the stress tensors divided by their largest entry.
+    """
+    arrays = [case.get(k) for k in ("S0", "S1", "S_sin", "S_cos")]
+    stress = np.concatenate([np.asarray(a, dtype=float).ravel() for a in arrays if a is not None])
+    scale = float(np.max(np.abs(stress))) if stress.size else 0.0
+    if not np.isfinite(scale) or scale == 0.0:
+        return None
+    return (
+        name,
+        tuple(sorted((str(k), repr(v)) for k, v in params.items())),
+        str(case.get("shear_rule")),
+        np.round(stress / scale, 12).tobytes(),
+    )
+
+
+def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals, cache_key=None):
     """Add the tied planes of largest tie key to the pooled and selectable planes.
 
     For a method with its own tie rule (``tie_key_on_planes``) the planes tying the maximum
@@ -259,7 +286,8 @@ def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals):
     set from the tied planes of largest key in distinct basins: each trial step is projected
     back onto the metric maximum, and accepted if it still ties the peak (``_RIDGE_RTOL``) and
     raises the key. A final metric refinement polishes the points; those tying the peak within
-    ``TIE_RTOL`` are added, the others discarded.
+    ``TIE_RTOL`` are added, the others discarded. With ``cache_key`` (``tie_cache_key``) the
+    refined points of an earlier exploration of the same scale-free case are reused.
     """
     all_damage, all_metric, selection_damage, selection_metric = pooled
     if len(selection_normals) != len(selection_metric):
@@ -275,6 +303,16 @@ def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals):
         return pooled, selection_normals  # one key on every tied plane: nothing to choose
     if len(_best_per_basin(unit[tied], key, 3, [])) < 3:
         return pooled, selection_normals  # isolated tied planes (e.g. a conjugate pair)
+    cached = None if cache_key is None else _TIE_CACHE.get(cache_key)
+    if cached is not None:
+        _TIE_CACHE.move_to_end(cache_key)
+        fin = cached
+        fin_damage, fin_metric = evaluate_normals(fin)
+        pool_damage, pool_metric = [fin_damage], [fin_metric]
+        return _add_tie_points(
+            pooled, selection_normals, fin, fin_damage, fin_metric, pool_damage, pool_metric,
+            key_of, peak, top,
+        )  # fmt: skip
     floor = peak - _RIDGE_RTOL * abs(peak) - 1e-14
     cur = unit[tied][_best_per_basin(unit[tied], key, _N_BASINS, [])]
     best = key_of(cur)
@@ -293,6 +331,22 @@ def explore_tie_key(evaluate_normals, key_of, pooled, selection_normals):
             if step < _STEP_MIN:
                 break
     pool_damage, pool_metric, fin_damage, fin_metric, fin = _refine_metric(evaluate_normals, cur)
+    if cache_key is not None:
+        _TIE_CACHE[cache_key] = fin
+        while len(_TIE_CACHE) > _TIE_CACHE_SIZE:
+            _TIE_CACHE.popitem(last=False)
+    return _add_tie_points(
+        pooled, selection_normals, fin, fin_damage, fin_metric, pool_damage, pool_metric,
+        key_of, peak, top,
+    )  # fmt: skip
+
+
+def _add_tie_points(
+    pooled, selection_normals, fin, fin_damage, fin_metric, pool_damage, pool_metric, key_of,
+    peak, top,
+):  # fmt: skip
+    """Append the refined tie points that tie the peak and raise the key to the pools."""
+    all_damage, all_metric, selection_damage, selection_metric = pooled
     # only points that tie the peak and raise the key beyond the tie tolerance: otherwise the
     # sampled planes already hold the largest key, and a refined neighbour would only add noise
     keep = (fin_metric >= peak - TIE_RTOL * abs(peak) - 1e-14) & (
@@ -433,7 +487,11 @@ def refined_best(
             return np.asarray(key_fn(S0r=planes.S0r, S1r=planes.S1r), dtype=float)
 
         pooled, selection_normals = explore_tie_key(
-            evaluate_normals, key_of, tuple(pooled), selection_normals
+            evaluate_normals,
+            key_of,
+            tuple(pooled),
+            selection_normals,
+            cache_key=tie_cache_key(method.name, params, case),
         )
         # the method's own tie rule, evaluated on the planes tied on the metric only
         selection_metric = pooled[3]
