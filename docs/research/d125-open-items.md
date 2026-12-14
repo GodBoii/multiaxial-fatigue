@@ -222,6 +222,25 @@ direction (`--models all`, fatigue-limit datasets unchanged) and the article ran
   leaders and the family conclusions do not depend on the direction. The two best criteria lose
   about 0.04 in Z, and the order within the top three changes.
 
+**Sensitivity after d133 (14 December 2026, decision d138).** The eight life datasets with an
+identifiable design set were rerun with the ASTM direction (`--models all`); AISI316L and the
+fatigue-limit datasets keep the current results, and the article ranking was rebuilt.
+
+| | current (ln DP on ln N) | ASTM E739 (ln N on ln DP) |
+|---|---|---|
+| assessed failures / limit states | 12 332 / 4 106 | 12 294 / 4 106 |
+| SIH Z (K = 6) | −0.77 | −0.76 |
+| Böhme–Papuga Z / R | −0.53 / 0.08 | −0.49 / 0.10 |
+| CAIM Z / R | −0.50 / 0.08 | −0.46 / 0.10 |
+| Matsubara Z / R | −0.47 / 0.12 | −0.46 / 0.12 |
+| λ | 0.046 | 0.046 |
+| first by A | SIH for λ < 0.30, Matsubara above | SIH for λ < 0.30, Matsubara above |
+| leave-one-out, critical plane | CAIM 16 | CAIM 15, Liu–Mahadevan 1 |
+
+The median RMS per dataset moves by at most 0.009 (42CrMo4_Santus 0.170 → 0.179). The leading
+criteria and the family conclusions do not depend on the direction; the two best criteria with
+wide coverage lose about 0.04 in Z.
+
 **Recommendation.** Option (c): keep $\ln \mathrm{DP}$ on $\ln N$. The ranking metric is a load
 error, for which regressing DP on life is the natural direction. The ASTM direction needs its own
 identifiability test before it could be used. Report the sensitivity above if a reviewer asks.
