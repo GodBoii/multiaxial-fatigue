@@ -168,7 +168,7 @@ the generators after touching the catalogue or a model's declared parameters.
   `yz` are the shear components.
 - `CPModelAdapter` wraps them into case-level models. The plane search is `eval/evaluator.py`
   plus `eval/plane_search.py`: a 522-plane grid, seed planes, refinement, and ties resolved
-  towards the larger damage.
+  towards the larger damage, unless the method defines `tie_key_on_planes` (LIU2025, d135).
 - The `""` variant is the damage on the max-metric plane; `_ext` is the maximum damage.
 - With harmonics, `prepare_planes` rewrites the two load steps on each plane:
   - shear: the endpoints of the shear range chosen by the method's `np_shear_rule` (`"rss"` by
@@ -177,8 +177,9 @@ the generators after touching the catalogue or a model's declared parameters.
 
   So `(S0r + S1r)/2` is the plane mean, and half their difference is the amplitude.
 - The adapter forwards only these attributes from the plane method: `native_life`,
-  `life_fit`, `expected_dp_at_life` and `design_loading`. Add new ones to its list in
-  `cp_adapter.py`.
+  `life_fit`, `expected_dp_at_life`, `design_loading`, `fitted_constants`, `input_classes` and
+  `dp_degree`. Add new ones to its list in `cp_adapter.py`. The plane search reads
+  `tie_key_on_planes` (a method's own tie rule, d135) from the plane method directly.
 
 ### Direct models (`invariant_methods/`, `integral_methods/`, `energy_based_methods/`)
 
