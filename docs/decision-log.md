@@ -782,3 +782,11 @@ ledgers.
 * **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
 * **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
 
+### d135
+* **Date:** 2026-12-14
+* **Topic:** LIU2025 tie rule in three dimensions (d125 item 2)
+* **Status:** Active
+* **Decision (maintainer):** planes tied on the shear amplitude are resolved, as in Liu, Xie & Hao (2025), towards the larger normal stress peak sigma_n,m + dsigma_n/2; the larger damage decides only between planes tied on that peak too. New extension point: a critical-plane method may define `tie_key_on_planes(*, S0r, S1r)`; `plane_search` narrows the tied planes to the largest key (one plane per basin) and, when the tied planes form a continuum with different keys, follows it towards the largest key (`explore_tie_key`). `best_from_pool` applies the key as well.
+* **Rationale:** it is the paper's own rule. In 3-D the tied planes can form a cone (alternating uniaxial component), on which the former larger-damage rule chose planes up to 2.2 % higher in DP, out of the surface the paper considers.
+* **Effect:** on the supplied workbooks LIU2025 changes by at most 4e-9 (relative) in DP; the rule matters only on a cone of tied planes, where DP is located to about 1e-5.
+

@@ -17,8 +17,11 @@ side (MPa) is returned as damage parameter.
 
 Repository choices:
   - shear amplitude and mean on the plane from the longest chord of the shear path (the paper's
-    half range of the scalar shear on surface planes, Eqs. 10-11); ties resolved towards the
-    larger damage, which on the source's planes is the larger normal stress peak;
+    half range of the scalar shear on surface planes, Eqs. 10-11); planes tied on the shear
+    amplitude are resolved, as in the paper, towards the larger normal stress peak
+    sigma_n,m + dsigma_n/2 (``tie_key_on_planes``, decision d135), then towards the larger
+    damage. In 3-D the tied planes can form a cone (e.g. an alternating uniaxial component), of
+    which the paper's surface planes are two; the rule is applied to the whole set;
   - 0.414 is sqrt(2) - 1, the value implied by Eqs. (23)-(24) (the paper prints it rounded);
   - a compressive mean normal stress (sigma_n,m < 0) uses the linear branch, continuous at
     sigma_n,m = 0, with the corrected amplitude clipped at zero; Eq. (26) does not cover
@@ -133,3 +136,8 @@ class Liu2025:
             )
         tau_eq = gerber_amplitude(tau_a, tau_m, tu)
         return np.sqrt(sigma_eq**2 + 3.0 * tau_eq**2), tau_a
+
+    @staticmethod
+    def tie_key_on_planes(*, S0r, S1r):
+        """Peak normal stress sigma_n,m + dsigma_n/2, the paper's rule between tied planes."""
+        return np.maximum(S0r[:, 2, 2], S1r[:, 2, 2])

@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### LIU2025 ties go to the larger normal stress peak (d135)
+
+- Planes tied on the shear amplitude are resolved towards the larger normal stress peak, as in
+  the paper, also on a 3-D cone of tied planes. New optional method hook `tie_key_on_planes`.
+  Supplied-workbook numbers move by at most 4e-9 (relative).
+
 ### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
 
 - Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4

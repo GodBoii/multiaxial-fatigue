@@ -9510,7 +9510,7 @@
             "test_files": [
                 "tests/methods/test_liu2025.py"
             ],
-            "limitations": "Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27).",
+            "limitations": "Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); ties go to the larger normal stress peak also on a 3-D cone of tied planes (d135); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27).",
             "missing_tasks": "No known essential coding gap within the declared repository scope.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",
