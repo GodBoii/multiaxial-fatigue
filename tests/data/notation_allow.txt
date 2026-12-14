@@ -67,3 +67,6 @@ pooled
 # that key on the selectable planes (-inf where not tied).
 key_of
 selection_tie_key
+# Plane search (eval/plane_search.py): the scale-free key under which a tie exploration is cached
+# (tie_cache_key), reused by a load-scaling search.
+cache_key

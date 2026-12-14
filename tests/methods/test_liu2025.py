@@ -232,3 +232,31 @@ def test_conjugate_planes_go_to_the_larger_normal_peak():
     s_eq = serensen_amplitude(0.0, 150.0, 900.0)
     expected = np.sqrt(s_eq**2 + 3.0 * 120.0**2)
     assert best.by_metric == pytest.approx(expected, rel=1e-9)
+
+
+def test_tie_exploration_is_cached_per_scale_free_case():
+    """A load-scaling search reuses the tie exploration of the case at another factor. Cached or
+    not, the result matches the paper's rule on the cone to the plane-location precision (1e-4,
+    as in the test above), and the cache is hit."""
+    from multifat.eval import plane_search
+
+    su, tu = 900.0, 400.0
+    S_mean, S_sin = _cone_case(-127.5, 111.4, 110.5)
+
+    def run(f):
+        return best_cp_for_case(
+            S0=f * (S_mean + S_sin), S1=f * (S_mean - S_sin), E0=Z, E1=Z, R_list=R,
+            method=Liu2025(), params={"Su": su, "Tu": tu}, S_sin=f * S_sin, S_cos=Z,
+            E_sin=Z, E_cos=Z,
+        ).by_metric  # fmt: skip
+
+    plane_search._TIE_CACHE.clear()
+    fresh = run(0.8)
+    plane_search._TIE_CACHE.clear()
+    run(1.0)  # explores and fills the cache
+    assert len(plane_search._TIE_CACHE) == 1
+    cached = run(0.8)  # same scale-free case: no new entry
+    assert len(plane_search._TIE_CACHE) == 1
+    at_peak, _ = _cone_brute_force(0.8 * S_mean, 0.8 * 200.0, su, tu)
+    assert fresh == pytest.approx(at_peak, rel=1e-4)
+    assert cached == pytest.approx(at_peak, rel=1e-4)
