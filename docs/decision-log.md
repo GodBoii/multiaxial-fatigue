@@ -782,3 +782,11 @@ ledgers.
 * **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
 * **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
 
+### d134
+* **Date:** 2026-12-14
+* **Topic:** CARSPA frame dependence out of phase (d125 item 1)
+* **Status:** Active
+* **Decision (maintainer):** CARSPA stays as published and is applied only in the specimen frame of Carpinteri et al. (Y = specimen axis, Z = free-surface normal), the frame of every workbook. The model declares `requires_specimen_frame = True`; `fe.bridge.check_eligibility` (`IneligibleMethodError`) and `history.eligibility.check_event_eligibility` (`IneligibleHistoryError`) refuse it, since FE and history inputs declare no surface normal and reference axis. A declared local surface frame (d125 option b) may come with the FE surface frames.
+* **Rationale:** averaging Euler angles in a fixed frame is not frame-invariant, so out of phase sigma_eq depends on the frame (up to 377 -> 312 MPa for a 90 deg rotation about the surface normal). The frame-invariant variant (principal frame at the largest sigma_1) is not the published method: the index I of Tables 2-4 moves by 32-34 points against 2, i.e. the empirical angle of Eq. (24) and the validation belong to the specimen-frame averaging.
+* **Effect:** no dataset number changes; CARSPA is refused on FE histories and load histories.
+

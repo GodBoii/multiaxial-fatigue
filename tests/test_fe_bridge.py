@@ -114,16 +114,30 @@ def test_stub_requires_nonlocal_refused_with_reason():
 
 
 def test_all_registered_methods_pass_eligibility():
+    """Every enabled method passes, except those defined in the specimen frame (d134)."""
     names = model_names()
-    checked = 0
+    checked, specimen = 0, []
     for name in names:
         try:
             (model,) = get_models([name])
         except NotImplementedError:  # disabled by the numerical audit
             continue
+        if getattr(model, "requires_specimen_frame", False):
+            with pytest.raises(IneligibleMethodError, match="specimen frame"):
+                check_eligibility(_meta(), model)
+            specimen.append(name)
+            continue
         check_eligibility(_meta(), model)
         checked += 1
     assert checked >= 30
+    assert specimen == ["CARSPA"]
+
+
+def test_carspa_refused_on_fe_input():
+    """CARSPA depends on the frame out of phase; an FE history declares no specimen frame."""
+    (carspa,) = get_models(["CARSPA"])
+    with pytest.raises(IneligibleMethodError, match="loading scope"):
+        to_case_inputs(_two_state_block(), LongestChord(), meta=_meta(), method=carspa)
 
 
 def test_nonproportional_reduction_is_documented_lossy():
