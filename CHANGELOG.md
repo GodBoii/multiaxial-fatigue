@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Independence level of every result (d139, issue #14)
+
+- Result CSVs (life and fatigue-limit) end with a `Validation_level` column: `design`,
+  `within_batch`, `cross_batch` (cross-batch transfer) or `runout`; the R = -1 reference limit
+  states of a fatigue-limit dataset are `design`. Each run also writes
+  `<MATERIAL>_validation.json` with the level and the source rows of the R = -1 limits.
+  Existing columns and numbers are unchanged.
+
 ### LIU2025 ties go to the larger normal stress peak (d135)
 
 - Planes tied on the shear amplitude are resolved towards the larger normal stress peak, as in

@@ -822,3 +822,11 @@ ledgers.
 * **Rationale:** the ranking metric is a load error, for which DP on life is the natural direction, and run-outs are placed in DP. The ASTM direction is unstable when DP barely varies over the design set (AISI316L) and would need its own identifiability test.
 * **Effect:** none on the outputs; the sensitivity is documentation.
 
+### d139
+* **Date:** 2026-12-14
+* **Topic:** Independence levels of the results and R = -1 limit provenance (issue #14)
+* **Status:** Active
+* **Decision (maintainer):** every result CSV gets a last column `Validation_level`: `design` (Flag = 0; in a fatigue-limit dataset also the R = -1 axial and torsion reference limit states, inputs of the criteria, d118), `within_batch` (Flag = 1 of an ordinary run), `cross_batch` (Flag = 1 of a cross-batch transfer, issue #71) and `runout` (Flag = 2). The ranking stays on `within_batch`; a cross-batch table is reported where batches exist (42CrMo4, Ti6Al4V). The R = -1 fatigue limits stay material properties, as in the original papers; a per-run `<MATERIAL>_validation.json` records the level, the definitions and the source rows and references of the limits (disclosed, not excluded).
+* **Rationale:** a Flag = 1 row is not used by any fit of its result, but it may share the batch, the campaign or the R = -1 limits with the fitted data; the label states which independence a statistic has, without changing any number.
+* **Effect:** a column appended to every result CSV and a new JSON file per run; every existing column and number is unchanged.
+

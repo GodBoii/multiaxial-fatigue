@@ -547,6 +547,19 @@ def test_fatigue_limit_only_run_finishes_with_the_comparison(tmp_path, capsys):
     assert e.value.code == 0
     assert (out / "FatigueLimit" / "CROSSLAND_CX18_FI.csv").is_file()
     assert "no life results to compare" in capsys.readouterr().out
+    # d139: the R = -1 axial and torsion references (inputs sigma_-1, tau_-1) are design rows
+    import pandas as pd
+
+    fi = pd.read_csv(out / "FatigueLimit" / "CROSSLAND_CX18_FI.csv")
+    reference = fi["Loading_type"].isin(["Tensile", "Torsion"])
+    assert set(fi.loc[reference, "Validation_level"]) == {"design"}
+    assert set(fi.loc[~reference, "Validation_level"]) == {"within_batch"}
+    import json
+
+    manifest = json.loads((out / "CX18_validation.json").read_text("utf-8"))
+    assert manifest["validation_level"] == "within_batch" and manifest["design_material"] is None
+    assert manifest["fatigue_limits"]["Sigm1"][0]["value_MPa"] == 310.0
+    assert set(manifest["levels"]) == {"design", "within_batch", "cross_batch", "runout"}
 
 
 def test_compare_still_rejects_a_folder_without_results(tmp_path):

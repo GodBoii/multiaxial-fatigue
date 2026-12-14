@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from multifat.eval.endurance import is_reference
 from multifat.cli import run as runmod
 import numpy as np
 
@@ -702,6 +703,13 @@ def run_workbook(
     )
     if classification["workflow"] not in ("fatigue_life", "fatigue_limit"):
         raise WorkbookError(workbook.name, "", "", "; ".join(classification["reasons"]))
+    _dump_validation_manifest(
+        results_dir,
+        material,
+        data[material],
+        classification["workflow"],
+        None if design_workbook is None else material_id(design_workbook.stem),
+    )
     if classification["workflow"] == "fatigue_limit" and design_workbook is not None:
         raise WorkbookError(workbook.name, "", "", "a transfer needs fatigue-life datasets")
     if classification["workflow"] == "fatigue_limit":
@@ -840,6 +848,51 @@ def run_workbook(
     return results
 
 
+VALIDATION_LEVELS = {
+    "design": "in-sample: the master-curve design set, the tests behind a fitted constant, and the "
+    "R = -1 reference limit states of a fatigue-limit dataset (Flag = 0)",
+    "within_batch": "assessed failures or limit states of the batch whose constants and master "
+    "curve are used; not used by any fit of the result, but from the same batch (Flag = 1)",
+    "cross_batch": "assessed failures of another batch: constants, design set and master curve "
+    "come from the design batch (cross-batch transfer, issue #71) (Flag = 1)",
+    "runout": "censored observations, outside every error statistic (Flag = 2)",
+}
+
+
+def _dump_validation_manifest(
+    dest: Path, material: str, block: dict, workflow: str, design_material: str | None
+) -> Path:
+    """``<MATERIAL>_validation.json``: independence level and R = -1 limit provenance (d139).
+
+    The level of the assessed rows of every result of this run, the definitions of the levels,
+    and where the R = -1 fatigue limits come from. The limits are material properties, used as
+    the original papers use them; they may come from the same campaign as the assessed tests,
+    which this record discloses rather than excludes (issue #14). The tests behind each fitted
+    constant are in ``<MATERIAL>_calibration.json`` (``design_case_ids``).
+    """
+    from multifat.models.references import IMPLEMENTATION_REVISION
+    from multifat.report.subsets import dataset_fingerprint
+
+    record = {
+        "schema": "multifat-validation-manifest/1",
+        "material": material,
+        "workflow": workflow,
+        "validation_level": "within_batch" if design_material is None else "cross_batch",
+        "design_material": design_material,
+        "levels": VALIDATION_LEVELS,
+        "fatigue_limits": block.get("fatigue_limit_sources") or {},
+        "fatigue_limit_policy": (
+            "R = -1 fatigue limits are material properties (decision d139): they may come from "
+            "the same campaign as the assessed tests; their source rows and references are listed"
+        ),
+        "dataset_fingerprint": dataset_fingerprint(block),
+        "implementation_revision": IMPLEMENTATION_REVISION,
+    }
+    path = dest / f"{material}_validation.json"
+    path.write_text(json.dumps(record, indent=1, default=float), encoding="utf-8")
+    return path
+
+
 def _evaluate_declared_limits(
     workbook: Path,
     material: str,
@@ -920,7 +973,7 @@ def _dump_run_report(
 FI_COLUMNS = [
     "Material", "Method", "Loading_type", "Specimen_id", "N_ref", "DP", "DP_ref_axial",
     "DP_ref_torsion", "FI_axial", "FI_torsion", "FI_load", "Implementation_revision",
-    "Method_reference",
+    "Method_reference", "Validation_level",
 ]  # fmt: skip
 
 
@@ -1015,7 +1068,8 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
                         [material, model_tag, loading, case["meta"].get("specimen_id", ""),
                          case["meta"]["Nf_cycles"], row["DP"], row["DP_ref_axial"], row["DP_ref_torsion"],
                          row["FI_axial"], row["FI_torsion"], row["FI_load"], IMPLEMENTATION_REVISION,
-                         citation["url"] or citation["citation"]]
+                         citation["url"] or citation["citation"],
+                         "design" if is_reference(case) else "within_batch"]
                     )  # fmt: skip
             outcome = Outcome(
                 model_tag,

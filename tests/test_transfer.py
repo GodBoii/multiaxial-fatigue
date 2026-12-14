@@ -101,6 +101,19 @@ def test_transfer_run_writes_design_rows_of_the_design_batch(tmp_path):
     assessed = frame[frame["Flag"] == 1]
     assert assessed["Specimen_id"].str.startswith("Plain_multiaxial").all()
     assert len(assessed) == 25  # every Reis failure, the axial ones included
+    # d139: assessed rows of a transfer are cross-batch, design rows design, run-outs runout
+    assert set(assessed["Validation_level"]) == {"cross_batch"}
+    assert set(design["Validation_level"]) == {"design"}
+    assert set(frame.loc[frame["Flag"] == 2, "Validation_level"]) <= {"runout"}
+    assert set(own.loc[own["Flag"] == 1, "Validation_level"]) == {"within_batch"}
+    import json
+
+    manifest = json.loads(
+        (tmp_path / "42CrMo4_Reis_from_42CrMo4_Santus_validation.json").read_text("utf-8")
+    )
+    assert manifest["validation_level"] == "cross_batch"
+    assert manifest["design_material"] == "42CrMo4_Santus"
+    assert manifest["fatigue_limits"]["Sigm1"][0]["value_MPa"] == 412.0  # the design batch's
 
 
 def _own_run(dest: Path, workbook: str) -> Path:
