@@ -35,6 +35,7 @@ from ..utils.param_utils import get_param
 
 class LI:
     name = "LI"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     fitted_constants = ("L_LI",)
     input_classes = ("elastic constants",)
     optional_params = {"L_LI": "1.0"}

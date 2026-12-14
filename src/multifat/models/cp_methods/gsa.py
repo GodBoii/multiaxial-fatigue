@@ -39,6 +39,7 @@ def _elastic_strain_from_stress_iso(sig: np.ndarray, *, E: float, nu: float) -> 
 
 class GSA:
     name = "GSA"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     optional_params = {
         "sigma_f": "uniform material law from Su and E",
         "tau_f": "sigma_f / sqrt(3)",

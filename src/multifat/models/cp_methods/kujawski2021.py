@@ -61,6 +61,8 @@ class Kujawski2021:
 
     name = "KUJAWSKI2021"
 
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
+
     def required_params(self) -> set[str]:
         return set()
 

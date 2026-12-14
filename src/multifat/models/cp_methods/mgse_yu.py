@@ -32,6 +32,7 @@ from ..base import CPPlaneResult
 
 class MGSE_Yu:
     name = "MGSE_YU"
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
 
     def required_params(self) -> set[str]:
         # No extra material constants required.

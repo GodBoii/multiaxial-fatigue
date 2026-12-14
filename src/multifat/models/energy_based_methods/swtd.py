@@ -63,6 +63,8 @@ class SWTD:
 
     name = "SWTD"
 
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
+
     def required_params(self) -> set[str]:
         return set()
 
