@@ -47,6 +47,8 @@ class LiuVSE:
     ``params['vse_mode'] = 2`` requests Eq. (9) (mode II)."""
 
     name = "VSE"
+
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     optional_params = {"vse_mode": "1 (mode I, Eq. 8); 2 = mode II (Eq. 9)"}
     np_shear_rule = "longest_chord"
 

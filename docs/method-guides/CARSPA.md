@@ -202,6 +202,13 @@ Limitations:
 
 - hard metals only; the later ductile-metal versions of the criterion are separate methods;
 - single-harmonic constant-amplitude loading;
+- specimen frame only (decision d134): out of phase, the averaged Euler angles and hence
+  $\sigma_{eq}$ depend on the fixed frame (for $\beta = 90°$ a rotation of 90° about the
+  surface normal moves $\sigma_{eq}$ from 377 to 312 MPa in the d125 example). The method is
+  applied in the frame of the paper ($Y$ = specimen axis, $Z$ = free-surface normal), the frame of
+  every workbook; it declares `requires_specimen_frame`, and FE and load-history inputs, which
+  declare no such frame, are refused. A frame-invariant variant (principal frame at the largest
+  $\sigma_1$) would move the index $I$ of Tables 2–4 by 32–34 points;
 - a fatigue-limit criterion, so finite lives come only from the master curve.
 
 ## References

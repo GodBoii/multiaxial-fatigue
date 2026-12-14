@@ -62,6 +62,8 @@ normal(s) themselves.
 | Per-plane damage and metric arrays | - | `damage`, `metric` | - | model |
 | Number of cycles to failure | N_f | `Nf` | Nf_cycles | cycles |
 | Survival probability of a fitted master curve | P_s | `P_s` | - | - |
+| Degree of a damage parameter in the stress amplitude on its design loading (life-suppression threshold on `dp_degree * k`, d136) | d | `dp_degree` | - | - |
+| Exponent of the master curve DP = A N^b | b | `exponent_b` | - | - |
 | Master-curve (S-N) model: basquin, kohout_vechet, stromeyer, palmgren, bastenaire | - | `sn_model` | - | - |
 | Master-curve fatigue limit / asymptote | DP_inf | `DP_inf` | - | model |
 | Master-curve damage parameter at the observed life | DP_e | `DP_fit` | - | model |

@@ -1257,7 +1257,7 @@
             "test_files": [
                 "tests/methods/test_carspa.py"
             ],
-            "limitations": "Hard metals only (source scope); mirror-and-return orientation of the fixed frame (repository choice); m_sigma from -1/b_fat when not supplied; right-limit directions at equal principal stresses; peak-instant directions when sigma_1 < c sigma_af everywhere.",
+            "limitations": "Hard metals only (source scope); mirror-and-return orientation of the fixed frame (repository choice); m_sigma from -1/b_fat when not supplied; right-limit directions at equal principal stresses; peak-instant directions when sigma_1 < c sigma_af everywhere; specimen frame only, refused on FE and load-history inputs (the averaging depends on the frame out of phase; d134).",
             "missing_tasks": "Unexplained eta_cal = 0 of three beta = 90 deg rows of Tables 2-4; the later ductile-metal extensions (Carpinteri et al. 2003 onwards) are separate methods.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "B",
