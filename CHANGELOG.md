@@ -10,7 +10,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 - Planes tied on the shear amplitude are resolved towards the larger normal stress peak, as in
   the paper, also on a 3-D cone of tied planes. New optional method hook `tie_key_on_planes`.
-  Supplied-workbook numbers move by at most 4e-9 (relative).
+  Life datasets move by at most 4e-9 (relative); on the 34Cr4 fatigue-limit datasets a few
+  fatigue indices change (largest: 34Cr4 Zenner 1983 0.235 -> 0.079).
 
 ### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
 
