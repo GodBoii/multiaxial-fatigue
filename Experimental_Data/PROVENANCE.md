@@ -112,6 +112,49 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## 24_Al6082_T6_Susmel.xlsx (Susmel & Petrone 2003, added 2026-12-15)
+
+**Source.** Susmel & Petrone, in Carpinteri, de Freitas & Spagnoli (Eds.), *Biaxial/Multiaxial
+Fatigue and Fracture*, ESIS Publication 31, Elsevier 2003, pp. 83-104,
+doi:10.1016/S1566-1369(03)80006-7 (library copy supplied by the maintainer, scanned pages; found
+through the Chen et al. 2024 index, issue #65). Transcription:
+`sources/Susmel2003/al6082_t6_tables.csv` (properties of p. 88, the Woehler curves of Fig. 13 and
+the 44 tests of Tables 2-5, read on the page images). Built by `tools/build_susmel_al6082.py`;
+`tests/test_susmel_dataset.py` reproduces the Fig. 13 curves from the transcribed tests
+(bending k = 6.968 against 6.98, 66.51 against 66.5 MPa; torsion 7.996 against 7.99, 76.77
+against 76.8 MPa).
+
+**Scope (d144).** Extruded 6082-T6 bar (slightly anisotropic), solid polished specimens
+(d = 20 mm), fully reversed plane bending and torsion, 4 Hz, force control, life = 2 % bending or
+torsion stiffness drop, all 44 specimens failed:
+
+| Table | Loading | Tests | Workbook stresses |
+|---|---|---|---|
+| 2 | bending | 8 | nominal: bending amplitude only (design set) |
+| 3 | torsion | 8 | nominal: shear amplitude only (design set) |
+| 4 | bending-torsion, lambda > 1, delta about 0 and 126 deg | 6 + 6 | as printed (measured) |
+| 5 | bending-torsion, lambda < 1, delta about 0 and 90 deg | 7 + 9 | as printed (measured) |
+
+The printed values of Tables 2-3 carry small means (up to 7 MPa) and a parasitic cross component
+(3-5 MPa shear in bending; 13-24 MPa bending in torsion, from the plays of the ball-socket joints,
+p. 90). The authors' own curves of Fig. 13 are fitted on these measured stresses (p. 101; the
+reproduction confirms it). The workbook keeps them in the assessed tests and sets them to zero in
+the calibration tests, so that these form R = -1 design sets (maintainer, 15 December 2026); the
+Fig. 13 reference strengths move by at most 0.5 %.
+
+**Summary.** E 69400, Su 343, Sy 301 MPa (p. 88; the lowest recorded curve, Fig. 4, gives
+Sy = 252 MPa); nu = 0.33, not given by the paper: a declared repository value (maintainer,
+15 December 2026, d144), so that the strain-based criteria run. Sigm1 = 2 x 66.5 =
+133.0 MPa (plane bending) and Taum1 = 76.8 MPa, the Fig. 13 curves at N_Ref = 2e6 cycles
+(repository choice: the paper gives no fatigue limits).
+
+**Open points.**
+- Waveform not stated; the crossplots of Fig. 6 are a line and an ellipse, as for sinusoidal
+  signals, so one harmonic per channel is used.
+- Bending carries a stress gradient (d = 20 mm), not modelled (as d122).
+- Figure labels that differ from Table 5 (P35BT10, P27BT6/P28BT7) and the swapped phase legend of
+  Fig. 14 are listed in the transcription header; the tables are used.
+
 ## 23_Al2024_T3_Gates.xlsx (Gates & Fatemi 2017, added 2026-12-15)
 
 **Source.** Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042

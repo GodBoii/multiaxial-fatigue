@@ -864,3 +864,11 @@ ledgers.
 * **Rationale:** the tests are load-controlled with sinusoidal waveforms (Section 2), so one harmonic represents them exactly; the paper's own strength coefficients and exponents give the Basquin strengths d142 asks for without a repository refit.
 * **Effect:** a new life dataset (45 failures, 3 run-outs); no existing output changes.
 
+### d144
+* **Date:** 2026-12-15
+* **Topic:** Al6082_T6_Susmel: life dataset from Susmel & Petrone (2003) (issue #65)
+* **Status:** Active
+* **Decision (maintainer):** the 44 bending-torsion tests of Susmel & Petrone, ESIS Publication 31 (2003) 83-104, doi:10.1016/S1566-1369(03)80006-7, Tables 2-5, form the life workbook `24_Al6082_T6_Susmel`. The 28 multiaxial tests (Tables 4-5) keep the measured values as printed; the 8 bending and 8 torsion tests (Tables 2-3) enter as nominal fully reversed loading (small means and parasitic cross components set to zero), so that they form the R = -1 design sets. Sigm1 = 133.0 MPa (plane bending) and Taum1 = 76.8 MPa are the authors' Woehler curves of Fig. 13 at N_Ref = 2e6 cycles. Poisson's ratio, not given by the paper, is the declared value nu = 0.33.
+* **Rationale:** the authors fitted Fig. 13 on the measured stresses (reproduced in `tests/test_susmel_dataset.py`), so the assessed tests keep them; with every value as printed no calibration test is a pure R = -1 test under the shared selector (#77) and no master curve could be fitted. The nominal calibration tests move the Fig. 13 strengths by at most 0.5 %.
+* **Effect:** a new life dataset (44 failures); no existing output changes.
+

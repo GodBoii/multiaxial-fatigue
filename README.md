@@ -292,6 +292,8 @@ The fatigue-limit set `20_34CrNiMo6_Pallares` (axial and torsional strengths wit
 doi:10.1016/j.ijfatigue.2018.04.008).
 The life set `23_Al2024_T3_Gates` (48 fully reversed tension-torsion tests on 2024-T3 tubes) is
 built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
+The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
+built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 
