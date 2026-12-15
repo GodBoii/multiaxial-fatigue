@@ -1,8 +1,8 @@
 {
  "csv": "np_errors.csv",
- "csv_sha256": "26938cd289179228f3b5f79628997eafdf48c599cc4ae5002b3d5449630fbe54",
- "created_utc": "2026-12-15T12:36:46+00:00",
- "git_commit": "02da56c16997b4eb3b1d0dbe32211b96616c23af",
+ "csv_sha256": "e95dbbe51382f56a8b696c0b607abce257205b13589a321c87f54d826773dae0",
+ "created_utc": "2026-12-15T13:22:25+00:00",
+ "git_commit": "0970454e81162a5343c6a14eac668c5cadf3b501",
  "implementation_revision": "2026-12-15",
  "registered_models": [
   "BOLCHOUN",
@@ -74,6 +74,7 @@
   "982FA",
   "AISI316L",
   "Al2024_T3_Gates",
+  "Al6082_T6_Susmel",
   "Al7075_T6",
   "Al7075_T651_Wang",
   "CX18",
@@ -96,6 +97,7 @@
   "982FA": "ce647e918afd652e9fb0c21b88c3f7c46069030489b1af78e7ed4c5d7d5f8098",
   "AISI316L": "1f276bec85e54f5db880765a7ab09c0eb0f573afc4e02b49d1595ee3527f5fca",
   "Al2024_T3_Gates": "21f43a41d1de528679e7426286500c6fd469f188a9723ba94370012d9dd63674",
+  "Al6082_T6_Susmel": "739d348dff6e844589130db2f24b25039e57c52929857c2d276e39c600d13026",
   "Al7075_T6": "b5007cc636a17ef396693df62aa66cca3c293567442c36f5454045140ec89cad",
   "Al7075_T651_Wang": "a5dac85f0f32b65b5eccfce17e49ce0253e892619c94d83b0b995d8129052e3d",
   "CX18": "a17d4910dc7c046cb9f4bad5933efb3876376950264aeb7b40cc1f68ddf1e025",
