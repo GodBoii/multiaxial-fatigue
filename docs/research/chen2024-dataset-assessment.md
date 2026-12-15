@@ -26,8 +26,12 @@ committed to the repository.
 3. **Material constants are not reliable.** In the stress summary the 2024-T3 rows carry E =
    "73. 6", "73. 7", ... "73. 39" (an autofill of 73), and the 5 % chrome work roll steel has the
    second strength 2000 MPa above Rm = 1400 MPa. Poisson's ratio is in part derived from G.
-4. **No R = -1 limits** (Sigm1, Taum1), which most stress criteria need.
-5. **Secondary compilation.** CLAUDE.md requires the original source of each data set.
+4. **Load paths are not always the tests.** For Kim et al. (2004) the fully reversed uniaxial and
+   torsion files peak at pi/2 times the amplitude of Table 2 (e.g. 600 MPa -> 942.5 MPa, 650 MPa
+   torsion -> 1021.0 MPa), while the mean-stress and combined files match the paper; the tests used a
+   triangular waveform (Section 3), which the time series keep.
+5. **No R = -1 limits** (Sigm1, Taum1), which most stress criteria need.
+6. **Secondary compilation.** CLAUDE.md requires the original source of each data set.
 
 So the record is used as an **index of sources**, not as data. A material enters the repository only
 from its original paper, as a workbook of its own with the usual provenance and overlays.
@@ -62,3 +66,8 @@ scope until that extension exists.
    batch, as for Delahay 2006 (d109).
 3. Use the Chen time series only as a cross-check of the transcription (load path shape and
    amplitudes), with averaged lives compared to the mean of the transcribed tests.
+
+## Status
+
+- Kim et al. 2004: transcribed from the paper (`Experimental_Data/sources/Kim2004/`), import
+  deferred until arbitrary periodic paths are supported (triangular waveform; d142).
