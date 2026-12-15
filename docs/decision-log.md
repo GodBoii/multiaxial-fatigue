@@ -655,6 +655,7 @@ ledgers.
   - The tube dataset `16_42CrMo4_FABEST` is unchanged.
 * **Rationale:** The mean-stress series are on 6 mm solid bars, not on the tube, which is about 25 % stronger at 1e6 cycles. Adding them to the tube dataset would mix the specimen effect with the mean-stress effect, because the design curve comes from the tube. A bar dataset designed on the bar's own fully reversed curve isolates the mean stress. FABEST has no torsion curve on the bar.
 * **Effect:** A new finite-life dataset with 51 failures (38 assessed mean-stress failures). The ratio Taum1/Sigm1 = 0.89 is high and affects the criteria that use it (`Experimental_Data/PROVENANCE.md`). Existing workbooks and outputs are unchanged.
+* **Follow-up (maintainer, 15 December 2026):** Taum1 = 366.5 MPa from the tube stays, declared in `Experimental_Data/PROVENANCE.md`; no torsion value is estimated for the bar.
 
 ### d120
 * **Date:** 2026-11-23
@@ -748,7 +749,7 @@ ledgers.
 * **Topic:** 34Cr4 split into its three batches
 * **Status:** Active
 * **Decision (maintainer):** as for 42CrMo4_Reis (d055), one dataset per batch: `5_34Cr4` keeps Heidenreich, Richter & Zenner 1984 (Dataset rows 2-21, Rm 795 MPa; overlay); `21_34Cr4_Zenner1983` (rows 22-27, Rm 858) and `22_34Cr4_FKM105` (Heidenreich, FKM-Heft 105, rows 28-42, Rm 710) are derived workbooks written by `tools/split_34cr4.py` from the supplied file. The 1984 batch takes sigma_-1 = 410 and tau_-1 = 256 MPa from its own pure R = -1 limit states (Dataset rows 2-3); its Summary row gave 560 / 410 MPa, inconsistent with them. Papadopoulos et al. (1997), Table 2, list 34Cr4 with the same 410 / 256 MPa.
-* **Rationale:** every criterion was calibrated on the average of the three batches (439 / 290 MPa), which belongs to none of them. The original sources are not available to the repository; the values of the two other batches are those of the compiled workbook. The FKM-105 lives 1500000...1500014 (autofill) are set to 1.5e6; ν = 0.3 where the batch gives none (d059). Open: FKM row 33 (radial mean 131.8 against axial 231.8 MPa) and the pressure columns (see PROVENANCE).
+* **Rationale:** every criterion was calibrated on the average of the three batches (439 / 290 MPa), which belongs to none of them. The original sources are not available to the repository; the values of the two other batches are those of the compiled workbook. The FKM-105 lives 1500000...1500014 (autofill) are set to 1.5e6; ν = 0.3 where the batch gives none (d059). Open: FKM row 33 (radial mean 131.8 against axial 231.8 MPa) and the pressure columns (see PROVENANCE); row 33 closed by d141.
 
 ### d130
 * **Date:** 2026-12-10
@@ -838,6 +839,14 @@ ledgers.
 * **Rationale:** the protocol's default is the original authors' procedure, but production stays unchanged until the comparison is reviewed. The other plane constants already follow their sources or a maintainer-defined rule (k_MGSE Eq. 12, a_MSWT scatter as the data form, k_FS scatter).
 * **Effect:** no change to production outputs; new option, module and experiment script.
 * **Follow-up (maintainer, 15 December 2026):** after the experiment (protocol section 7a), the author procedures stay optional; production keeps scatter minimisation for k_FI and L_LI.
+
+### d141
+* **Date:** 2026-12-15
+* **Topic:** FKM-105 row 33 and the origin of the six HRZ rows outside the FatLim validation set
+* **Status:** Active
+* **Decision (maintainer):** by overlay on `22_34Cr4_FKM105`, Dataset row 33 takes the hoop mean 231.8 MPa (supplied 131.8; also its pressure-flag column and the radial load ratio). The six rows of `5_34Cr4` outside the FatLim validation set (5, 6, 7, 10, 12, 20) stay.
+* **Rationale:** row 33 is FatLim item Hei06 (Heidenreich, FKM-Heft 105, 1983): S11 = S22 = 190 / 231.8 MPa at 180 deg in the FatLim web database, and the same mean ratio in the validation set (hoop 224.9 = 0.97025 x 231.8 MPa). The six HRZ rows are FatLim items HRZ15-17 (marked "experiment referenced only by Weber") and HRZ04, HRZ06, HRZ18 of the same group, with the same loads (`Experimental_Data/PROVENANCE.md`, section "The FatLim web database").
+* **Effect:** `22_34Cr4_FKM105` fatigue-limit outputs change for the row-33 limit state (regression snapshot); the dataset fingerprint (properties and failures) does not. The FKM-105 stresses stay nominal, as the workbook and the FatLim web database (hoop = axial, no radial stress; maintainer, 15 December 2026); the inner-surface (Lamé) stresses of the FatLim validation set are not adopted until FKM-Heft 105 states which surface the reported stresses refer to.
 
 ### d142
 * **Date:** 2026-12-15
