@@ -112,6 +112,22 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## Kim et al. 2004, 5 % Cr work roll steel: transcribed, not imported (15 December 2026)
+
+**Source.** Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689,
+doi:10.1016/j.ijfatigue.2003.11.005 (paper supplied by the maintainer). Transcription:
+`sources/Kim2004/work_roll_steel_tables.csv` (properties of Section 2; Table 2: 19 uniaxial tests
+in four series, means 0, 300, -100 and -300 MPa, and 6 torsion tests; Tables 3-4: 17 fully
+reversed axial-torsional tests with measured phases 7-108 deg). The minus signs of Table 2 were
+read on the page image (text extraction drops them). Solid specimens, d = 6 mm, ground and
+polished, HRC 64-65, load control, triangular waveform, all tests to separation.
+
+**Not a workbook (d142).** The triangular out-of-phase paths are not single harmonics; the import
+waits for arbitrary periodic loading. When imported, Sigm1 and Taum1 come from Basquin fits of the
+R = -1 series at 1e6 cycles (repository choice). Section 5 quotes a test at Delta sigma = 350 MPa,
+R = 0.125 that matches no row of Table 2. The Chen et al. (2024) files of these tests scale the
+R = -1 uniaxial and torsion peaks by pi/2 (`docs/research/chen2024-dataset-assessment.md`).
+
 ## Load cases matched with FatLim, 15 December 2026
 
 The 286 FatLim load cases of Papuga et al. (2018), doi:10.1111/ffe.12822, are in

@@ -1,0 +1,58 @@
+# Kim KS, Nam KM, Kwak GJ, Hwang SM. A fatigue life model for 5% chrome work roll steel under multiaxial loading. Int J Fatigue 2004;26(7):683-689.
+# doi:10.1016/j.ijfatigue.2003.11.005
+# Rows "property": Section 2, p. 684 (5% Cr steel, austenitized 980 C, oil quenched, tempered 130 C, HRC 64-65); E in MPa (197 GPa).
+# Rows "test": Table 2 (uniaxial and torsional, p. 685) and Tables 3-4 (combined axial-torsional, fully reversed, pp. 685-686).
+# Solid round specimens, gauge diameter 6 mm, length 20 mm, ground and polished; load control, triangular waveform, 0.5-5 Hz; failure = complete separation (Section 3).
+# Stresses: amplitudes and means in MPa; phase = measured phase angle between axial and shear stress (Table 3; intended 0, 45, 90 deg). All tests failed (no run-out).
+# Table 2 signs checked on the page image: the means of the third and fourth uniaxial series are -100 and -300 MPa (compressive).
+# Section 5 (p. 686) describes a specimen "subjected to uniaxial loading of Delta sigma = 350 MPa, R = 0.125", which matches no row of Table 2 (the closest is amplitude 350, mean 300 MPa, R = -0.077); Table 2 is transcribed as printed.
+# Transcribed 2026-12-15 (multifat, issue #65).
+kind,specimen,loading,sigma_a_MPa,sigma_m_MPa,tau_a_MPa,phase_deg,N_cycles,table,quantity,value
+property,,,,,,,,,E_MPa,197000
+property,,,,,,,,,Sy_MPa,900
+property,,,,,,,,,Su_MPa,1400
+property,,,,,,,,,elongation_percent,1.3
+property,,,,,,,,,Sy_compression_MPa,2000
+property,,,,,,,,,diameter_mm,6
+test,U1-950,uniaxial,950,0,0,,290,2,,
+test,U1-850,uniaxial,850,0,0,,1658,2,,
+test,U1-800,uniaxial,800,0,0,,4516,2,,
+test,U1-700,uniaxial,700,0,0,,24434,2,,
+test,U1-650,uniaxial,650,0,0,,102032,2,,
+test,U1-600,uniaxial,600,0,0,,128175,2,,
+test,U2-600,uniaxial,600,300,0,,3479,2,,
+test,U2-500,uniaxial,500,300,0,,65657,2,,
+test,U2-400,uniaxial,400,300,0,,519592,2,,
+test,U2-350,uniaxial,350,300,0,,2388905,2,,
+test,U3-900,uniaxial,900,-100,0,,3422,2,,
+test,U3-850,uniaxial,850,-100,0,,2320,2,,
+test,U3-800,uniaxial,800,-100,0,,112038,2,,
+test,U3-750,uniaxial,750,-100,0,,308211,2,,
+test,U3-720,uniaxial,720,-100,0,,81438,2,,
+test,U4-900,uniaxial,900,-300,0,,8486,2,,
+test,U4-850,uniaxial,850,-300,0,,192110,2,,
+test,U4-820,uniaxial,820,-300,0,,45819,2,,
+test,U4-800,uniaxial,800,-300,0,,2615767,2,,
+test,T-1000,torsion,0,0,1000,,8595,2,,
+test,T-900,torsion,0,0,900,,18454,2,,
+test,T-850,torsion,0,0,850,,13096,2,,
+test,T-800,torsion,0,0,800,,95313,2,,
+test,T-700,torsion,0,0,700,,367012,2,,
+test,T-650,torsion,0,0,650,,1017325,2,,
+test,A1,axial-torsional,747,0,432,14,3044,3-4,,
+test,A2,axial-torsional,748,0,433,58,46794,3-4,,
+test,A3,axial-torsional,735,0,432,94,45385,3-4,,
+test,B1,axial-torsional,589,0,598,14,5147,3-4,,
+test,B2,axial-torsional,589,0,605,58,6040,3-4,,
+test,B3,axial-torsional,594,0,597,101,20609,3-4,,
+test,C1,axial-torsional,423,0,747,7,2139,3-4,,
+test,C2,axial-torsional,434,0,751,50,13727,3-4,,
+test,C3,axial-torsional,430,0,745,101,6890,3-4,,
+test,D1,axial-torsional,674,0,390,14,12130,3-4,,
+test,D2,axial-torsional,690,0,394,72,45731,3-4,,
+test,D3,axial-torsional,680,0,390,108,13842,3-4,,
+test,E1,axial-torsional,551,0,548,14,20174,3-4,,
+test,E3-1,axial-torsional,550,0,549,101,279968,3-4,,
+test,E3-2,axial-torsional,549,0,543,94,110207,3-4,,
+test,F3,axial-torsional,642,0,791,79,8889,3-4,,
+test,G1,axial-torsional,396,0,499,14,124234,3-4,,

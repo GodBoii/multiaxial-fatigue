@@ -847,3 +847,12 @@ ledgers.
 * **Decision (maintainer):** by overlay on `22_34Cr4_FKM105`, Dataset row 33 takes the hoop mean 231.8 MPa (supplied 131.8; also its pressure-flag column and the radial load ratio). The six rows of `5_34Cr4` outside the FatLim validation set (5, 6, 7, 10, 12, 20) stay.
 * **Rationale:** row 33 is FatLim item Hei06 (Heidenreich, FKM-Heft 105, 1983): S11 = S22 = 190 / 231.8 MPa at 180 deg in the FatLim web database, and the same mean ratio in the validation set (hoop 224.9 = 0.97025 x 231.8 MPa). The six HRZ rows are FatLim items HRZ15-17 (marked "experiment referenced only by Weber") and HRZ04, HRZ06, HRZ18 of the same group, with the same loads (`Experimental_Data/PROVENANCE.md`, section "The FatLim web database").
 * **Effect:** `22_34Cr4_FKM105` fatigue-limit outputs change for the row-33 limit state (regression snapshot); the dataset fingerprint (properties and failures) does not. The FKM-105 stresses stay nominal, as the workbook and the FatLim web database (hoop = axial, no radial stress; maintainer, 15 December 2026); the inner-surface (Lamé) stresses of the FatLim validation set are not adopted until FKM-Heft 105 states which surface the reported stresses refer to.
+
+### d142
+* **Date:** 2026-12-15
+* **Topic:** Kim et al. (2004), 5 % Cr work roll steel: transcribed, import deferred (issue #65)
+* **Status:** Active
+* **Decision (maintainer):** the 42 tests of Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689, doi:10.1016/j.ijfatigue.2003.11.005, Tables 2-4, are transcribed in `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`, but no workbook is built until the load representation supports arbitrary periodic paths: every test used a triangular waveform, and the single-harmonic representation would change the shape of the out-of-phase paths (measured phases 50-108 deg). When imported, Sigm1 and Taum1 will be the repository's Basquin fits of the R = -1 axial and torsion series of Table 2 at 1e6 cycles (torsion interpolated, axial extrapolated about one decade), declared as a repository choice.
+* **Rationale:** the paper gives no fatigue limits; a sinusoidal substitute for a triangular out-of-phase path is a different load path, not a representation of the test.
+* **Effect:** none on outputs (no workbook).
+
