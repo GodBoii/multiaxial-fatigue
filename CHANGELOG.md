@@ -13,6 +13,7 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   change; `IMPLEMENTATION_REVISION` is 2026-12-15.
 - The six `5_34Cr4` rows outside the FatLim validation set are FatLim items HRZ04, HRZ06 and
   HRZ15-HRZ18 of the same group (Experimental_Data/PROVENANCE.md). No data change.
+
 ### Chen et al. 2024 dataset assessed (issue #65)
 
 - `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
