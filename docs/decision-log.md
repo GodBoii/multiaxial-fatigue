@@ -830,3 +830,11 @@ ledgers.
 * **Rationale:** a Flag = 1 row is not used by any fit of its result, but it may share the batch, the campaign or the R = -1 limits with the fitted data; the label states which independence a statistic has, without changing any number.
 * **Effect:** a column appended to every result CSV and a new JSON file per run; every existing column and number is unchanged.
 
+### d140
+* **Date:** 2026-12-14
+* **Topic:** Author calibration mode for k_FI and L_LI and the calibration experiment (issue #14)
+* **Status:** Active
+* **Decision (maintainer):** an optional `--calibration-mode author` (production default `scatter` unchanged) calibrates k_FI by Findley (1959) Eq. (30) from the ratio of the workbook R = -1 limits at the same life, and L_LI by Li et al. (2021) Eqs. (31)-(32) on the grid 0..10 step 0.01 with the elastic torsion curve (Basquin tau_f', b0) and the master curve kept for lives. An unavailable procedure leaves the constant out, never filled by the scatter fit. `examples/calibration_experiment.py` compares the two strategies within batch and across batches (Santus -> Reis, FABEST; Meneghetti <-> Berto), on all assessed tests and on the tests both assess.
+* **Rationale:** the protocol's default is the original authors' procedure, but production stays unchanged until the comparison is reviewed. The other plane constants already follow their sources or a maintainer-defined rule (k_MGSE Eq. 12, a_MSWT scatter as the data form, k_FS scatter).
+* **Effect:** no change to production outputs; new option, module and experiment script.
+

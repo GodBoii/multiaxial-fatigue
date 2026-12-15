@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Author calibration mode and calibration experiment (d140, issue #14)
+
+- `multifat-pipeline --calibration-mode author` calibrates k_FI by Findley (1959) Eq. (30) from
+  the R = -1 limits and L_LI by Li et al. (2021) Eqs. (31)-(32); production (`scatter`) is
+  unchanged. `examples/calibration_experiment.py` compares the two strategies within batch and
+  across batches.
+
 ### Independence level of every result (d139, issue #14)
 
 - Result CSVs (life and fatigue-limit) end with a `Validation_level` column: `design`,

@@ -70,3 +70,9 @@ selection_tie_key
 # Plane search (eval/plane_search.py): the scale-free key under which a tie exploration is cached
 # (tie_cache_key), reused by a load-scaling search.
 cache_key
+# Author calibration (eval/author_calibration.py, d140): lhs0 and lhs1 are the left-hand side of
+# Li et al. (2021) Eq. (31) for each uniaxial test at L = 0 and L = 1 (linear in L);
+# limit_sources is the importer's provenance of the R = -1 fatigue limits (fatigue_limit_sources).
+lhs0
+lhs1
+limit_sources

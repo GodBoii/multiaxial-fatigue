@@ -652,8 +652,12 @@ def run_workbook(
     calibration_archive: Path | None = None,
     design_workbook: Path | None = None,
     j2_amplitude: str = "method_default",
+    calibration_mode: str = "scatter",
 ) -> list[Outcome]:
     """Run the selected models on one workbook.
+
+    `calibration_mode` "author" calibrates k_FI and L_LI by the procedures of Findley (1959)
+    and Li et al. (2021) instead of the production scatter minimisation (issue #14, d140).
 
     `j2_amplitude` (multifat.eval.j2_amplitude_option) sets the sqrt(J2,a) rule of the models
     exposing one (CROSSLAND, SINES); their outputs are then labelled ``<MODEL>.j2_<rule>``.
@@ -769,6 +773,7 @@ def run_workbook(
             # k_MGSE comes from Zhu (2018) Eq. (12) on the Basquin fits whenever they are
             # identifiable, so it must not depend on which other models were requested.
             constants=bool(needed - set(CALIBRATED.values())) or "k_MGSE" in needed,
+            calibration_mode=calibration_mode,
         )
     elif calibrate:
         sidecar["status"] = "not_applicable"
@@ -1287,6 +1292,14 @@ def main(cli_args=None) -> None:
     parser.add_argument("--no-compare", action="store_true")
     parser.add_argument("--plots", action="store_true")
     parser.add_argument(
+        "--calibration-mode",
+        default="scatter",
+        choices=("scatter", "author"),
+        help="plane constants k_FI and L_LI: scatter minimisation (production) or the original "
+        "papers' procedures, Findley (1959) Eq. (30) and Li et al. (2021) Eqs. (31)-(32) "
+        "(issue #14)",
+    )
+    parser.add_argument(
         "--sn-model",
         default="basquin",
         choices=runmod.SN_MODELS,
@@ -1417,6 +1430,7 @@ def main(cli_args=None) -> None:
                 calibration_archive=args.calibration_archive,
                 design_workbook=design_workbook,
                 j2_amplitude=args.j2_amplitude,
+                calibration_mode=args.calibration_mode,
             )
         except WorkbookError as exc:
             print(f"   workbook rejected: {exc}")
