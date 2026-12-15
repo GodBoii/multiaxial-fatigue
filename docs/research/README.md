@@ -13,6 +13,7 @@ The live status catalogue is [../catalogue/methods.json](../catalogue/methods.js
 - `Review_51_Coverage.csv`: disposition of all 51 numbered publications, including comparison/application papers, duplicates and extra workstreams.
 - `Multiaxial_Fatigue_Master_Catalogue.csv`: inherited 161-record research index. These are work packages, not 161 independent laws. Frozen provenance, superseded for current statuses by `methods.json`.
 - `feasibility-assessment.md`: prior read-only assessment of architecture, inputs and feasible CA scopes. A/B/C/D classifications are preliminary judgments, not equation or material-data availability guarantees.
+- `chen2024-dataset-assessment.md`: the Chen et al. (2024) Materials Cloud dataset (issue #65) used as an index of original sources, not imported; stress-controlled candidates and plan.
 - `doi-records.json`: saved identity fields from exact-DOI bibliographic records from the prior investigation. Title/DOI checks do not verify mathematical formulations; incomplete authors, alternative transliterations and corrections remain explicit in the live catalogue.
 - `d125-open-items.md`: analysis of five open items of decision d125 (CARSPA frame, LIU2025 3-D tie, paired bootstrap of Z, k > 15 threshold, regression direction) with numbers, options and recommendations, for the maintainer's decision.
 - `Multiaxial_Fatigue_Research_Checkpoint.md`: frozen 8 October checkpoint and unresolved historical searches. Literature work was not restarted during repository organization.
