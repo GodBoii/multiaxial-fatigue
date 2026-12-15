@@ -1,24 +1,27 @@
 # Development continuation checkpoint
 
-## Data provenance: Zenodo, FatLim, FKM-105 row 33, Chen 2024 (15 December 2026)
+## Data provenance and new datasets from the Chen 2024 index (15 December 2026)
 
-- Merged: #165 (d140 follow-up), #166 (WG4.3 Zenodo cross-check, `tools/compare_workbooks.py`),
-  #167 (FatLim load-case match, `tools/crosscheck_fatlim.py`).
-- d141 (branch `data/fkm105-row33`): FKM-105 row 33 hoop mean 131.8 -> 231.8 MPa (FatLim Hei06);
-  the FKM-105 stresses stay nominal (maintainer: hoop = axial, no radial; the validation-set
-  Lamé inner-surface stresses are not adopted, their radial amplitude is also in the wrong phase);
-  the six HRZ rows outside the validation set are PragTic items HRZ04, 06, 15-18 and stay;
-  FABEST_bar Taum1 from the tube stays declared (d119 follow-up). `IMPLEMENTATION_REVISION`
-  2026-12-15. Evidence: snapshot of FKM-105 on `main` and branch, only the row-33 limit state
-  changes (32 models). Ranking, NP errors, J2 and batch manifests regenerated in the same PR.
-- #168 (`data/chen2024-assessment`): the Chen et al. 2024 Materials Cloud dataset is an index of
-  sources (averaged lives, no run-outs, corrupted constants); eight stress-controlled candidates.
-- Note for the WG4.3 Zenodo maintainers given to the maintainer (corrections per workbook).
+- Merged: #165-#168 (d140 follow-up, Zenodo and FatLim cross-checks, Chen 2024 assessment),
+  #169 (d141: FKM-105 row 33 from FatLim Hei06, nominal FKM-105 stresses kept, origin of the six
+  HRZ rows, `IMPLEMENTATION_REVISION` 2026-12-15), #170 (d142: Kim et al. 2004 transcribed, import
+  deferred: triangular out-of-phase paths), #171 (d143: `23_Al2024_T3_Gates`, Gates & Fatemi
+  2017, 48 tests, authors' Basquin limits at 1e6), #172 (d144: `24_Al6082_T6_Susmel`, Susmel &
+  Petrone 2003, 44 tests, Fig. 13 reproduced, hybrid stresses, Sigm1/Taum1 from Fig. 13 at 2e6,
+  declared nu = 0.33). Both new datasets are in the homepage ranking.
+- Evidence: FKM-105 snapshot on `main` and branch (only the row-33 limit state changes); full
+  suite 4032 passed on the Susmel branch; ranking, NP errors, NP sensitivity, J2 and batch
+  checks current.
+- Rule for future imports (d142): tests that are not single harmonics (triangular or general
+  periodic paths) are transcribed but not imported until arbitrary periodic loading exists;
+  limits from Basquin strengths at a stated life when a paper gives none, preferably the
+  authors' own constants.
 - Waiting on the library: Troost et al. 1987, FKM-Heft 105 (1983), Heidenreich, Richter & Zenner
-  1984; Li et al. 2021 uniaxial data; original papers of the Chen candidates (Susmel & Petrone
-  2003, Kim et al. 2004, Gates & Fatemi 2017 first).
-- Next action: merge #168 and the d141 PR when green and authorised; then import a Chen candidate
-  from its original paper, or the issue #14 calibration store.
+  1984; Li et al. 2021 uniaxial data. Received and used: Susmel & Petrone 2003 (NILDE copy, not
+  committed), Kim et al. 2004, Gates & Fatemi 2017.
+- Next action: further stress-controlled Chen candidates (Karolczuk et al. 2021 7075-T651,
+  Su & Zhu 2022 2198-T8, Lee 1985 SM45C, Wang & Yao 2006 LY12CZ) from their original papers;
+  or the issue #14 calibration store; or article v15.
 
 ## LIU2025 cache, issue #14 levels and author calibration (14-15 December 2026)
 
