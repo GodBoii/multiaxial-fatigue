@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Kim et al. 2004 transcribed (d142, issue #65)
+
+- `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`: the 42 tests of Kim et al.
+  (2004) on 5 % Cr work roll steel. No workbook yet: the tests used a triangular waveform and the
+  out-of-phase paths need arbitrary periodic loading (d142). No output change.
+
 ### Chen et al. 2024 dataset assessed (issue #65)
 
 - `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record

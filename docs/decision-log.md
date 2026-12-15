@@ -839,3 +839,11 @@ ledgers.
 * **Effect:** no change to production outputs; new option, module and experiment script.
 * **Follow-up (maintainer, 15 December 2026):** after the experiment (protocol section 7a), the author procedures stay optional; production keeps scatter minimisation for k_FI and L_LI.
 
+### d142
+* **Date:** 2026-12-15
+* **Topic:** Kim et al. (2004), 5 % Cr work roll steel: transcribed, import deferred (issue #65)
+* **Status:** Active
+* **Decision (maintainer):** the 42 tests of Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689, doi:10.1016/j.ijfatigue.2003.11.005, Tables 2-4, are transcribed in `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`, but no workbook is built until the load representation supports arbitrary periodic paths: every test used a triangular waveform, and the single-harmonic representation would change the shape of the out-of-phase paths (measured phases 50-108 deg). When imported, Sigm1 and Taum1 will be the repository's Basquin fits of the R = -1 axial and torsion series of Table 2 at 1e6 cycles (torsion interpolated, axial extrapolated about one decade), declared as a repository choice.
+* **Rationale:** the paper gives no fatigue limits; a sinusoidal substitute for a triangular out-of-phase path is a different load path, not a representation of the test.
+* **Effect:** none on outputs (no workbook).
+
