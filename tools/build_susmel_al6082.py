@@ -19,7 +19,8 @@ plane bending and torsion at 4 Hz, 44 tests, all failures (2 % stiffness drop):
     most 0.5 % (tests/test_susmel_dataset.py).
   - The bending stress is the nominal surface amplitude, entered in the axial column with
     "derived from" = BENDING (stress gradient not modelled, as d122).
-  - Summary: Su, Sy, E of p. 88 (nu not given: left empty). Sigm1 = 2 tau_A,Ref(rho = 1) =
+  - Summary: Su, Sy, E of p. 88; nu = 0.33 (not given by the paper; declared repository value,
+    maintainer, d144). Sigm1 = 2 tau_A,Ref(rho = 1) =
     133.0 MPa (plane bending) and Taum1 = tau_A,Ref(rho = 0) = 76.8 MPa, the authors' Woehler
     curves of Fig. 13 at N_Ref = 2e6 cycles (repository choice: the paper gives no fatigue limits).
   - Waveform: not stated; the crossplots of Fig. 6 (a line and an ellipse) are those of sinusoidal
@@ -44,6 +45,7 @@ AUTHORS = "Susmel L, Petrone N."
 YEAR = 2003
 MATERIAL = "Al6082_T6_Susmel"
 NOMINAL_TABLES = {"2": "bending", "3": "torsion"}  # calibration tests, nominal loading (d144)
+NU = 0.33  # Poisson ratio: not in the paper; declared repository value (maintainer, d144)
 
 SUMMARY_HEADERS = [
     "Article DOI / Reference", "Authors", "Article year", "Material name",
@@ -109,7 +111,7 @@ def build(source: Path = SOURCE, output: Path = OUTPUT) -> dict:
     summary = out.active
     summary.title = "Summary"
     summary.append(SUMMARY_HEADERS)
-    values = [props["E_MPa"], "Null", props["Su_MPa"], props["Sy_MPa"], sigm1, taum1]
+    values = [props["E_MPa"], NU, props["Su_MPa"], props["Sy_MPa"], sigm1, taum1]
     summary.append([f"doi:{DOI}", AUTHORS, YEAR, MATERIAL, *values, n_ref, -1, "plane bending"])
     summary.append([None] * 3 + ["Average", *values, n_ref, -1, "plane bending"])
     ds = out.create_sheet("Dataset")

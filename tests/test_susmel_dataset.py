@@ -102,5 +102,6 @@ def test_workbook_design_sets_are_the_calibration_tests():
     data = load_material_workbook(WORKBOOK)
     block = data["Al6082_T6_Susmel"]
     assert (len(block["cases"]), len(block["runouts"])) == (44, 0)
+    assert (block["material"]["E_MPa"], block["material"]["nu"]) == (69400.0, 0.33)
     assert len(extract_uniaxial_tension(data)["Al6082_T6_Susmel"]["points"]) == 8
     assert len(extract_pure_torsion(data)["Al6082_T6_Susmel"]["points"]) == 8

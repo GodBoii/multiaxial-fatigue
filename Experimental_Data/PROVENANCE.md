@@ -143,7 +143,8 @@ the calibration tests, so that these form R = -1 design sets (maintainer, 15 Dec
 Fig. 13 reference strengths move by at most 0.5 %.
 
 **Summary.** E 69400, Su 343, Sy 301 MPa (p. 88; the lowest recorded curve, Fig. 4, gives
-Sy = 252 MPa); nu not given (left empty: strain-based criteria are skipped). Sigm1 = 2 x 66.5 =
+Sy = 252 MPa); nu = 0.33, not given by the paper: a declared repository value (maintainer,
+15 December 2026, d144), so that the strain-based criteria run. Sigm1 = 2 x 66.5 =
 133.0 MPa (plane bending) and Taum1 = 76.8 MPa, the Fig. 13 curves at N_Ref = 2e6 cycles
 (repository choice: the paper gives no fatigue limits).
 
