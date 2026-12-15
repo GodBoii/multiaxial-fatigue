@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Chen et al. 2024 dataset assessed (issue #65)
+
+- `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
+  (doi:10.24435/materialscloud:wt-98) averages repeated lives, has no run-out flag and has
+  corrupted material constants, so it serves as an index of original sources; eight
+  stress-controlled candidates are listed. No data change.
+
 ### Fatigue-limit workbooks matched with the FatLim load cases
 
 - `tools/crosscheck_fatlim.py` matches each limit state with the 286 FatLim load cases by its loads.
