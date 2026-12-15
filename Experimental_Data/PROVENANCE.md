@@ -112,6 +112,44 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## 23_Al2024_T3_Gates.xlsx (Gates & Fatemi 2017, added 2026-12-15)
+
+**Source.** Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042
+(paper supplied by the maintainer; found through the Chen et al. 2024 index, issue #65).
+Transcription: `sources/Gates2017/al2024_t3_table2.csv` (Table 1 properties and strain-life
+constants; the 52 tests of Table 2). The text layer of the PDF prints the minus sign as a control
+character: the negative means of the three strain-controlled uniaxial tests (-9.1, -10.8,
+-14.9 MPa), the four STSA tests with a compressive static stress (-92, -150 MPa) and the negative
+exponents of Table 1 were read on the page image. Built by `tools/build_gates_al2024.py`;
+`tests/test_gates_dataset.py` checks the printed von Mises amplitudes and ratios k against the
+transcribed stresses.
+
+**Scope (d143).** 2024-T3, thin-walled tubes (outer 29 mm, inner 26 mm, polished inside and out),
+fully reversed paths, stresses at the outer surface (midlife values):
+
+| Path | Tests | Run-outs | Workbook |
+|---|---|---|---|
+| uniaxial | 12 (3 strain-controlled) | 3 | yes |
+| torsion | 15 (2 strain-controlled) | 0 | yes |
+| in-phase, k = 0.58-0.62 | 6 | 0 | yes |
+| 90 deg out-of-phase, k = 0.58-0.61 | 7 | 0 | yes |
+| cyclic torsion with static axial stress (STSA), +-92 and +-150 MPa | 8 | 0 | yes |
+| triangular path (Fig. 5), k = 0.5 and 2 | 4 | 0 | no: not one harmonic (d142) |
+
+**Summary.** E 73.4 GPa (Table 1; the text of Section 2 says 73.7 GPa), nu 0.343, Su 495, Sy 330 MPa,
+strain-life constants of Table 1 on reversals (sigma_f 1194 MPa, b -0.133, epsilon_f 0.066,
+c -0.445, tau_f 439 MPa, b0 -0.078, gamma_f 0.834, c0 -0.705). Sigm1 = 173.4 and Taum1 = 141.6 MPa
+are the authors' Basquin strengths at 1e6 cycles, sigma_f (2N)^b and tau_f (2N)^b0 (repository
+choice, d142/d143: the paper gives no fatigue limits).
+
+**Open points.**
+- Life is crack initiation defined as a 3 % change of the displacement or rotation amplitude
+  (cracks of about 10-15 mm), recorded as "stiffness decrease".
+- The shortest lives (128-819 cycles, strain-controlled, amplitudes above the cyclic yield
+  strength 415 MPa) are low-cycle fatigue; the repository builds strains elastically from E and nu.
+- Taum1/Sigm1 = 0.82, high for an aluminium alloy; the 170-174 MPa uniaxial run-outs lie about at
+  Sigm1.
+
 ## Load cases matched with FatLim, 15 December 2026
 
 The 286 FatLim load cases of Papuga et al. (2018), doi:10.1111/ffe.12822, are in

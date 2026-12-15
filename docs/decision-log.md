@@ -839,3 +839,11 @@ ledgers.
 * **Effect:** no change to production outputs; new option, module and experiment script.
 * **Follow-up (maintainer, 15 December 2026):** after the experiment (protocol section 7a), the author procedures stay optional; production keeps scatter minimisation for k_FI and L_LI.
 
+### d143
+* **Date:** 2026-12-15
+* **Topic:** Al2024_T3_Gates: life dataset from Gates & Fatemi (2017) (issue #65)
+* **Status:** Active
+* **Decision (maintainer, scope of d142):** the 48 single-harmonic tests of Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042, Table 2 (uniaxial, torsion, in-phase, 90 deg out-of-phase, cyclic torsion with static axial stress) form the life workbook `23_Al2024_T3_Gates`; the 4 triangular-path tests stay in the transcription only (d142). Sigm1 and Taum1 are the authors' Basquin strengths at 1e6 cycles from the Table 1 constants (173.4 and 141.6 MPa).
+* **Rationale:** the tests are load-controlled with sinusoidal waveforms (Section 2), so one harmonic represents them exactly; the paper's own strength coefficients and exponents give the Basquin strengths d142 asks for without a repository refit.
+* **Effect:** a new life dataset (45 failures, 3 run-outs); no existing output changes.
+
