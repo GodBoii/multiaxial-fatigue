@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Fatigue-limit workbooks matched with the FatLim load cases
+
+- `tools/crosscheck_fatlim.py` matches each limit state with the 286 FatLim load cases by its loads.
+  It explains the FatLim item counts of 34Cr4 (12 of 20 rows), confirms the typing error of the
+  FKM-105 row 33 and shows that FatLim and the workbook describe the FKM-105 pressurised tube
+  differently (Experimental_Data/PROVENANCE.md). No data change.
+
 ### Cross-check with the WG4.3 dataset on Zenodo (issue #65)
 
 - `tools/compare_workbooks.py` compares two sets of workbooks by content. The WG4.3 record
