@@ -1,5 +1,23 @@
 # Development continuation checkpoint
 
+## LIU2025 cache, issue #14 levels and author calibration (14-15 December 2026)
+
+- Merged: #161 (checkpoint), #162 (LIU2025 tie-exploration cache: 1725 s -> 366 s on every
+  workbook, changes <= 4e-8), #163 (d139: `Validation_level` column, `<MATERIAL>_validation.json`
+  with the R = -1 limit provenance), #164 (d140: `--calibration-mode author` for k_FI and L_LI,
+  `examples/calibration_experiment.py`, results in `examples/data/calibration_experiment/`).
+- Baseline: full regression snapshot of `main` at revision 2026-12-14 (before #162): differs from
+  the d133 snapshot only in LIU2025. d139 verified on Santus and CX18 (`--models all`): every
+  existing column unchanged.
+- Maintainer decisions: levels design / within_batch / cross_batch / runout, ranking on
+  within_batch; R = -1 limits are material properties, disclosed; author procedures stay
+  optional (FIN and LI), production keeps scatter minimisation.
+- Issue #14 open items: the immutable calibration store with per-constant selection manifests
+  (protocol section 6a), author procedures for further criteria as their sources are checked, a
+  cross-batch table beside the ranking in the article.
+- Next action: plan with the maintainer (article v15 with the levels and the experiment, or the
+  open data items).
+
 ## State after d134-d138 and article v14 (14 December 2026)
 
 - `main` = fbe7058: #157 (d134), #158 (d136), #159 (d137), #160 (d135) and #151 (d125 note,
