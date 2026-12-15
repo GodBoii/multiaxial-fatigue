@@ -28,6 +28,7 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "Al7075_T6",
     "Ti6Al4V_Meneghetti",
     "Ti6Al4V_Berto",
+    "Al6082_T6_Susmel",  # d144
     # fatigue-limit datasets (d110; GGG60 left out until #24 resolves its data)
     "25CrMo4",
     "CX18",  # XC18 data of Lasserre & Froustey 1992 (d121)

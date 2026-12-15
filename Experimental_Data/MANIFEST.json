@@ -86,5 +86,9 @@
   "22_34Cr4_FKM105.xlsx": {
     "sha256": "6bbd5911d8ec47fcbcc1e4a430f63dcb6deb7d7e8ffa9f9bf3cd0fce1bde7281",
     "dataset_fingerprint": "866a95f75920144433274cecd777902b747541cdad436da085b060f57daeac0e"
+  },
+  "24_Al6082_T6_Susmel.xlsx": {
+    "sha256": "5d46d8cad2f162f9b24bcf0314df05d6e57ac59076af4ecb2efb526a560aaea3",
+    "dataset_fingerprint": "739d348dff6e844589130db2f24b25039e57c52929857c2d276e39c600d13026"
   }
 }

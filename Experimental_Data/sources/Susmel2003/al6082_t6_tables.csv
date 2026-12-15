@@ -1,0 +1,63 @@
+# Susmel L, Petrone N. Multiaxial fatigue life estimations for 6082-T6 cylindrical specimens under in-phase and out-of-phase biaxial loadings. In: Carpinteri A, de Freitas M, Spagnoli A (Eds.), Biaxial/Multiaxial Fatigue and Fracture, ESIS Publication 31, Elsevier 2003, pp. 83-104.
+# doi:10.1016/S1566-1369(03)80006-7 (copy supplied by the maintainer through the library; scanned pages, values read on the page images).
+# Rows "property": Experimental details, p. 88 (along the extrusion axis): Su, Sy, E; solid specimens, gauge diameter 20 mm, length 50 mm, polished; force control, 4 Hz; failure = 2 % bending or torsion stiffness drop.
+# Rows "curve": Fig. 13, p. 100: the authors' Woehler curves in terms of tau_a on the maximum-shear-amplitude plane, tau_A,Ref at N_Ref = 2e6 cycles and inverse slope k_tau, rho = 1 (bending) and rho = 0 (torsion); T_sigma = scatter ratio.
+# Rows "test": Tables 2-5, pp. 91-93, as printed: measured bending amplitude and mean sigma_x,a and sigma_x,m, shear amplitude and mean tau_xy,a and tau_xy,m (MPa), measured phase delta (deg), lambda = tau_xy,a/sigma_x,a, life N_f,2% (cycles). All tests failed.
+# Figure labels that differ from the tables (the tables are transcribed): Fig. 12 names P35BT10 with 45132 cycles (Table 5: 27420), and gives 445560 and 456725 cycles to P27BT6 and P28BT7 (Table 5: P33BT9 and P31BT9); the legend of Fig. 14 swaps the phase angles of the lambda > 1 and lambda < 1 out-of-phase series (text p. 90: 126 deg for lambda > 1, 90 deg for lambda < 1).
+# Transcribed 2026-12-15 (multifat, issue #65).
+kind,specimen,table,sigma_x_a_MPa,sigma_x_m_MPa,tau_xy_a_MPa,tau_xy_m_MPa,delta_deg,lambda,N_cycles,quantity,value
+property,,,,,,,,,,Su_MPa,343
+property,,,,,,,,,,Sy_MPa,301
+property,,,,,,,,,,E_MPa,69400
+property,,,,,,,,,,diameter_mm,20
+curve,bending,13,,,,,,,,tau_A_Ref_MPa,66.5
+curve,bending,13,,,,,,,,k_tau,6.98
+curve,bending,13,,,,,,,,T_sigma,1.073
+curve,torsion,13,,,,,,,,tau_A_Ref_MPa,76.8
+curve,torsion,13,,,,,,,,k_tau,7.99
+curve,torsion,13,,,,,,,,T_sigma,1.285
+curve,,13,,,,,,,,N_Ref,2000000
+test,P5B5,2,224,-1,4,0,0,0,52990,,
+test,P1B1,2,190,0,5,7,0,0,159000,,
+test,P7B1,2,188,-1,4,0,0,0,197275,,
+test,P2B2,2,180,-4,4,-1,0,0,244403,,
+test,P8B3,2,162,0,3,1,0,0,421560,,
+test,P3B3,2,165,-2,4,1,0,0,437636,,
+test,P4B4,2,145,-1,4,1,0,0,1060730,,
+test,P6B4,2,145,-1,4,0,0,0,1235690,,
+test,P14T2,3,14,1,138,0,0,9.9,14695,,
+test,P10T2,3,18,3,139,0,0,7.7,23052,,
+test,P11T3,3,15,1,111,0,0,7.4,67690,,
+test,P12T3,3,16,1,111,0,0,6.9,113455,,
+test,P13T1,3,13,3,99,0,0,7.6,196555,,
+test,P9T1,3,24,0,98,0,0,4.1,449997,,
+test,P16T4,3,15,2,86,1,0,5.7,497990,,
+test,P15T4,3,15,1,87,0,0,5.8,1100000,,
+test,P21BT3,4,70,-3,118,0,0,1.69,71255,,
+test,P20BT3,4,71,-1,117,1,1,1.65,78730,,
+test,P17BT1,4,59,-1,100,1,-7,1.69,230750,,
+test,P22BT1,4,61,0,98,0,-18,1.61,516985,,
+test,P18BT2,4,53,-1,83,1,-2,1.57,1018775,,
+test,P19BT2,4,52,-2,82,0,2,1.58,1289550,,
+test,P36BT11,4,79,-1,129,1,129,1.63,20730,,
+test,P41BT14,4,79,-4,116,0,125,1.47,41490,,
+test,P37BT12,4,69,1,110,0,126,1.59,188882,,
+test,P38BT13,4,68,2,99,0,128,1.46,234725,,
+test,P39BT13,4,68,2,99,0,125,1.46,368080,,
+test,P42BT16,4,60,3,94,0,126,1.57,1016280,,
+test,P25BT5,5,147,-2,106,1,-4,0.72,31000,,
+test,P26BT5,5,151,-4,104,0,-3,0.69,64090,,
+test,P24BT4,5,163,-2,81,0,-5,0.50,124460,,
+test,P23BT4,5,147,1,90,-1,-8,0.61,132215,,
+test,P27BT6,5,146,-3,76,-1,-6,0.52,232370,,
+test,P28BT7,5,118,-3,82,1,-5,0.69,315795,,
+test,P43BT17,5,119,1,72,-1,0,0.61,694062,,
+test,P46BT20,5,188,0,106,0,89,0.56,5590,,
+test,P35BT10,5,189,-5,106,0,94,0.56,27420,,
+test,P44BT20,5,189,1,106,0,88,0.56,34015,,
+test,P45BT20,5,171,-4,99,1,91,0.58,44750,,
+test,P34BT10,5,190,-4,105,0,91,0.55,47020,,
+test,P32BT8,5,149,0,68,0,93,0.46,114845,,
+test,P30BT8,5,151,0,67,0,94,0.44,273325,,
+test,P33BT9,5,155,1,72,1,92,0.46,445560,,
+test,P31BT9,5,152,-1,47,2,91,0.31,456725,,

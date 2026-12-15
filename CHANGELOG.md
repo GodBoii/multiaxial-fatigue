@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Al6082_T6_Susmel life dataset (d144, issue #65)
+
+- `Experimental_Data/24_Al6082_T6_Susmel.xlsx`, built by `tools/build_susmel_al6082.py` from the
+  transcription of Susmel & Petrone (2003), Tables 2-5: 44 fully reversed bending-torsion tests on
+  6082-T6, in phase and out of phase; the Fig. 13 curves are reproduced by the tests. No existing
+  output changes.
+
 ### Chen et al. 2024 dataset assessed (issue #65)
 
 - `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
