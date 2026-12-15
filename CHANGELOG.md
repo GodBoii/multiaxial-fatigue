@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Al2024_T3_Gates life dataset (d143, issue #65)
+
+- `Experimental_Data/23_Al2024_T3_Gates.xlsx`, built by `tools/build_gates_al2024.py` from the
+  transcription of Gates & Fatemi (2017), Tables 1-2: 48 fully reversed tests on 2024-T3 tubes
+  (uniaxial, torsion, in-phase, 90 deg out-of-phase, cyclic torsion with static axial stress).
+  The 4 triangular-path tests are transcribed but not imported (d142). No existing output changes.
+
 ### Kim et al. 2004 transcribed (d142, issue #65)
 
 - `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`: the 42 tests of Kim et al.

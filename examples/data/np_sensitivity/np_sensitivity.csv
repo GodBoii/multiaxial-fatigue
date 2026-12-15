@@ -28,6 +28,8 @@ material,kind,mean_ax,mean_tor,N_lim,N_ref,lam,lam_IP,delta,n_IP,n_OP,sigma_vM_a
 982FA,fatigue_limit,0,0,1e+07,,1.208,1.207,30,1,1,320.06,325.384,1.01664,,,,ok,,681.1,401.3,313.8,196.1,0.697234,0.186874,0.62492,steel
 982FA,fatigue_limit,0,0,1e+07,,1.213,1.207,60,1,1,320.06,338.765,1.05844,,,,ok,,681.1,401.3,313.8,196.1,0.697234,0.186874,0.62492,steel
 AISI316L,finite_life,0,0,,,0.499,,90,0,6,,,,,,,skipped,no in-phase path at the same lambda and mean state,585,265,271.6,144,1.20755,0.427879,0.530191,austenitic steel
+Al2024_T3_Gates,finite_life,0,0,,1e+06,0.576,0.577,90,4,5,,,,,,,skipped,IP: 4 < 5 design tests; IP: N_ref outside the lives 2.01e+03-8.67e+05; OP: N_ref outside the lives 314-1.93e+05,495,330,173.4,141.6,0.5,0.135675,0.816609,
+Al2024_T3_Gates,finite_life,0,0,,1e+06,0.609,0.606,90,3,2,,,,,,,skipped,IP: 3 < 5 design tests; OP: 2 < 5 design tests; 0.02 < 1.0 decades of life; slope -0.1935 not distinct from 0 (SE nan); IP: N_ref outside the lives 2.01e+03-1.48e+05; OP: N_ref outside the lives 1.04e+04-1.08e+04,495,330,173.4,141.6,0.5,0.135675,0.816609,
 Al7075_T6,finite_life,0,0,,1e+06,0.577,0.577,90,11,12,172.992,193.936,1.12107,1.07702,1.17457,2000,ok,,595,531,143.8,100.9,0.120527,0.0732777,0.701669,Al alloy
 Al7075_T6,finite_life,1.22,1.22,,1e+06,1,1,90,5,6,125.557,129.204,1.02905,0.985646,1.34222,1955,ok,,595,531,143.8,100.9,0.120527,0.0732777,0.701669,Al alloy
 Al7075_T651_Wang,finite_life,1.13,1.13,,1e+06,0.577,0.577,30,6,6,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05,561,501,221.99,127.1,0.11976,0.0731865,0.572548,Al alloy
