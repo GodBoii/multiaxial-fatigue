@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Cross-check with the WG4.3 dataset on Zenodo (issue #65)
+
+- `tools/compare_workbooks.py` compares two sets of workbooks by content. The WG4.3 record
+  (doi:10.5281/zenodo.23083493) equals the October 2026 collection as supplied for eleven
+  materials, without the repository corrections; its AISI316L is another version than the
+  author-corrected workbook (Experimental_Data/PROVENANCE.md). No data change.
+
 ### Author calibration mode and calibration experiment (d140, issue #14)
 
 - `multifat-pipeline --calibration-mode author` calibrates k_FI by Findley (1959) Eq. (30) from

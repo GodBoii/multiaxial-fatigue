@@ -112,6 +112,43 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## Cross-check with the WG4.3 dataset on Zenodo, 15 December 2026
+
+The COST CA23109 WG4.3 record *Multiaxial Fatigue Dataset for Benchmark and Verification of
+Multiaxial Criteria* (doi:10.5281/zenodo.23083493, published 2026-10-30, CC BY 4.0) holds twelve
+workbooks with the same structure as the October 2026 collection. Downloaded on 15 December 2026
+(MD5 checked against the record) and compared by content with `tools/compare_workbooks.py`
+(observations: failure or run-out, life, harmonic stress tensors; Summary: E, nu, Sy, Su and the
+R = -1 limits). The files differ byte by byte from ours, as any re-saved xlsx does.
+
+| Repository workbook | Zenodo file | Against our workbook as supplied | Against our overlaid data |
+|---|---|---|---|
+| `10_En3B`, `11_GJS600` | `En3B`, `GJS600` | same (notched only, no plain observation) | same |
+| `12_GGG60` | `GGG60` | same (27 observations) | same |
+| `13_S65A` | `S65A` | same | differs: d124 (Bomas 2010 SAE 52100 properties and limits) |
+| `1_Ti6Al4V_Meneghetti` | `Ti6Al4V` | same | differs: d109 (the 4 Delahay run-outs removed) and the Summary properties of the overlay |
+| `2_CX18` | `CX18` | same | differs: d121/d122 (XC18 properties of Lasserre & Froustey 1992, bending label) |
+| `3_25CrMo4` | `25CrMo4` | same | differs only by nu = 0.3 (d059) and the FatLim s0 (d133) |
+| `4_30NCD16` | `30NCD16` | same | differs: d123/d127 (loading of the 1989 limits, duplicated limit states removed) |
+| `5_34Cr4` | `34Cr4` | same | differs: d129 (the three batches split; HRZ only) |
+| `6_42CrMo4_Santus` | `42CrMo4_QT` | same | differs: d126 (R = -1 limits 412 / 328 MPa instead of 433 / 344) |
+| `7_982FA` | `982FA` | same | differs only by nu = 0.3 (d059) |
+| `8_AISI316L` | `AISI316L` | **differs**: 26 of 44 observations and Sigm1 (241 against 278.5 MPa) | differs (also N6, N8, E, nu) |
+
+Findings:
+
+- For eleven of the twelve materials the Zenodo record is the October 2026 collection as
+  supplied: the corrections of the repository (overlays and decisions listed above) are not in
+  the published record.
+- `AISI316L.xlsx` on Zenodo is another version than the author-corrected workbook of the
+  repository (d128): the axial amplitudes of the eleven non-proportional rows are lower by
+  about 13 % (e.g. Non_prop_1: 170 against 196.1 MPa), the torsion amplitudes are rounded to
+  integers, and Sigm1 is 241 MPa (278.5 MPa in the author-corrected workbook, 271.6 MPa after
+  d114). It does not match the earlier version recorded in
+  `8_AISI316L.before-author-correction.overlay.json` either.
+- No repository data changes: the record is reported here for the maintainers of the WG4.3
+  dataset (issue #65).
+
 ## Cross-check with FatLim (Böhme & Papuga 2024, Table 2), 11 December 2026
 
 Böhme & Papuga, Fatigue Fract Eng Mater Struct 47 (2024) 2139-2155, doi:10.1111/ffe.14281
