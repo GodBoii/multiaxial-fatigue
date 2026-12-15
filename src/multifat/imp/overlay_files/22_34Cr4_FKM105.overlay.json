@@ -63,6 +63,39 @@
    "to": 350,
    "decision": "d133",
    "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset Hei (Heidenreich, FKM-Heft 105, 1983): t_0 = 350 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_case",
+   "row": 33,
+   "authors": "Heidenreich R",
+   "specimen": "SPECIMEN_2",
+   "field": "Mean RADIAL stress  (MPa)",
+   "from": 131.8,
+   "to": 231.8,
+   "decision": "d141",
+   "source": "FatLim database (www.pragtic.com/experiments.php, group Hei: Heidenreich, FKM-Heft 105, 1983; accessed 15 December 2026), item Hei06: S11 190/231.8 MPa, S22 (tangential) 190/231.8 MPa, phase 180 deg; the FatLim validation set of Papuga et al. 2018 (doi:10.1111/ffe.12822) as redistributed in tests/data/papers/cizova2021_fatlim.csv, row 158, gives the same mean ratio (hoop 224.9 = 0.97025 x 231.8). The supplied 131.8 MPa is a typo (maintainer, 15 December 2026)"
+  },
+  {
+   "op": "set_case",
+   "row": 33,
+   "authors": "Heidenreich R",
+   "specimen": "SPECIMEN_2",
+   "field": "Mean internal PRESSURE  (MPa)",
+   "from": 131.8,
+   "to": 231.8,
+   "decision": "d141",
+   "source": "Same correction as the hoop mean of row 33; the pressure columns of this workbook repeat the hoop stress (a flag for the importer, not a pressure)"
+  },
+  {
+   "op": "set_case",
+   "row": 33,
+   "authors": "Heidenreich R",
+   "specimen": "SPECIMEN_2",
+   "field": "Load ratio (RADIAL)",
+   "from": -0.1808576755748912,
+   "to": 0.09909909909909913,
+   "decision": "d141",
+   "source": "R = (231.8 - 190)/(231.8 + 190) after the hoop-mean correction of row 33"
   }
  ]
 }
