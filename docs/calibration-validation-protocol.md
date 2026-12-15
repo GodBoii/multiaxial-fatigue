@@ -180,7 +180,8 @@ Reading:
   them; only the constants are compared.
 - Five assessments per method on two material families are not enough to choose a production
   default: the differences are of the order of the batch-to-batch differences of the same steel
-  (see the batch comparison). Production keeps scatter minimisation until the maintainer decides.
+  (see the batch comparison). Maintainer decision (15 December 2026): the author procedures stay
+  optional (`--calibration-mode author`); production keeps scatter minimisation.
 
 ## 8. Required calibration record
 
