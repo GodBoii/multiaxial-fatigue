@@ -1,0 +1,74 @@
+# Gates NR, Fatemi A. On the consideration of normal and shear stress interaction in multiaxial fatigue damage analysis. Int J Fatigue 2017;100:322-336.
+# doi:10.1016/j.ijfatigue.2017.03.042
+# Rows "property": Table 1 (p. 324), 2024-T3: monotonic Sy, Su, E (73.4 GPa; Section 2 text says 73.7 GPa), G, nu; strain-life constants on reversals 2Nf (exponents negative on the page image; the text layer drops the minus sign).
+# Rows "test": Table 2 (p. 325), fully reversed tests on thin-walled tubes (outer 29 mm, inner 26 mm, Section 2), stresses at the outer surface, midlife/stable values.
+# Columns as printed: k = tau_a/sigma_a (nominal), sigma_a, sigma_m, tau_a, sigma_vm_a (MPa), eps_a, gamma_a (calculated), N (cycles); runout = "<" in the life column.
+# strain_control = yes: footnote a (strain-controlled; the printed stresses, including the small mean stresses, are stable-cycle values). All other tests load-controlled with sinusoidal waveforms (Section 2); the 4 "Tri" tests follow the triangular path of Fig. 5.
+# Life = crack initiation defined as a 3 % change in displacement or rotation amplitude (final cracks about 10-15 mm, Section 2).
+# Transcribed 2026-12-15 (multifat, issue #65) from the text layer, whose minus sign is a control character; signs and k checked on the page image (torsion k is printed as infinity; STSA k = tau_a/sigma_m carries the sign of the static axial stress).
+kind,path,strain_control,k,sigma_a_MPa,sigma_m_MPa,tau_a_MPa,sigma_vm_a_MPa,eps_a,gamma_a,N_cycles,runout,quantity,value
+property,,,,,,,,,,,,Sy_MPa,330
+property,,,,,,,,,,,,Su_MPa,495
+property,,,,,,,,,,,,E_MPa,73400
+property,,,,,,,,,,,,G_MPa,27400
+property,,,,,,,,,,,,nu,0.343
+property,,,,,,,,,,,,sigma_f_MPa,1194
+property,,,,,,,,,,,,b_fat,-0.133
+property,,,,,,,,,,,,epsilon_f,0.066
+property,,,,,,,,,,,,c_fat,-0.445
+property,,,,,,,,,,,,tau_f_MPa,439
+property,,,,,,,,,,,,b0,-0.078
+property,,,,,,,,,,,,gamma_f,0.834
+property,,,,,,,,,,,,c0,-0.705
+test,uniaxial,yes,0,472,-9.1,0,472,0.0120,0,128,no,,
+test,uniaxial,yes,0,460,-10.8,0,460,0.0087,0,819,no,,
+test,uniaxial,yes,0,386,-14.9,0,386,0.0053,0,6309,no,,
+test,uniaxial,no,0,370,0,0,370,0.0052,0,8030,no,,
+test,uniaxial,no,0,276,0,0,276,0.0037,0,26853,no,,
+test,uniaxial,no,0,276,0,0,276,0.0037,0,33773,no,,
+test,uniaxial,no,0,221,0,0,221,0.0030,0,115469,no,,
+test,uniaxial,no,0,221,0,0,221,0.0030,0,122679,no,,
+test,uniaxial,no,0,221,0,0,221,0.0030,0,192621,no,,
+test,uniaxial,no,0,174,0,0,174,0.0024,0,1037617,yes,,
+test,uniaxial,no,0,174,0,0,174,0.0024,0,852724,yes,,
+test,uniaxial,no,0,170,0,0,170,0.0023,0,2587784,yes,,
+test,torsion,yes,inf,0,0,255,442,0,0.0200,218,no,,
+test,torsion,yes,inf,0,0,243,421,0,0.0142,668,no,,
+test,torsion,no,inf,0,0,248,430,0,0.0148,736,no,,
+test,torsion,no,inf,0,0,211,365,0,0.0085,6981,no,,
+test,torsion,no,inf,0,0,207,359,0,0.0082,11237,no,,
+test,torsion,no,inf,0,0,188,326,0,0.0071,68105,no,,
+test,torsion,no,inf,0,0,188,326,0,0.0071,72397,no,,
+test,torsion,no,inf,0,0,172,298,0,0.0063,96164,no,,
+test,torsion,no,inf,0,0,169,293,0,0.0062,97744,no,,
+test,torsion,no,inf,0,0,168,291,0,0.0062,180288,no,,
+test,torsion,no,inf,0,0,150,260,0,0.0055,181299,no,,
+test,torsion,no,inf,0,0,144,249,0,0.0053,628443,no,,
+test,torsion,no,inf,0,0,144,249,0,0.0053,2307232,no,,
+test,torsion,no,inf,0,0,140,242,0,0.0051,531716,no,,
+test,torsion,no,inf,0,0,140,242,0,0.0051,667866,no,,
+test,in-phase,no,0.59,300,0,178,430,0.0062,0.0103,2009,no,,
+test,in-phase,no,0.58,225,0,130,319,0.0031,0.0048,25555,no,,
+test,in-phase,no,0.62,175,0,108,256,0.0024,0.0039,86449,no,,
+test,in-phase,no,0.61,175,0,106,254,0.0024,0.0039,147725,no,,
+test,in-phase,no,0.58,156,0,90,221,0.0021,0.0033,213138,no,,
+test,in-phase,no,0.58,156,0,90,221,0.0021,0.0033,867295,no,,
+test,90 OP,no,0.58,415,0,240,415,0.0059,0.0093,314,no,,
+test,90 OP,no,0.61,248,0,152,263,0.0034,0.0055,10379,no,,
+test,90 OP,no,0.61,248,0,150,261,0.0034,0.0055,10760,no,,
+test,90 OP,no,0.58,200,0,115,200,0.0027,0.0042,35407,no,,
+test,90 OP,no,0.58,200,0,115,200,0.0027,0.0042,171179,no,,
+test,90 OP,no,0.58,170,0,98,170,0.0023,0.0036,143550,no,,
+test,90 OP,no,0.58,170,0,98,170,0.0023,0.0036,192521,no,,
+test,STSA,no,2.0,0,92,188,338,0,0.0070,6742,no,,
+test,STSA,no,2.0,0,92,188,338,0,0.0070,15177,no,,
+test,STSA,no,-2.0,0,-92,188,338,0,0.0070,15283,no,,
+test,STSA,no,-2.0,0,-92,188,338,0,0.0070,21191,no,,
+test,STSA,no,0.93,0,150,140,286,0,0.0051,35095,no,,
+test,STSA,no,0.93,0,150,140,286,0,0.0051,58046,no,,
+test,STSA,no,-0.93,0,-150,140,286,0,0.0051,770431,no,,
+test,STSA,no,-0.93,0,-150,140,286,0,0.0051,380446,no,,
+test,triangular,no,0.50,214,0,107,283,0.0029,0.0039,14806,no,,
+test,triangular,no,0.50,214,0,107,283,0.0029,0.0039,15000,no,,
+test,triangular,no,2.0,79,0,159,287,0.0011,0.0058,70818,no,,
+test,triangular,no,2.0,79,0,159,287,0.0011,0.0058,81119,no,,

@@ -1,5 +1,25 @@
 # Development continuation checkpoint
 
+## Data provenance: Zenodo, FatLim, FKM-105 row 33, Chen 2024 (15 December 2026)
+
+- Merged: #165 (d140 follow-up), #166 (WG4.3 Zenodo cross-check, `tools/compare_workbooks.py`),
+  #167 (FatLim load-case match, `tools/crosscheck_fatlim.py`).
+- d141 (branch `data/fkm105-row33`): FKM-105 row 33 hoop mean 131.8 -> 231.8 MPa (FatLim Hei06);
+  the FKM-105 stresses stay nominal (maintainer: hoop = axial, no radial; the validation-set
+  Lamé inner-surface stresses are not adopted, their radial amplitude is also in the wrong phase);
+  the six HRZ rows outside the validation set are PragTic items HRZ04, 06, 15-18 and stay;
+  FABEST_bar Taum1 from the tube stays declared (d119 follow-up). `IMPLEMENTATION_REVISION`
+  2026-12-15. Evidence: snapshot of FKM-105 on `main` and branch, only the row-33 limit state
+  changes (32 models). Ranking, NP errors, J2 and batch manifests regenerated in the same PR.
+- #168 (`data/chen2024-assessment`): the Chen et al. 2024 Materials Cloud dataset is an index of
+  sources (averaged lives, no run-outs, corrupted constants); eight stress-controlled candidates.
+- Note for the WG4.3 Zenodo maintainers given to the maintainer (corrections per workbook).
+- Waiting on the library: Troost et al. 1987, FKM-Heft 105 (1983), Heidenreich, Richter & Zenner
+  1984; Li et al. 2021 uniaxial data; original papers of the Chen candidates (Susmel & Petrone
+  2003, Kim et al. 2004, Gates & Fatemi 2017 first).
+- Next action: merge #168 and the d141 PR when green and authorised; then import a Chen candidate
+  from its original paper, or the issue #14 calibration store.
+
 ## LIU2025 cache, issue #14 levels and author calibration (14-15 December 2026)
 
 - Merged: #161 (checkpoint), #162 (LIU2025 tie-exploration cache: 1725 s -> 366 s on every

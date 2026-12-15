@@ -154,6 +154,60 @@ Sy = 252 MPa); nu not given (left empty: strain-based criteria are skipped). Sig
 - Figure labels that differ from Table 5 (P35BT10, P27BT6/P28BT7) and the swapped phase legend of
   Fig. 14 are listed in the transcription header; the tables are used.
 
+## 23_Al2024_T3_Gates.xlsx (Gates & Fatemi 2017, added 2026-12-15)
+
+**Source.** Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042
+(paper supplied by the maintainer; found through the Chen et al. 2024 index, issue #65).
+Transcription: `sources/Gates2017/al2024_t3_table2.csv` (Table 1 properties and strain-life
+constants; the 52 tests of Table 2). The text layer of the PDF prints the minus sign as a control
+character: the negative means of the three strain-controlled uniaxial tests (-9.1, -10.8,
+-14.9 MPa), the four STSA tests with a compressive static stress (-92, -150 MPa) and the negative
+exponents of Table 1 were read on the page image. Built by `tools/build_gates_al2024.py`;
+`tests/test_gates_dataset.py` checks the printed von Mises amplitudes and ratios k against the
+transcribed stresses.
+
+**Scope (d143).** 2024-T3, thin-walled tubes (outer 29 mm, inner 26 mm, polished inside and out),
+fully reversed paths, stresses at the outer surface (midlife values):
+
+| Path | Tests | Run-outs | Workbook |
+|---|---|---|---|
+| uniaxial | 12 (3 strain-controlled) | 3 | yes |
+| torsion | 15 (2 strain-controlled) | 0 | yes |
+| in-phase, k = 0.58-0.62 | 6 | 0 | yes |
+| 90 deg out-of-phase, k = 0.58-0.61 | 7 | 0 | yes |
+| cyclic torsion with static axial stress (STSA), +-92 and +-150 MPa | 8 | 0 | yes |
+| triangular path (Fig. 5), k = 0.5 and 2 | 4 | 0 | no: not one harmonic (d142) |
+
+**Summary.** E 73.4 GPa (Table 1; the text of Section 2 says 73.7 GPa), nu 0.343, Su 495, Sy 330 MPa,
+strain-life constants of Table 1 on reversals (sigma_f 1194 MPa, b -0.133, epsilon_f 0.066,
+c -0.445, tau_f 439 MPa, b0 -0.078, gamma_f 0.834, c0 -0.705). Sigm1 = 173.4 and Taum1 = 141.6 MPa
+are the authors' Basquin strengths at 1e6 cycles, sigma_f (2N)^b and tau_f (2N)^b0 (repository
+choice, d142/d143: the paper gives no fatigue limits).
+
+**Open points.**
+- Life is crack initiation defined as a 3 % change of the displacement or rotation amplitude
+  (cracks of about 10-15 mm), recorded as "stiffness decrease".
+- The shortest lives (128-819 cycles, strain-controlled, amplitudes above the cyclic yield
+  strength 415 MPa) are low-cycle fatigue; the repository builds strains elastically from E and nu.
+- Taum1/Sigm1 = 0.82, high for an aluminium alloy; the 170-174 MPa uniaxial run-outs lie about at
+  Sigm1.
+
+## Kim et al. 2004, 5 % Cr work roll steel: transcribed, not imported (15 December 2026)
+
+**Source.** Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689,
+doi:10.1016/j.ijfatigue.2003.11.005 (paper supplied by the maintainer). Transcription:
+`sources/Kim2004/work_roll_steel_tables.csv` (properties of Section 2; Table 2: 19 uniaxial tests
+in four series, means 0, 300, -100 and -300 MPa, and 6 torsion tests; Tables 3-4: 17 fully
+reversed axial-torsional tests with measured phases 7-108 deg). The minus signs of Table 2 were
+read on the page image (text extraction drops them). Solid specimens, d = 6 mm, ground and
+polished, HRC 64-65, load control, triangular waveform, all tests to separation.
+
+**Not a workbook (d142).** The triangular out-of-phase paths are not single harmonics; the import
+waits for arbitrary periodic loading. When imported, Sigm1 and Taum1 come from Basquin fits of the
+R = -1 series at 1e6 cycles (repository choice). Section 5 quotes a test at Delta sigma = 350 MPa,
+R = 0.125 that matches no row of Table 2. The Chen et al. (2024) files of these tests scale the
+R = -1 uniaxial and torsion peaks by pi/2 (`docs/research/chen2024-dataset-assessment.md`).
+
 ## Load cases matched with FatLim, 15 December 2026
 
 The 286 FatLim load cases of Papuga et al. (2018), doi:10.1111/ffe.12822, are in
@@ -198,7 +252,48 @@ Findings:
 - **30NCD16.** The 11 matched cases carry the FatLim limits 695 / 415 MPa, against 685 / 430 in the
   workbook Summary and 710 / 450 in its reference rows (d123, d127).
 - No data change: the findings are recorded for the maintainer's decisions (FKM-105 row 33, the
-  FKM-105 stress definition, the six HRZ rows, the 25CrMo4 rows 2-4).
+  FKM-105 stress definition, the six HRZ rows, the 25CrMo4 rows 2-4). Row 33 and the six HRZ rows:
+  next section and d141.
+
+### The FatLim web database (PragTic), groups HRZ and Hei, 15 December 2026
+
+The FatLim database at www.pragtic.com/experiments.php ("Show Selected Experiments" and "Show
+Group", accessed 15 December 2026) holds more items than the validation set above. Stresses are
+listed as S11 (axial), S22 (tangential) and S12 (shear) amplitudes and means, with phases.
+
+- **HRZ** (Heidenreich, Richter & Zenner, Konstruktion 36 (1984) 99-104; 34Cr4) has 18 items,
+  HRZ01-HRZ18, all tension + torsion. The 12 items of the validation set are HRZ01-03, 05 and
+  07-14. The six workbook rows of `5_34Cr4` without a FatLim case are the other six items:
+
+  | Workbook row | Loads (MPa) | FatLim item | FatLim comment |
+  |---|---|---|---|
+  | 5 | 218 / 218, in phase | HRZ15 | "experiment referenced only by Weber" |
+  | 6 | 122 / 244, in phase | HRZ16 | "experiment referenced only by Weber" |
+  | 7 | 382 / 95, in phase | HRZ17 | "experiment referenced only by Weber" |
+  | 10 | 315 / 157.5, 120 deg | HRZ04 | none |
+  | 12 | 380 / 95, 90 deg | HRZ06 | none |
+  | 20 | 354 axial, static torsion 177 | HRZ18 | none |
+
+  So the six rows come from the same test group as the other HRZ rows, with the same loads.
+  HRZ15-17 are known only through Weber (presumably B. Weber, PhD thesis, INSA Lyon 1999, which
+  compiled multiaxial fatigue limits), not through the 1984 paper as read by Papuga. HRZ04, HRZ06
+  and HRZ18 are cited to the 1984 paper but are not in the validation set; Papuga et al. (2018)
+  give no item-level reason. HRZ04 (120 deg) is equivalent by symmetry to HRZ02 (60 deg) for an
+  isotropic criterion. The rows stay in `5_34Cr4` (maintainer, 15 December 2026); their origin is
+  closed by Heidenreich, Richter & Zenner (1984), requested from the library.
+- **Hei** (Heidenreich, FKM-Heft 105, 1983; 34Cr4) has 16 items. Hei01-Hei15 are the 15 workbook
+  rows 28-42 (rows 29 and 30 are Hei02 and Hei03, pressure only, S22 = 253 / 308.7 and
+  245 / 298.9 MPa, recorded in the workbook in the axial slot); Hei16 (S11 and S22 200 / 244 MPa,
+  the axial channel at twice the frequency) is not in the workbook. The database lists S22 equal to
+  S11 and no radial stress, as the workbook; the validation set (`cizova2021_fatlim.csv`) instead
+  has hoop = 0.97025 S22 and radial = -0.06055 hoop, the ratio -(D^2 - d^2)/(D^2 + d^2) of the
+  inner surface of the D = 34, d = 32 mm tube (Lamé). In that file the radial amplitude carries the
+  phase of the hoop amplitude with a positive sign, while radial = -p is in antiphase with the hoop
+  stress; the radial means are negative, as they should be.
+  The repository keeps the nominal description (maintainer, 15 December 2026, d141) until
+  FKM-Heft 105 states which surface its stresses refer to.
+- **Row 33** of `22_34Cr4_FKM105` is Hei06: S11 = S22 = 190 / 231.8 MPa at 180 deg. The hoop mean
+  131.8 MPa of the workbook is a typo, corrected to 231.8 MPa by overlay (d141).
 
 ## Cross-check with the WG4.3 dataset on Zenodo, 15 December 2026
 
@@ -399,7 +494,8 @@ assessed tests differ from the design tests only in the mean stress:
 - Sigm1 = 412.3 MPa: the authors' Basquin strength of FAB110 at 1e6 cycles (`SN_FL`).
 - Taum1 = 366.5 MPa: the torsion strength of the PBS tube curves FAB062/FAB072, as in
   `16_42CrMo4_FABEST`. FABEST has no torsion curve on the bar; the value is from another specimen of
-  the same batch and laboratory (maintainer decision d119).
+  the same batch and laboratory (maintainer decision d119; kept and declared, maintainer, 15 December
+  2026).
 
 **Open points.**
 - **Taum1/Sigm1 = 0.89 is high for a steel** (the tube gives 0.71). The bar is weaker than the tube in

@@ -13,6 +13,27 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   6082-T6, in phase and out of phase; the Fig. 13 curves are reproduced by the tests. No existing
   output changes.
 
+### Al2024_T3_Gates life dataset (d143, issue #65)
+
+- `Experimental_Data/23_Al2024_T3_Gates.xlsx`, built by `tools/build_gates_al2024.py` from the
+  transcription of Gates & Fatemi (2017), Tables 1-2: 48 fully reversed tests on 2024-T3 tubes
+  (uniaxial, torsion, in-phase, 90 deg out-of-phase, cyclic torsion with static axial stress).
+  The 4 triangular-path tests are transcribed but not imported (d142). No existing output changes.
+
+### Kim et al. 2004 transcribed (d142, issue #65)
+
+- `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`: the 42 tests of Kim et al.
+  (2004) on 5 % Cr work roll steel. No workbook yet: the tests used a triangular waveform and the
+  out-of-phase paths need arbitrary periodic loading (d142). No output change.
+
+### FKM-105 row 33 and the origin of the HRZ rows (d141)
+
+- `22_34Cr4_FKM105` row 33 (FatLim Hei06): hoop mean 131.8 -> 231.8 MPa by overlay, a typo
+  confirmed by the FatLim web database and the FatLim validation set. Its fatigue-limit outputs
+  change; `IMPLEMENTATION_REVISION` is 2026-12-15.
+- The six `5_34Cr4` rows outside the FatLim validation set are FatLim items HRZ04, HRZ06 and
+  HRZ15-HRZ18 of the same group (Experimental_Data/PROVENANCE.md). No data change.
+
 ### Chen et al. 2024 dataset assessed (issue #65)
 
 - `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
