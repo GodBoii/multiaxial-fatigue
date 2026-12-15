@@ -112,6 +112,52 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## Load cases matched with FatLim, 15 December 2026
+
+The 286 FatLim load cases of Papuga et al. (2018), doi:10.1111/ffe.12822, are in
+`tests/data/papers/cizova2021_fatlim.csv` (redistributed with the permission of J. Papuga, without
+FatLim item IDs). `tools/crosscheck_fatlim.py` matches each limit state of the fatigue-limit
+workbooks (with overlays) to a FatLim case by its loads: amplitude and mean of the axial, hoop,
+radial and torsion channels within 1 MPa, phases against the axial channel within 1.5 deg.
+
+| Workbook | Limit states | Matched FatLim cases | FatLim R = -1 limits | Workbook rows without a FatLim case |
+|---|---|---|---|---|
+| `13_S65A` | 11 | 9 (rows 34-42) | 866 / 541, as the workbook | 2, 7: the R = -1 references |
+| `5_34Cr4` (HRZ) | 20 | 12 (rows 172-183) | 410 / 256, as the workbook (d129) | 2, 3 (references); 5, 6, 7, 10, 12, 20 |
+| `3_25CrMo4` (TAK) | 11 | 8 (rows 273-280) | 340 / 228, as the workbook | 2, 3, 4 |
+| `4_30NCD16` | 27 | 11 (rows 99-110 but 106) | **695 / 415** (workbook Summary 685 / 430, reference rows 710 / 450) | 2, 3 and 14 more |
+| `22_34Cr4_FKM105` (Hei) | 15 | none (see below) | 343 / 204 | all |
+| `12_GGG60`, `2_CX18`, `7_982FA` | 27, 5, 10 | none: FatLim holds other test series of these materials | – | all |
+| `21_34Cr4_Zenner1983`, `20_34CrNiMo6_Pallares`, `17_Ti6Al4V_Delahay` | 6, 9, 4 | none: not in FatLim | – | all |
+
+Findings:
+
+- **34Cr4 (HRZ).** The 12 FatLim items (Böhme & Papuga 2024 count 12) are 12 workbook rows, which
+  explains the "12 against 20" of the section below: the two R = -1 references and six more rows
+  are not in FatLim: 218 / 218 and 122 / 244 MPa in phase, 382 / 95 in phase and 380 / 95 at
+  90 deg, 315 / 157.5 at 120 deg, and 354 MPa axial with a static torsion of 177 MPa. Whether
+  FatLim left them out (other batch, repeated test) or the workbook adds them needs Heidenreich,
+  Richter & Zenner (1984).
+- **25CrMo4 (TAK).** Eight workbook rows are FatLim cases. Rows 2-4 (hoop mean 221 MPa with
+  axial mean 340 MPa, and one row at axial mean 255 MPa) match none; FatLim has twelve other cases
+  with the same limits (rows 216-226 and 281: biaxial normal-stress and normal-shear paths) that
+  the workbook does not hold. The radial (pressure) channel stays to be checked on Troost, Akin &
+  Klubberg (1987).
+- **34Cr4 FKM-105 (Hei).** FatLim gives the stresses of the pressurised tube with hoop ≈ 0.97 times
+  the axial stress and a radial stress of about -0.06 times the axial mean (e.g. FatLim row 157:
+  axial 225 / 274.5, hoop 218.3 / 266.3, radial 13.2 / -16.1 MPa); the workbook has hoop = axial and
+  no radial stress, so no case matches within 1 MPa. Matched on the axial and torsion channels
+  (and the hoop phase), the 8 FatLim items (Böhme & Papuga 2024 count 8) are the workbook rows 32,
+  33, 35, 36, 38, 39, 40 and 41, which explains the "8 against 15": FatLim does not hold rows 28-30
+  (axial with mean stress), 31 (in-phase equibiaxial), 34 (compressive axial mean with tensile
+  hoop mean), 37 (proportional with torsion) and 42 (torsion with mean stress). The workbook
+  row 33 (hoop mean 131.8 against axial mean 231.8 MPa) is FatLim row 158, whose hoop mean is
+  224.9 MPa: with the workbook's hoop = axial convention, 131.8 is a typing error for 231.8.
+- **30NCD16.** The 11 matched cases carry the FatLim limits 695 / 415 MPa, against 685 / 430 in the
+  workbook Summary and 710 / 450 in its reference rows (d123, d127).
+- No data change: the findings are recorded for the maintainer's decisions (FKM-105 row 33, the
+  FKM-105 stress definition, the six HRZ rows, the 25CrMo4 rows 2-4).
+
 ## Cross-check with the WG4.3 dataset on Zenodo, 15 December 2026
 
 The COST CA23109 WG4.3 record *Multiaxial Fatigue Dataset for Benchmark and Verification of
