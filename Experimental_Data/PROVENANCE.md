@@ -194,6 +194,8 @@ listed as S11 (axial), S22 (tangential) and S12 (shear) amplitudes and means, wi
   inner surface of the D = 34, d = 32 mm tube (Lamé). In that file the radial amplitude carries the
   phase of the hoop amplitude with a positive sign, while radial = -p is in antiphase with the hoop
   stress; the radial means are negative, as they should be.
+  The repository keeps the nominal description (maintainer, 15 December 2026, d141) until
+  FKM-Heft 105 states which surface its stresses refer to.
 - **Row 33** of `22_34Cr4_FKM105` is Hei06: S11 = S22 = 190 / 231.8 MPa at 180 deg. The hoop mean
   131.8 MPa of the workbook is a typo, corrected to 231.8 MPa by overlay (d141).
 
