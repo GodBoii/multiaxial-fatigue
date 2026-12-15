@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### FKM-105 row 33 and the origin of the HRZ rows (d141)
+
+- `22_34Cr4_FKM105` row 33 (FatLim Hei06): hoop mean 131.8 -> 231.8 MPa by overlay, a typo
+  confirmed by the FatLim web database and the FatLim validation set. Its fatigue-limit outputs
+  change; `IMPLEMENTATION_REVISION` is 2026-12-15.
+- The six `5_34Cr4` rows outside the FatLim validation set are FatLim items HRZ04, HRZ06 and
+  HRZ15-HRZ18 of the same group (Experimental_Data/PROVENANCE.md). No data change.
+
 ### Chen et al. 2024 dataset assessed (issue #65)
 
 - `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
