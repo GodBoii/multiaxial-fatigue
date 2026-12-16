@@ -1,5 +1,31 @@
 # Development continuation checkpoint
 
+## Karolczuk dataset, record schema 1.1 and 25CrMo4 on Troost 1987 (16 December 2026)
+
+- Merged: #173 (checkpoint), #174 (d145: `25_Al7075_T651_Karolczuk`, Karolczuk, Kluger &
+  Palin-Luc 2021, 82 tests, Table 2 R^2 reproduced, limits from the authors' Kohout-Vechet curves
+  at 1e6, declared nu = 0.33; invariant criteria skipped by their validity range, t/f = 0.54),
+  #175 (issue #14: calibration record schema 1.1, `calibration_mode` and per-constant
+  `procedures` with source-verification status and `used`; no output change), #178 (d146:
+  `3_25CrMo4` E 127000 -> 217000 MPa and series 3/11 axial mean 170 -> 255 MPa from Troost, Akin &
+  Klubberg 1987; `IMPLEMENTATION_REVISION` 2026-12-16).
+- Issues opened: #176 (steel form of the uniform material law applied to aluminium and titanium
+  datasets), #177 (k_MGSE from the repository Basquin fit while the models use the workbook
+  constants). Both change numbers; decisions pending.
+- Evidence: 25CrMo4 snapshot on `main` and branch (FI_load changes only on series 3/11; E moves
+  the DP of strain-based criteria, not their indices); full suite 4043 passed on #175 and #178;
+  ranking, NP, J2 and batch checks current.
+- Troost 1987 also confirms the nominal FKM-105 description (Table 3, sigma_ya = sigma_xa, d141)
+  and identifies FKM-Heft 105 (Heidenreich, Zenner & Richter, IABG-Vorhaben Nr. 59, Ottobrunn
+  1983). The library offers it only as a paid loan from Germany after 7 January; reply draft
+  given to the maintainer.
+- Library status: received Troost 1987, Susmel & Petrone 2003, Kim 2004, Gates & Fatemi 2017,
+  Karolczuk 2021, Li 2021 (already held). Still missing: FKM-Heft 105 (optional now),
+  Heidenreich, Richter & Zenner 1984 (origin of HRZ rows 4, 6, 18 and HRZ15-17), the
+  unpublished uniaxial data of Li 2021, Su & Zhu 2022, Wang & Yao 2006 and Lee 1985.
+- Next action: see the maintainer's choice among #176/#177, the remaining Chen candidates,
+  arbitrary periodic loading (for Kim 2004 and the triangular Gates tests) and article v15.
+
 ## Data provenance and new datasets from the Chen 2024 index (15 December 2026)
 
 - Merged: #165-#168 (d140 follow-up, Zenodo and FatLim cross-checks, Chen 2024 assessment),
