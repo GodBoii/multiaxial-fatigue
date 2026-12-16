@@ -905,8 +905,15 @@ def calibrate_workbook(
                 out["unidentified"][name] = f"out-of-phase R = -1 path: {op['reason']}"
         props = data[material]["material"]
         has_elastic = props["E_MPa"] is not None and props["nu"] is not None
-        if has_elastic and all(k in bf["params"] for k in ("sigma_f", "b_fat", "tau_f", "b0")):
-            coeffs = bf["params"]
+        # Eq. (12) takes the Basquin constants the models use (issue #177): the workbook's where
+        # it gives them, the fit on the R = -1 tests otherwise.
+        basquin_keys = ("sigma_f", "b_fat", "tau_f", "b0")
+        coeffs = {
+            k: props.get(k) if props.get(k) is not None else bf["params"].get(k)
+            for k in basquin_keys
+        }
+        from_workbook = [k for k in basquin_keys if props.get(k) is not None]
+        if has_elastic and all(coeffs[k] is not None for k in basquin_keys):
             mgse_k = zhu_k_mgse(
                 coeffs["sigma_f"],
                 coeffs["b_fat"],
@@ -916,12 +923,16 @@ def calibrate_workbook(
                 props["nu"],
             )
             out["params"]["k_MGSE"] = mgse_k
-            out["source"]["k_MGSE"] = "Zhu 2018 Eq. (12), elastic terms, mean over N = 1e4..2e6"
-            # Derived from the four Basquin constants, hence from the tests behind them.
+            out["source"]["k_MGSE"] = "Zhu 2018 Eq. (12), elastic terms, mean over N = 1e4..2e6" + (
+                f" ({', '.join(from_workbook)} from the workbook)" if from_workbook else ""
+            )
+            # Derived from the four Basquin constants: the tests behind the fitted ones are its
+            # design points (constants taken from the workbook have none here).
             out["design_case_ids"]["k_MGSE"] = sorted(
                 {
                     i
-                    for name in ("sigma_f", "b_fat", "tau_f", "b0")
+                    for name in basquin_keys
+                    if name not in from_workbook
                     for i in out["design_case_ids"].get(name, [])
                 }
             )

@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### k_MGSE from the constants the models use (d148, issue #177)
+
+- Zhu (2018) Eq. (12) now uses the workbook's Basquin constants where they are given (Gates,
+  Reis, FABEST, FABEST_bar) and the R = -1 fits otherwise, consistently with what the MGSE
+  criteria evaluate. `IMPLEMENTATION_REVISION` is 2026-12-16c.
+
 ### Material class gates the steel-form uniform material law (d147, issue #176)
 
 - New optional Summary column `Material class`, declared by overlay in every workbook. The
