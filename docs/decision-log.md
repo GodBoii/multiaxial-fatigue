@@ -896,3 +896,11 @@ ledgers.
 * **Rationale:** the steel form does not hold for aluminium and titanium alloys or cast irons; the Al/Ti form of Baumel & Seeger (1990) is not available to the repository, so no estimate is better than a wrong one. The class is declared, never guessed from the material name. An undeclared class keeps the former behaviour for workbooks outside the repository.
 * **Effect:** outputs change on the aluminium, titanium and cast-iron datasets where an estimate was used; steel datasets are unchanged (regression snapshot). Every dataset fingerprint changes (the class is a material property). `IMPLEMENTATION_REVISION` 2026-12-16b. The new overlay on `15_Ti6Al4V_Berto` re-saves the workbook in memory, which moves a few formula-cell stresses by less than 1e-12 (relative) and changes their `Case_id`/`Observation_id` hashes. Follow-up: the Al/Ti form once Baumel & Seeger (1990) is available.
 
+### d148
+* **Date:** 2026-12-16
+* **Topic:** k_MGSE from the Basquin constants the models use (issue #177)
+* **Status:** Active
+* **Decision (maintainer):** Zhu et al. (2018) Eq. (12) takes sigma_f, b_fat, tau_f and b0 from the workbook where it gives them and from the fit on the R = -1 tests otherwise; the source label names the constants taken from the workbook, and only the tests behind fitted constants are design points of k_MGSE.
+* **Rationale:** the models take the workbook's constants first, so a k_MGSE from the fitted curves described a different material law from the one the MGSE criteria then evaluated.
+* **Effect:** k_MGSE, read only by MGSE_ZHU, changes where Eq. (12) applies and the workbook gives Basquin constants: `23_Al2024_T3_Gates` (all four; 1.862 -> 1.587), `14_42CrMo4_Reis` (sigma_f, b_fat; 2.080 -> 1.784), `16_42CrMo4_FABEST` (sigma_f, b_fat; 1.056 -> 1.311). `19_42CrMo4_FABEST_bar` is unchanged because its k_MGSE comes from the scatter search. Regression snapshot: no other output changes. `IMPLEMENTATION_REVISION` 2026-12-16c.
+

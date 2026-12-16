@@ -6,12 +6,20 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### k_MGSE from the constants the models use (d148, issue #177)
+
+- Zhu (2018) Eq. (12) now uses the workbook's Basquin constants where they are given and the
+  R = -1 fits otherwise, consistently with what MGSE_ZHU evaluates. k_MGSE changes on
+  `14_42CrMo4_Reis` (2.080 -> 1.784), `16_42CrMo4_FABEST` (1.056 -> 1.311) and
+  `23_Al2024_T3_Gates` (1.862 -> 1.587), and with it MGSE_ZHU on those workbooks only;
+  `19_42CrMo4_FABEST_bar` keeps its scatter-search k_MGSE. `IMPLEMENTATION_REVISION` is 2026-12-16c.
+
 ### Material class gates the steel-form uniform material law (d147, issue #176)
 
 - New optional Summary column `Material class`, declared by overlay in every workbook. The
   steel-form uniform material law now estimates missing strain-life constants only for steels
   (or an undeclared class); aluminium, titanium and cast-iron datasets get no estimate, and the
-  models that need one (e.g. MMCCM, MGSE_YU, LI, GSA, LIU2021 without supplied constants) are
+  models that need one (MMCCM, and GSA and LIU2021 without supplied sigma_f, tau_f) are
   skipped there with the reason. Steel outputs unchanged; dataset fingerprints change;
   `IMPLEMENTATION_REVISION` is 2026-12-16b.
 
