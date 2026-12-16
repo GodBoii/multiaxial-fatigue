@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "22_34Cr4_FKM105.xlsx",
  "base_sha256": "6bbd5911d8ec47fcbcc1e4a430f63dcb6deb7d7e8ffa9f9bf3cd0fce1bde7281",
- "expected_fingerprint": "866a95f75920144433274cecd777902b747541cdad436da085b060f57daeac0e",
+ "expected_fingerprint": "1483f79643b681b4e854ba57b934c047185c68ab93edd7aae37be52eb3124cca",
  "operations": [
   {
    "op": "set_summary",
@@ -96,6 +96,36 @@
    "to": 0.09909909909909913,
    "decision": "d141",
    "source": "R = (231.8 - 190)/(231.8 + 190) after the hoop-mean correction of row 33"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "P",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 4,
+   "column": "P",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 7,
+   "column": "P",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

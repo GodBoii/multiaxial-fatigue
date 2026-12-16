@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "12_GGG60.xlsx",
+ "base_sha256": "367bc0e8f28bc134f694356812fcd3f0f639e6ff7160c0c9ba71cc4e01d1c45a",
+ "expected_fingerprint": "942638ccc35dd14466f530d5b9e40fd9eea29a9a72cf204d437bd088b25b5899",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a nodular cast iron (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "cast iron",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a nodular cast iron (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "cast iron",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a nodular cast iron (Summary material name); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "2_CX18.xlsx",
  "base_sha256": "f9fd79fdfb657e41050be1c867eb7125f05795c45638d00d40f7226612ce9fc1",
- "expected_fingerprint": "2eb5f08e00bb5ae4685ced2499d25dbb0f9d6cb833895e4a8cc9d9b10fca7be0",
+ "expected_fingerprint": "daf80f8d4223ffd7eab788fe9471131e49b6af7c5ce7804bc37cb0f48bed424c",
  "operations": [
   {
    "op": "set_summary",
@@ -260,6 +260,36 @@
    "to": "BENDING",
    "decision": "d122",
    "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

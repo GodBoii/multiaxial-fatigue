@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "16_42CrMo4_FABEST.xlsx",
+ "base_sha256": "242b6098c4e8fce2065c1116c1c0c885d84d7deeb2dbcb7731b075c399e87a25",
+ "expected_fingerprint": "4492b0b2320aeca55bb67776803154e0001b45eaa860699b25bdf0a8363f8b77",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "R",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "R",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "R",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "Al7075_T6.xlsx",
  "base_sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
- "expected_fingerprint": "b5007cc636a17ef396693df62aa66cca3c293567442c36f5454045140ec89cad",
+ "expected_fingerprint": "58eb61242119af959e7f9e0c08ecffe496a4773fdfb715db48a2135643aa57cc",
  "operations": [
   {
    "op": "set_summary",
@@ -253,6 +253,46 @@
    "to": -0.674,
    "decision": "d111",
    "source": "gamma'_f = sqrt(3) eps'_f and c0 = c from the measured Benedetti 2021 Table 4 terms, the von Mises rule of multifat.eval.material_fits.strain_life_fill; replaces the steel uniform-material-law estimate"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "S",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "S",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "S",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 4,
+   "column": "S",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

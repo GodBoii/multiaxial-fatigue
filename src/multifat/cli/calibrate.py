@@ -926,9 +926,16 @@ def calibrate_workbook(
                 }
             )
         su, E = props["Tensile_strength_MPa"], props["E_MPa"]
-        for name, value in (strain_life_fill(su, E) if has_elastic else {}).items():
+        material_class = props.get("material_class")
+        for name, value in (strain_life_fill(su, E, material_class) if has_elastic else {}).items():
             out["params"][name] = value
             out["source"][name] = "uniform material law estimate (steel), not identifiable"
+        if has_elastic and material_class not in (None, "steel"):
+            for name in ("epsilon_f", "c_fat", "gamma_f", "c0"):
+                out.setdefault("unidentified", {})[name] = (
+                    f"no estimate: the uniform material law is implemented in its steel form and "
+                    f"the material is declared as {material_class!r} (issue #176)"
+                )
     if planes:
         block = data[material]
         if not block["cases"]:

@@ -76,3 +76,5 @@ cache_key
 lhs0
 lhs1
 limit_sources
+# Material family declared in the Summary (issue #176): gates family-specific empirical estimates.
+material_class

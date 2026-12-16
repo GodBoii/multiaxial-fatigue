@@ -181,9 +181,14 @@ def out_of_phase_fill(data: dict, material: str) -> dict:
     return {"params": params, "fit": fit, "design_case_ids": ids, "reason": ""}
 
 
-def strain_life_fill(Su: float | None, E: float | None) -> dict:
-    """Plastic strain-life terms from the uniform material law (steels); estimates only."""
-    if Su is None or E is None:
+def strain_life_fill(Su: float | None, E: float | None, material_class: str | None = None) -> dict:
+    """Plastic strain-life terms from the uniform material law (steels); estimates only.
+
+    Empty for a material declared as another class than steel (issue #176): the steel form
+    does not apply there and no other form is implemented. An undeclared class keeps the
+    steel form.
+    """
+    if Su is None or E is None or material_class not in (None, "steel"):
         return {}
     props = estimate_axial_fatigue_props_uniform_material_law(Su=float(Su), E=float(E))
     return {

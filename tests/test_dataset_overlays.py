@@ -31,20 +31,8 @@ from multifat.report.subsets import dataset_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "Experimental_Data"
-OVERLAID = [
-    "Al7075_T6",
-    "2_CX18",
-    "3_25CrMo4",
-    "4_30NCD16",
-    "6_42CrMo4_Santus",
-    "7_982FA",
-    "8_AISI316L",
-    "13_S65A",
-    "14_42CrMo4_Reis",
-    "1_Ti6Al4V_Meneghetti",
-    "5_34Cr4",
-    "22_34Cr4_FKM105",
-]
+# Every workbook has an overlay since the Material class column (issue #176, d147).
+OVERLAID = sorted(p.stem for p in FOLDER.glob("*.xlsx"))
 
 
 def _sha256(path: Path) -> str:
@@ -85,9 +73,24 @@ def test_overlay_off_gives_the_as_supplied_dataset():
     assert off["material"]["E_MPa"] != on["material"]["E_MPa"]
 
 
-def test_no_overlay_for_workbooks_without_one():
-    block = load_material_workbook(FOLDER / "15_Ti6Al4V_Berto.xlsx")["Ti6Al4V_Berto"]
+def test_no_overlay_for_workbooks_without_one(tmp_path):
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).parent))
+    from workbook_factory import write_workbook
+
+    block = next(iter(load_material_workbook(write_workbook(tmp_path / "W.xlsx")).values()))
     assert block["overlay"] is None
+    assert "material_class" not in block["material"]
+
+
+@pytest.mark.parametrize("stem", OVERLAID)
+def test_every_workbook_declares_its_material_class(stem):
+    """Issue #176 (d147): the class gates the steel-form uniform material law."""
+    (block,) = load_material_workbook(FOLDER / f"{stem}.xlsx").values()
+    assert block["material"]["material_class"] in {
+        "steel", "cast iron", "aluminium alloy", "titanium alloy"
+    }  # fmt: skip
 
 
 def test_folder_import_applies_overlays_by_default():

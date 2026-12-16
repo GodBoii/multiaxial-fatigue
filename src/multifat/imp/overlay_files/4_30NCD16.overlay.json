@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "4_30NCD16.xlsx",
  "base_sha256": "0deaa15c8d667ec409483c78e9e28cd85a4af767f977ae9b2412e40ff049595e",
- "expected_fingerprint": "6bfc38eb684ddc100dd9da3f8e16f45837732ff4e81a5ea756cfda0132f850aa",
+ "expected_fingerprint": "1305e90665a43a3d586a92dc39ff69d7059fa278a4b73154b9f5cf85d00b8431",
  "operations": [
   {
    "op": "set_summary",
@@ -458,6 +458,46 @@
    },
    "decision": "d127",
    "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

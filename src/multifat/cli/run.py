@@ -249,6 +249,8 @@ def build_params(mat_prop: dict) -> dict:
         collected[param_name] = float(raw) if raw is not None else None
     for extra_name, extra_val in (mat_prop.get("extra") or {}).items():
         collected.setdefault(extra_name, float(extra_val))
+    # Declared material class (issue #176): gates the steel-form empirical estimates.
+    collected["material_class"] = mat_prop.get("material_class")
     return collected
 
 
