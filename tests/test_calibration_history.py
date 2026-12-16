@@ -12,6 +12,7 @@ from multifat.cli.records import (
     archive_record,
     check_record_compatibility,
     content_signature,
+    describe_procedures,
     find_record,
 )
 from workbook_factory import SUMMARY_HEADERS, SUMMARY_VALUES, write_workbook
@@ -100,3 +101,38 @@ def test_incompatible_records_are_rejected(tmp_path):
     stale.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ValueError, match="other formulations"):
         run_workbook(wb, models=["FIN"], results_dir=tmp_path / "res", constants=stale)
+
+
+def test_record_states_mode_schema_and_procedure_of_each_constant(tmp_path):
+    """Issue #14 (protocol 6a): every record names its mode and how each constant was obtained."""
+    wb = _no_k_fi(tmp_path / "H.xlsx")
+    res = tmp_path / "res"
+    run_workbook(wb, models=["FIN"], results_dir=res)
+    side = json.loads((res / "H_calibration.json").read_text(encoding="utf-8"))
+    assert (side["record_schema"], side["calibration_mode"]) == ("1.1", "scatter")
+    k_fi = side["procedures"]["k_FI"]
+    assert (k_fi["kind"], k_fi["verification"], k_fi["used"]) == (
+        "scatter_minimisation",
+        "repository_alternative",
+        True,
+    )
+    assert k_fi["search"] == [0.0, 3.0] and "ln N" in k_fi["objective"]
+    archived = res / "calibrations" / "H" / f"{side['calibration_id']}.json"
+    assert json.loads(archived.read_text(encoding="utf-8"))["procedures"] == side["procedures"]
+
+
+def test_procedure_descriptors_never_invent_a_procedure():
+    record = {
+        "params": {"k_FS": 1.0, "sigma_f": 900.0, "k_FI": 0.2, "X": 1.0},
+        "source": {
+            "k_FS": "scatter minimisation on uniaxial + torsion tests",
+            "sigma_f": "Basquin fit on the workbook's R = -1 tests",
+            "k_FI": "Findley (1959) Eq. (30) from Sigm1/Taum1",
+        },
+        "author": {"k_FI": {"procedure": "Findley (1959) Eq. (30) from Sigm1/Taum1"}},
+    }
+    out = describe_procedures(record, {"sigma_f": 1000.0, "k_FS": None})
+    assert out["k_FS"]["verification"] == "maintainer_defined" and out["k_FS"]["used"]
+    assert out["sigma_f"]["kind"] == "basquin_fit" and out["sigma_f"]["used"] is False
+    assert out["k_FI"]["kind"] == "author_procedure"
+    assert out["X"] == {"kind": "unknown", "verification": "unknown", "reference": "", "used": True}

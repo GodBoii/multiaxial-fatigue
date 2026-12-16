@@ -86,7 +86,9 @@ def test_pipeline_author_mode_records_the_procedures(tmp_path):
     run_workbook(wb, models=["FIN", "LI"], results_dir=tmp_path / "s")
     author = json.loads((tmp_path / "a" / "W_calibration.json").read_text("utf-8"))
     scatter = json.loads((tmp_path / "s" / "W_calibration.json").read_text("utf-8"))
-    assert author["calibration_mode"] == "author" and "calibration_mode" not in scatter
+    assert (author["calibration_mode"], scatter["calibration_mode"]) == ("author", "scatter")
+    assert author["procedures"]["k_FI"]["kind"] == "author_procedure"
+    assert scatter["procedures"]["k_FI"]["kind"] == "scatter_minimisation"
     assert author["params"]["k_FI"] == pytest.approx(findley_k_from_limits(420.0, 300.0))
     assert author["design_case_ids"]["k_FI"] == []
     assert author["scatter_alternative"]["k_FI"] == pytest.approx(scatter["params"]["k_FI"])
