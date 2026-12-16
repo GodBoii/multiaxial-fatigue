@@ -112,6 +112,46 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
+
+**Source.** Troost, Akin & Klubberg, Konstruktion 39 (1987) H. 12, 479-488 (library copy supplied by
+the maintainer, scanned; not committed). Table 1 (p. 482): 25CrMo4 hollow specimens (Fig. 1:
+D_a 33.6, D_i 32.0, L_0 40 mm), Rm 801, Rp0.2 672 MPa, E 2.17e5 MPa (means of 8 tubes); staircase
+limits (P = 50 %, N_G = 2e6, 20 Hz): sigma_W 340 (20 tubes), sigma_zSchw 600 (6 tubes + 20 bars),
+tau_W 228 MPa (15 tubes). Table 2: 11 series of three synchronous sinusoidal stresses sigma_x,
+sigma_y (tangential, from internal pressure) and tau_xy, about 15 specimens each.
+
+| Workbook row | Series | Loading (ratios to sigma_xa or sigma_W) | sigma_xA50 (MPa) | Agreement |
+|---|---|---|---|---|
+| 2, 3 | 1/1, 1/2 | sigma_ya = sigma_xa, tau = 0.5 sigma_xa, sigma_xm = sigma_W, sigma_ym = 0.65 sigma_W; phases (60, 90), (180, 90) | 205.0, 185.0 | equal |
+| 4-11 | 2/3-2/10 | sigma_ya = 0.75 sigma_xa, tau = 0.5 sigma_xa, sigma_xm = 0.75 sigma_W, sigma_ym = 0.62 sigma_W | 207.5-223.6 | equal |
+| 12 | 3/11 | as Lastfall 2 with tau_m = 0.26 sigma_W, phases (90, 135) | 215.0 | **axial mean**: 0.75 sigma_W = 255 MPa in Table 2 and in the caption of Fig. 3; the workbook (and FatLim row 280) has 170 MPa |
+
+Findings and decisions (maintainer, 16 December 2026, d146):
+
+- **E.** The Summary has E = 127000 MPa; Table 1 gives 2.17e5 MPa (first digits swapped):
+  corrected by overlay to 217000 MPa.
+- **Row 12 (series 3/11).** Axial mean corrected by overlay to 255 MPa (load ratio and axial load
+  updated with it). The workbook row no longer matches FatLim row 280, which has the same 170 MPa.
+- **Rows 2-4.** Rows 2-3 are Lastfall 1 (1/1, 1/2) and row 4 is 2/3 of Table 2: they are tests of
+  this paper. FatLim has neither Lastfall 1 nor 2/3; its row 281 (218.8 MPa, phases 0/0) is not in
+  Table 2.
+- **Radial channel.** The paper treats the thin-walled tube as a biaxial plane stress state at the
+  surface (Eq. 1: sigma_x, sigma_y, tau_xy); no radial stress is used. The workbook's "RADIAL"
+  columns hold the tangential stress (hoop slot), consistent with this.
+- The workbook enters the limit states with N = 1e6 cycles; the paper's limit life is
+  N_G = 2e6 (the Summary has 2e6). Not changed (the limit states are read as limits).
+
+**FKM-105 (Table 3).** Table 3 lists, as data of others, six series of Heidenreich, Zenner and
+Richter on 34Cr4 tubes (D 34, d 32, L_0 50 mm; Rm 710, Rp0.2 550, sigma_W 343, sigma_zSchw 530,
+tau_W 204 MPa; N_G = 1.5e6, 15 Hz) with sigma_ya/sigma_xa = 1, tau_xa/sigma_xa = 0.47 and
+sigma_xm = sigma_ym = 1.22 sigma_xa: the nominal description that `22_34Cr4_FKM105` keeps (d141).
+They are workbook rows 35-40 (Hei08-Hei13; 205, 175, 181, 195, 180 and 192 MPa; the workbook has
+205.1 for row 35). Reference [26] of the paper identifies FKM-Heft 105: Heidenreich, Zenner &
+Richter, *Schubspannungsintensitaetshypothese - Dauerschwingfestigkeit bei mehrachsiger
+Beanspruchung*, Abschlussbericht IABG-Vorhaben Nr. 59, Forschungskuratorium Maschinenbau, Heft 105,
+Ottobrunn 1983.
+
 ## 25_Al7075_T651_Karolczuk.xlsx (Karolczuk, Kluger & Palin-Luc 2021, added 2026-12-16)
 
 **Source.** Karolczuk, Kluger & Palin-Luc, Int J Fatigue 147 (2021) 106174,
@@ -276,8 +316,8 @@ Findings:
 - **25CrMo4 (TAK).** Eight workbook rows are FatLim cases. Rows 2-4 (hoop mean 221 MPa with
   axial mean 340 MPa, and one row at axial mean 255 MPa) match none; FatLim has twelve other cases
   with the same limits (rows 216-226 and 281: biaxial normal-stress and normal-shear paths) that
-  the workbook does not hold. The radial (pressure) channel stays to be checked on Troost, Akin &
-  Klubberg (1987).
+  the workbook does not hold. Rows 2-4 and the radial channel: checked on Troost, Akin & Klubberg
+  (1987), section "3_25CrMo4.xlsx checked on Troost" (d146).
 - **34Cr4 FKM-105 (Hei).** FatLim gives the stresses of the pressurised tube with hoop ≈ 0.97 times
   the axial stress and a radial stress of about -0.06 times the axial mean (e.g. FatLim row 157:
   axial 225 / 274.5, hoop 218.3 / 266.3, radial 13.2 / -16.1 MPa); the workbook has hoop = axial and
