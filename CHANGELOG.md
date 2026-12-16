@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Material class gates the steel-form uniform material law (d147, issue #176)
+
+- New optional Summary column `Material class`, declared by overlay in every workbook. The
+  steel-form uniform material law now estimates missing strain-life constants only for steels
+  (or an undeclared class); aluminium, titanium and cast-iron datasets get no estimate, and the
+  models that need one (e.g. MMCCM, MGSE_YU, LI, GSA, LIU2021 without supplied constants) are
+  skipped there with the reason. Steel outputs unchanged; dataset fingerprints change;
+  `IMPLEMENTATION_REVISION` is 2026-12-16b.
+
 ### 25CrMo4 checked on Troost et al. 1987 (d146)
 
 - `3_25CrMo4`: Young's modulus 127000 -> 217000 MPa and the axial mean of series 3/11 (row 12)

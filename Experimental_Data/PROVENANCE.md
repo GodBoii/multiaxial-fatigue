@@ -112,6 +112,21 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## Material class of every workbook (d147, 16 December 2026)
+
+Every overlay adds a Summary column `Material class` (header, each source row and the Average row),
+so that family-specific empirical estimates are applied only where they hold (issue #176):
+
+| Class | Workbooks |
+|---|---|
+| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105` |
+| cast iron | `11_GJS600`, `12_GGG60` |
+| aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
+| titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
+
+Thirteen workbooks had no overlay before; theirs holds only this column. Every dataset fingerprint
+changes with it (the class is a material property); the supplied files are unchanged.
+
 ## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
 
 **Source.** Troost, Akin & Klubberg, Konstruktion 39 (1987) H. 12, 479-488 (library copy supplied by

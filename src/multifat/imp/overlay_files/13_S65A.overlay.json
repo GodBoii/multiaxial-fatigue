@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "13_S65A.xlsx",
  "base_sha256": "efa0778484ad51afc4e1186953b4e480316c007043de27cf703b042b4c91aab0",
- "expected_fingerprint": "428e7f4d235da5f79c18ddf91fbe0d5783352fc95fdae0822b68a5f73ce39a7e",
+ "expected_fingerprint": "3a951b03f02b38e9be554aa29a0f2d6418ef46915ae8a4735510ac3618f68ec5",
  "operations": [
   {
    "op": "set_summary",
@@ -175,6 +175,36 @@
    "to": 0.5,
    "decision": "d124",
    "source": "Bomas et al. 2010, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130, variant 6: R_S = 0.5 (the cached ratio still read 0.6 after the mean-stress correction; scientific review)"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "8_AISI316L.xlsx",
  "base_sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
- "expected_fingerprint": "1f276bec85e54f5db880765a7ab09c0eb0f573afc4e02b49d1595ee3527f5fca",
+ "expected_fingerprint": "7b23cb4e64650a56fab69c460d41f6683714c08720da61e8b1bce93833a98a82",
  "operations": [
   {
    "op": "set_summary",
@@ -83,6 +83,46 @@
    "to": 94,
    "decision": "d056",
    "source": "Janssens 2018 Table 4 p. 4 (N6, N8); Zhu et al. 2019 p. 8; Braun 2024 p. 8"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

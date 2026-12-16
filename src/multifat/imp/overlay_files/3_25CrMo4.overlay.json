@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "3_25CrMo4.xlsx",
  "base_sha256": "3fcc36daf35c12806b467b1005d4d5450d4284b618b758597705cc34c3afe17b",
- "expected_fingerprint": "72c7837029af9f885c120949a473586d7a2b35da7e3e4afe14e20da25906dccb",
+ "expected_fingerprint": "401637f3675fd6c8983f7c1c30e81eb13ba82aa0de4ef5077ad001e900fb13fd",
  "operations": [
   {
    "op": "set_summary",
@@ -116,6 +116,36 @@
    "to": 21021.024763700032,
    "decision": "d146",
    "source": "axial load scaled with the corrected mean stress (255/170), as row 11"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

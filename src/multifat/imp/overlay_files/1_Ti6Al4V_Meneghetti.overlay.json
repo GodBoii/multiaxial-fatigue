@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "1_Ti6Al4V_Meneghetti.xlsx",
  "base_sha256": "78808b28fc8546bf3361b121c2f768dc5b4291be53b68b79d90e8cab1ece04dd",
- "expected_fingerprint": "c3b9a43f4f521b2f5d42196a14b61b824949dbed4b537e6b08d4fd247425871c",
+ "expected_fingerprint": "27b3555ef45f8ee1fb17a7b358491c3984f42b618dd32cea8a2bad97d595d4f2",
  "operations": [
   {
    "op": "set_summary",
@@ -224,6 +224,46 @@
    },
    "decision": "d109",
    "source": "Delahay & Palin-Luc 2006, IJF 28:474, doi:10.1016/j.ijfatigue.2005.06.048, Table 2 p. 479: these rows are median staircase endurance limits of annealed Ti-6Al-4V (another batch, d101), not run-outs; the workbook labels plane bending as axial and gives 441 for the torsion limit 411. Removed from this dataset (d109); the limits are to form a separate dataset from Table 2."
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }
