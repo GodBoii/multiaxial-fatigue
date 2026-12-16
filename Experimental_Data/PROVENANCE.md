@@ -127,6 +127,11 @@ so that family-specific empirical estimates are applied only where they hold (is
 Thirteen workbooks had no overlay before; theirs holds only this column. Every dataset fingerprint
 changes with it (the class is a material property); the supplied files are unchanged.
 
+A workbook with an overlay is re-saved in memory before its Dataset sheet is read, which can change
+the last binary digit of a formula cell. For `15_Ti6Al4V_Berto`, which had no overlay before, this
+moves a few stresses by less than 1e-12 (relative) and therefore changes their `Case_id` and
+`Observation_id` hashes; no reported number changes at the printed precision.
+
 ## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
 
 **Source.** Troost, Akin & Klubberg, Konstruktion 39 (1987) H. 12, 479-488 (library copy supplied by
