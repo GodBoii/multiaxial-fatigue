@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### 25CrMo4 checked on Troost et al. 1987 (d146)
+
+- `3_25CrMo4`: Young's modulus 127000 -> 217000 MPa and the axial mean of series 3/11 (row 12)
+  170 -> 255 MPa, by overlay, from Tables 1-2 of Troost, Akin & Klubberg (1987). Fatigue-limit
+  outputs of 25CrMo4 change; `IMPLEMENTATION_REVISION` is 2026-12-16. The paper also confirms the
+  nominal FKM-105 stress description (d141) and identifies FKM-Heft 105.
+
 ### Calibration records state their procedures (issue #14, record schema 1.1)
 
 - Every calibration record (latest-run sidecar and archived copy) now holds `record_schema`,

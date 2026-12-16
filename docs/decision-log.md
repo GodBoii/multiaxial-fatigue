@@ -880,3 +880,11 @@ ledgers.
 * **Rationale:** sinusoidal, proportional, fully reversed loading is represented exactly by one harmonic; the authors' own S-N curves give the strengths d142 asks for. The batch differs from `18_Al7075_T651_Wang`, so the dataset is separate.
 * **Effect:** a new life dataset (78 failures, 4 run-outs); no existing output changes.
 
+### d146
+* **Date:** 2026-12-16
+* **Topic:** 25CrMo4 checked on Troost, Akin & Klubberg (1987): E and series 3/11
+* **Status:** Active
+* **Decision (maintainer):** by overlay on `3_25CrMo4`: Summary E 127000 -> 217000 MPa (Table 1, p. 482: 2.17e5 N/mm2); Dataset row 12 (series 3/11) axial mean 170 -> 255 MPa (Table 2 and the caption of Fig. 3: sigma_xm/sigma_W = 0.75, sigma_W = 340 MPa), with its axial load ratio and mean axial load.
+* **Rationale:** the paper is the source the workbook cites. E with swapped digits makes every strain-based criterion wrong on this dataset; the 3/11 mean contradicts the paper twice (FatLim row 280 carries the same 170 MPa, likely the same transcription). The other ten limit states and the Summary limits agree with Tables 1-2.
+* **Effect:** `3_25CrMo4` fatigue-limit outputs change (strain-based criteria through E, every criterion on the row-12 limit state); dataset fingerprint changes. `IMPLEMENTATION_REVISION` 2026-12-16.
+

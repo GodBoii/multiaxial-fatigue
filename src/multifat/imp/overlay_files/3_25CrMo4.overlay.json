@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "3_25CrMo4.xlsx",
  "base_sha256": "3fcc36daf35c12806b467b1005d4d5450d4284b618b758597705cc34c3afe17b",
- "expected_fingerprint": "b87ef73a8d676845750d048345d5b270fe96e4e8c485024e665342b2994f48c4",
+ "expected_fingerprint": "72c7837029af9f885c120949a473586d7a2b35da7e3e4afe14e20da25906dccb",
  "operations": [
   {
    "op": "set_summary",
@@ -63,6 +63,59 @@
    "to": 600,
    "decision": "d133",
    "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 127000,
+   "to": 217000,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: Elastizitaetsmodul E = 2.17 10^5 N/mm2 (mean of 8 hollow specimens); the supplied 127000 MPa swaps the first digits (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 127000,
+   "to": 217000,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: Elastizitaetsmodul E = 2.17 10^5 N/mm2 (mean of 8 hollow specimens); the supplied 127000 MPa swaps the first digits (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Mean AXIAL stress  (MPa)",
+   "from": 170,
+   "to": 255,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg 1987, Table 2 p. 482, series 3/11 (Lastfall 3): sigma_xm/sigma_W = 0.75 with sigma_W = 340 MPa, i.e. 255 MPa, as for Lastfall 2 and in the caption of Fig. 3 (sigma_xm/sigma_W = 0.75, sigma_ym/sigma_W = 0.62, tau_xym/sigma_W = 0.26); the supplied 170 MPa (0.5 sigma_W, also in FatLim row 280) contradicts both (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Load ratio (AXIAL)",
+   "from": -0.11688311688311688,
+   "to": 0.0851063829787234,
+   "decision": "d146",
+   "source": "R = (255 - 215)/(255 + 215) after the mean-stress correction of row 12"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Mean AXIAL load (N)",
+   "from": 14014.016509133355,
+   "to": 21021.024763700032,
+   "decision": "d146",
+   "source": "axial load scaled with the corrected mean stress (255/170), as row 11"
   }
  ]
 }
