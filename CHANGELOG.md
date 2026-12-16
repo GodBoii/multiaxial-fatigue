@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Calibration records state their procedures (issue #14, record schema 1.1)
+
+- Every calibration record (latest-run sidecar and archived copy) now holds `record_schema`,
+  the `calibration_mode` of the run and a `procedures` block: per constant, the kind of
+  procedure, its verification status against the source, the reference, the objective and
+  search interval of scatter fits, and whether the workbook supersedes the value. Result CSVs
+  are unchanged (checked on Al2024_T3_Gates, all models); the record content signatures change,
+  so reruns create new archived records.
+
 ### Al7075_T651_Karolczuk life dataset (d145, issue #65)
 
 - `Experimental_Data/25_Al7075_T651_Karolczuk.xlsx`, built by `tools/build_karolczuk_al7075.py`

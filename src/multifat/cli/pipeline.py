@@ -800,9 +800,22 @@ def run_workbook(
             "target_material": material_id(target_workbook.stem),
             "target_provenance": provenance(target_workbook, None, survival_probability, sn_model),
         }
-    from multifat.cli.records import CALIBRATION_PROCEDURE, archive_record
+    from multifat.cli.records import (
+        CALIBRATION_PROCEDURE,
+        RECORD_SCHEMA,
+        archive_record,
+        describe_procedures,
+    )
 
     sidecar["calibration_procedure"] = CALIBRATION_PROCEDURE
+    # Issue #14 (protocol 6a): the mode is recorded for every run, and each constant states how
+    # it was obtained and how that relates to its source.
+    sidecar["record_schema"] = RECORD_SCHEMA
+    sidecar.setdefault("calibration_mode", calibration_mode)
+    if sidecar.get("params"):
+        sidecar["procedures"] = describe_procedures(
+            sidecar, (data.get(material) or {}).get("material")
+        )
     if sidecar.get("params"):
         # A persistent, never-overwritten copy; the results refer to it by calibration_id
         archive = calibration_archive or results_dir / "calibrations"
