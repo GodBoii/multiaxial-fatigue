@@ -902,5 +902,5 @@ ledgers.
 * **Status:** Active
 * **Decision (maintainer):** Zhu et al. (2018) Eq. (12) takes sigma_f, b_fat, tau_f and b0 from the workbook where it gives them and from the fit on the R = -1 tests otherwise; the source label names the constants taken from the workbook, and only the tests behind fitted constants are design points of k_MGSE.
 * **Rationale:** the models take the workbook's constants first, so a k_MGSE from the fitted curves described a different material law from the one the MGSE criteria then evaluated.
-* **Effect:** k_MGSE and the MGSE_ZHU / MGSE_YU outputs change on the workbooks with Summary Basquin constants: `23_Al2024_T3_Gates` (all four), `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar` (sigma_f and b_fat). `IMPLEMENTATION_REVISION` 2026-12-16c.
+* **Effect:** k_MGSE, read only by MGSE_ZHU, changes where Eq. (12) applies and the workbook gives Basquin constants: `23_Al2024_T3_Gates` (all four; 1.862 -> 1.587), `14_42CrMo4_Reis` (sigma_f, b_fat; 2.080 -> 1.784), `16_42CrMo4_FABEST` (sigma_f, b_fat; 1.056 -> 1.311). `19_42CrMo4_FABEST_bar` is unchanged because its k_MGSE comes from the scatter search. Regression snapshot: no other output changes. `IMPLEMENTATION_REVISION` 2026-12-16c.
 
