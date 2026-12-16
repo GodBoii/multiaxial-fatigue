@@ -1,5 +1,26 @@
 # Development continuation checkpoint
 
+## Material class (d147) and k_MGSE (d148) (16 December 2026)
+
+- Merged: #179 (checkpoint), #180 (d147, closes #176: Summary column `Material class`; the
+  steel form of the uniform material law, Bäumel & Seeger via Zhao 2020, is used only for steel
+  or undeclared classes, otherwise `MissingParamsError`; 25 overlays declare the class;
+  affects MMCCM, and GSA and LIU2021 without supplied sigma_f, tau_f; `IMPLEMENTATION_REVISION`
+  2026-12-16b), #181 (d148, closes #177: Zhu 2018 Eq. (12) takes sigma_f, b_fat, tau_f, b0 from
+  the workbook first, the R = -1 fits otherwise; revision 2026-12-16c).
+- Evidence for d148: snapshot on Gates, Reis, FABEST, FABEST_bar and Santus; only MGSE_ZHU and
+  its master-curve row change. k_MGSE: Reis 2.080 -> 1.784, FABEST 1.056 -> 1.311, Gates
+  1.862 -> 1.587; FABEST_bar (scatter search) and Santus unchanged. Full suite 4101 passed;
+  ranking, NP, J2, batch and gallery regenerated.
+- Noise note (d147): overlaid workbooks are re-saved in memory, so `15_Ti6Al4V_Berto` stresses
+  move by < 1e-12 relative and its Case_id/Observation_id change; no printed value changes.
+- The d147 CHANGELOG entry wrongly listed MGSE_YU and LI; corrected in #181.
+- Library status unchanged: FKM-Heft 105 optional; still missing Heidenreich, Richter & Zenner
+  1984, Li 2021 uniaxial data, Su & Zhu 2022, Wang & Yao 2006, Lee 1985, Bäumel & Seeger 1990
+  (needed for an Al/Ti uniform material law).
+- Next action: maintainer's choice among arbitrary periodic loading (Kim 2004, Gates triangular
+  tests), remaining Chen candidates, Zenodo note update; article v15 later.
+
 ## Karolczuk dataset, record schema 1.1 and 25CrMo4 on Troost 1987 (16 December 2026)
 
 - Merged: #173 (checkpoint), #174 (d145: `25_Al7075_T651_Karolczuk`, Karolczuk, Kluger &
