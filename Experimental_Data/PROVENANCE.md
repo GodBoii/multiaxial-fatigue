@@ -112,6 +112,44 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 
+## 25_Al7075_T651_Karolczuk.xlsx (Karolczuk, Kluger & Palin-Luc 2021, added 2026-12-16)
+
+**Source.** Karolczuk, Kluger & Palin-Luc, Int J Fatigue 147 (2021) 106174,
+doi:10.1016/j.ijfatigue.2021.106174 (paper supplied by the maintainer; found through the Chen et
+al. 2024 index, issue #65). Transcription: `sources/Karolczuk2021/al7075_t651_table1.csv`
+(Section 2.1 properties, Table 1 tests, Table 2 Kohout-Vechet curves). Built by
+`tools/build_karolczuk_al7075.py`; `tests/test_karolczuk_dataset.py` reproduces the coefficients
+of determination of Table 2 (0.909 and 0.977) from the transcribed failures and the printed
+curves. Cross-check with the Chen et al. 2024 files of this material: 72 lives equal, 4 are the
+means of two repeated tests (Chen averages repetitions), and 4 Chen files carry amplitudes that
+differ from Table 1 (e.g. bending 254 MPa stored as 327 MPa); the page is followed.
+
+**Scope (d145).** 7075-T651 extruded bar (16 mm, banded microstructure), smooth hourglass
+specimens (gauge diameter 9-11 mm, Kt 1.04 bending, 1.02 torsion), R = -1 sinusoidal loading at
+5-30 Hz, life = 20 % stiffness drop. A different batch from `18_Al7075_T651_Wang`.
+
+| Series | Tests | Run-outs |
+|---|---|---|
+| plane bending | 21 | 2 |
+| torsion | 21 | 2 |
+| in phase, tau_a/sigma_a = 1.02 | 20 | 0 |
+| in phase, tau_a/sigma_a = 0.50 | 20 | 0 |
+
+Nominal stress amplitudes as printed (Kt not applied); bending in the axial column with
+"derived from" = BENDING (gradient not modelled, as d122).
+
+**Summary.** E 72000, Su 560, Sy 504 MPa (Section 2.1); nu = 0.33, not given by the paper
+(declared value, as d144). Sigm1 = 234.5 MPa (plane bending) and Taum1 = 127.4 MPa are the
+authors' Kohout-Vechet curves at 1e6 cycles (repository choice, d142).
+
+**Open points.**
+- All multiaxial tests are proportional: the dataset tests the axial-torsion interaction, not
+  the out-of-phase response.
+- The torsion curve falls below the 101 MPa run-outs beyond about 3e6 cycles (asymptote
+  72 MPa): the Kohout-Vechet fits use the failures only.
+- Taum1/Sigm1 = 0.54 at 1e6 cycles (0.46 at 2e6), low for an aluminium alloy; the bending values
+  are nominal surface stresses of a gradient loading.
+
 ## 24_Al6082_T6_Susmel.xlsx (Susmel & Petrone 2003, added 2026-12-15)
 
 **Source.** Susmel & Petrone, in Carpinteri, de Freitas & Spagnoli (Eds.), *Biaxial/Multiaxial

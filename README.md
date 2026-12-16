@@ -294,6 +294,8 @@ The life set `23_Al2024_T3_Gates` (48 fully reversed tension-torsion tests on 20
 built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
 The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
 built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
+The life set `25_Al7075_T651_Karolczuk` (82 bending-torsion tests on 7075-T651, in phase) is
+built from Karolczuk, Kluger & Palin-Luc 2021 (doi:10.1016/j.ijfatigue.2021.106174).
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

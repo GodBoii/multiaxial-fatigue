@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Al7075_T651_Karolczuk life dataset (d145, issue #65)
+
+- `Experimental_Data/25_Al7075_T651_Karolczuk.xlsx`, built by `tools/build_karolczuk_al7075.py`
+  from the transcription of Karolczuk, Kluger & Palin-Luc (2021), Tables 1-2: 82 fully reversed
+  tests on 7075-T651 (plane bending, torsion, in-phase bending-torsion at two ratios). Table 2 is
+  reproduced by the tests. No existing output changes.
+
 ### Al6082_T6_Susmel life dataset (d144, issue #65)
 
 - `Experimental_Data/24_Al6082_T6_Susmel.xlsx`, built by `tools/build_susmel_al6082.py` from the
