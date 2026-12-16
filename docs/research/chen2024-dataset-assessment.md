@@ -71,3 +71,6 @@ scope until that extension exists.
 
 - Kim et al. 2004: transcribed from the paper (`Experimental_Data/sources/Kim2004/`), import
   deferred until arbitrary periodic paths are supported (triangular waveform; d142).
+- Gates & Fatemi 2017, Susmel & Petrone 2003 and Karolczuk et al. 2021: imported from the papers
+  (d143-d145). For Karolczuk et al. the Chen files average repeated tests and 4 of them differ
+  from Table 1 in amplitude.

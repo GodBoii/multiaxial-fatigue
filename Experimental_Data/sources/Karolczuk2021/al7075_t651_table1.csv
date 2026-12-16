@@ -1,0 +1,103 @@
+# Karolczuk A, Kluger K, Palin-Luc T. Fatigue failure probability estimation of the 7075-T651 aluminum alloy under multiaxial loading based on the life-dependent material parameters concept. Int J Fatigue 2021;147:106174.
+# doi:10.1016/j.ijfatigue.2021.106174 (paper supplied by the maintainer).
+# Rows "property": Section 2.1, p. 3 (extruded bar, d = 16 mm): Sy, Su, E; Kt of the hourglass specimen 1.04 (bending) and 1.02 (torsion); gauge diameter 9-11 mm (Fig. 1).
+# Rows "curve": Table 2, p. 5: Kohout-Vechet S-N curves S_f = beta1 (beta4 (N_f + beta3)/(N_f + beta4))^beta2 (Eq. 5), S = sigma for plane bending and tau for torsion, fitted on the failures (m = 19).
+# Rows "test": Table 1, p. 3: nominal stress amplitudes (without Kt), R = -1, sinusoidal, proportional (in phase); N_exp = 20 % stiffness drop; runout = yes for the values marked * (the bending run-out printed ',9,261,985*' is read 9,261,985).
+# Plane bending (Section 2.2: a lever loads the specimen, the moment is split into bending and torsion by the angle theta); 5-30 Hz.
+# Transcribed 2026-12-16 (multifat, issue #65) from the text layer, checked against the page image.
+kind,series,sigma_a_MPa,tau_a_MPa,N_cycles,runout,quantity,value
+property,,,,,,Sy_MPa,504
+property,,,,,,Su_MPa,560
+property,,,,,,E_MPa,72000
+property,,,,,,Kt_bending,1.04
+property,,,,,,Kt_torsion,1.02
+curve,bending,,,,,beta1_MPa,617280
+curve,bending,,,,,beta2,-0.6837
+curve,bending,,,,,beta3,42684
+curve,bending,,,,,beta4,106790
+curve,torsion,,,,,beta1_MPa,484730
+curve,torsion,,,,,beta2,-0.5960
+curve,torsion,,,,,beta3,402560
+curve,torsion,,,,,beta4,2637100
+test,bending,415,0,5289,no,,
+test,bending,354,0,16860,no,,
+test,bending,356,0,18065,no,,
+test,bending,327,0,39385,no,,
+test,bending,348,0,43092,no,,
+test,bending,299,0,62290,no,,
+test,bending,321,0,77785,no,,
+test,bending,338,0,83293,no,,
+test,bending,262,0,103896,no,,
+test,bending,272,0,136630,no,,
+test,bending,291,0,136694,no,,
+test,bending,263,0,163199,no,,
+test,bending,252,0,167820,no,,
+test,bending,263,0,175090,no,,
+test,bending,254,0,323396,no,,
+test,bending,248,0,556503,no,,
+test,bending,234,0,1159512,no,,
+test,bending,231,0,1552817,no,,
+test,bending,229,0,2388002,no,,
+test,bending,205,0,9261985,yes,,
+test,bending,219,0,9551453,yes,,
+test,torsion,0,217,24809,no,,
+test,torsion,0,218,25006,no,,
+test,torsion,0,205,64326,no,,
+test,torsion,0,203,74623,no,,
+test,torsion,0,192,131000,no,,
+test,torsion,0,177,147265,no,,
+test,torsion,0,174,193000,no,,
+test,torsion,0,190,202096,no,,
+test,torsion,0,185,215491,no,,
+test,torsion,0,170,307891,no,,
+test,torsion,0,161,511593,no,,
+test,torsion,0,129,697395,no,,
+test,torsion,0,140,806695,no,,
+test,torsion,0,124,1255596,no,,
+test,torsion,0,118,1459597,no,,
+test,torsion,0,104,1654782,no,,
+test,torsion,0,101,2101000,no,,
+test,torsion,0,102,2440993,no,,
+test,torsion,0,102,2932499,no,,
+test,torsion,0,101,13144960,yes,,
+test,torsion,0,101,18000000,yes,,
+test,ratio 1.02,192,197,10695,no,,
+test,ratio 1.02,180,185,16500,no,,
+test,ratio 1.02,184,189,17512,no,,
+test,ratio 1.02,183,188,33896,no,,
+test,ratio 1.02,177,181,39825,no,,
+test,ratio 1.02,179,183,40455,no,,
+test,ratio 1.02,163,167,68393,no,,
+test,ratio 1.02,170,174,76750,no,,
+test,ratio 1.02,172,177,83455,no,,
+test,ratio 1.02,175,179,88225,no,,
+test,ratio 1.02,160,164,89780,no,,
+test,ratio 1.02,164,168,95998,no,,
+test,ratio 1.02,158,162,102065,no,,
+test,ratio 1.02,151,155,159822,no,,
+test,ratio 1.02,144,148,238293,no,,
+test,ratio 1.02,146,149,268191,no,,
+test,ratio 1.02,116,119,513692,no,,
+test,ratio 1.02,117,120,534298,no,,
+test,ratio 1.02,105,108,585296,no,,
+test,ratio 1.02,104,107,756390,no,,
+test,ratio 0.50,310,155,10391,no,,
+test,ratio 0.50,271,136,23175,no,,
+test,ratio 0.50,277,139,26260,no,,
+test,ratio 0.50,264,132,41440,no,,
+test,ratio 0.50,260,130,42810,no,,
+test,ratio 0.50,265,132,46440,no,,
+test,ratio 0.50,273,137,47360,no,,
+test,ratio 0.50,251,125,50898,no,,
+test,ratio 0.50,251,125,55692,no,,
+test,ratio 0.50,250,125,78450,no,,
+test,ratio 0.50,238,119,86730,no,,
+test,ratio 0.50,245,123,96135,no,,
+test,ratio 0.50,209,104,99615,no,,
+test,ratio 0.50,225,113,116480,no,,
+test,ratio 0.50,238,119,128455,no,,
+test,ratio 0.50,224,112,176000,no,,
+test,ratio 0.50,201,100,244480,no,,
+test,ratio 0.50,194,97,334235,no,,
+test,ratio 0.50,177,89,347060,no,,
+test,ratio 0.50,188,94,509720,no,,

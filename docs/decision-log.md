@@ -872,3 +872,11 @@ ledgers.
 * **Rationale:** the authors fitted Fig. 13 on the measured stresses (reproduced in `tests/test_susmel_dataset.py`), so the assessed tests keep them; with every value as printed no calibration test is a pure R = -1 test under the shared selector (#77) and no master curve could be fitted. The nominal calibration tests move the Fig. 13 strengths by at most 0.5 %.
 * **Effect:** a new life dataset (44 failures); no existing output changes.
 
+### d145
+* **Date:** 2026-12-16
+* **Topic:** Al7075_T651_Karolczuk: life dataset from Karolczuk, Kluger & Palin-Luc (2021) (issue #65)
+* **Status:** Active
+* **Decision (maintainer request; scope as d142-d144):** the 82 fully reversed tests of Karolczuk, Kluger & Palin-Luc, Int J Fatigue 147 (2021) 106174, doi:10.1016/j.ijfatigue.2021.106174, Table 1 (plane bending, torsion, and in-phase bending-torsion at tau_a/sigma_a = 1.02 and 0.50), with the nominal stresses as printed, form the life workbook `25_Al7075_T651_Karolczuk`. Sigm1 = 234.5 MPa (plane bending) and Taum1 = 127.4 MPa are the authors' Kohout-Vechet curves (Table 2) at 1e6 cycles; nu = 0.33 is declared, as d144.
+* **Rationale:** sinusoidal, proportional, fully reversed loading is represented exactly by one harmonic; the authors' own S-N curves give the strengths d142 asks for. The batch differs from `18_Al7075_T651_Wang`, so the dataset is separate.
+* **Effect:** a new life dataset (78 failures, 4 run-outs); no existing output changes.
+
