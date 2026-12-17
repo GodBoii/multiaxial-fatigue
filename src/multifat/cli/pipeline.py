@@ -96,6 +96,8 @@ class Job:
     # Master-curve model (--sn-model); an attribute only, so the legacy 11-item tuple form of a
     # Job is unchanged
     sn_model: str = "basquin"
+    # Native-life load-error solver (--load-error-method; issue #37)
+    load_error_method: str = "auto"
 
     def __getitem__(self, index: int | slice) -> Any:
         return self._as_tuple()[index]
@@ -210,6 +212,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
     survival_probability = job.survival_probability
     design_workbook = job.design_workbook
     sn_model = job.sn_model
+    load_error_method = job.load_error_method
     start = time.perf_counter()
     adopted: list[str] = []
     try:
@@ -256,6 +259,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
             survival_probability=survival_probability,
             sn_model=sn_model,
             design_data=design_data,
+            load_error_method=load_error_method,
         )
     except MissingParamsError as exc:
         explanations = sorted({why[key] for key in exc.missing if key in why})
@@ -640,6 +644,7 @@ def run_workbook(
     sn_model: str = "basquin",
     calibration_archive: Path | None = None,
     design_workbook: Path | None = None,
+    load_error_method: str = "auto",
 ) -> list[Outcome]:
     """Run the selected models on one workbook.
 
@@ -801,6 +806,7 @@ def run_workbook(
             survival_probability=survival_probability,
             design_workbook=None if design_workbook is None else str(design_workbook),
             sn_model=sn_model,
+            load_error_method=load_error_method,
         )
         for base_name, suffixes in suffixes_by_base.items()
     ]
@@ -1194,6 +1200,14 @@ def main(cli_args=None) -> None:
         "calibration of plane constants are not affected",
     )
     parser.add_argument(
+        "--load-error-method",
+        default="auto",
+        choices=runmod.LOAD_ERROR_METHODS,
+        help="native-life load-error solver (issue #37): auto uses each model's default "
+        "(direct bisection, or per-path S-N interpolation for TVEIT2025); path groups tests "
+        "by normalised stress tensors for any native-life model",
+    )
+    parser.add_argument(
         "--calibration-archive",
         type=Path,
         default=None,
@@ -1308,6 +1322,7 @@ def main(cli_args=None) -> None:
                 sn_model=args.sn_model,
                 calibration_archive=args.calibration_archive,
                 design_workbook=design_workbook,
+                load_error_method=args.load_error_method,
             )
         except WorkbookError as exc:
             print(f"   workbook rejected: {exc}")

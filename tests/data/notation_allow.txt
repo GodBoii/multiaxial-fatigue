@@ -50,3 +50,6 @@ default warn context names include_variants
 
 # Method output variant is an interface selector for fatigue-index evaluation.
 variant
+
+# Path-grouped native-life load-error solver controls and batch inputs (issue #37).
+lives load_tol max_log_life_gap n_grid path_tol relative_scale relative_scales target_lives

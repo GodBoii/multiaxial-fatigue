@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## Issue #37 completion: Path-grouped native-life load error and per-loading-type life view (17 December 2026)
+
+- Branch `feat/path-load-error-issue-37` from `main` (`f3f23d5`).
+- Completed the remaining Issue #37 deliverables:
+  - Added `src/multifat/eval/path_load_error.py` implementing path-grouped S–N curve interpolation for native-life `Error_load` (`group_cases_by_path`, `build_path_sn_curve`, `interpolate_path_load_error`, `evaluate_native_load_errors_by_path`, `native_life_load_errors_by_path`):
+    - Groups tests strictly by normalised stress (and elastic strain) harmonic tensors, never by text labels (verified: `42CrMo4_Santus` -> 3 paths, `Al7075_T6` -> 9 paths).
+    - Interpolates linearly in $\ln N$ vs $\ln s$ on smooth finite segments with adaptive refinement near S–N knees (`max_log_life_gap = 0.6`, `dx <= 0.04`).
+    - Bisects endurance-limit (`inf` -> finite) and sharp step transitions to `load_tol` (`1e-3`) and takes $s^*$ from the tight bracket, never drawing a straight line across a step.
+    - Delegates singleton paths directly to `native_life_load_error`.
+  - Extended `ComparisonCapabilities` (`src/multifat/models/comparison.py`) with `load_error_method: Literal["direct", "path"] = "direct"`; enabled `TVEIT2025` with `{"load_error": True, "load_error_method": "path"}` without modifying `tveit2025.py` (which has open PR #114).
+  - Wired `--load-error-method {auto,direct,path}` through `multifat-run` (`src/multifat/cli/run.py`) and `multifat-pipeline` (`src/multifat/cli/pipeline.py`, `Job`), applicable to every native-life model (`MDC`, `MMCCM`, `MOREL`, `LIUMAHADEVAN`, `TVEIT2025`) while keeping existing defaults unchanged (0 numerical drift on non-TVEIT2025 models).
+  - Added life-view metrics (`n_inf_pred`, `f3`) to `compute_cell_stats` / `compute_method_ranking` and per-loading-type breakdown (`compute_loading_type_stats`, including `sq_err_share`) in `src/multifat/report/ranking.py`, exported as `ranking_loading_type_stats.csv` by `multifat-rank`.
+  - Added tests in `tests/test_path_load_error.py` (direct-vs-path parity within `2e-3` across `MOREL`, `MDC`, `MMCCM`, `LIUMAHADEVAN`; step-discontinuity bracketing; scope-edge NaN handling; singleton delegation; workbook path grouping; pipeline `--load-error-method path`) and `tests/test_ranking.py`.
+  - Updated `docs/comparison-capabilities.md` and `tests/data/notation_allow.txt`.
+- Next action: verify all quality gates, then commit / open PR closing Issue #37 upon user instruction.
+
 ## Issue #38 completion: Palmgren and Bastenaire master-curve models (18 November 2026)
 
 - Branch `feat/sn-palmgren-bastenaire` from `main` (`b3c2da3`, includes PR #122).
