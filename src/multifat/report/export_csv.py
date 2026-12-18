@@ -140,6 +140,10 @@ def infer_method_family(method_name: str) -> str:
     return "UNKNOWN"
 
 
+#: Flag of a test outside the model's loading scope (decision d151).
+OUT_OF_SCOPE_FLAG = 3
+
+
 @dataclass(frozen=True)
 class RowGroup:
     """A group of observations (assessment, design, or run-outs) for results export."""
@@ -163,6 +167,7 @@ def save_fatigue_csv(
     cases: RowGroup | None = None,
     design: RowGroup | None = None,
     runouts: RowGroup | None = None,
+    out_of_scope: RowGroup | None = None,
     N_exp=None,
     CP=None,
     N_pred=None,
@@ -225,6 +230,9 @@ def save_fatigue_csv(
       1 = other points
       2 = run-outs: Nf_exp is the recorded cycle count (a lower bound on life), DP_fit is the
           master curve at that count (an upper bound on DP_e); all error columns are empty
+      3 = out of the model's loading scope (a polygonal path the model has no reduction for,
+          decision d151): Nf_exp only, every value and error column empty; written only when
+          such tests exist, after the run-outs
 
     Error_log10_dp = log10(DP_fit / CP_value), for every metric mode.
     DP_fit is DP_e (expected damage at experimental life).
@@ -601,6 +609,35 @@ def save_fatigue_csv(
                 + _load(None, i)
                 + model_tail
                 + _level("runout")
+                + taxonomy_tail
+            )
+
+        skipped = out_of_scope if out_of_scope is not None else RowGroup(cycles=[])
+        for i, ne in enumerate(skipped.cycles if skipped.cycles is not None else []):
+            w.writerow(
+                [
+                    material_name,
+                    family,
+                    label,
+                    mode,
+                    str(skipped.loading_type[i]) if skipped.loading_type else "UNKNOWN",
+                    float(ne),
+                    nan,
+                    nan,
+                    nan,
+                    OUT_OF_SCOPE_FLAG,
+                    nan,
+                    nan,
+                    nan,
+                    IMPLEMENTATION_REVISION,
+                    reference["url"] or reference["citation"],
+                ]
+                + ([nan, nan] if native else [])
+                + _ids(skipped.observation_ids, i)
+                + tail
+                + _load(None, i)
+                + model_tail
+                + _level("out_of_scope")
                 + taxonomy_tail
             )
 

@@ -15,6 +15,8 @@ import math
 
 import numpy as np
 
+from multifat.imp.paths import is_polygon_case
+
 from multifat.eval.fitting import MIN_DECADES, MIN_POINTS, MIN_T
 from multifat.models.utils.fatigue_estimation import (
     estimate_axial_fatigue_props_uniform_material_law,
@@ -74,6 +76,8 @@ def reversed_uniaxial_tests(data: dict, material: str) -> dict:
 
     collected = {"tension": ([], [], []), "torsion": ([], [], [])}
     for case_id, case in data[material]["cases"].items():
+        if is_polygon_case(case):  # never a reversed uniaxial test (d151)
+            continue
         harmonics = case["harmonics"]
         amp_arr = np.hypot(harmonics["S_sin"], harmonics["S_cos"])
         if is_design_test(case, "tension"):
@@ -120,6 +124,8 @@ def out_of_phase_tests(data: dict, material: str) -> dict:
     """
     groups: dict = {}
     for case_id, case in data[material]["cases"].items():
+        if is_polygon_case(case):  # a polygonal path is not a single-harmonic path (d151)
+            continue
         h = case.get("harmonics") or {}
         try:
             S_mean, S_sin, S_cos = (
