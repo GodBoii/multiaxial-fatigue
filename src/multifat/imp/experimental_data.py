@@ -669,15 +669,15 @@ def load_material_workbook(
                 raise WorkbookError(
                     fp.name, "Dataset", where, f"Path {path_id!r} is not in the Paths sheet"
                 )
-            spec = paths[path_id]
+            path_spec = paths[path_id]
             p_mean = to_float_or_zero(row[cols["mean_p"]]) if cols["mean_p"] is not None else 0.0
             p_amp = to_float_or_zero(row[cols["amp_p"]]) if cols["amp_p"] is not None else 0.0
             if p_mean or p_amp:
                 exclude("internal pressure with a polygonal path (not supported)")
                 continue
-            path_mean, path_amp = channel_extrema(spec["vertices"])
+            path_mean, path_amp = channel_extrema(path_spec["vertices"])
             row_mean, row_amp = np.array([mr, ma, ms]), np.array([ar, aa, aS])
-            scale = max(float(np.max(np.abs(spec["vertices"]))), 1.0)
+            scale = max(float(np.max(np.abs(path_spec["vertices"]))), 1.0)
             if not (
                 np.allclose(path_mean, row_mean, rtol=0, atol=1e-6 * scale)
                 and np.allclose(path_amp, row_amp, rtol=0, atol=1e-6 * scale)
@@ -690,14 +690,14 @@ def load_material_workbook(
                     f"match the mid-range and half range of path {path_id!r} "
                     f"{path_mean.tolist()}, {path_amp.tolist()}",
                 )
-            shape = classify_path(spec["vertices"])
+            shape = classify_path(path_spec["vertices"])
             if shape.kind == "excluded":
                 exclude(f"polygonal path {path_id!r}: {shape.reason}")
                 continue
             path_meta = {
                 "path_id": path_id,
                 "path_kind": shape.kind,
-                "path_vertices": int(len(spec["vertices"])),
+                "path_vertices": int(len(path_spec["vertices"])),
             }
             if shape.kind == "proportional":
                 # Same segment and extrema as the sinusoid between the end points (d151).
@@ -739,7 +739,7 @@ def load_material_workbook(
                     },
                 }
             else:
-                stresses = np.stack([build_stress_tensor(*v) for v in spec["vertices"]])
+                stresses = np.stack([build_stress_tensor(*v) for v in path_spec["vertices"]])
                 block = {
                     "meta": {
                         "Nf_cycles": float(Nf),
@@ -757,8 +757,8 @@ def load_material_workbook(
                     "path": {
                         "S": stresses,
                         "E": np.stack([stress_to_strain_iso(t, E_file, nu_file) for t in stresses]),
-                        "time": None if spec["time"] is None else spec["time"].copy(),
-                        "period": spec["period"],
+                        "time": None if path_spec["time"] is None else path_spec["time"].copy(),
+                        "period": path_spec["period"],
                     },
                 }
             if is_runout:
