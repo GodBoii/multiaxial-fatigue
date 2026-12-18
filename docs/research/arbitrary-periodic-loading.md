@@ -1,7 +1,14 @@
 # Arbitrary periodic loading: design note
 
-Status: proposal, 18 December 2026. Nothing here is implemented yet. The decisions marked **Q1-Q5**
-are the maintainer's.
+Status: proposal, 18 December 2026. Nothing here is implemented yet. Decisions taken by the
+maintainer on 18 December 2026:
+
+- **Q1:** the vertex sheet `Paths`.
+- **Q2/Q3:** skip where the source gives no rule for general paths, including $\sqrt{J_{2,a}}$ by MCE.
+- **Q4:** collect the literature so that multiaxial cycle counting is designed with the paths,
+  instead of limiting them to convex single-loop polygons.
+
+**Q5** (order) is still open.
 
 ## Why
 
@@ -157,24 +164,50 @@ measured lives.
 
 ## Decisions for the maintainer
 
-- **Q1 Input.** Vertex sheet `Paths` (recommended, exact, one fingerprint change), or waveform
-  columns (compact, cannot express Gates)?
-- **Q2 Shear amplitude of `rss` methods on polygons.** Each method is checked against its own
-  source:
-  - (a) where the source defines no rule for general paths, the method is skipped with
-    `LoadingScopeError` (recommended);
-  - (b) MCC as a declared repository choice for all of them.
+- **Q1 Input.** *Decided:* vertex sheet `Paths`.
+- **Q2 Shear amplitude of `rss` methods on polygons.** *Decided:* each method is checked against
+  its own source. Where the source defines no rule for general paths, the method is skipped with
+  `LoadingScopeError`.
 - **Q3 $\sqrt{J_{2,a}}$ with the `--j2-amplitude mce` option on polygons.** MCE is defined for
   ellipses (Papuga et al., Eq. (57)). Options:
   - skip;
   - use the minimum-volume enclosing ellipsoid of the vertices, a different quantity that must be
     declared.
 
-  Recommendation: skip.
-- **Q4 Scope.** First version limited to planar convex single-loop paths (recommended), or wait
-  for multiaxial counting?
+  *Decided:* skip.
+- **Q4 Scope.** *Decided:* the counting literature is collected first (below). The convex
+  single-loop polygon stays as the exact special case that needs no counting.
 - **Q5 Order.** Proposed order:
   1. the polygon branch and the `path_support` attribute, with no polygon data;
   2. the `Paths` sheet;
   3. Gates (4 tests, added to `23_Al2024_T3_Gates`) with the Fig. 6 reproduction;
   4. the Kim workbook (d142).
+
+## Literature for multiaxial cycle counting and general-path amplitudes
+
+The DOIs were checked on Crossref on 18 December 2026. Items marked "held" are already cited in
+the repository. All the others are to be requested. The F codes are the follow-up tasks of
+[load-histories.md](../load-histories.md).
+
+| Code | Reference | DOI | Needed for |
+|---|---|---|---|
+| F1 | Wang C.H., Brown M.W. (1996) Life prediction techniques for variable amplitude multiaxial fatigue, Part 1: Theories. J Eng Mater Technol 118:367-370 | 10.1115/1.2806821 | multiaxial rainflow on the equivalent strain (relative-path counting) |
+| F1 | Wang C.H., Brown M.W. (1996) Part 2: Comparison with experimental results. J Eng Mater Technol 118:371-374 | 10.1115/1.2806822 | as above, benchmark lives |
+| F1 | Meggiolaro M.A., Castro J.T.P. (2012) An improved multiaxial rainflow algorithm for non-proportional stress or strain histories, Part I: Enclosing surface methods. Int J Fatigue 42:217-226 | 10.1016/j.ijfatigue.2011.10.014 | path ranges by enclosing surfaces |
+| F1 | Meggiolaro M.A., Castro J.T.P. (2012) Part II: The Modified Wang-Brown method. Int J Fatigue 42:194-206 | 10.1016/j.ijfatigue.2011.10.012 | counting algorithm with worked examples |
+| F2 | Bibbo N.D., Larsen A., Baumgartner J., Arora V. (2022) An improved rainflow counting method for multiaxial stress states using the minimum circumscribed circle. Int J Fatigue 163:106997 | 10.1016/j.ijfatigue.2022.106997 | MCC-based counting, consistent with the polygon MCC |
+| F2 | Anes V., Reis L., Li B., Fonte M., de Freitas M. (2014) New approach for analysis of complex multiaxial loading paths. Int J Fatigue 62:21-33 | 10.1016/j.ijfatigue.2013.05.004 | path classification and counting |
+| F3 | Papadopoulos I.V. (1998) Critical plane approaches in high-cycle fatigue: on the definition of the amplitude and mean value of the shear stress acting on the critical plane. Fatigue Fract Eng Mater Struct 21:269-285 | 10.1046/j.1460-2695.1998.00459.x | shear amplitude of a general path (MCC, and the shortcomings of the longest chord) |
+| F3 | Bernasconi A., Papadopoulos I.V. (2005) Efficiency of algorithms for shear stress amplitude calculation in critical plane class fatigue criteria. Comput Mater Sci 34:355-368 | 10.1016/j.commatsci.2005.01.005 | exact MCC algorithms and their cost |
+| F3 | Mamiya E.N., Araújo J.A. (2002) Fatigue limit under multiaxial loadings: on the definition of the equivalent shear stress. Mech Res Commun 29:141-151 | 10.1016/S0093-6413(02)00239-2 | prismatic hull for general periodic paths |
+| F3 | Araújo J.A., Dantas A.P., Castro F.C., Mamiya E.N., Ferreira J.L.A. (2011) On the characterization of the critical plane with a simple and fast alternative measure of the shear stress amplitude in multiaxial fatigue. Int J Fatigue 33:1092-1100 | 10.1016/j.ijfatigue.2011.01.002 | maximum rectangular hull |
+| F6 | Langlais T.E., Vogel J.H., Chase T.R. (2003) Multiaxial cycle counting for critical plane methods. Int J Fatigue 25:641-647 | 10.1016/S0142-1123(02)00148-2 | counting on the critical plane |
+| F6 | Dong P., Wei Z., Hong J.K. (2010) A path-dependent cycle counting method for variable-amplitude multi-axial loading. Int J Fatigue 32:720-734 | 10.1016/j.ijfatigue.2009.10.010 | path-dependent counting |
+| F6 | Susmel L., Tovo R. (2011) Estimating fatigue damage under variable amplitude multiaxial fatigue loading. Fatigue Fract Eng Mater Struct 34:1053-1077 | 10.1111/j.1460-2695.2011.01594.x | critical-plane counting with the MWCM |
+| F6 | Carpinteri A., Spagnoli A., Vantadori S. (2017) A review of multiaxial fatigue criteria for random variable amplitude loads. Fatigue Fract Eng Mater Struct 40:1007-1036 | 10.1111/ffe.12619 | review, choice of a reference method |
+| data | Zenner H., Heidenreich R., Richter I. (1985) Dauerschwingfestigkeit bei nichtsynchroner mehrachsiger Beanspruchung. Z Werkstofftech 16:101-112 | 10.1002/mawe.19850160310 | non-synchronous (different-frequency) 34Cr4 tests, the first counting benchmark at the fatigue limit |
+| data | Zenner H., Heidenreich R., Richter I. (1983) Bewertung von Festigkeitshypothesen für kombinierte statische und schwingende sowie synchrone schwingende Beanspruchung. Z Werkstofftech 14:391-406 | 10.1002/mawe.19830141206 | source cited by `21_34Cr4_Zenner1983` (its workbook gives pages 406-417) |
+
+The F1-F2 rows define the counting. F3 fixes the amplitude of one counted cycle. The
+two data rows give fatigue-limit tests under non-synchronous loading, where a counting rule can be
+checked against experiments without any life law.
