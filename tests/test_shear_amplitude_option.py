@@ -14,9 +14,9 @@ from multifat.eval.shear_amplitude_option import (
 from multifat.models.registry import available_cp_methods, get_models
 
 
-def test_selections_map_to_two_plane_rules():
+def test_selections_map_to_three_plane_rules():
     assert plane_rule("method_default") is None
-    assert {plane_rule(s) for s in SELECTIONS[1:]} == {"longest_chord", "rss"}
+    assert {plane_rule(s) for s in SELECTIONS[1:]} == {"longest_chord", "mcc", "rss"}
     with pytest.raises(ValueError):
         plane_rule("mcc")
 
@@ -25,6 +25,7 @@ def test_selections_map_to_two_plane_rules():
 def test_every_critical_plane_method_is_selectable(name):
     for selection, expected in (
         ("longest_chord", "mcc_harmonic"),
+        ("mcc_harmonic", "mcc_harmonic"),
         ("mce_harmonic", "mce_harmonic"),
     ):
         model = get_models([name])[0]

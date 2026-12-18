@@ -216,13 +216,16 @@ that uses one; each method's default is the amplitude of its source, otherwise t
 | Selection | Plane rule (`np_shear_rule`) | Single harmonic |
 | --- | --- | --- |
 | `method_default` | the method's own | as documented in each guide |
-| `longest_chord`, `mcc_harmonic` | `longest_chord` | MCC radius = major semiaxis $a$ = half the longest chord |
+| `longest_chord` | `longest_chord` | half the longest chord = major semiaxis $a$ |
+| `mcc_harmonic` | `mcc` | MCC radius = major semiaxis $a$ |
 | `mce_harmonic`, `rss` | `rss` | MCE amplitude $\sqrt{a^2 + b^2}$ |
 
 For one harmonic the longest chord and the MCC coincide, so a method has at most two results.
-Defaults: the longest chord where the source prescribes it (FS, MKBM, LI, LIU2021, MWCM, MMCCM,
-VSE, MWHS, LIU2025, ZHANGYAO) and for MATAKE and MCD, whose restatement by Papadopoulos et al.
-(1997) uses the circumscribed circle (maintainer decision, 17 November 2026). FIN, MDC, MGSE_YU,
+Defaults: the longest chord where the source prescribes a range (FS, MKBM, LI, LIU2021, MMCCM,
+VSE, MWHS, LIU2025, ZHANGYAO, WANG2022), and the circumscribed circle (`mcc`) for MWCM (its source,
+p. 66) and for MATAKE and MCD, whose restatement by Papadopoulos et al. (1997) uses it (maintainer
+decisions of 17 November and 18 December 2026, d150). Both give the major semiaxis for one
+harmonic; the distinction matters only for general periodic paths. FIN, MDC, MGSE_YU,
 MGSE_ZHU, MSWT, GSE and the other critical-plane methods keep RSS, a documented exception to the
 longest-chord rule (maintainer decision, 17 November 2026). The
 selection reaches every critical-plane method (through the plane preparation) and every case-level

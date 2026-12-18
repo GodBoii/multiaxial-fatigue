@@ -3,8 +3,8 @@
 and (53)-(54) p.7-8, Table 1 p.13 (crop _audit-trail/phase2/crops/BW24SJ5K/p13.png).
 
 Papadopoulos takes the shear amplitude C_a as the radius of the minimum circumscribed circle of the
-shear path. For a single-harmonic path that is half the longest chord, the default of both models
-(``np_shear_rule = "longest_chord"``, maintainer decision 17 Nov 2026); the RSS rule used before
+shear path, the default of both models (``np_shear_rule = "mcc"``, maintainer decisions 17 Nov
+and 18 Dec 2026, d150; for a single-harmonic path it is half the longest chord); the RSS rule used before
 reproduces the table only where the shear path on the critical plane is a line. Ties between planes of
 equal C_a are resolved to the larger normal stress, as in the table (finding F10).
 

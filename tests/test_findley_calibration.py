@@ -66,7 +66,7 @@ def test_default_and_mce_use_the_production_findley_rule():
         method = findley_method(selection)
         assert type(method) is Findley and shear_rule_of(method) == "rss"
     mcc = findley_method("mcc_harmonic")
-    assert mcc.name == "FIN" and shear_rule_of(mcc) == "longest_chord"
+    assert mcc.name == "FIN" and shear_rule_of(mcc) == "mcc"
     assert shear_rule_of(Findley()) == "rss"  # the production class is untouched
 
 
@@ -164,7 +164,7 @@ def test_explicit_amplitude_on_proportional_calibration_failures(synthetic, sele
     assert chosen["amplitude_settings"]["FIN"] == amplitude_identity(selection)
 
 
-def test_mcc_selection_searches_planes_with_the_longest_chord_rule(synthetic, monkeypatch):
+def test_mcc_selection_searches_planes_with_the_mcc_rule(synthetic, monkeypatch):
     data, material = synthetic
     seen = []
     real = cal.shear_rule_of
@@ -176,7 +176,7 @@ def test_mcc_selection_searches_planes_with_the_longest_chord_rule(synthetic, mo
 
     monkeypatch.setattr(cal, "shear_rule_of", spy)
     _calibrate_fin(data, material, shear_amplitude_algorithm="mcc_harmonic")
-    assert set(seen) == {("FIN", "longest_chord")}
+    assert set(seen) == {("FIN", "mcc")}  # equal to the longest chord for one harmonic (d150)
     seen.clear()
     _calibrate_fin(data, material)
     assert set(seen) == {("FIN", "rss")}

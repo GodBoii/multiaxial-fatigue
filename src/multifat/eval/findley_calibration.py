@@ -25,9 +25,9 @@ class FindleyCalibrationUnavailable(ValueError):
 
 
 class FindleyMCC(Findley):
-    """Findley criterion using the MCC amplitude: half of the longest plane shear-path chord."""
+    """Findley criterion using the MCC amplitude (half the longest chord for one harmonic)."""
 
-    np_shear_rule = "longest_chord"
+    np_shear_rule = "mcc"
 
 
 def resolve_findley_algorithm(selection: str = "method_default") -> str:

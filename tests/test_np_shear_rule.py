@@ -6,6 +6,8 @@ whose Fig. 14 needs it, and LIU2025, the half range of the plane shear); the oth
 critical-plane methods keep the repository's RSS of the ellipse semi-axes.
 """
 
+import dataclasses
+
 import numpy as np
 import pytest
 
@@ -13,17 +15,52 @@ from multifat.eval.evaluator import prepare_planes, shear_rule_of
 from multifat.models.registry import available_cp_methods
 
 CHORD = {
-    "FS", "MKBM", "LI", "LIU2021", "MWCM", "MMCCM", "VSE", "MWHS", "LIU2025", "ZHANGYAO", "MATAKE", "MCD",
+    "FS", "MKBM", "LI", "LIU2021", "MMCCM", "VSE", "MWHS", "LIU2025", "ZHANGYAO",
 }  # fmt: skip
+# Minimum circumscribed circle (d150): MWCM (Susmel & Lazzarin 2002, p. 66), MATAKE and MCD (as
+# restated by Papadopoulos et al. 1997). Equal to the longest chord for one harmonic.
+MCC = {"MWCM", "MATAKE", "MCD"}
 
 
 def test_rule_assignment():
     rules = {n: shear_rule_of(m) for n, m in available_cp_methods().items()}
     assert {n for n, r in rules.items() if r == "longest_chord"} == CHORD
-    assert all(r == "rss" for n, r in rules.items() if n not in CHORD)
+    assert {n for n, r in rules.items() if r == "mcc"} == MCC
+    assert all(r == "rss" for n, r in rules.items() if n not in CHORD | MCC)
 
 
-@pytest.mark.parametrize("rule,expected", [("rss", np.hypot(2.0, 1.0)), ("longest_chord", 2.0)])
+def test_mcc_and_longest_chord_identical_on_harmonics():
+    """d150: the split of the rule moves no number on single-harmonic loading (bitwise)."""
+    rng = np.random.default_rng(150)
+    z = np.zeros((3, 3))
+    R_list = np.linalg.qr(rng.normal(size=(40, 3, 3)))[0]
+    for _ in range(20):
+        mean, s_sin, s_cos = (rng.normal(scale=100.0, size=(3, 3)) for _ in range(3))
+        mean, s_sin, s_cos = ((a + a.T) / 2 for a in (mean, s_sin, s_cos))
+        out = [
+            prepare_planes(
+                S0=mean + s_sin,
+                S1=mean - s_sin,
+                E0=z,
+                E1=z,
+                R_list=R_list,
+                S_sin=s_sin,
+                S_cos=s_cos,
+                shear_rule=rule,
+            )
+            for rule in ("longest_chord", "mcc")
+        ]
+        for field in dataclasses.fields(out[0]):
+            a, b = getattr(out[0], field.name), getattr(out[1], field.name)
+            if a is None or isinstance(a, tuple):
+                assert a == b if a is None else all(np.array_equal(x, y) for x, y in zip(a, b))
+            else:
+                np.testing.assert_array_equal(a, b)
+
+
+@pytest.mark.parametrize(
+    "rule,expected", [("rss", np.hypot(2.0, 1.0)), ("longest_chord", 2.0), ("mcc", 2.0)]
+)
 def test_elliptical_path_ranges(rule, expected):
     """Shear ellipse with semi-axes a=2 (sin) and b=1 (cos, 90 deg out of phase) on plane z."""
     z = np.zeros((3, 3))

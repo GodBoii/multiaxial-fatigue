@@ -43,13 +43,13 @@ in MPa; $\mathrm{DP} = t_{-1}$ at both fatigue limits.
   in tension) resolved towards the larger DP.
 - `MATAKE_ext`: largest DP over all planes (repository variant).
 - Out-of-phase shear amplitude: half the longest chord of the shear path, the circumscribed-circle
-  radius for one harmonic (`longest_chord`) (maintainer decision, 17 November 2026; RSS before).
+  radius (`mcc`, d150; half the longest chord for one harmonic) (maintainer decision, 17 November 2026; RSS before).
 
 **Repository choices**
 
 - *Compression clipped.* $\sigma_{n,\max} < 0$ is set to 0; Matake's linear relation is not claimed
   for compressive normal stresses.
-- *Out-of-phase amplitude.* The circumscribed-circle amplitude (`longest_chord`) with which
+- *Out-of-phase amplitude.* The circumscribed-circle amplitude (`mcc`) with which
   Papadopoulos et al. (1997) restate Matake and their Table 1 column is reproduced; Matake's paper
   does not define one for rotating shear. The RSS rule, used until 17 November 2026, misses the
   out-of-phase rows. Selectable with `--shear-amplitude-algorithm`.

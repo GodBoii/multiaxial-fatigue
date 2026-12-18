@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Plane shear rule `mcc` beside `longest_chord` (d150)
+
+- New `np_shear_rule = "mcc"`, the minimum circumscribed circle of the shear path. MWCM, MATAKE
+  and MCD declare it, as their sources do; the methods whose sources define a range over the cycle
+  keep `longest_chord`. The `mcc_harmonic` shear-amplitude selection now imposes `mcc`.
+- For one harmonic the two rules are identical, so no number changes (bitwise test and regression
+  snapshot). The split prepares polygonal periodic paths, where they differ.
+
 ### 34Cr4 checked against Heidenreich, Richter & Zenner 1984 (d149)
 
 - Table 2 of the 1984 paper is transcribed in `Experimental_Data/sources/HRZ1984/` and matched,
