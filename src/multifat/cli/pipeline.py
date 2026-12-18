@@ -404,10 +404,9 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
     for name in sorted(set(adopted) & set(calibration.get("at_bound", {}))):
         low, high = calibration["at_bound"][name]
         notes.append(f"{name} at the search bound of [{low:g}, {high:g}]: not a calibrated optimum")
-    if evaluation.out_of_scope:
-        notes.append(
-            f"{len(evaluation.out_of_scope)} polygonal-path test(s) out of scope, Flag = 3 (d151)"
-        )
+    skipped = getattr(evaluation, "out_of_scope", ())
+    if skipped:
+        notes.append(f"{len(skipped)} polygonal-path test(s) out of scope, Flag = 3 (d151)")
     return " | ".join(notes)
 
 
