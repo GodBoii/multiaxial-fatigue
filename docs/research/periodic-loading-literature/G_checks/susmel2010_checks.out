@@ -1,0 +1,5 @@
+1. max |Eq13 - Eq11 d| = 3.33e-16 ; max |d.s - q.sigma.n| = 1.11e-15
+2. max |Appendix A derivative - finite difference| = 3.00e-10
+3. Eq. (15) as printed (non-symmetric, (6,5)=C_xy,yz): sqrt(2Var_max) 326.944 vs symmetric 326.645
+4. single harmonic, 25 random 3D tensors: max rel |sqrt(2 Var_max) - max_planes mcc_harmonic| = 3.66e-16 ; max angle between MV plane (or its conjugate) and max-mcc plane = 0.000 deg
+5. Eq. (21) vs max_planes rss: max rel diff = 2.59e-16

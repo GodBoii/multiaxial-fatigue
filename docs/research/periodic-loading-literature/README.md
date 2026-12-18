@@ -14,6 +14,8 @@ yet a test in `tests/methods/`.
 | [C_meggiolaro_castro.md](C_meggiolaro_castro.md) | Meggiolaro & Castro 2012, Parts I and II | Part I closed forms and Fig. 5 (aspect ratio fitted, 0.390); Part II Sec. 2, Sec. 4 and the full Sec. 7 Modified Wang-Brown example |
 | [D_path_counting.md](D_path_counting.md) | Langlais et al. 2003; Dong et al. 2010; Anes et al. 2014; Bibbo et al. 2022 | Langlais Figs. 2-3 (after correcting index misprints); Dong ASTM example and 300 uniaxial histories; Anes Tables 5-8; Bibbo Table 1 (fitted signal) |
 | [E_reviews.md](E_reviews.md) | Susmel & Tovo 2011; Carpinteri et al. 2017 | Susmel & Tovo Tables 1-4 constants and Table 6 tests 9, 11-15; tests 7-8 skip their own Eq. 28 cap |
+| [F_va_sources_1.md](F_va_sources_1.md) | Morel 2000; Carpinteri, Spagnoli & Vantadori 2003; Weber, Carmet, Kenmeugne & Robert 1999; Pötter, Yousefi & Zenner 2000; Ahmadi & Zenner 2006 | Morel XC18 block example (with Fig. 10b, not the text's 350 MPa); Weber Fig. 13 curves and Table 3 ratios; no published history reproducible for lives |
+| [G_va_sources_2.md](G_va_sources_2.md) | Susmel 2010; Wang & Susmel 2016 (FIS 37); Bannantine & Socie 1992 | Susmel 2010 Eq. 13 and Appendix A derivatives; maximum-variance amplitude equals `mcc` on one harmonic (25 random tensors); Wang & Susmel Table 2 constants; no life reproducible |
 
 ## Inconsistencies found in the papers
 
@@ -38,6 +40,19 @@ Each is documented with its evidence in the dossier; none is yet a test.
   Table 3 holds amplitudes.
 - Susmel & Tovo 2011: SAE 1045 bending $\bar\rho$ 0.993 in the text, 0.933 in Fig. 9a; $\lambda$ 1, 2, 3
   in the text, 0.5 and 0.33 in Fig. 7.
+
+Corrections to E_reviews.md from the originals (F, G), where the 2017 review's account differs:
+Morel 2000 accumulates damage through a hardening filter (Eq. 18), not rainflow and Miner;
+Carpinteri, Spagnoli & Vantadori 2003 print their nonlinear damage rule (Eqs. 10-12); the Weber et
+al. 1999 chapter applies the Global Approach (Fogue 1987, the RFB form, with $\tau_{ha}$ the MCC
+radius) and validates Robert's critical-plane criterion, a different one; Pötter et al. 2000 and
+Ahmadi & Zenner 2006 do not extend SIH (IMDH damage integral and a microcrack simulation).
+
+Source rules on polygons found in F and G: CARSPA defines $C_a$ as the MCC for periodic loading
+(2003 Eq. 7); the Global Approach (RFB form) uses the MCC radius; the maximum variance method
+(Susmel 2010) needs vertex times and has an exact per-segment closed form; Bannantine & Socie
+(1992) count per plane from vertices only, with a mean normal stress in FS that differs from FS
+1988. Their open questions are Q-F1 to Q-F9 and Q-G1 to Q-G10 in the dossiers.
 
 ## Decisions for the maintainer
 
