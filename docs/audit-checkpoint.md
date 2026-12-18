@@ -1,5 +1,34 @@
 # Development continuation checkpoint
 
+## HRZ 1984 check of 34Cr4 (d149) and arbitrary periodic loading note (18 December 2026)
+
+- Merged: #182 (checkpoint), #185 (design note `docs/research/arbitrary-periodic-loading.md`:
+  one period as a closed polygonal path given by its vertices, `path_support` capability, scope
+  limited to convex planar single-loop paths until a multiaxial counting method is chosen,
+  literature table with Crossref-verified DOIs), #186 (d149: Heidenreich, Richter & Zenner 1984
+  Table 2 transcribed in `Experimental_Data/sources/HRZ1984/`, row-to-series map tested;
+  `21_34Cr4_Zenner1983` row 27 = series 21, lambda_xy = 4, overlaid to 80 Hz and excluded as
+  non-synchronous; `IMPLEMENTATION_REVISION` 2026-12-18).
+- Maintainer decisions for the note: input as a `Paths` sheet of vertices; a criterion with no
+  source definition for non-harmonic paths is skipped (also J2 by MCE); multiaxial cycle
+  counting to be implemented from the literature (papers requested from the library). Open:
+  implementation order (Q5).
+- Evidence for d149: snapshot on `21_34Cr4_Zenner1983`, each of the 42 FI files loses only the
+  series-21 row, fingerprint unchanged (run-outs only); derived data change only in that
+  dataset's n (6 -> 5); full suite 4139 passed.
+- Findings left as metadata: `22_34Cr4_FKM105` = series 27-41 (FKM-Heft 105 no longer needed);
+  `5_34Cr4` HRZ15-17 not in the 1984 paper (likely Konstruktion 32:143-152, 1980), HRZ04/HRZ06
+  are tentative tests, charges 1-2 are solid bars although the workbook says hollow; FatLim
+  Hei16 = series 42.
+- Library requests: Wang & Brown 1996 I-II, Meggiolaro & Castro 2012 I-II, Bibbo 2022, Anes
+  2014, Papadopoulos 1998, Bernasconi & Papadopoulos 2005, Mamiya & Araújo 2002, Araújo 2011,
+  Langlais 2003, Dong 2010, Susmel & Tovo 2011, Carpinteri 2017, Zenner, Heidenreich & Richter
+  1983 and 1985, the 1980 Konstruktion report; still missing Bäumel & Seeger 1990, Li 2021
+  uniaxial data, Su & Zhu 2022, Wang & Yao 2006, Lee 1985.
+- Next action: Q5 decision, then phase 1 of the note (vertex input, exact reductions for
+  convex planar single loops, sinusoid-convergence and closed-form tests, Gates Fig. 6
+  reproduction for FS).
+
 ## Material class (d147) and k_MGSE (d148) (16 December 2026)
 
 - Merged: #179 (checkpoint), #180 (d147, closes #176: Summary column `Material class`; the
