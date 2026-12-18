@@ -1,0 +1,8 @@
+Fig12 circle: MCC 1.0  MRH 1.414214  (paper sqrt2 a = 1.414214 )
+Fig12 square side 2a: MCC 1.414214  MRH 2.0  (paper 2a); ratio 1.4142 (paper: 41 % larger)
+Fig12 square: axis-aligned rect hull = sqrt2 a -> 1.4142135623730951 ; minimum over phi of rect hull: 1.414214
+ellipse 3x1: MRH max 3.162278  min over phi 3.162278  sqrt(A^2+B^2)= 3.162278
+equilateral triangle s=1: MCC 0.57735  LC/2 0.5  MRH 0.683013
+Bernasconi T1 n=30: tau_a=124.7376282 |tau_m|=18.0570572
+Bernasconi T1 n=60: tau_a=124.8786079 |tau_m|=17.8393478
+Bernasconi T1 n=120: tau_a=124.9834467 |tau_m|=17.6776695

@@ -1,0 +1,19 @@
+fit A1, A2, phi1[deg], phi2[deg] = [46.   55.52] [48.39 48.39]  residuals [-0. -0. -0.  0. -0. -0.]
+
+signal A=(46.00,55.52) phi=(48.4,48.4) deg; reversal times [ 0.  5. 10. 15. 20.]
+   proposed: Y=200 c=0.5 rs=1 re=2 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=2 re=3 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=3 re=4 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=4 re=5 O=(-5.8,-7.0) R=63.0
+   Langlais(Bibbo Fig.4)+Eq.(6): Y=200 c=1.0 dtau_Eq6=144.2 (half: 72.1)
+   Langlais(Bibbo Fig.4)+Eq.(6): Y=200 c=1.0 dtau_Eq6=144.2 (half: 72.1)
+
+signal A=(40.00,60.00) phi=(45.0,45.0) deg; reversal times [ 0.  5. 10. 15. 20.]
+   proposed: Y=200 c=0.5 rs=1 re=2 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=2 re=3 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=3 re=4 O=(0.0,0.0) R=72.1
+   proposed: Y=200 c=0.5 rs=4 re=5 O=(-5.9,-8.8) R=61.6
+   Langlais(Bibbo Fig.4)+Eq.(6): Y=200 c=1.0 dtau_Eq6=144.2 (half: 72.1)
+   Langlais(Bibbo Fig.4)+Eq.(6): Y=200 c=1.0 dtau_Eq6=144.2 (half: 72.1)
+
+Table 1 (paper): R = 72.1,72.1,72.1,63.0; O4=(-5.8,-7.0). Table 3: Langlais 2 x (200, 72.1)

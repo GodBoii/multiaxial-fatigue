@@ -1,0 +1,43 @@
+Table 4 (paper): A-C (AB+BB*+B*C), C-A, B-E (BD+DD*+D*E), F-D, D-F, E-G, G-H, H-B ; all 0.5
+
+-- weight on gamma^2 = 1.0000: unweighted eps-gamma (text: 'mapped on a eps-gamma strain plane')
+   0.5 A-C range 0.03349 path_arc 0.04674 path_chord 0.04661 PTPs [('B', 'HC@0.086', array([-0.0008 , -0.00791]))]
+   0.5 F-E range 0.02255 path_arc 0.02255 path_chord 0.02255 PTPs []
+   0.5 B-D range 0.01915 path_arc 0.01915 path_chord 0.01915 PTPs []
+   0.5 D-F range 0.01073 path_arc 0.01073 path_chord 0.01073 PTPs []
+   0.5 E-G range 0.01700 path_arc 0.01700 path_chord 0.01700 PTPs []
+   0.5 G-H range 0.00931 path_arc 0.00931 path_chord 0.00931 PTPs []
+   0.5 H-HC@0.086 range 0.00096 path_arc 0.00096 path_chord 0.00096 PTPs []
+   0.5 C-A range 0.03349 path_arc 0.03349 path_chord 0.03349 PTPs []
+   figure B* ~ (-0.00534, -0.01085), D* ~ (0.0078, -0.00248)
+
+-- weight on gamma^2 = 0.3333: von Mises strain weight gamma^2/3 (INFERRED from B* position)
+   0.5 A-C range 0.02491 path_arc 0.03288 path_chord 0.03284 PTPs [('B', 'HC@0.632', array([-0.00589, -0.01129]))]
+   0.5 B-E range 0.02030 path_arc 0.02663 path_chord 0.02661 PTPs [('D', 'FE@0.838', array([ 0.00831, -0.00347]))]
+   0.5 F-FE@0.838 range 0.01285 path_arc 0.01285 path_chord 0.01285 PTPs []
+   0.5 D-F range 0.00903 path_arc 0.00903 path_chord 0.00903 PTPs []
+   0.5 E-G range 0.01608 path_arc 0.01608 path_chord 0.01608 PTPs []
+   0.5 G-H range 0.00710 path_arc 0.00710 path_chord 0.00710 PTPs []
+   0.5 H-HC@0.632 range 0.00631 path_arc 0.00631 path_chord 0.00631 PTPs []
+   0.5 C-A range 0.02491 path_arc 0.02491 path_chord 0.02491 PTPs []
+   figure B* ~ (-0.00534, -0.01085), D* ~ (0.0078, -0.00248)
+
+-- sensitivity to the start vertex of the closed period (weight 1/3) --
+   start A: n_half=8 ranges=[0.02491, 0.02491, 0.0203, 0.01608, 0.01285, 0.00903, 0.0071, 0.00631]
+   start B: n_half=8 ranges=[0.02491, 0.02147, 0.02085, 0.01842, 0.01533, 0.00947, 0.0071, 0.00311]
+   start D: n_half=8 ranges=[0.02491, 0.02147, 0.02085, 0.01842, 0.01533, 0.00947, 0.0071, 0.00311]
+   start F: n_half=8 ranges=[0.02491, 0.02147, 0.01964, 0.01842, 0.01533, 0.00903, 0.0071, 0.00636]
+   start E: n_half=8 ranges=[0.02491, 0.02147, 0.0203, 0.01964, 0.01285, 0.00903, 0.0071, 0.00636]
+   start G: n_half=8 ranges=[0.02491, 0.02147, 0.0203, 0.01608, 0.01285, 0.00998, 0.00903, 0.0071]
+   start H: n_half=8 ranges=[0.02491, 0.02147, 0.0203, 0.01608, 0.01285, 0.00998, 0.00903, 0.0071]
+   start C: n_half=8 ranges=[0.02491, 0.02491, 0.0203, 0.01608, 0.01285, 0.00903, 0.0071, 0.00631]
+w=1.000 Table4-topology=no  B*=[-0.0008  -0.00791] labels=['A-C', 'F-E', 'B-D', 'D-F', 'E-G', 'G-H', 'H-HC', 'C-A']
+w=0.750 Table4-topology=YES B*=[-0.00236 -0.00895] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-G', 'G-H', 'H-HC', 'C-A']
+w=0.500 Table4-topology=YES B*=[-0.00431 -0.01024] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-G', 'G-H', 'H-HC', 'C-A']
+w=0.400 Table4-topology=YES B*=[-0.00523 -0.01085] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-G', 'G-H', 'H-HC', 'C-A']
+w=0.333 Table4-topology=YES B*=[-0.00589 -0.01129] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-G', 'G-H', 'H-HC', 'C-A']
+w=0.300 Table4-topology=no  B*=[-0.00624 -0.01152] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-HC', 'G-H', 'H-HC', 'C-A']
+w=0.250 Table4-topology=no  B*=[-0.00679 -0.01188] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-HC', 'G-H', 'H-HC', 'C-A']
+w=0.200 Table4-topology=no  B*=[-0.00737 -0.01226] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-HC', 'G-H', 'H-HC', 'C-A']
+w=0.150 Table4-topology=no  B*=[-0.00797 -0.01267] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-HC', 'G-H', 'H-HC', 'C-A']
+w=0.100 Table4-topology=no  B*=[-0.00861 -0.01309] labels=['A-C', 'B-E', 'F-FE', 'D-F', 'E-HC', 'G-H', 'H-HC', 'C-A']

@@ -1,0 +1,61 @@
+Tables 5-8 recomputed from Table 4 trend lines (AC = 864.78 N^-0.061):
+ case 1: AC [567 493 428 372 324] (paper [567, 493, 428, 372, 324])
+         AB [0 0 0 0 0] (paper [0, 0, 0, 0, 0])  AD [737 626 532 452 383] (paper [737, 626, 532, 452, 383])
+         BC [567 493 428 372 324] (paper [0, 0, 0, 0, 0])  ssf [0.77 0.79 0.81 0.82 0.84] (paper [0.77, 0.79, 0.81, 0.82, 0.84])
+ case 3: AC [567 493 428 372 324] (paper [567, 493, 428, 372, 324])
+         AB [219 194 172 153 135] (paper [219, 194, 172, 153, 135])  AD [656 582 516 458 406] (paper [656, 582, 516, 458, 406])
+         BC [349 299 256 220 188] (paper [349, 299, 256, 220, 188])  ssf [0.53 0.51 0.5  0.48 0.46] (paper [0.53, 0.51, 0.5, 0.48, 0.46])
+ case 4: AC [567 493 428 372 324] (paper [567, 493, 428, 372, 324])
+         AB [375 323 277 238 204] (paper [375, 323, 277, 238, 204])  AD [650 558 480 412 354] (paper [650, 558, 480, 412, 354])
+         BC [192 171 151 134 119] (paper [192, 171, 151, 134, 119])  ssf [0.3  0.31 0.32 0.33 0.34] (paper [0.3, 0.31, 0.32, 0.33, 0.34])
+ case 5: AC [567 493 428 372 324] (paper [567, 493, 428, 372, 324])
+         AB [508 389 298 228 175] (paper [508, 389, 298, 228, 175])  AD [508 389 298 228 175] (paper [508, 389, 298, 228, 175])
+         BC [ 59 104 131 144 149] (paper [59, 104, 131, 144, 149])  ssf [0.12 0.27 0.44 0.63 0.85] (paper [0.12, 0.27, 0.44, 0.63, 0.85])
+
+lambda = atan(sar): case3 0.319 case4 0.526 case5 0.785 (Table 9: 0.32 0.52 0.79)
+  note atan(sqrt(3)/3=0.577)=0.523; Fig.3 labels cases 3/4/5 as 30/45/60 deg in sqrt(3)tau-sigma space: tan(30)/sqrt3=0.333 tan(45)/sqrt3=0.577 tan(60)/sqrt3=1.000
+
+Eq. (31) at Table 9 points (paper R^2 = 0.98):
+  sa=  688 lam=0.00 ssf_T9=0.77 ssf_Eq31= 0.778
+  sa=  601 lam=0.00 ssf_T9=0.79 ssf_Eq31= 0.778
+  sa=  524 lam=0.00 ssf_T9=0.81 ssf_Eq31= 0.773
+  sa=  458 lam=0.00 ssf_T9=0.82 ssf_Eq31= 0.786
+  sa=  400 lam=0.00 ssf_T9=0.84 ssf_Eq31= 0.825
+  sa=  656 lam=0.32 ssf_T9=0.53 ssf_Eq31= 0.473
+  sa=  582 lam=0.32 ssf_T9=0.51 ssf_Eq31= 0.468
+  sa=  516 lam=0.32 ssf_T9=0.50 ssf_Eq31= 0.465
+  sa=  458 lam=0.32 ssf_T9=0.48 ssf_Eq31= 0.478
+  sa=  406 lam=0.32 ssf_T9=0.46 ssf_Eq31= 0.511
+  sa=  650 lam=0.52 ssf_T9=0.30 ssf_Eq31= 0.283
+  sa=  558 lam=0.52 ssf_T9=0.31 ssf_Eq31= 0.276
+  sa=  480 lam=0.52 ssf_T9=0.32 ssf_Eq31= 0.281
+  sa=  412 lam=0.52 ssf_T9=0.33 ssf_Eq31= 0.316
+  sa=  354 lam=0.52 ssf_T9=0.34 ssf_Eq31= 0.383
+  sa=  508 lam=0.79 ssf_T9=0.12 ssf_Eq31= 0.184
+  sa=  389 lam=0.79 ssf_T9=0.27 ssf_Eq31= 0.246
+  sa=  298 lam=0.79 ssf_T9=0.44 ssf_Eq31= 0.399
+  sa=  228 lam=0.79 ssf_T9=0.63 ssf_Eq31= 0.609
+  sa=  175 lam=0.79 ssf_T9=0.85 ssf_Eq31= 0.834
+  sa=    0 lam=1.57 ssf_T9=0.38 ssf_Eq31=-0.020
+  sa=    0 lam=1.57 ssf_T9=0.39 ssf_Eq31=-0.020
+  sa=    0 lam=1.57 ssf_T9=0.40 ssf_Eq31=-0.020
+  sa=    0 lam=1.57 ssf_T9=0.41 ssf_Eq31=-0.020
+  sa=    0 lam=1.57 ssf_T9=0.42 ssf_Eq31=-0.020
+  R^2 = 0.118
+  least-squares refit of the Eq.(31) form on Table 9: [ 2.9016e+00 -1.1366e-02  2.0231e-05 -1.1856e-08 -6.0364e+00  1.1887e+01
+ -8.3293e+00  1.7804e+00]  R^2=0.981
+  Table 9 lambda=0 sa = 688,601,524,458,400 vs Table 5 AD = 737,626,532,452,383; 1204.3 N^-0.071 gives [737 626 532 452 383]
+
+case 6 510/294: max(tau + ssf*sigma) signed = 415.3 MPa (paper 434)
+
+case 6 510/294: max(|tau| + ssf*|sigma|) = 415.3 MPa (paper 434)
+  64 samples/cycle (Fig.13 axis): signed max = 414.0
+
+Table 10 lives predicted with tau_eqv (signed max, fine sampling) and tau = 864.78 N^-0.061:
+  sa=450 ta=260 tau_eqv= 376.9  N_pred=    818605  N_exp=  1000000  ratio=  0.82
+  sa=465 ta=269 tau_eqv= 384.7  N_pred=    584686  N_exp=   618128  ratio=  0.95
+  sa=475 ta=274 tau_eqv= 390.4  N_pred=    460240  N_exp=   316712  ratio=  1.45
+  sa=485 ta=280 tau_eqv= 397.2  N_pred=    346346  N_exp=   197548  ratio=  1.75
+  sa=490 ta=283 tau_eqv= 400.7  N_pred=    299831  N_exp=   107374  ratio=  2.79
+  sa=495 ta=286 tau_eqv= 404.3  N_pred=    259238  N_exp=    97548  ratio=  2.66
+  sa=510 ta=294 tau_eqv= 415.3  N_pred=    166650  N_exp=    56411  ratio=  2.95

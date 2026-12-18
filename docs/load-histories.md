@@ -274,7 +274,9 @@ The sources are in the Zotero collection "multifat #20 load histories" (key `4J6
 
 - **F1** Enclosing-surface methods and the Modified Wang-Brown multiaxial rainflow: Meggiolaro and de
   Castro 2012 Parts I and II; Wang and Brown 1996 Parts 1 and 2.
-- **F2** Rainflow with minimum-circumscribed-circle shear ranges: Bibbo et al. 2022; Anes et al. 2014.
+- **F2** Rainflow with minimum-circumscribed-circle shear ranges: Bibbo et al. 2022 (Anes et al.
+  2014, read on 18 December 2026, is a stress-scale-factor equivalent stress, not a counting method;
+  see [the literature dossiers](research/periodic-loading-literature/README.md)).
 - **F3** Equivalent-range extractors (PDMR, MCC, MCE, prismatic hull, maximum rectangular hull, moment
   of inertia): Papadopoulos 1998; Carpinteri et al. 2014; Araujo et al. 2014; Meggiolaro and de Castro 2014.
 - **F4** Maxima over the cycle's load cases and the criteria that need them (exact-cp Eqs. 8-15).

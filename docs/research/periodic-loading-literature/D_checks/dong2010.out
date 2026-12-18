@@ -1,0 +1,35 @@
+=== 4.1.1 ASTM example (Fig. 6/7, Table 2 p.726); values read from Fig. 6 ===
+  0.5  range 9  D-G  path 9
+  0.5  range 8  C-D  path 8
+  0.5  range 4  B-C  path 4
+  0.5  range 3  A-B  path 3
+  0.5  range 4  E-F  path 4
+  0.5  range 4  F-FG@0.571  path 4
+  0.5  range 8  G-H  path 8
+  0.5  range 6  H-I  path 6
+  histogram: {9: 0.5, 8: 1.0, 6: 0.5, 4: 1.5, 3: 0.5}
+  Table 2: 9:0.5 8:1.0 6:0.5 4:1.5 3:0.5 -> REPRODUCED
+  PDMR vs ASTM E1049 3-point on 300 random 1-D sequences: 300 identical, 0 different
+
+=== 4.2.1 Paths I and J (Fig. 9, Table 3 p.728); geometry INFERRED (no numbers given) ===
+  Path I:
+    0.5 A-B range 2.2361 path(arc) 2.2361 path(chord) 2.2361 excursions []
+    0.5 B-A range 2.2361 path(arc) 4.3018 path(chord) 4.2361 excursions [('C', 'CA@0.800')]
+    0.5 C-CA@0.800 range 1.7889 path(arc) 1.7889 path(chord) 1.7889 excursions []
+  Path J:
+    0.5 A-B range 2.2361 path(arc) 2.2361 path(chord) 2.2361 excursions []
+    0.5 B-A range 2.2361 path(arc) 3.0000 path(chord) 3.0000 excursions []
+
+=== 4.2.2 Eqs. (10)-(12), (15): sinusoid sigma=s0 sin, sqrt(b) tau = sqrt(b) t0 sin(.+d) ===
+  s0=1 t0=1.0000 d=30: Eq10 A=1.95007 (num 1.95007), Eq11 B=0.44410 (num 0.44410), Eq12 D=2.00000 vs sqrt(s0^2+3t0^2)=2.00000
+     Eq15 dS=2A E(e)=4.14303; PDMR polygon from major vertex: [3.9001, path 4.1430], [3.9001, path 4.1430]
+     PDMR polygon from theta=0: [3.9001, path 4.1430], [2.7442, path 2.8361], [1.2549, path 1.3069]
+  s0=1 t0=1.0000 d=90: Eq10 A=1.73205 (num 1.73205), Eq11 B=1.00000 (num 1.00000), Eq12 D=2.00000 vs sqrt(s0^2+3t0^2)=2.00000
+     Eq15 dS=2A E(e)=4.36888; PDMR polygon from major vertex: [3.4641, path 4.3689], [3.4641, path 4.3689]
+     PDMR polygon from theta=0: [3.4641, path 4.3689], [3.4641, path 4.3689]
+  s0=2 t0=0.7000 d=60: Eq10 A=2.11830 (num 2.11830), Eq11 B=0.99136 (num 0.99136), Eq12 D=2.33880 vs sqrt(s0^2+3t0^2)=2.33880
+     Eq15 dS=2A E(e)=5.04639; PDMR polygon from major vertex: [4.2366, path 5.0464], [4.2366, path 5.0464]
+     PDMR polygon from theta=0: [4.2366, path 5.0464], [2.6921, path 2.9147], [1.9829, path 2.1317]
+  s0=1 t0=0.5774 d=90: Eq10 A=1.00000 (num 1.00000), Eq11 B=1.00000 (num 1.00000), Eq12 D=1.41421 vs sqrt(s0^2+3t0^2)=1.41421
+     Eq15 dS=2A E(e)=3.14159; PDMR polygon from major vertex: [2.0000, path 3.1416], [2.0000, path 3.1416]
+     PDMR polygon from theta=0: [2.0000, path 3.1416], [2.0000, path 3.1416]
