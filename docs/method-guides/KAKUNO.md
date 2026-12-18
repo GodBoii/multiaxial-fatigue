@@ -76,6 +76,7 @@ stress may have any direction.
 - *Finite life:* the index is used as the damage parameter of the shared master curve
   $\mathrm{DP} = A N_f^b$, a repository extension. The index is not homogeneous in the load (linear
   terms), so the load-equivalent error is the appropriate cross-method metric.
+- *Material scope (d125).* $t_w/s_{wb} < 1/\sqrt3$ raises `MaterialScopeError`: $B < 0$ in Eq. (8) would make a tensile first invariant lower the damage.
 
 ## Material constants and inputs
 

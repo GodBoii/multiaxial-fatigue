@@ -9,11 +9,13 @@
  "constants": {
   "42CrMo4_Reis": "Calibrations/42CrMo4_Reis/SSF_published.json"
  },
- "created_utc": "2026-11-17T20:39:30+00:00",
- "git_commit": "4d46d391ed7d4b85ad5eded5bdc6916839748cd8",
+ "created_utc": "2026-12-16T18:27:41+00:00",
+ "git_commit": "e9571515f0ba67b8a69ed027fe536e065d6a5c9a",
  "registered_models": [
+  "BOLCHOUN",
   "BP",
   "CAIM",
+  "CARSPA",
   "COIN",
   "CROSSLAND",
   "DANGVAN",
@@ -49,7 +51,6 @@
   "OTT",
   "PAPADOPOULOS",
   "PBP",
-  "PCR",
   "PDS_FS",
   "PDS_SWT",
   "PI",
@@ -66,15 +67,17 @@
   "WANG2022",
   "ZHANGYAO"
  ],
- "implementation_revision": "2026-11-18",
+ "implementation_revision": "2026-12-16c",
  "dataset_fingerprints": {
-  "42CrMo4_Santus": "50fcebd49c4006212a50d303f4549cf0351c59047b2f0e9bcdebf3323aec15a3",
-  "42CrMo4_Reis": "45f0fd6adcb6f8c86a5cd51c45193ca7ae53eb68993ea7b60de7ebca877c4f7e",
-  "42CrMo4_FABEST": "7f9f7d14d4460376ce190ad7de2ce21528450df1fe0b6172129f6a7039c234b8"
+  "42CrMo4_Santus": "0c565edd9eba46e4cc250c1ba9a4667c40d654c9d4b71598579a423e5fc2cbb9",
+  "42CrMo4_Reis": "95675a46b8d1091ddc3218f1ecb82529e08c21860d47c5ff6076920ec42ca3db",
+  "42CrMo4_FABEST": "4492b0b2320aeca55bb67776803154e0001b45eaa860699b25bdf0a8363f8b77"
  },
  "methods_with_results": [
+  "BOLCHOUN",
   "BP",
   "CAIM",
+  "CARSPA",
   "COIN",
   "CROSSLAND",
   "DANGVAN",
@@ -109,7 +112,6 @@
   "OTT",
   "PAPADOPOULOS",
   "PBP",
-  "PCR",
   "PDS_FS",
   "PDS_SWT",
   "PI",

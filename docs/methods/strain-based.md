@@ -14,20 +14,20 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 1 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 7 | 0 | 2 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 46 | 2 | 66 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 ¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
@@ -113,9 +113,9 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | Sy |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures. |
 | Python implementation | [src/multifat/models/cp_methods/mkbm.py](../../src/multifat/models/cp_methods/mkbm.py); MKBM |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Automated tests | [tests/methods/test_mkbm.py](../../tests/methods/test_mkbm.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
 | Limitations | Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
@@ -395,16 +395,16 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 ### N52
 
-**Itoh NP strain correction / criterion** — #16 Mei–Dong (2016); #31 Deng (2023)
+**Itoh NP strain correction / criterion** — Itoh, Sakane, Ohnami & Socie (1995)
 
 | Field | Evidence / task |
 | --- | --- |
 | Primary / secondary family | Strain based;  |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | Original not individually verified; review/comparator citation: #16 Mei–Dong (2016); #31 Deng (2023) |
-| DOI | No verified original DOI available |
-| Reference evidence | Original publication/edition not yet verified; no comparator DOI substituted |
-| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Reference | Itoh, Sakane, Ohnami & Socie (1995), Nonproportional low cycle fatigue criterion for type 304 stainless steel, Journal of Engineering Materials and Technology 117:285-292 |
+| DOI | https://doi.org/10.1115/1.2804541 |
+| Reference evidence | Original paper supplied by the maintainer (2026-11-30); DOI checked against the OSTI record 94424 |
+| Formulation evidence | Checked against the original, Eqs. (1)-(3), (9)-(10) and Appendix; the path measures f_NP (Eq. 10) and Delta eps_I (Eq. 1) reproduce Table 3, Table A1 and Table 2 in tests/methods/test_itoh_np_factor.py |
 | Principle | Strain-path NP measure and material hardening sensitivity; CA strain-life assessment. |
 | Loading scope | Strain-path NP measure and material hardening sensitivity; CA strain-life assessment. |
 | Inputs / material parameters | Stabilized Eps/S, NP sensitivity and strain-life calibration. |
@@ -416,8 +416,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Limitations | Physical NP strain benchmark when corresponding experiments are supplied. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Original path measure and coefficients; do not set NP hardening sensitivity to an arbitrary constant. Plastic simulation remains C. |
-| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
+| Missing tasks | The low-cycle strain criterion Delta eps_NP = (1 + alpha f_NP) Delta eps_I (Eq. 9) is not implemented: alpha is the additional cyclic hardening under 90 deg out-of-phase strain control and the benchmark data are high-cycle, stress-controlled and elastic. The path measures are available as src/multifat/history/np_factor.py (descriptor, not a registered model). |
+| Reference retrieval action | Original publication obtained and checked; numerical examples reproduced for the path measures. |
 | Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Original path measure and coefficients; do not set NP hardening sensitivity to an arbitrary constant. Plastic simulation remains C. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |

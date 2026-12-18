@@ -2,7 +2,7 @@
 
 ## Issue #37 completion: Path-grouped native-life load error and per-loading-type life view (17 December 2026)
 
-- Branch `feat/path-load-error-issue-37` from `main` (`f3f23d5`).
+- Branch `feat/path-load-error-issue-37` (merged with `main` at `d218584`).
 - Completed the remaining Issue #37 deliverables:
   - Added `src/multifat/eval/path_load_error.py` implementing path-grouped S–N curve interpolation for native-life `Error_load` (`group_cases_by_path`, `build_path_sn_curve`, `interpolate_path_load_error`, `evaluate_native_load_errors_by_path`, `native_life_load_errors_by_path`):
     - Groups tests strictly by normalised stress (and elastic strain) harmonic tensors, never by text labels (verified: `42CrMo4_Santus` -> 3 paths, `Al7075_T6` -> 9 paths).
@@ -14,7 +14,533 @@
   - Added life-view metrics (`n_inf_pred`, `f3`) to `compute_cell_stats` / `compute_method_ranking` and per-loading-type breakdown (`compute_loading_type_stats`, including `sq_err_share`) in `src/multifat/report/ranking.py`, exported as `ranking_loading_type_stats.csv` by `multifat-rank`.
   - Added tests in `tests/test_path_load_error.py` (direct-vs-path parity within `2e-3` across `MOREL`, `MDC`, `MMCCM`, `LIUMAHADEVAN`; step-discontinuity bracketing; scope-edge NaN handling; singleton delegation; workbook path grouping; pipeline `--load-error-method path`) and `tests/test_ranking.py`.
   - Updated `docs/comparison-capabilities.md` and `tests/data/notation_allow.txt`.
-- Next action: verify all quality gates, then commit / open PR closing Issue #37 upon user instruction.
+- Next action: PR #183 closing Issue #37.
+
+## Material class (d147) and k_MGSE (d148) (16 December 2026)
+
+- Merged: #179 (checkpoint), #180 (d147, closes #176: Summary column `Material class`; the
+  steel form of the uniform material law, Bäumel & Seeger via Zhao 2020, is used only for steel
+  or undeclared classes, otherwise `MissingParamsError`; 25 overlays declare the class;
+  affects MMCCM, and GSA and LIU2021 without supplied sigma_f, tau_f; `IMPLEMENTATION_REVISION`
+  2026-12-16b), #181 (d148, closes #177: Zhu 2018 Eq. (12) takes sigma_f, b_fat, tau_f, b0 from
+  the workbook first, the R = -1 fits otherwise; revision 2026-12-16c).
+- Evidence for d148: snapshot on Gates, Reis, FABEST, FABEST_bar and Santus; only MGSE_ZHU and
+  its master-curve row change. k_MGSE: Reis 2.080 -> 1.784, FABEST 1.056 -> 1.311, Gates
+  1.862 -> 1.587; FABEST_bar (scatter search) and Santus unchanged. Full suite 4101 passed;
+  ranking, NP, J2, batch and gallery regenerated.
+- Noise note (d147): overlaid workbooks are re-saved in memory, so `15_Ti6Al4V_Berto` stresses
+  move by < 1e-12 relative and its Case_id/Observation_id change; no printed value changes.
+- The d147 CHANGELOG entry wrongly listed MGSE_YU and LI; corrected in #181.
+- Library status unchanged: FKM-Heft 105 optional; still missing Heidenreich, Richter & Zenner
+  1984, Li 2021 uniaxial data, Su & Zhu 2022, Wang & Yao 2006, Lee 1985, Bäumel & Seeger 1990
+  (needed for an Al/Ti uniform material law).
+- Next action: maintainer's choice among arbitrary periodic loading (Kim 2004, Gates triangular
+  tests), remaining Chen candidates, Zenodo note update; article v15 later.
+
+## Karolczuk dataset, record schema 1.1 and 25CrMo4 on Troost 1987 (16 December 2026)
+
+- Merged: #173 (checkpoint), #174 (d145: `25_Al7075_T651_Karolczuk`, Karolczuk, Kluger &
+  Palin-Luc 2021, 82 tests, Table 2 R^2 reproduced, limits from the authors' Kohout-Vechet curves
+  at 1e6, declared nu = 0.33; invariant criteria skipped by their validity range, t/f = 0.54),
+  #175 (issue #14: calibration record schema 1.1, `calibration_mode` and per-constant
+  `procedures` with source-verification status and `used`; no output change), #178 (d146:
+  `3_25CrMo4` E 127000 -> 217000 MPa and series 3/11 axial mean 170 -> 255 MPa from Troost, Akin &
+  Klubberg 1987; `IMPLEMENTATION_REVISION` 2026-12-16).
+- Issues opened: #176 (steel form of the uniform material law applied to aluminium and titanium
+  datasets), #177 (k_MGSE from the repository Basquin fit while the models use the workbook
+  constants). Both change numbers; decisions pending.
+- Evidence: 25CrMo4 snapshot on `main` and branch (FI_load changes only on series 3/11; E moves
+  the DP of strain-based criteria, not their indices); full suite 4043 passed on #175 and #178;
+  ranking, NP, J2 and batch checks current.
+- Troost 1987 also confirms the nominal FKM-105 description (Table 3, sigma_ya = sigma_xa, d141)
+  and identifies FKM-Heft 105 (Heidenreich, Zenner & Richter, IABG-Vorhaben Nr. 59, Ottobrunn
+  1983). The library offers it only as a paid loan from Germany after 7 January; reply draft
+  given to the maintainer.
+- Library status: received Troost 1987, Susmel & Petrone 2003, Kim 2004, Gates & Fatemi 2017,
+  Karolczuk 2021, Li 2021 (already held). Still missing: FKM-Heft 105 (optional now),
+  Heidenreich, Richter & Zenner 1984 (origin of HRZ rows 4, 6, 18 and HRZ15-17), the
+  unpublished uniaxial data of Li 2021, Su & Zhu 2022, Wang & Yao 2006 and Lee 1985.
+- Next action: see the maintainer's choice among #176/#177, the remaining Chen candidates,
+  arbitrary periodic loading (for Kim 2004 and the triangular Gates tests) and article v15.
+
+## Data provenance and new datasets from the Chen 2024 index (15 December 2026)
+
+- Merged: #165-#168 (d140 follow-up, Zenodo and FatLim cross-checks, Chen 2024 assessment),
+  #169 (d141: FKM-105 row 33 from FatLim Hei06, nominal FKM-105 stresses kept, origin of the six
+  HRZ rows, `IMPLEMENTATION_REVISION` 2026-12-15), #170 (d142: Kim et al. 2004 transcribed, import
+  deferred: triangular out-of-phase paths), #171 (d143: `23_Al2024_T3_Gates`, Gates & Fatemi
+  2017, 48 tests, authors' Basquin limits at 1e6), #172 (d144: `24_Al6082_T6_Susmel`, Susmel &
+  Petrone 2003, 44 tests, Fig. 13 reproduced, hybrid stresses, Sigm1/Taum1 from Fig. 13 at 2e6,
+  declared nu = 0.33). Both new datasets are in the homepage ranking.
+- Evidence: FKM-105 snapshot on `main` and branch (only the row-33 limit state changes); full
+  suite 4032 passed on the Susmel branch; ranking, NP errors, NP sensitivity, J2 and batch
+  checks current.
+- Rule for future imports (d142): tests that are not single harmonics (triangular or general
+  periodic paths) are transcribed but not imported until arbitrary periodic loading exists;
+  limits from Basquin strengths at a stated life when a paper gives none, preferably the
+  authors' own constants.
+- Waiting on the library: Troost et al. 1987, FKM-Heft 105 (1983), Heidenreich, Richter & Zenner
+  1984; Li et al. 2021 uniaxial data. Received and used: Susmel & Petrone 2003 (NILDE copy, not
+  committed), Kim et al. 2004, Gates & Fatemi 2017.
+- Next action: further stress-controlled Chen candidates (Karolczuk et al. 2021 7075-T651,
+  Su & Zhu 2022 2198-T8, Lee 1985 SM45C, Wang & Yao 2006 LY12CZ) from their original papers;
+  or the issue #14 calibration store; or article v15.
+
+## LIU2025 cache, issue #14 levels and author calibration (14-15 December 2026)
+
+- Merged: #161 (checkpoint), #162 (LIU2025 tie-exploration cache: 1725 s -> 366 s on every
+  workbook, changes <= 4e-8), #163 (d139: `Validation_level` column, `<MATERIAL>_validation.json`
+  with the R = -1 limit provenance), #164 (d140: `--calibration-mode author` for k_FI and L_LI,
+  `examples/calibration_experiment.py`, results in `examples/data/calibration_experiment/`).
+- Baseline: full regression snapshot of `main` at revision 2026-12-14 (before #162): differs from
+  the d133 snapshot only in LIU2025. d139 verified on Santus and CX18 (`--models all`): every
+  existing column unchanged.
+- Maintainer decisions: levels design / within_batch / cross_batch / runout, ranking on
+  within_batch; R = -1 limits are material properties, disclosed; author procedures stay
+  optional (FIN and LI), production keeps scatter minimisation.
+- Issue #14 open items: the immutable calibration store with per-constant selection manifests
+  (protocol section 6a), author procedures for further criteria as their sources are checked, a
+  cross-batch table beside the ranking in the article.
+- Next action: plan with the maintainer (article v15 with the levels and the experiment, or the
+  open data items).
+
+## State after d134-d138 and article v14 (14 December 2026)
+
+- `main` = fbe7058: #157 (d134), #158 (d136), #159 (d137), #160 (d135) and #151 (d125 note,
+  d138) merged; `IMPLEMENTATION_REVISION` 2026-12-14; load-error ranking, NP errors, J2 and
+  batch-comparison manifests and homepage figures regenerated. No open PR of ours; #114 (TVEIT2025,
+  another contributor) is not ours to touch.
+- Evidence: d135 was checked by running LIU2025 on every workbook, on the branch and on `main`
+  (life datasets <= 4e-9; FI changes on 34Cr4, FKM-105 and Zenner 1983, one 34Cr4 case equal to
+  the paper's surface-plane rule). The other PRs do not change outputs: d134 and d136 by
+  construction, verified on the d133 snapshot for d136; d137 only adds files. No full regression
+  snapshot has been run on revision 2026-12-14 yet.
+- Article: zip v14 delivered (LIU2025 numbers, Table 5 paired comparison, ASTM sentence); the
+  maintainer applies it on Overleaf. Shared files unchanged since v12.
+- Known costs and limits: LIU2025 takes about six times longer on the fatigue-limit datasets
+  (tie exploration at every trial load); on a flat tie key the plane is located to about 1e-4 rad
+  (DP to about 1e-5).
+- Open, needing material or a decision from the maintainer: FABEST_bar sigma_-1 (torsion strength
+  from the tube specimen), the pressure columns of 25CrMo4 and 34Cr4, the FatLim item counts below
+  the workbook rows (TAK 9 vs 11, Hei 8 vs 15, HRZ 12 vs 20), the Li et al. (2021) L weights not
+  reproducible from Table 1, Yu et al. (2017) without tabulated predictions; issues #13, #14, #24,
+  #37, #61, #65.
+- Next action: run the full regression snapshot on `main` (new baseline for revision 2026-12-14),
+  then the plan agreed with the maintainer.
+
+## d125 decisions d134-d138 (14 December 2026)
+
+- Maintainer decisions on the five d125 items, one branch and PR each:
+  - d134 CARSPA specimen frame only (`requires_specimen_frame`, refused on FE and history
+    inputs): `methods/carspa-specimen-frame`;
+  - d135 LIU2025 ties to the larger normal stress peak, also on a 3-D cone (`tie_key_on_planes`,
+    `explore_tie_key`): `methods/liu2025-tie`; LIU2025 moves by at most 4e-9 on the workbooks;
+  - d136 flat-curve threshold on `dp_degree * k`: `eval/k-threshold-dp-degree`, no output change;
+  - d137 dataset-level paired bootstrap beside the ranking (pairs on shared datasets):
+    `report/paired-bootstrap`, new files only;
+  - d138 regression direction kept (ln DP on ln N); ASTM E739 sensitivity reported in
+    `docs/research/d125-open-items.md` (this branch).
+- Merged: #157 (d134), #158 (d136), #159 (d137), #160 (d135, revision 2026-12-14; LIU2025 FI
+  changes on the 34Cr4 fatigue-limit datasets, life datasets <= 4e-9). This PR (#151) closes
+  d125 with the decisions and the ASTM sensitivity rerun after d133.
+- Done: article v14 delivered (see the section above).
+
+## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
+
+- d132 merged (#154): MGSE_YU critical plane = maximum shear strain amplitude. Snapshot
+  `snap_mgse -> snap_d132`: only MGSE_YU (not `_ext`) changes.
+- d133 on `data/fatlim-s0-t0`: overlays add s0 (and t0 for FKM-105) of Böhme & Papuga (2024),
+  Table 2. Snapshot `snap_d132 -> snap_d133`: on 25CrMo4, 34Cr4, 34Cr4_FKM105 only BP, CAIM, MMMH,
+  MMP, OTT, RFB (and WANG2018 on 34Cr4) change; SIH now runs there (mean-stress cases need Sig0).
+- Revision 2026-12-11; load-error ranking, NP errors, J2 manifest regenerated (e308658); batch
+  comparison and gallery being regenerated.
+- Article v13: with SIH on six datasets (K = 6 >= 4) it becomes the best integral criterion
+  (Z = -0.77) and first for lambda < 0.30; on its six datasets BP scores -0.72. Maintainer
+  decision (14 December 2026): SIH stays first, with the coverage caveat in the text.
+- d133 merged (#155); zip v13 delivered.
+- Next action: decisions on the open d125 items (#151).
+
+## MDC mean-stress scope (d130), MGSE_ZHU plane rule (d131) (10 December 2026)
+
+- Branches: `methods/mdc-mean-scope` (from `main` 326bfd9) and `methods/mgse-zhu-plane` (stacked).
+- d130: MDC raises `LoadingScopeError` when the critical plane carries a mean normal stress
+  (generic `scope_probe`/`check_scope` hook in `CPModelAdapter`); mean shear alone stays in scope.
+- d131: MGSE_ZHU critical plane = maximum shear strain amplitude (Zhu 2018, p. 281), ties to the
+  larger MGSE; `_ext` keeps the maximum MGSE. `k_MGSE` from Eq. (12) as printed; Table 3 is a
+  strict xfail (not the 5e3-5e4 mean of Eq. 12). Citation fixed to IJF 112 (2018) 279-288.
+- Checks: focused tests, lint, generators, check_docs, scientific reviews; regression snapshot
+  main -> MDC -> MGSE (result in the PRs).
+- Open from d125: MSWT history, CARSPA frame, LIU2025 tie, k > 15 threshold, regression direction,
+  paired bootstrap, 34Cr4 row 2, AISI316L Table 4, FABEST_bar, pressure columns. Ranking, homepage
+  and article data are not regenerated for d130/d131 yet.
+- Next action: merge the two PRs in order when green; then regenerate the ranking if numbers moved.
+
+## Scientific review, decisions d125-d127 (9-10 December 2026)
+
+- Six reviews by independent agents (critical-plane A and B, invariant/integral/energy, eval and
+  statistics, data, docs); each acted-on finding re-checked. Branch
+  `review/scope-ties-ranking-data`, PR #145.
+- Done: material scope (MaterialScopeError for inverted / singular criteria), conjugate planes in
+  the plane search (frame invariance), complete-cell rule in the ranking, Santus limits (d126),
+  30NCD16 duplicates (d127), smaller fixes, docs; ranking, NP, MCC/MCE and batch comparison
+  regenerated; article v10 prepared from a full pipeline run.
+- Open: the list in d125 (MDC mean stress, MGSE_ZHU Eq. 12, MSWT history, CARSPA frame, LIU2025
+  tie, k > 15 threshold, regression direction, paired bootstrap, 34Cr4 row 2, AISI316L Table 4,
+  FABEST_bar, pressure columns).
+- Next action: merge #145 when green; deliver article v10.
+
+## S65A = Bomas et al. 2010 SAE 52100, decision d124 (9 December 2026)
+
+- Branch `data/bomas2010-s65a` from `main` (`c31714a`), `main` with #143 merged in.
+- New overlay `13_S65A` (Summary = Bomas values, row 5 mean 1251 MPa), MANIFEST fingerprint,
+  test `test_s65a_workbook_holds_bomas2010_sae52100`.
+- Numbers: S65A fatigue-limit outputs change for every model (pipeline main vs branch on S65A;
+  e.g. GSE RMS 0.36 -> 0.09, CROSSLAND 0.28 -> 0.39); LIU2025 and ZHANGYAO now run on S65A.
+- Regenerated from a full ranking run (life + limit workbooks, `--models all`): load_error_ranking
+  (only the S65A rows change, 39 -> 41), np_errors, np_sensitivity, np_tubes (S65A in the small
+  solid group, maintainer 9 Dec), homepage ranking figure; MCC/MCE comparison from an extra
+  `--j2-amplitude mce` run.
+- Next action: j2_amplitude regeneration, full suite, PR; then the Overleaf update (zip of 9 Dec).
+
+## 30NCD16 1989 rows, decision d123 (9 December 2026)
+
+- Branch `data/froustey1989-bending` from `main` (`c31714a`). Papers supplied by the maintainer on
+  9 Dec: Froustey 1989, Bomas 2010, Troost 1988 (Mat.-wiss. 19:406-407), Liu & Zenner 1993 Teil 1.
+- Done: overlay on `4_30NCD16` (Summary row 3 `plane bending`, Dataset rows 29-39 `BENDING`); test
+  updated; dataset fingerprints unchanged.
+- Found: 30NCD16 rows 17-28 are not in the 1989 paper (source open).
+- Other papers:
+  - Bomas 2010: the S65A workbook is SAE 52100 bainitic (Rm 2467, Rp0.2 2115, E 202 GPa, S_D 866,
+    T_D 541 MPa, 1e7, solid d = 6 mm, axial + torsion); its Summary holds other values, and row 5 has
+    the mean of R = 0.6 for variant 6 (R = 0.5): next branch;
+  - Troost 1988 is a two-page summary without the 25CrMo4 channels: Konstruktion 39 (1987) 479-488
+    still needed;
+  - Liu & Zenner 1993 gives the 34Cr4 data only normalised in figures: FKM-Heft 105 still needed for
+    the geometry.
+- Next action: PR; then the S65A branch (Bomas 2010).
+
+## CX18 / 30NCD16 bending label, decision d122 (3 December 2026)
+
+- Branch `data/lasserre-bending` from `main` (`74913a0`).
+- Overlays `2_CX18` and `4_30NCD16`: `BENDING` on the 1992 rows, Summary `Axial fatigue limit
+  loading` = `bending`. 1989 rows of 30NCD16 left as supplied (paper not checked).
+- Test `test_lasserre1992_limits_are_bending`; dataset fingerprints unchanged (no number moves).
+- Modified: the two overlays, `tests/test_dataset_overlays.py`, decision log, PROVENANCE, CHANGELOG.
+- Next action: PR. Open: the 1989 paper (doi:10.1016/0142-1123(89)90436-2), 34Cr4 (FKM-Heft 105),
+  S65A (Bomas 2010), 25CrMo4 (Troost 1987).
+
+## WANG2018 zero-sum sign (3 December 2026)
+
+- Branch `fix/wang2018-zero-sum` (from `main`). The Windows CI of PR #140 (F4, TenTor) showed
+  that `weighted_plane_angle` took the sign of a signed sum that vanishes by symmetry (Bai004,
+  SiB016 differed between Linux and Windows). Over the workbooks, 353 of 623 tension-torsion paths
+  have |signed| <= 1e-9 x magnitude.
+- Fix: `SIGN_RTOL = 1e-9`; such a sum counts as zero, phi_hat >= 0 (the documented rule). Test
+  `test_zero_signed_sum_gives_positive_angle` (15 pure-tension cases gave -45 or +45 deg before).
+- Regression: `multifat-pipeline --models WANG2018` on every workbook, `main` against the branch:
+  only GGG60 rows 4-5 `FI_load` change (2.38784 -> 2.38945, 3.01662 -> 3.01694); all other
+  outputs equal to 3e-15.
+- Modified: `wang2018.py`, `tests/methods/test_wang2018.py`, `docs/method-guides/WANG2018.md`,
+  `docs/method-sheets/sheets/WANG2018.tex`, `docs/method-audit.md`, CHANGELOG.
+- Next action: PR; then merge `main` into `data/cizova2021-tentor` (#140) and re-check the WANG
+  cross-check tests on both platforms.
+
+## F4: KHALIJ, WANG2018, MDC, SIH on the 163 FatLim TenTor cases (3 December 2026)
+
+- Branch `data/cizova2021-tentor` from `main` (`7de8fd5`). F2 is PR #139, approved for merge
+  when CI is green.
+- Done:
+  - `tests/data/papers/cizova2021_tentor.csv` (xlsx = Results_TenTor.mat to 5e-12);
+  - `tests/methods/test_cizova2021_tentor.py`: 11 tests;
+  - audit notes, CHANGELOG.
+- Findings:
+  - KHALIJ exact;
+  - WANG2018 within sampling, plus 13 undefined-plane cases; on these the repository's sign was
+    platform-dependent (Windows CI), fixed by PR #141 (`SIGN_RTOL`), merged into this branch;
+  - MDC exact with the thesis tie rule and ill-conditioned out of phase. This is relevant for the
+    article: the thesis reports Margetin as worst on brittle out-of-phase cases, and that is
+    partly this effect.
+- Not compared:
+  - Böhme: the thesis form is from a 2020 submitted paper; the repository's BP is Böhme &
+    Papuga 2024, another formulation;
+  - PCN: not implemented;
+  - LZ is compared after all: SIH equals the thesis LZ on 42 zero-mean rows (1e-8 / 2.1e-5).
+## F2: FatLim cross-check (3 December 2026)
+
+- Papuga authorised the FatLim data (maintainer, 3 Dec). Branch `data/cizova2021-fatlim` from
+  `main` (`7de8fd5`, #138 merged).
+- Done:
+  - `tests/data/papers/cizova2021_fatlim.csv` and `cizova2021_dummy.csv`, built from the appendix
+    .mat files with the scratch script `f2/extract.py`;
+  - `tests/methods/test_cizova2021_fatlim.py`: 19 passed, 2 strict xfails;
+  - docs/shear-amplitude.md section, CHANGELOG.
+- Article: the v7 zip has been uploaded by the maintainer (verified 3 Dec). The co-authors removed
+  the PCR row of table3_models.tex. Next is the v8 delta: the MCC/MCE paragraph and table in
+  ResultsDiscussion.
+- Open:
+  - F4 (163 TenTor cases with IDs: KHALIJ, WANG2018, MDC);
+  - MOI and the new criteria wait for their papers.
+
+## F1b: sqrt(J2,a) rule in the pipeline and MCC/MCE comparison (3 December 2026)
+
+- Branch `feat/j2-amplitude-pipeline` from `main` (`879323b`, #137 merged).
+- Done:
+  - `multifat-pipeline --j2-amplitude` on the life and fatigue-limit paths, with labelled outputs
+    and the setting recorded only when selected;
+  - default identical to `main` (52 CSVs);
+  - `examples/j2_amplitude_comparison.py`, CSV, manifest, figure, guide section, tests.
+- Result (strong NP tests):
+  - Crossland bias -0.21 -> +0.07 (failures) and -0.13 -> +0.01 (limits); RMS 0.23 -> 0.14 and
+    0.18 -> 0.13;
+  - Sines better on failures, worse on limits.
+- Pipeline runs used: scratchpad `j2p_def` (MCC) and `j2p_mce` (MCE).
+- Next action: full suite (running), commit, PR. Then the article material (MCC/MCE paragraph),
+  then F2 when Papuga answers.
+
+## F1: sqrt(J2,a) rule of CROSSLAND and SINES (3 December 2026)
+
+- Branch `feat/j2-amplitude-option` from `main` (`b412e6a`, PRs #134 and #135 merged). #136 (tubes)
+  is approved for merge once CI is green.
+- Done:
+  - `sqrt_j2_amplitude(rule=)`, `np_j2_rule` on CROSSLAND and SINES (default "mcc");
+  - `eval/j2_amplitude_option.py` and `multifat-run --j2-amplitude`, which writes the label
+    `<MODEL>.j2_mce` and a sidecar;
+  - tests (Eq. 81, proportional coincidence, CLI);
+  - docs: guides, audit, shear-amplitude.md, CHANGELOG; `rule` allow-listed.
+- Regression: `multifat-pipeline --models CROSSLAND,SINES` on every workbook, `main` against the
+  branch; the 52 result CSVs are identical, and only timestamps and paths differ.
+- Not in F1: a `multifat-pipeline` option (fatigue-limit path). The article comparison of MCC and
+  MCE comes in F2 or with the article material.
+- Next action: full suite (running), then commit, PR and CI.
+
+## Non-proportionality on thin-walled tubes (3 December 2026)
+
+- Branch `feat/np-thin-tubes` from `main`. PRs #134 (PCR) and #135 (F0) are open and watched.
+- Maintainer decisions:
+  - Jan Papuga's idea of a tube-only study, with small solid specimens apart and attributed to him;
+  - common Basquin slope for short series;
+  - tau read at the outer surface, with the mean-radius effect quantified.
+- Done:
+  - `np_sensitivity(method="common_slope", tau_scale=...)`; defaults unchanged
+    (`np_sensitivity.py check` passes);
+  - `examples/np_tubes.py`, `specimens.json`, `np_tubes.csv`, `np_tubes.png`;
+  - guide section, tests, CHANGELOG.
+- Results:
+  - FABEST 1.021 (0.989-1.052);
+  - Wang 1.033 / 1.036 / 1.063 at 30 / 45 / 90 deg;
+  - 34Cr4 limits 0.996-1.057;
+  - Reis: slopes differ (p = 0.003), overlap value 1.062;
+  - the radius moves lambda by 3-8 % and eta by < 1e-4.
+- Excluded:
+  - 25CrMo4: pressure copied into the radial columns; Troost 1987 to check;
+  - AISI316L: no in-phase reference.
+- Open:
+  - an overlay for the 30NCD16 / CX18 "AXIAL" label (bending-torsion per Lasserre 1992): done,
+    d122 (branch `data/lasserre-bending`);
+  - checks of the 34Cr4 geometry (FKM-Heft 105) and of S65A (Bomas 2010).
+- Next action: the article material for the maintainer's zip (sections not touched by Koen).
+## Stress-path processing, Cízová (2021) and Papuga et al. (2021): F0 (2 December 2026)
+
+- NP work (PRs #131-#133) is merged in `main`; branch `feat/papuga2021-path-verification` from
+  `main` (`074af50`).
+- Maintainer request: review the Cízová thesis, Papuga, Cízová & Karolczuk (2021),
+  doi:10.3390/ma14010206, and the MATLAB appendix for what the repository can use. The plan was
+  agreed on 2 December:
+  - F0: page-level verification of the harmonic MCC/MCE identities;
+  - F1: `np_j2_rule` for sqrt(J2,a) in CROSSLAND/SINES, with MCC as the default (Papadopoulos
+    1997), MCE opt-in (`CROSSLAND_mce`, `--j2-amplitude`) and the rule stored in the calibration
+    record;
+  - F2: benchmarks:
+    - the 455 synthetic sensitivity cases;
+    - FatLim ΔFI row by row against `FatLimResults*.mat`, whose means equal thesis Tab. 6.1-6.3
+      and article Tab. 2-3;
+  - F4: cross-checks of KHALIJ, WANG2018, MDC and CROSSLAND on the 163 TenTor cases with IDs;
+  - F7: the article.
+- Deferred:
+  - MOI, until Meggiolaro & Castro 2015 and Meggiolaro et al. 2016 arrive;
+  - QCP, PCN and PIN 2019, after F2, each from its original paper.
+- FatLim data: the maintainer reports that Papuga authorises them in the repository. The email
+  asking for the written confirmation is drafted; cite it in the CSV headers.
+- F0 done:
+  - `tests/methods/test_papuga2021_path.py` (47 passed);
+  - `docs/shear-amplitude.md` verification section;
+  - bibliography line and CHANGELOG.
+  No source changed, so outputs are unchanged by construction.
+- The thesis inputs and results are outside the repository, in the session scratchpad
+  (`papuga_phd/priloha`). They are read with `python -I`.
+- Next action: F1. It adds `rule` to `sqrt_j2_amplitude`, the `np_j2_rule` attribute, the
+  `CROSSLAND_mce`/`SINES_mce` variants and the option mirroring `eval/shear_amplitude_option`,
+  followed by the full regression snapshot (default unchanged).
+## PCR withdrawal (2 December 2026)
+
+- Branch `withdraw/pcr` from `main` (`074af50`).
+- Maintainer request: J. Papuga regards PCr (Papuga & Růžička 2008, Eq. 17) as intrinsically
+  incorrect, so it is removed, with a warning if anyone implements it again.
+- Done:
+  - `references.WITHDRAWN_METHODS` and `WithdrawnMethodWarning`; requests are skipped, and a
+    registration by name or by source equation warns and fails a test;
+  - catalogue status `withdrawn` (G01); guide and sheet removed; docs regenerated;
+  - ranking, `np_errors` and batch comparison regenerated from full runs. The per-method rows are
+    identical; only cross-method aggregates move (README numbers updated).
+- Full suite: before regeneration only the stale-data checks failed. The focused suites pass after
+  regeneration.
+- Not done:
+  - a full `regression_snapshot` (removal only, other model code unchanged);
+  - `docs/batch-comparison.md` offsets table (already from an earlier run; within 0.004 of the
+    current CSV);
+  - the article.
+- Next:
+  - PR when the maintainer asks;
+  - then the tube-only NP study (FABEST, Wang, 34Cr4, 25CrMo4; Reis as small solid), agreed on
+    2 December.
+- The F0 branch `feat/papuga2021-path-verification` is pushed, with no PR yet.
+
+## Non-proportionality: Itoh et al. (1995) path measure, phase 1 (30 November 2026)
+
+- Branch `feat/itoh-np-factor` from `main` (`f18f866`, PR #131 merged).
+- Maintainer request: use the supplied NP papers to study the non-proportionality effect in the
+  different materials. Plan agreed (30 Nov): (1) NP path measures in `history/`; (2) material NP
+  sensitivity eta_NP = von Mises amplitude OP / IP at equal life, N_ref = 1e6, no extrapolation;
+  (3) relation with material indicators (beta = Rm/Rp0.2 - 1, tau_-1/sigma_-1, class);
+  (4) per-test f_NP descriptor joined to the errors; (5) docs and article. Savchuk et al. (2026)
+  only cited. Itoh's criterion (Eq. 9) and Shamsaei-Fatemi alpha not implemented (low-cycle,
+  strain-controlled; no cyclic curves in the workbooks). Sonsino 2009 (welds) and Susmel-Taylor
+  2011 (notched, uniaxial VA) out of scope.
+- Phase 1 done: `history/np_factor.py`, `tests/methods/test_itoh_np_factor.py` (40 passed, 8 strict
+  xfails: Table 2 at 0.8 %), paper CSVs, notation rows, load-histories section, audit bullet,
+  catalogue N52 (original paper and DOI), CHANGELOG. No source outside `history/` changed, so
+  model outputs are unchanged by construction (no regression snapshot needed).
+- Waiting for the maintainer: Kanazawa, Miller & Brown 1979 (doi:10.1111/j.1460-2695.1979.tb01357.x)
+  for the factor F; Borodii & Shukaev 2007 (doi:10.1016/j.ijfatigue.2006.06.014) for beta.
+- Phase 2 done (same branch): `eval/np_sensitivity.py`, `examples/np_sensitivity.py`, CSV in
+  `examples/data/np_sensitivity/`, figure `docs/images/np_sensitivity.png`, guide
+  `docs/np-sensitivity.md`, `tests/test_np_sensitivity.py` (10 passed, includes the CSV currency
+  check). 41 pairs, 27 compared on 7 datasets. Rules added while reading the data: limits paired at
+  equal absolute mean stress and reference life (34Cr4 mixes 1.5e6 and 2e6 cycle sources),
+  lambda within 3 %, a path with limits more than 10 % apart is skipped (30NCD16 rows 12-16 hold
+  the XC18 values, issue #24). Results: QT/low-alloy steels 0.92-1.06, Al7075_T6 1.12
+  (1.08-1.18), Ti6Al4V_Delahay 1.29, 982FA 1.02-1.09, S65A 0.83-0.95.
+- Open for the maintainer: the 30NCD16 rows 12-16 and CX18 give different phases for the same XC18
+  limits (0/45/90 vs 60/90/90 deg), issue #24.
+- Phase 3 done (same branch): Kanazawa et al. 1979 rotation factor F (definition and Eq. 10,
+  `tests/methods/test_kanazawa_np_factor.py`), Borodii & Shukaev 2007 Eqs. (4)-(5)
+  (`tests/methods/test_borodii_shukaev.py`, Table 3 beta, 800H strict xfail), descriptors in the
+  eta_NP CSV, figure `docs/images/np_sensitivity_materials.png`, guide section. Result: no
+  descriptor orders the materials (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7).
+- The NP branch was cut before d121 (branch `data/xc18-lasserre1992`): after that PR is merged,
+  merge `main` here and rerun `examples/np_sensitivity.py run` (CX18 gains 0/45/90 deg pairs).
+- d121 merged (PR #132) and `main` merged here; eta_NP regenerated: 40 pairs, 30 compared on 8
+  datasets (30NCD16 at zero mean and CX18 now compared).
+- Phase 4 done: `examples/np_errors.py`, CSV and manifest from the pipeline outputs of the d121
+  snapshot (models identical to `main`), figure, guide section, `tests/test_np_errors.py`. Median
+  RMS ratio strong/proportional: integral 0.93/1.32, critical plane 1.09/1.64, invariant
+  1.33/1.84 (failures/limits).
+- Next action: PR of `feat/itoh-np-factor`.
+## XC18 / 30NCD16 data of Lasserre & Froustey 1992, decision d121 (30 November 2026)
+
+- Branch `data/xc18-lasserre1992` from `main` (`f18f866`). Paper supplied by the maintainer.
+- Overlays: CX18 Summary takes the XC18 values (Tables 2 and 4), phases 0/45 deg for the two
+  230/133 MPa limits (new `set_case` by row); 30NCD16 rows 12-16 (XC18) cleared.
+- Maintainer (30 Nov): CX18 enters the homepage ranking.
+- Regression snapshot `main` vs branch: after masking worktree paths, commit and ids, only the
+  CX18 and 30NCD16 outputs differ (the branch snapshot stopped at the 2 h limit before the last
+  transfer run, which was rerun by hand with the same arguments, and before writing its manifest,
+  computed with the tool's own `stable_bytes`). Ranking rebuilt from those outputs: 607 rows
+  unchanged except 42 of 30NCD16, 46 CX18 rows added.
+- Next action: PR, then merge `main` into `feat/itoh-np-factor` and regenerate the NP outputs.
+
+## 34CrNiMo6_Pallares dataset, decision d120 (23 November 2026)
+
+- Branch `data/34crnimo6-pallares`, stacked on `feat/carspa-criterion` (PR #129).
+- Maintainer request: import the data of the papers of the review's former Table 2. Imported:
+  Pallares-Santasmartas et al. 2018 (Metals 8:213 axial, IJF 113:54-68 torsion), 9 strengths at
+  2e6 cycles, `20_34CrNiMo6_Pallares.xlsx` from `tools/build_pallares_34crnimo6.py`. Not imported:
+  Karolczuk 2015 (figures only), Sahadi 2017 (normalised stresses, R = 0.05 only), Benedetti 2022
+  plain GJS (defect-driven).
+- Test reproduces the Crossland column of the Metals Table 5 with the registered CROSSLAND and the
+  no-effect column of the IJF Table 4 (tau_m = 500 printed -28.2 vs -28.30: strict xfail).
+- Homepage ranking: 25 rows added (new material), existing rows unchanged. No source code changed,
+  so existing model outputs are unchanged by construction.
+- Next action: full suite, PR (base `feat/carspa-criterion`).
+
+## CARSPA re-implemented from the source (23 November 2026)
+
+- Branch `feat/carspa-criterion` from `main` (`1440c18`).
+- Sources (PDFs from the maintainer): Carpinteri & Spagnoli 2001 (criterion, Tables 1-4),
+  Carpinteri et al. 1999 (Euler angles, two-stage reduction, weight functions), Carpinteri,
+  Brighenti & Spagnoli 2000 (notation: direction 1 = third column of matrix (2); cases (a1)-(c2)).
+- Maintainer decisions (23 Nov): mirror the fixed frame so that direction 1 at the instant of
+  largest weight is in the first octant, mirror the normal back (the published 2nd reduction is a
+  reflection and made tau -> -tau change I from +3.1 % to -1.7 %); `m_sigma` optional, fallback
+  -1/b_fat, MissingParamsError only when the weighted principal frames differ.
+- Own choices, documented: w = cos(delta) 1^ + sin(delta) 3^ (fixed by Tables 2-4); 720 instants;
+  right-limit directions at equal principal stresses; peak-instant directions below the c sigma_af
+  window; MaterialScopeError outside 1/sqrt(3) <= tau_af/sigma_af <= 1 (GJS600, Al7075-T651 Wang,
+  AISI316L skipped); LoadingScopeError for N_m < -N_a.
+- Tables 2-4: I from the printed eta_cal 30/30; eta_cal within 1.5 deg and end-to-end I 27/30.
+  Hard 10, mild 8, cast 6 (beta = 90, tau_a/sigma_a = 0.2) print eta_cal = 0 against 2.3-3.5 deg:
+  strict xfails, unexplained (no time step, threshold or exponent gives these zeros and the 12 deg of
+  hard 11).
+- Files: `models/cp_methods/car_spa.py` (rewritten, case-level), registry, references (removed from
+  DISABLED_METHODS), taxonomy, notation, catalogue I_CARSPA/R01 and generated docs, guide, LaTeX
+  sheet and bib, audit row, bibliography, CHANGELOG, roadmap text, `tests/methods/test_carspa.py`,
+  `tests/data/papers/carpinteri2001_tables2_4.csv`, model count 55.
+- Regression snapshot `main` (`1440c18`) vs branch: no existing output changed; only CARSPA files and
+  the per-material comparison plots/tables that include it differ. CARSPA runs on Reis, FABEST,
+  FABEST_bar, Santus, Berto; MaterialScopeError on Al7075_T651_Wang and AISI316L; MissingParamsError
+  (m_sigma) on Al7075_T6; Meneghetti "master curve not identifiable" in the script stage for every model.
+- Ranking: only CARSPA rows added (FABEST RMS 0.078, Reis 0.156, Santus 0.142, Berto 0.137,
+  FABEST_bar 0.594: series bias +0.37/+0.72/-0.32/-0.79 from N_max = N_m + N_a, as NINIC). Batch
+  comparison regenerated; README medians -8 % (Reis -> Santus) and +11 % (Reis -> FABEST).
+- Marques et al. (2020), doi:10.1111/ffe.13273 (spectral CSV): states the clockwise rotation about 2^,
+  which is the sense fixed by Tables 2-4; cited. It announces no correction; the maintainer is asking
+  the authors which error they meant.
+- Full suite: 3637 passed, 131 xfailed.
+- Next action: PR review; revisit if the authors' correction concerns the 2001 formulation.
+
+## Method taxonomy, issue #61 (23 November 2026)
+
+- Branch `feat/method-taxonomy` from `main` (`fcdc683`, includes PR #124).
+- Maintainer decisions (23 Nov): article rule with 5 approach classes; mesoscopic as a tag;
+  explicit NP sensitivity as an attribute; hybrids by their final reduction; additive now.
+- Catalogue fields added to all 164 records, validated in `tools/generate_method_docs.py`;
+  runtime table `models/taxonomy.py` (54 registered models), test `tests/test_taxonomy.py` keeps
+  it equal to the catalogue; generated `docs/METHOD_TAXONOMY.md`; ranking and complexity table
+  grouped by approach.
+- Remaining for #61: `Method_approach`/`Method_quantity` CSV columns appended (needs the
+  regression snapshot), homepage colours by approach without the DANGVAN override, retire the
+  free-text `secondary_classifications`.
+- Full suite: 3525 passed. Model outputs untouched (no model code changed).
+- Next action: PR, then the CSV columns and homepage colours.
+
+## BOLCHOUN, roadmap N53 (22 November 2026)
+
+- Branch `feat/bolchoun-criterion` from `main` (`f3f23d5`).
+- Maintainer decisions (22 Nov): out-of-phase curve fitted on the dataset's most populated fully
+  reversed out-of-phase path (its tests are design points); axial and torsion curves = Basquin
+  without knee, Eq. (11) at N_k = 1e6; minus-sign variant of Eq. (15) when out of phase is less
+  damaging; mean stresses out of scope.
+- Implemented `models/integral_methods/bolchoun.py`, `eval/material_fits.out_of_phase_fill`
+  (mean tau_a/sigma_a and phase of the group, not the rounded key), constants fill in
+  `cli/calibrate.py`, suppliable keys in `cli/pipeline.py`, registry, references, notation rows,
+  guide, LaTeX sheet, audit row, catalogue N53, load-histories row, CHANGELOG.
+- Results: runs on 42CrMo4_Reis and 42CrMo4_FABEST only. On the calibration path the model
+  returns the out-of-phase curve exactly (1e-10). Reis: one out-of-phase design test gets an
+  infinite life, because the minus variant cancels (out-of-phase life about 50 times the
+  in-phase one at 465 MPa) and its tau_a/sigma_a differs slightly from the group mean. Reported to
+  the maintainer as an open point.
+- Regression snapshot `main` (`f3f23d5`) vs branch (`11b0129`): no existing output changed. Only
+  the new `BOLCHOUN*` CSVs (Reis, FABEST) differ, together with the appended out-of-phase keys in
+  `<MAT>_calibration.json` and the volatile fields (paths, timestamps, ids, timings).
+  Al7075_T6 has an identifiable out-of-phase curve, but BOLCHOUN is skipped there as
+  `LoadingScopeError`, because the workbook contains tests with a mean stress. The script stage
+  exits 1 for BOLCHOUN without the calibrated out-of-phase constants, as FS/FIN do.
+- Full suite: 3514 passed; the 2 failures were the homepage ranking and the batch-comparison data,
+  regenerated with the commands in their docstrings. Ranking: only the two BOLCHOUN rows are added
+  (FABEST RMS 0.033 over 18 tests, Reis 0.044 over 8 tests). Batch comparison: the per-cell bias,
+  SD and RMS of the existing models are unchanged. The bootstrap bounds and the two-way residuals
+  move, because they pool all the models. The README median Reis -> FABEST is now +12 % (was +13 %).
+- Next action: open the PR.
 
 ## Issue #38 completion: Palmgren and Bastenaire master-curve models (18 November 2026)
 

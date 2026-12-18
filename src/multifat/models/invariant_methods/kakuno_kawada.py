@@ -29,7 +29,9 @@ Repository choices:
     LoadingScopeError, while cases without it are evaluated (maintainer decision). The paper's
     average k_1 = 0.83 for structural carbon and alloy steels is not used as a default;
   - the index is used as the damage parameter of the shared master curve DP = A N^b for
-    finite-life comparisons (not part of the criterion).
+    finite-life comparisons (not part of the criterion);
+  - t_w/s_wb < 1/sqrt(3) raises MaterialScopeError (decision d125): B < 0 in Eq. (8) would make a
+    tensile first invariant lower the damage.
 
 User guide: docs/method-guides/KAKUNO.md.
 """
@@ -42,7 +44,7 @@ import numpy as np
 
 from ..base import CaseResult
 from ..errors import LoadingScopeError
-from .stress_invariants import harmonic_parts
+from .stress_invariants import harmonic_parts, require_positive_hydrostatic_weight
 
 SQRT2, SQRT3 = np.sqrt(2.0), np.sqrt(3.0)
 SCOPE_TOL = 1e-9  # relative tolerance of the proportionality and mean-stress checks
@@ -122,6 +124,9 @@ class KakunoKawada:
         R_list=None,
         harmonics=None,
     ) -> CaseResult:
+        require_positive_hydrostatic_weight(
+            self.name, float(params["Sigm1"]), float(params["Taum1"])
+        )
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         f_0 = params.get("Sig0")
         index = kakuno_index(

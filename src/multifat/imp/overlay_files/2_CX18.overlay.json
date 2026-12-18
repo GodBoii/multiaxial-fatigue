@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "2_CX18.xlsx",
  "base_sha256": "f9fd79fdfb657e41050be1c867eb7125f05795c45638d00d40f7226612ce9fc1",
- "expected_fingerprint": "ed52773be6d62432542e4b9b611769de2990a9933536a1f7d38b2d8e2a06c5ec",
+ "expected_fingerprint": "daf80f8d4223ffd7eab788fe9471131e49b6af7c5ce7804bc37cb0f48bed424c",
  "operations": [
   {
    "op": "set_summary",
@@ -33,6 +33,263 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "D",
+   "field": "Material name",
+   "from": "30NCD16",
+   "to": "XC18",
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg); the Summary held the 30NCD16 values of Table 1 (issue #24)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 195000,
+   "to": 210000,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "G",
+   "field": "Tensile strength (MPa)",
+   "from": 1160,
+   "to": 520,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa); Rmax is the tensile strength, Ru = 1530 MPa the true fracture stress"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "H",
+   "field": "Yield strength (MPa)",
+   "from": 1020,
+   "to": 350,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa); Re, the paper gives no Rp0.2 for XC18"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 710,
+   "to": 310,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 450,
+   "to": 179,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "M",
+   "field": "K",
+   "from": 1.5777777777777777,
+   "to": 1.7318435754189945,
+   "decision": "d121",
+   "source": "sigma_-1 / tau_-1 = 310/179 of Table 4"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 195000,
+   "to": 210000,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "G",
+   "field": "Tensile strength (MPa)",
+   "from": 1160,
+   "to": 520,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa); Rmax is the tensile strength, Ru = 1530 MPa the true fracture stress"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "H",
+   "field": "Yield strength (MPa)",
+   "from": 1020,
+   "to": 350,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 2 p. 115 (XC18: Re 350, Rmax 520 MPa, E 2.10e5 MPa); Re, the paper gives no Rp0.2 for XC18"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 710,
+   "to": 310,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 450,
+   "to": 179,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "M",
+   "field": "K",
+   "from": 1.5777777777777777,
+   "to": 1.7318435754189945,
+   "decision": "d121",
+   "source": "sigma_-1 / tau_-1 = 310/179 of Table 4"
+  },
+  {
+   "op": "set_case",
+   "row": 4,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Phase TORSIONAL load (°)",
+   "from": 60,
+   "to": 0,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Phase TORSIONAL load (°)",
+   "from": 90,
+   "to": 45,
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg)"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Axial fatigue limit loading",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Axial fatigue limit loading",
+   "from": null,
+   "to": "bending",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 2,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 3,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 4,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 6,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

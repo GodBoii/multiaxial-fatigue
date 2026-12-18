@@ -29,7 +29,7 @@ Because pure uniaxial stress $\sigma_a$ yields $\sigma_{a,\mathrm{cr}} = \tau_{a
 
 **Critical plane selection.** The plane maximizing $\tau_{a,\mathrm{cr}}$ is chosen over the half-sphere grid; equal shear-amplitude ties are broken in favour of the larger $\tau_r$. Out-of-phase cycles inherit the default `rss` shear-amplitude projection (`np_shear_rule = "rss"`). For extended evaluation (`MDC_ext`), maximum-damage plane selection is also registered (`ext_variant = True`).
 
-**Repository choices and departures.** Eqs. (7)–(8) in the paper print $\sigma_{\max}$ in place of the $\sigma_{a,\mathrm{cr}}$ of Eq. (4). Because all test series in Margetin et al. (2016) are fully reversed and using the applied axial stress misses Table 4 by factors of 2–70, the repository evaluates $\sigma_{\max} = \sigma_{a,\mathrm{cr}}$ (zero mean-stress sensitivity), reproducing every $N_{f,\mathrm{com}}$ entry of Table 4 within $0.3\%$ in $\tau_r$. When $k < 0$ at low normal stress yields a negative radicand, $k\,\sigma_{a,\mathrm{cr}}^2 + \tau_{a,\mathrm{cr}}^2$ is clamped to $0$.
+**Repository choices and departures.** Eqs. (7)–(8) in the paper print $\sigma_{\max}$ in place of the $\sigma_{a,\mathrm{cr}}$ of Eq. (4). Because all test series in Margetin et al. (2016) are fully reversed and using the applied axial stress misses Table 4 by factors of 2–70, the repository evaluates $\sigma_{\max} = \sigma_{a,\mathrm{cr}}$, reproducing every $N_{f,\mathrm{com}}$ entry of Table 4 within $0.3\%$ in $\tau_r$. Eq. (7) follows from the fully reversed axial curve, where the normal stress on the $45^\circ$ plane has amplitude and maximum both equal to $\sigma_a/2$; for a mean normal stress the paper gives no rule (Eq. 4 has the amplitude, Eq. 8 the maximum). **Loading scope (maintainer decision d130):** a mean normal stress on the critical plane, $|\sigma_{n,m}| > 10^{-9}\max|S|$, raises `LoadingScopeError` and MDC is reported as skipped (`out_of_scope`) for that test. The plane is found first with the same rule (largest $\tau_{a,\mathrm{cr}}$, ties towards the larger $|\sigma_{n,m}|$), through the adapter hook `scope_probe`/`check_scope`. A mean shear stress alone puts no mean normal stress on the critical plane and stays in scope; like the paper, MDC uses only the shear amplitude. Before d130 the mean normal stress was silently ignored. When $k < 0$ at low normal stress yields a negative radicand, $k\,\sigma_{a,\mathrm{cr}}^2 + \tau_{a,\mathrm{cr}}^2$ is clamped to $0$.
 
 ## Material constants and inputs
 
@@ -87,7 +87,8 @@ multifat-run --model MDC
 ## Verification and limitations
 
 - **Software verification (paper reproduction).** Pure axial and torsional boundary conditions match exact Basquin identity to `1e-12`, and every combined bending–torsion row in Table 4 of Margetin et al. (2016) matches within $0.3\%$ in $\tau_r$ (life ratios $0.96$–$1.005$ at slope $1/b_0 = -13.6$) in [`tests/methods/test_mdc.py`](../../tests/methods/test_mdc.py).
-- **Mean-stress limitation.** Taking $\sigma_{\max} = \sigma_{a,\mathrm{cr}}$ suppresses mean normal stress sensitivity; asymmetric ($R \neq -1$) tests are not differentiated by normal mean stress.
+- **Loading scope.** Fully reversed normal stress on the critical plane only (d130): tests with a mean normal stress there are skipped, not assessed with an invented mean-stress term. Mean shear is not represented.
+- **Scope tests.** [`tests/methods/test_mdc.py`](../../tests/methods/test_mdc.py) checks the R = 0 and static-axial refusals and the mean-shear case; [`tests/test_plane_search_frame_invariance.py`](../../tests/test_plane_search_frame_invariance.py) checks that the refusal does not depend on the frame.
 
 ## References
 

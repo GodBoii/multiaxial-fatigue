@@ -37,6 +37,7 @@ The entire left-hand side $\sigma_{e,a} + A\,I_{1,m}$ is reported in MPa as the 
 - *Mean-stress strength `b_0` fallback:* $b_0$ is read via explicit `A_OTT` when provided; otherwise from `Sig0` (the $R = 0$ strength), or from the Böhme et al. (2026) Eq. (1) estimate built from `Su` and `Sigm1`.
 - *Exponent `m` inversion and cap:* When `m_OTT` is omitted, $m$ is solved by bisecting $\kappa = \tau_{-1}/\sigma_{-1}$ over $[1.0, 2.7670]$; values with $\kappa \ge 0.58524$ are capped at `M_CAP = 2.7670` (the maximum of Eq. 17) and values with $\kappa \le 0.5$ clamp to $m = 1.0$.
 - *Non-proportional bounding ball:* Tveit et al. (2024) request the smallest hypersphere enclosing the deviatoric path without specifying an algorithm. Because the Hershey–Hosford effective stress is a centrally symmetric norm and single-harmonic paths are symmetric about `S_mean`, `ott_parameter` places the ball centre at `S_mean` and maximizes $\sigma_e(S(t) - S_{\text{mean}})$ over 720 phase angles across one period.
+- *Exponent cap and torsion (d125).* With $m$ at the cap 2.767 ($t_{-1}/f_{-1} \ge 0.5852$, 16 of the 20 workbooks) reversed torsion at $t_{-1}$ gives $\sigma_{e,a} = t_{-1}/0.5852$, not $b_{-1}$: +21 % on 42CrMo4 FABEST, +41 % on 42CrMo4 Reis. Torsion tests are then over-predicted in damage. The cap follows the source.
 
 ## Material constants and inputs
 

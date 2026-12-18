@@ -66,6 +66,18 @@ No plane search is needed and there is no `_ext` variant.
   ([README](README.md#from-damage-parameter-to-life-the-master-curve)), with $f_{-1}$, $t_{-1}$
   kept at their fatigue-limit values. This is a repository extension, not Crossland's.
 - The exact enclosing radius for a single harmonic replaces any numerical minimum-ball search.
+- *Deviatoric amplitude (option).* The default $\sqrt{J_{2,a}}$ is the minimum circumscribed
+  hypersphere (MCC) of Papadopoulos et al. (1997). `multifat-run --j2-amplitude mce` (or
+  `np_j2_rule = "mce"`) uses instead the minimum circumscribed ellipsoid of
+  [Papuga, Cízová & Karolczuk (2021)](https://doi.org/10.3390/ma14010206), Eq. (57),
+  $\sqrt{J_{2,a}} = \sqrt{a^2+b^2}$ with $a, b$ the semi-axes of the deviatoric ellipse. The two
+  coincide on proportional paths, so the calibration on fully reversed tension and torsion is the
+  same; out of phase, the MCE value is larger. In tension-torsion it gives
+  $\sqrt{J_{2,a}} = \sqrt{\sigma_a^2/3 + \tau_a^2}$ whatever the phase shift (their Eq. 81).
+  The paper reports for out-of-phase FatLim tests a mean error of the Crossland index of
+  $-12.3\,\%$ with MCC and $+2.2\,\%$ with MCE (their Table 2). The output is labelled
+  `<MODEL>.j2_mce_<material>.csv` with a `.meta.json` sidecar ([shear amplitudes](../shear-amplitude.md)).
+- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $\kappa < 0$ would make a tensile hydrostatic stress lower the damage (e.g. AISI316L, $t/f = 0.53$).
 
 ## Material constants and inputs
 

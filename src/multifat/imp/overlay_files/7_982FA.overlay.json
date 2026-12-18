@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "7_982FA.xlsx",
  "base_sha256": "cb91fc0b0c2a2f7ca88c44b7686cf68a389cc6b2a9d5c382fb754af731f8ac34",
- "expected_fingerprint": "9abfb930bb0a584cd71aa8a11ce9165df5b7fd7446c24688b045e34504b22059",
+ "expected_fingerprint": "29f505ae2cfef0937ca295186fa2ba3d492d8c99985d0ff9f736c59a91d72c06",
  "operations": [
   {
    "op": "set_summary",
@@ -33,6 +33,36 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 5,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

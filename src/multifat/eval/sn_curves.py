@@ -81,7 +81,8 @@ def fit_sn_curve(
         raise ValueError(f"unknown S-N model {model!r}; choose one of {SN_MODELS}")
     base = fit_power_law_with_survival_std(Nf, DP, stdnum=stdnum)
     if model == "basquin":
-        return {**base, "sn_model": "basquin", "valid": True, "reason": ""}
+        # keep the identifiability reason of the fit (it was overwritten by "")
+        return {**base, "sn_model": "basquin", "valid": True}
     Nf = np.asarray(Nf, dtype=float).ravel()
     DP = np.asarray(DP, dtype=float).ravel()
     keep = np.isfinite(Nf) & np.isfinite(DP) & (Nf > 0) & (DP > 0)
@@ -115,6 +116,13 @@ def fit_sn_curve(
     }
     if Nf.size < 2 * p:
         out["reason"] = f"{model} needs at least {2 * p} design tests, got {Nf.size}"
+        return out
+    # the identifiability gate of the Basquin curve (#74) applies to every S-N model: a design set
+    # spanning too few decades or with a slope not distinct from zero does not fix a curve,
+    # whatever its form (scientific review)
+    out["identifiable"] = bool(base.get("identifiable", True))
+    if not out["identifiable"]:
+        out["reason"] = f"{model}: design set not identifiable ({base.get('reason', '')})"
         return out
     if not (np.isfinite(base["b"]) and base["b"] < 0):
         out["reason"] = f"{model}: the Basquin starting fit has no negative slope"

@@ -85,6 +85,19 @@ def test_eqs_8_9_constant_tau_max_uses_largest_normal_stress_plane():
     assert value == pytest.approx(np.sqrt(50.0**2 + 100.0**2 / 3.0), rel=1e-12)
 
 
+@pytest.mark.parametrize("sigma_a", [37.0, 100.0, 333.3])
+@pytest.mark.parametrize("phase", [0.0, 17.0, 45.0, 90.0, 133.0])
+def test_zero_signed_sum_gives_positive_angle(sigma_a, phase):
+    """Pure tension: the signed sum of Eq. (7) vanishes by symmetry, so phi_hat = +45 deg.
+
+    Without SIGN_RTOL the rounding noise of the sum (~1e-17) picks -45 or +45 deg depending on the
+    amplitude, the phase and the platform.
+    """
+    d = np.radians(phase)
+    sigma = (0.0, sigma_a * np.cos(d), -sigma_a * np.sin(d))
+    assert weighted_plane_angle(sigma, (0.0, 0.0, 0.0)) == pytest.approx(np.pi / 4.0, abs=1e-12)
+
+
 def test_reversed_tension_and_torsion_closed_forms():
     assert wang2018_tau_eq((0, 100, 0), (0, 0, 0), F_M1, T_M1)[0] == pytest.approx(100 / 3**0.5)
     assert wang2018_tau_eq((0, 0, 0), (0, 100, 0), F_M1, T_M1)[0] == pytest.approx(100.0)

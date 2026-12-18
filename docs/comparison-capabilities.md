@@ -77,7 +77,7 @@ usable dataset-level DP master curve exists. This includes every registered
 method without a native-life implementation. They are listed below to make
 the scope explicit and to support regression checks when new methods are added.
 
-`BP`, `CAIM`, `COIN`, `CROSSLAND`, `DANGVAN`, `EK`, `FIN`, `FS`, `GSA`, `GSE`, `LI`, `LIU2021`, `MATAKE`, `MCD`, `MGSE_YU`, `MGSE_ZHU`, `MKBM`, `MMMH`, `MSWT`, `MWCM`, `OTT`, `PAPADOPOULOS`, `PBP`, `PCR`, `PI`, `RFB`, `SINES`, `SWT`, `SWTD`, `VHN`, `VSE`.
+`BP`, `CAIM`, `COIN`, `CROSSLAND`, `DANGVAN`, `EK`, `FIN`, `FS`, `GSA`, `GSE`, `LI`, `LIU2021`, `MATAKE`, `MCD`, `MGSE_YU`, `MGSE_ZHU`, `MKBM`, `MMMH`, `MSWT`, `MWCM`, `OTT`, `PAPADOPOULOS`, `PBP`, `PI`, `RFB`, `SINES`, `SWT`, `SWTD`, `VHN`, `VSE`.
 
 In total, the registry currently contains **35** methods (17 critical-plane
 and 18 non-critical-plane). These are **implementation/comparison capabilities**,
@@ -176,6 +176,23 @@ To pick the best criteria within each family (Critical plane, Invariant, Integra
 4. Select the candidate with the lowest complexity: sort by $p_{\mathrm{in}}$, then $p_{\mathrm{fit}}$, then $Z_m$.
 5. Test pick stability via leave-one-material-out replication.
 
+### 4. Dataset-level paired bootstrap (decision d137)
+
+The cell bootstrap of $\mathrm{SE}(Z_m)$ resamples the tests within fixed datasets: it measures
+the test-to-test noise, not the choice of datasets. `paired_dataset_bootstrap` (2000 resamples,
+seed 0) also draws the datasets with replacement, jointly for every method with
+$K_m \ge K_{\min}$, and reports:
+
+- `ranking_paired_se.csv`: $Z_m$ and its dataset-level standard error `SE_dataset`;
+- `ranking_paired_pairs.csv`: for each pair of methods sharing datasets, the mean difference
+  $\Delta Z = \frac{1}{K_{AB}}\sum_{k} (z_{Ak} - z_{Bk})$ over the $K_{AB}$ shared datasets, its
+  standard error and `P_A_better`, the share of resamples with $\Delta Z < 0$.
+
+A pair is compared on its shared datasets: the difference of the two $Z_m$, each over its own
+coverage, would mix accuracy with the difficulty of the datasets each criterion covers. These
+tables are reported beside the ranking; $Z_m$, the cell $\mathrm{SE}(Z_m)$, the 1-SE selection and
+$\lambda$ are unchanged. `multifat-rank` and `multifat-compare --rank` write both files.
+
 ## Error statistics and observation roles
 
 For a valid DP comparison, `Error_log10_dp = log10(DP_fit / CP_value)`.
@@ -193,7 +210,9 @@ and other assessment observations and must not be labelled independent
 validation. `summary_error_stats_by_role.csv` reports the same metrics
 separately for `Flag=0` design observations and `Flag=1` other assessed
 failures. Rows without a recognised flag are labelled `unclassified`;
-`Flag=2` run-outs contribute to neither ordinary error table. The
+`Flag=2` run-outs contribute to neither ordinary error table. Every result row also carries
+`Validation_level` (`design`, `within_batch`, `cross_batch` or `runout`, decision d139; see
+[the validation protocol](calibration-validation-protocol.md#5a-independence-levels-in-the-outputs-decision-d139)). The
 `--common-methods` option restricts comparison to finite metrics on matched
 failed observations assessed by every selected method. Tests behind a constant
 fitted by the pipeline (Basquin constants and the plane constants `k_FI`, `k_FS`,

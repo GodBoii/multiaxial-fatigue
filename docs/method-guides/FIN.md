@@ -118,6 +118,12 @@ Strains are not used: FIN runs on workbooks without `E` and `nu`.
 4. **Supplied constants.** `--constants FILE` uses a record from `Calibrations/` or a previous
    `<MATERIAL>_calibration.json`. Records calibrated with the MCC amplitude are rejected by the
    production (MCE) assessment.
+5. **Author mode** (`multifat-pipeline --calibration-mode author`, issue #14, decision d140): on
+   life datasets too, $k$ follows from Eq. (30) with $r = f_{-1}/t_{-1}$ the ratio of the workbook
+   R = -1 limits, $k = (2 - r)/(2\sqrt{r - 1})$; the limits must refer to the same number of
+   cycles and satisfy $1 < r < 2$, otherwise $k_\mathrm{FI}$ is left out and FIN is skipped (no
+   fall-back to the scatter fit). The constant uses no test, so the torsion failures stay
+   assessed rows. Production keeps item 2; `examples/calibration_experiment.py` compares the two.
 
 The value, the objective (`scatter_STD`), the flat range of the objective (`plateau`) and the IDs
 of the tension and torsion tests used (`selection`) are written to `<MATERIAL>_calibration.json`.

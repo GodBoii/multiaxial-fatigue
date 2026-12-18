@@ -1,12 +1,13 @@
-"""PCR (roadmap G01) and PI (G02): Papuga & Růžička (2008) Int J Fatigue 30:58-66,
-doi:10.1016/j.ijfatigue.2007.02.015 (Zotero VEW9699S); Eqs. (16), (17) p.62 and Appendices A, B
-pp.64-66 (crop _audit-trail/phase2/crops/VEW9699S/p5_*.png).
+"""PI (G02): Papuga & Růžička (2008) Int J Fatigue 30:58-66, doi:10.1016/j.ijfatigue.2007.02.015
+(Zotero VEW9699S); Eq. (16) p.62 and Appendix A pp.64-66 (crop _audit-trail/phase2/crops/VEW9699S/p5_*.png).
+
+The critical-plane criterion PCr of the same paper (Eq. 17, G01) was withdrawn in December 2026 on
+the advice of its author; the last tests check that a request for it, or a re-implementation of its
+source equation under another name, raises a WithdrawnMethodWarning and is not run.
 
 The paper prints no per-test values (its 119 tests are listed in Papuga's thesis [7]), only group
-statistics (Table 2); the tests are therefore the calibrations of Appendices A and B.
+statistics (Table 2); the tests are therefore the calibrations of Appendix A.
 
-- PCr: both kappa branches of Eq. (17) return f_-1 in fully reversed axial loading and in fully
-  reversed torsion (maximum-damage plane).
 - PI: Appendix A integrates N_a = t_-1 sin(2 phi) sin^2(psi) as a signed quantity in torsion
   (Eq. A.2, integral 0). An amplitude is non-negative; with |N_a| the torsion calibration fails by
   sqrt(1 + (3 - kappa^2) 4/(3 pi kappa)) - 1 (+5.6 % at kappa = 1.6). Eq. (16) is implemented as
@@ -21,12 +22,14 @@ import pytest
 from multifat.models.integral_methods.bohme_papuga import _plane_amplitudes, _sphere_grid
 from multifat.models.integral_methods.papuga_ruzicka import (
     PI_GRID,
-    pcr_index,
-    pcr_parameters,
     pi_index,
     pi_parameters,
 )
-from multifat.models.registry import get_models
+import warnings
+
+from multifat.models import references
+from multifat.models.references import WithdrawnMethodWarning
+from multifat.models.registry import base_models, get_models
 
 Z = np.zeros((3, 3))
 
@@ -46,20 +49,6 @@ def _shear(t):
 def _rotation(seed):
     q, _ = np.linalg.qr(np.random.default_rng(seed).normal(size=(3, 3)))
     return q
-
-
-@pytest.mark.parametrize("f,t", [(313.9, 196.2), (398.0, 260.0), (300.0, 280.0), (300.0, 265.0)])
-def test_pcr_calibration_both_branches(f, t):
-    """kappa = 1.60, 1.53 (second branch), 1.07, 1.13 (first branch of Eq. 17)."""
-    assert pcr_index(Z, _axial(f), Z, f, t, 1.5 * f) == pytest.approx(1.0, rel=1e-9)
-    assert pcr_index(Z, _shear(t), Z, f, t, 1.5 * f) == pytest.approx(1.0, rel=1e-9)
-
-
-def test_pcr_branches_meet_at_sqrt_4_over_3():
-    f = 300.0
-    lo = pcr_parameters(f, f / (np.sqrt(4 / 3) - 1e-12))
-    hi = pcr_parameters(f, f / np.sqrt(4 / 3))
-    assert lo == pytest.approx(hi, rel=1e-6)
 
 
 def test_eq16_parameters():
@@ -105,33 +94,43 @@ def test_rotation_invariance(seed):
     M = np.diag([100.0, 0.0, 0.0])
     rot = [R @ X @ R.T for X in (M, A, B)]
     assert pi_index(*rot, 398.0, 260.0) == pytest.approx(pi_index(M, A, B, 398.0, 260.0), rel=1e-3)
-    assert pcr_index(*rot, 398.0, 260.0, 620.5) == pytest.approx(
-        pcr_index(M, A, B, 398.0, 260.0, 620.5), rel=1e-7
-    )
 
 
-def test_pcr_out_of_phase_against_dense_sweep():
-    f, t, f0 = 398.0, 260.0, 620.5
-    M, A, B = np.diag([80.0, 0, 0]), _axial(280.0), _shear(-140.0)
-    a, b = pcr_parameters(f, t)
-    th, ph = np.meshgrid(np.linspace(0, np.pi, 721), np.linspace(0, 2 * np.pi, 1441))
-    n = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1).reshape(-1, 3)
-    n_a, n_m, c_a, _ = _plane_amplitudes(M, A, B, n)
-    brute = np.sqrt(np.max(a * c_a**2 + b * (n_a + t / f0 * n_m))) / f
-    found = pcr_index(M, A, B, f, t, f0)
-    assert brute <= found * (1 + 1e-9)
-    assert found == pytest.approx(brute, rel=2e-5)
-
-
-def test_registry_and_f0_fallback():
-    pcr, pi = get_models(["PCR", "PI"])
+def test_registry():
+    (pi,) = get_models(["PI"])
     S = _axial(200.0) + _shear(120.0)
-    p = {"Sigm1": 398.0, "Taum1": 260.0, "Sig0": 620.5}
-    assert pcr.evaluate_case(S0=S, S1=-S, E0=Z, E1=Z, params=p).values[""] == pytest.approx(
-        pcr_index(Z, S, Z, 398.0, 260.0, 620.5), rel=1e-12
-    )
+    p = {"Sigm1": 398.0, "Taum1": 260.0}
     assert pi.evaluate_case(S0=S, S1=-S, E0=Z, E1=Z, params=p).values[""] == pytest.approx(
         pi_index(Z, S, Z, 398.0, 260.0), rel=1e-12
     )
-    with pytest.raises(ValueError):
-        pcr.evaluate_case(S0=S, S1=-S, E0=Z, E1=Z, params={"Sigm1": 398.0, "Taum1": 260.0})
+
+
+def test_withdrawn_pcr_is_skipped_with_a_warning():
+    with pytest.warns(WithdrawnMethodWarning, match="PCR .*intrinsically incorrect"):
+        models = get_models(["PCR", "PI"])
+    assert [m.name for m in models] == ["PI"]
+
+    from multifat.cli.method_selection import select_method_variants
+
+    with pytest.warns(WithdrawnMethodWarning):
+        assert [m.tag for m in select_method_variants(["PCR_ext", "PI"])] == ["PI"]
+
+
+def test_no_registered_model_is_withdrawn():
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", WithdrawnMethodWarning)
+        models = base_models()
+    assert not set(models) & set(references.WITHDRAWN_METHODS)
+
+
+def test_reimplementation_of_the_withdrawn_source_is_flagged(monkeypatch):
+    """A model registered under a new name but citing Eq. (17) of the paper is caught."""
+    entry = references.WITHDRAWN_METHODS["PCR"]
+    monkeypatch.setitem(
+        references.REFERENCES,
+        "PCR_NEW",
+        (f"Papuga & Ruzicka 2008, {entry['equation']}", entry["doi"]),
+    )
+    with pytest.warns(WithdrawnMethodWarning, match="PCR_NEW re-implements"):
+        assert references.check_not_withdrawn(["PI", "PCR_NEW"]) == ["PCR_NEW"]
+    assert references.withdrawn_source("PI") is None  # Eq. (16) of the same paper is not withdrawn

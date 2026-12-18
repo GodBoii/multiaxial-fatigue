@@ -24,8 +24,9 @@ Repository choices:
     Tables 1-4 of the paper were instead computed with the in-phase peak
     (s/2 + sqrt(s^2/4 + x^2), s = sigma_a + sigma_m, x = tau_a + tau_m) for every phase angle;
     their out-of-phase rows are therefore not reproduced (strict xfails in the paper test);
-  - f_-1 <= t_-1 is rejected (kappa, lambda undefined); outside the hard-metal range the criterion
-    is evaluated with a warning (f_-1/t_-1 >= sqrt(3) makes kappa <= 0);
+  - f_-1 <= t_-1 (kappa, lambda undefined) and f_-1/t_-1 > sqrt(3) (kappa < 0, a tensile stress
+    lowering the damage) raise MaterialScopeError (decision d125); between 1 and 1.3, outside the
+    hard-metal range of the source, the criterion is evaluated with a warning;
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons (not part of the criterion).
 
@@ -40,7 +41,12 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
-from .stress_invariants import harmonic_parts, peak_principal_stress
+from ..errors import MaterialScopeError
+from .stress_invariants import (
+    harmonic_parts,
+    peak_principal_stress,
+    require_positive_hydrostatic_weight,
+)
 
 SQRT2, SQRT3 = np.sqrt(2.0), np.sqrt(3.0)
 
@@ -59,7 +65,7 @@ def gam_constants(f_m1: float, t_m1: float) -> tuple[float, float]:
     """(kappa, lambda) of Eq. (13) from the fully reversed bending and torsion limits."""
     f_m1, t_m1 = float(f_m1), float(t_m1)
     if not (f_m1 > t_m1 > 0.0):
-        raise ValueError(f"GAM needs f_-1 > t_-1 > 0, got f_-1 = {f_m1}, t_m1 = {t_m1}")
+        raise MaterialScopeError(f"GAM needs f_-1 > t_-1 > 0, got f_-1 = {f_m1}, t_m1 = {t_m1}")
     weight = SQRT2 / (f_m1 - t_m1) * (t_m1 - f_m1 / SQRT3)
     limit = SQRT2 * t_m1 * f_m1 / (f_m1 - t_m1) * (1.0 - 1.0 / SQRT3)
     return float(weight), float(limit)
@@ -99,6 +105,9 @@ class GoncalvesAraujoMamiya:
         R_list=None,
         harmonics=None,
     ) -> CaseResult:
+        require_positive_hydrostatic_weight(
+            self.name, float(params["Sigm1"]), float(params["Taum1"])
+        )
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         index = gam_index(S_mean, S_sin, S_cos, float(params["Sigm1"]), float(params["Taum1"]))
         return CaseResult(values={"": index})

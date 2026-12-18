@@ -6,6 +6,540 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### k_MGSE from the constants the models use (d148, issue #177)
+
+- Zhu (2018) Eq. (12) now uses the workbook's Basquin constants where they are given and the
+  R = -1 fits otherwise, consistently with what MGSE_ZHU evaluates. k_MGSE changes on
+  `14_42CrMo4_Reis` (2.080 -> 1.784), `16_42CrMo4_FABEST` (1.056 -> 1.311) and
+  `23_Al2024_T3_Gates` (1.862 -> 1.587), and with it MGSE_ZHU on those workbooks only;
+  `19_42CrMo4_FABEST_bar` keeps its scatter-search k_MGSE. `IMPLEMENTATION_REVISION` is 2026-12-16c.
+
+### Material class gates the steel-form uniform material law (d147, issue #176)
+
+- New optional Summary column `Material class`, declared by overlay in every workbook. The
+  steel-form uniform material law now estimates missing strain-life constants only for steels
+  (or an undeclared class); aluminium, titanium and cast-iron datasets get no estimate, and the
+  models that need one (MMCCM, and GSA and LIU2021 without supplied sigma_f, tau_f) are
+  skipped there with the reason. Steel outputs unchanged; dataset fingerprints change;
+  `IMPLEMENTATION_REVISION` is 2026-12-16b.
+
+### 25CrMo4 checked on Troost et al. 1987 (d146)
+
+- `3_25CrMo4`: Young's modulus 127000 -> 217000 MPa and the axial mean of series 3/11 (row 12)
+  170 -> 255 MPa, by overlay, from Tables 1-2 of Troost, Akin & Klubberg (1987). Fatigue-limit
+  outputs of 25CrMo4 change; `IMPLEMENTATION_REVISION` is 2026-12-16. The paper also confirms the
+  nominal FKM-105 stress description (d141) and identifies FKM-Heft 105.
+
+### Calibration records state their procedures (issue #14, record schema 1.1)
+
+- Every calibration record (latest-run sidecar and archived copy) now holds `record_schema`,
+  the `calibration_mode` of the run and a `procedures` block: per constant, the kind of
+  procedure, its verification status against the source, the reference, the objective and
+  search interval of scatter fits, and whether the workbook supersedes the value. Result CSVs
+  are unchanged (checked on Al2024_T3_Gates, all models); the record content signatures change,
+  so reruns create new archived records.
+
+### Al7075_T651_Karolczuk life dataset (d145, issue #65)
+
+- `Experimental_Data/25_Al7075_T651_Karolczuk.xlsx`, built by `tools/build_karolczuk_al7075.py`
+  from the transcription of Karolczuk, Kluger & Palin-Luc (2021), Tables 1-2: 82 fully reversed
+  tests on 7075-T651 (plane bending, torsion, in-phase bending-torsion at two ratios). Table 2 is
+  reproduced by the tests. No existing output changes.
+
+### Al6082_T6_Susmel life dataset (d144, issue #65)
+
+- `Experimental_Data/24_Al6082_T6_Susmel.xlsx`, built by `tools/build_susmel_al6082.py` from the
+  transcription of Susmel & Petrone (2003), Tables 2-5: 44 fully reversed bending-torsion tests on
+  6082-T6, in phase and out of phase; the Fig. 13 curves are reproduced by the tests. No existing
+  output changes.
+
+### Al2024_T3_Gates life dataset (d143, issue #65)
+
+- `Experimental_Data/23_Al2024_T3_Gates.xlsx`, built by `tools/build_gates_al2024.py` from the
+  transcription of Gates & Fatemi (2017), Tables 1-2: 48 fully reversed tests on 2024-T3 tubes
+  (uniaxial, torsion, in-phase, 90 deg out-of-phase, cyclic torsion with static axial stress).
+  The 4 triangular-path tests are transcribed but not imported (d142). No existing output changes.
+
+### Kim et al. 2004 transcribed (d142, issue #65)
+
+- `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`: the 42 tests of Kim et al.
+  (2004) on 5 % Cr work roll steel. No workbook yet: the tests used a triangular waveform and the
+  out-of-phase paths need arbitrary periodic loading (d142). No output change.
+
+### FKM-105 row 33 and the origin of the HRZ rows (d141)
+
+- `22_34Cr4_FKM105` row 33 (FatLim Hei06): hoop mean 131.8 -> 231.8 MPa by overlay, a typo
+  confirmed by the FatLim web database and the FatLim validation set. Its fatigue-limit outputs
+  change; `IMPLEMENTATION_REVISION` is 2026-12-15.
+- The six `5_34Cr4` rows outside the FatLim validation set are FatLim items HRZ04, HRZ06 and
+  HRZ15-HRZ18 of the same group (Experimental_Data/PROVENANCE.md). No data change.
+
+### Chen et al. 2024 dataset assessed (issue #65)
+
+- `docs/research/chen2024-dataset-assessment.md`: the Materials Cloud record
+  (doi:10.24435/materialscloud:wt-98) averages repeated lives, has no run-out flag and has
+  corrupted material constants, so it serves as an index of original sources; eight
+  stress-controlled candidates are listed. No data change.
+
+### Fatigue-limit workbooks matched with the FatLim load cases
+
+- `tools/crosscheck_fatlim.py` matches each limit state with the 286 FatLim load cases by its loads.
+  It explains the FatLim item counts of 34Cr4 (12 of 20 rows), confirms the typing error of the
+  FKM-105 row 33 and shows that FatLim and the workbook describe the FKM-105 pressurised tube
+  differently (Experimental_Data/PROVENANCE.md). No data change.
+
+### Cross-check with the WG4.3 dataset on Zenodo (issue #65)
+
+- `tools/compare_workbooks.py` compares two sets of workbooks by content. The WG4.3 record
+  (doi:10.5281/zenodo.23083493) equals the October 2026 collection as supplied for eleven
+  materials, without the repository corrections; its AISI316L is another version than the
+  author-corrected workbook (Experimental_Data/PROVENANCE.md). No data change.
+
+### Author calibration mode and calibration experiment (d140, issue #14)
+
+- `multifat-pipeline --calibration-mode author` calibrates k_FI by Findley (1959) Eq. (30) from
+  the R = -1 limits and L_LI by Li et al. (2021) Eqs. (31)-(32); production (`scatter`) is
+  unchanged. `examples/calibration_experiment.py` compares the two strategies within batch and
+  across batches.
+
+### Independence level of every result (d139, issue #14)
+
+- Result CSVs (life and fatigue-limit) end with a `Validation_level` column: `design`,
+  `within_batch`, `cross_batch` (cross-batch transfer) or `runout`; the R = -1 reference limit
+  states of a fatigue-limit dataset are `design`. Each run also writes
+  `<MATERIAL>_validation.json` with the level and the source rows of the R = -1 limits.
+  Existing columns and numbers are unchanged.
+
+### LIU2025 ties go to the larger normal stress peak (d135)
+
+- Planes tied on the shear amplitude are resolved towards the larger normal stress peak, as in
+  the paper, also on a 3-D cone of tied planes. New optional method hook `tie_key_on_planes`.
+  Life datasets move by at most 4e-9 (relative); on the 34Cr4 fatigue-limit datasets a few
+  fatigue indices change (largest: 34Cr4 Zenner 1983 0.235 -> 0.079).
+
+### Dataset-level paired bootstrap of the ranking (d137)
+
+- `multifat-rank` and `multifat-compare --rank` also write `ranking_paired_se.csv` (SE of Z over
+  the choice of datasets) and `ranking_paired_pairs.csv` (each pair compared on its shared
+  datasets: difference, SE, probability that one is better). The ranking itself is unchanged.
+
+### Flat-curve threshold on the stress-equivalent slope (d136)
+
+- Lives are suppressed when `dp_degree * k > 15`; `dp_degree` (new capability attribute) is 2 for
+  the energy criteria and 4 for PDS_SWT. No output changes on the supplied workbooks.
+
+### CARSPA in the specimen frame only (d134)
+
+- CARSPA declares `requires_specimen_frame`: the FE bridge and the load-history assessment refuse
+  it, because out of phase its Euler-angle averaging depends on the frame and their inputs declare
+  no free-surface normal and specimen axis. Workbook results are unchanged.
+
+### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
+
+- Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4
+  1984 640, 34Cr4 FKM-105 530 / 350 MPa. The criteria that read `Sig0`/`Tau0` use them instead
+  of their estimates; dataset fingerprints of the three workbooks change.
+- Regression snapshot against d132: on these three workbooks BP, CAIM, MMMH, MMP, OTT, RFB (and
+  WANG2018 on 34Cr4) change, and SIH now runs on them (its mean-stress cases need `Sig0`); every
+  other output is unchanged. KAKUNO stays out of scope (non-proportional paths).
+- Implementation revision 2026-12-11 (d132 and d133); load-error ranking, NP errors, batch
+  comparison and J2 manifests regenerated.
+
+### MGSE_YU on the maximum shear strain plane (d132)
+
+- Critical plane: the plane of maximum shear strain amplitude, as in Yu et al. (2017, p. 4), ties
+  towards the larger MGSE; `MGSE_YU_ext` keeps the maximum MGSE (equal to GSE, the former rule).
+  MGSE_YU numbers change; `_ext` values do not.
+
+### MGSE_YU, LI and MKBM checked on their original articles
+
+- New paper tests: `tests/methods/test_mgse_yu.py` (Yu et al. 2017, Eq. 11 torsion life relation,
+  Table 1 of TC4), `tests/methods/test_li.py` (Li, Wang, Li & Qiu 2021, uniaxial Eq. 31 and torsion
+  Eq. 24 with the Table 1 constants of eight materials) and the elastic life relation Eqs. (33)-(38)
+  of Li et al. (2011) in `tests/methods/test_mkbm.py`. Numbers unchanged.
+- Findings: the LI weights L of Table 1 need uniaxial tests the paper does not print; MGSE_YU's
+  maximum-damage plane (repository choice) makes it equal to GSE, whereas the paper places the
+  plane close to the maximum shear strain plane.
+- Documentation: LI authors corrected (J. Li, X. Wang, R.-T. Li, Y.-Y. Qiu), module docstrings with
+  equations and repository choices, audit rows and catalogue evidence.
+
+### Optional statistics on lives above a cut (issue #14)
+
+- `multifat-compare --min-measured-life CYCLES` also writes `summary_error_stats_min_life.csv`
+  (and `_by_role`) on the failures with a measured life of at least CYCLES, with
+  `min_life_definition.txt`. Off by default; every existing output is unchanged.
+
+### MSWT checked on the original article
+
+- Zhu et al. (2018) Eq. (13) and its maximum-damage plane are implemented as published; numbers
+  unchanged. New `tests/methods/test_mswt.py`: Eq. (13) on the axial plane equals the life law
+  Eq. (15) with the Table 1 constants, and Table 3 `a` is reproduced from the Table 1 curves for
+  wrought Ti-6Al-4V (TC4 and GH4169 not: strict xfail).
+- Documentation: citation corrected to IJF 112 (2018) 279-288, Eq. (13) p. 281; the U2 history
+  stated correctly (the pre-2026-10-18 form gave the shear term twice its weight relative to the
+  normal term; a' = a/(2 - a)); the master curve replacing Eq. (15) listed as a repository choice.
+
+### MGSE_ZHU checked on the original article (d131)
+
+- Critical plane: the plane of maximum shear strain amplitude, as in Zhu et al. (2018), instead
+  of the plane of maximum MGSE (now the `_ext` value). MGSE_ZHU numbers change.
+- `k_MGSE` stays as Eq. (12) prints it. Finding recorded: Eq. (8) takes the plane normal strain
+  equal to the axial one, so tension and torsion do not collapse exactly; Table 3 is not
+  reproducible from Eq. (12) (strict xfail). Citation corrected to IJF 112 (2018) 279-288.
+- Effect (regression snapshot, `--models all`): only MGSE_ZHU outputs change; on the tension design
+  set the master-curve slope is unchanged and only $A$ moves. The RMS load error of MGSE_ZHU grows
+  on every ranking dataset (e.g. 42CrMo4_Santus 0.14 -> 0.46, Ti6Al4V_Berto 0.13 -> 0.28), as
+  expected from the tension/torsion mismatch of Eq. (12).
+- d130 and d131 together: `IMPLEMENTATION_REVISION` 2026-12-10; load-error ranking, NP errors,
+  cross-batch comparison, J2 amplitude manifest and homepage figures regenerated. MDC leaves the
+  ranking on Al7075_T6 and Al7075_T651_Wang (mean-stress tests).
+
+### MDC limited to fully reversed normal stress (d130)
+
+- MDC (Margetin et al. 2016) is derived and validated for fully reversed loading; Eqs. (7)-(8) give
+  no rule for a mean stress. A test with a mean normal stress on the critical plane is now out of
+  scope (`LoadingScopeError`, reported as skipped) instead of being assessed with the mean ignored.
+- New adapter hook for scope checks on the critical plane: a plane method may declare
+  `scope_probe` (same plane rule, scope quantity as damage) and `check_scope`.
+
+### AISI316L without the added Table-4 points (d128); 34Cr4 split by batch (d129)
+
+- AISI316L: the eight Janssens Table-4 points that d056 added from the paper (with a repository
+  correction factor on their axial stresses) are removed; the dataset is the author's corrected
+  workbook. Its six R = -1 axial failures (271.6-289 MPa) do not determine a master curve, so the
+  master-curve criteria are skipped on AISI316L.
+- 34Cr4: one dataset per batch, as for 42CrMo4_Reis: `34Cr4` (Heidenreich et al. 1984, 410 / 256 MPa
+  from its own R = -1 limits, as Papadopoulos et al. 1997), `34Cr4_Zenner1983` and `34Cr4_FKM105`
+  (derived workbooks, `tools/split_34cr4.py`). Before, every criterion used the average of the three.
+
+### Scientific review of the repository (d125-d127)
+
+Six independent reviews (critical-plane methods in two groups; invariant, integral and energy
+methods; calibration and statistics; data and import; documentation). Changes:
+- **Material scope.** CROSSLAND, VHN, PI, PBP, GAM and KAKUNO are out of scope for
+  t_-1/f_-1 < 1/sqrt(3), where their hydrostatic weight turns negative (AISI316L,
+  Al7075_T651_Wang); CAIM for f_-1 < t_-1; PBP beyond the zero of its reference line. Material
+  checks of LIUMAHADEVAN, MMP, MMMH and GAM report "skipped", not "failed".
+- **Plane search.** The conjugates of the best planes are explored, so the tie rule no longer
+  depends on the frame of the stress tensor (MDC up to 12 % before); outputs of the workbooks,
+  given in the specimen frame, are unchanged within 1e-6 except a few 34Cr4 values (<= 0.002 in RMS).
+- **Ranking.** A method is scored on a dataset only if every assessed test has a finite error
+  (LIUMAHADEVAN on Ti6Al4V_Berto and MMCCM on AISI316L were scored on easier subsets).
+- **Data.** 42CrMo4_Santus limits 412 / 328 MPa at 5e6 (Benedetti 2022 Table 12, d126); six
+  duplicated 30NCD16 limit states removed (d127); S65A row 5 load ratio.
+- **Smaller fixes.** S-N identifiability for every S-N model; EK limited to x-y plane stress;
+  relative test for the harmonic shear direction; MMP docstring of Eq. (24); documentation claims
+  (paper-reproduction coverage, native-life and longest-chord lists, caveats on 34Cr4, 25CrMo4 and
+  the batch margin, single limit pairs in the NP study).
+- **Numbers.** Homepage ranking 640 -> 620 cells (20 cells now out of scope or incomplete; Santus
+  and 30NCD16 cells change). MCC/MCE on the strongly non-proportional tests: Crossland failures
+  bias -0.22 -> +0.07, RMS 0.24 -> 0.12 (39 tests), limit states -0.15 -> -0.01, 0.19 -> 0.11.
+- **Open** (source or decision needed): listed in d125.
+
+### S65A: the workbook holds Bomas et al. (2010) SAE 52100 (d124)
+
+- New overlay `13_S65A`: the Summary takes the values of the cited paper (SAE 52100 bainitic: Rm 2467,
+  Rp0.2 2115, E 202000, sigma_-1 866, tau_-1 541 MPa at 1e7) instead of Gough's S65A steel; the
+  mean stress of variant 6 (R = 0.5) is 1251 MPa, not 1668 (R = 0.6).
+- Numbers: every S65A fatigue-limit output changes; LIU2025 and ZHANGYAO now run on it. Homepage
+  ranking, NP outputs and the MCC/MCE comparison regenerated.
+- Thin-tube study: S65A joins the small solid group (solid 6 mm, maintainer decision of 9 Dec 2026):
+  eta_NP = 0.827 (lambda 0.5) and 0.948 (lambda 1) at 90 deg, against 1.06 for 42CrMo4_Reis. The
+  material table of `docs/np-sensitivity.md` takes the Bomas beta (0.17): the Spearman correlations
+  with beta and tau_-1/sigma_-1 become 0.00 and 0.05.
+### 30NCD16: the Froustey & Lasserre 1989 limits are plane-bending limits (d123)
+
+- Overlay: Summary row 3 `Axial fatigue limit loading` = `plane bending`, Dataset rows 29-39 (Table 1
+  of the paper, checked value by value) `BENDING`. Rows 17-28 are not printed in the 1989 paper and
+  stay as supplied (source open).
+- No number changes (dataset fingerprints unchanged).
+
+### CX18 and 30NCD16: the Lasserre & Froustey 1992 limits are bending limits (d122)
+
+- Overlays: `derived from (AXIAL/BENDING) load` set to `BENDING` on the 1992 rows (CX18 2-6, 30NCD16
+  2-11) and a Summary column `Axial fatigue limit loading` = `bending` (paper pp. 114-115: combined
+  bending and torsion on a fixed specimen). The 1989 rows of 30NCD16 are unchanged until that paper
+  is checked.
+- No number changes (dataset fingerprints unchanged); the validation report now states the loading.
+
+### WANG2018: deterministic sign of a zero weighted angle sum
+
+- `weighted_plane_angle` took the sign of the signed sum of Eq. (7) even when the sum vanishes by
+  symmetry (pure tension, symmetric out-of-phase paths); its rounding noise (~1e-17) chose
+  phi_hat = -45 or +45 deg depending on amplitude, phase and platform. A sum within
+  `SIGN_RTOL = 1e-9` of the magnitude sum now counts as zero, giving phi_hat >= 0 as documented.
+  Found by the FatLim TenTor cross-check (Windows CI of PR #140).
+- Numbers: WANG2018 pipeline on every workbook, main against this branch: only two fatigue-limit
+  `FI_load` values of GGG60 change (2.38784 -> 2.38945 and 3.01662 -> 3.01694, now equal to the
+  FI at the tested load); every other output equal to 3e-15.
+
+### KHALIJ, WANG2018, MDC and SIH cross-checked on 163 FatLim tension-torsion cases (F4)
+
+- `tests/data/papers/cizova2021_tentor.csv`: the 163 tension-torsion cases of the Cízová (2021)
+  appendix, with FatLim IDs, materials, limits, Basquin constants and the thesis Delta FI. It is
+  redistributed with the permission of J. Papuga.
+- `tests/methods/test_cizova2021_tentor.py`:
+  - KHALIJ (OP) equals the thesis to 1e-9 on the 56 cases without mean stress;
+  - WANG2018 equals it within the thesis sampling (3.3e-3) on 150 cases. On 13 cases the source
+    leaves the plane undefined and the repository's documented choice gives the larger tau_eq;
+  - MDC's damage equals the thesis with the thesis plane rule. The repository's own plane search
+    differs by up to 0.49 on 90 deg out-of-phase cases, where the maximum-shear-amplitude plane of
+    the criterion is ill-conditioned (reported in the audit);
+  - SIH equals the thesis Liu-Zenner without means (1e-8 in phase, 2.1e-5 out of phase).
+### FatLim cross-check of sqrt(J2,a) against Cízová (2021) (F2)
+
+- With the permission of J. Papuga, `tests/data/papers/cizova2021_fatlim.csv` holds the 286 FatLim
+  load cases of the thesis appendix with the thesis Delta FI of 12 criteria under MCC, MCE and
+  MOI. `cizova2021_dummy.csv` holds the 453 synthetic sensitivity cases (Crossland, Sines).
+- `tests/methods/test_cizova2021_fatlim.py`:
+  - MCE matches row by row to 1e-9, and MCC matches the synthetic cases to 5e-10;
+  - the printed statistics of article Tables 2-3 and thesis Tables 6.1-6.3 are reproduced
+    (population SD);
+  - two strict xfails: the FatLim MCC column of the thesis comes from another run (28 rows, at
+    most 3.3e-4), and thesis Table 6.2 prints 17.7 % where the data and the article give 17.9 %.
+
+### sqrt(J2,a) rule in the pipeline and MCC/MCE comparison on the benchmark
+
+- `multifat-pipeline --j2-amplitude {method_default,mcc,mce}` covers the life and the fatigue-limit
+  paths:
+  - outputs are labelled `<MODEL>.j2_<rule>`;
+  - the setting is recorded in `<MATERIAL>_calibration.json` only when selected, so default runs
+    are byte-identical: the 52 CROSSLAND and SINES result CSVs equal those of `main`.
+- `examples/j2_amplitude_comparison.py` writes `examples/data/j2_amplitude/j2_amplitude.csv`
+  (manifest) and `docs/images/j2_amplitude.png`, with a guide section in
+  `docs/shear-amplitude.md`. On the strongly non-proportional tests, MCE moves the Crossland bias
+  from -0.21 to +0.07 (failures) and from -0.13 to +0.01 (limit states), and its RMS from 0.23 to
+  0.14 and from 0.18 to 0.13. Sines improves on failures and worsens on limit states.
+
+### sqrt(J2,a) rule of CROSSLAND and SINES: MCC (default) or MCE (F1)
+
+- `sqrt_j2_amplitude(S_sin, S_cos, rule="mcc" | "mce")`. `mce` is the minimum circumscribed
+  ellipsoid sqrt(a^2 + b^2) of Papuga, Cízová & Karolczuk (2021), doi:10.3390/ma14010206, Eq. (57).
+- CROSSLAND and SINES expose `np_j2_rule` (default `"mcc"`, the hypersphere of Papadopoulos et al.
+  1997). `multifat.eval.j2_amplitude_option` and `multifat-run --j2-amplitude` select the rule.
+  Output `<MODEL>.j2_mce_<material>.csv` with a `.meta.json` sidecar.
+- The rules coincide on proportional paths, so the calibration is shared. Eq. (81) is reproduced:
+  with MCE the Crossland index of tension-torsion does not depend on the phase.
+- The default is unchanged: the CROSSLAND and SINES pipeline outputs of every workbook are
+  identical to `main` (52 result CSVs).
+
+### Non-proportionality on thin-walled tubes only
+
+- An idea of J. Papuga: read the out-of-phase effect on nucleation from specimens without a
+  stress gradient. `examples/np_tubes.py` covers:
+  - thin tubes: 42CrMo4_FABEST, Al7075_T651_Wang, 34Cr4;
+  - small solid, kept apart: 42CrMo4_Reis.
+- Specimen geometry and evidence are in `examples/data/np_sensitivity/specimens.json`. Results
+  are in `np_tubes.csv` and `docs/images/np_tubes.png`, with a guide section in
+  `docs/np-sensitivity.md` and tests in `tests/test_np_tubes.py`.
+- `eval.np_sensitivity.np_sensitivity` gains two keyword-only options; the defaults leave every
+  existing result unchanged:
+  - `method="common_slope"`: parallel Basquin lines, $\eta_{NP} = e^d$, an F test of equal
+    slopes and a bootstrap interval, plus `eta_overlap` from separate lines at the middle of the
+    common lives;
+  - `tau_scale`: the shear radius sensitivity.
+- Result: on thin tubes $\eta_{NP}$ = 0.996-1.063 (FABEST 1.021 [0.989, 1.052]). The shear
+  reference radius moves $\lambda$ by 3-8 % and $\eta_{NP}$ by less than 1e-4.
+### Stress-path processing: page-level verification (Cízová 2021, Papuga et al. 2021)
+
+- `tests/methods/test_papuga2021_path.py` reproduces the harmonic shear-path ellipse (Eqs. 11-24)
+  and deviatoric-path ellipse (Eqs. 39-57, 81) of Papuga, Cízová & Karolczuk (2021),
+  doi:10.3390/ma14010206, against sampled tensor histories, `mcc_harmonic` / `mce_harmonic` and
+  `sqrt_j2_amplitude`. `docs/shear-amplitude.md` now cites the equations of the thesis and of the
+  article checked on the PDFs, which replaces the earlier summary-only provenance. No model
+  output changes.
+### Withdrawn: PCR (Papuga & Růžička 2008, Eq. 17)
+
+- `PCR` is removed from the registry on the advice of the criterion's author (J. Papuga, personal
+  communication, December 2026), who regards the PCr formulation as intrinsically incorrect. PI
+  (Eq. 16 of the same paper) is unchanged.
+- New `references.WITHDRAWN_METHODS` with `WithdrawnMethodWarning`:
+  - a request for `PCR` (`get_models`, `--models PCR`) warns and is skipped;
+  - a registered model named `PCR`, or citing Eq. (17) of doi:10.1016/j.ijfatigue.2007.02.015
+    under another name, warns at registry build and fails
+    `tests/methods/test_papuga_ruzicka.py`.
+- The catalogue gains the implementation status `withdrawn` (G01). The PCR guide and LaTeX sheet
+  are removed, and the generated docs are regenerated.
+- Results regenerated without PCR from a full `multifat-pipeline Experimental_Data/*.xlsx
+  --models all` run of this branch:
+  - `load_error_ranking.csv`: the 638 rows of the other methods are identical to the committed
+    ones;
+  - `np_errors.csv`: all 281 method-level rows are identical. Only the critical-plane aggregates
+    change; the median RMS ratio strong/proportional on limit states goes from 1.64 to 1.67, and
+    the ratio on failures stays 1.09;
+  - batch comparison (`examples/batch_comparison.py all`): the per-method rows are unchanged, and
+    the cross-method quantities (two-way offsets, residuals, median transfer) shift by a few
+    thousandths. The README quotes Reis -> Santus as -10 % (was -8 %) and Santus -> stronger
+    batches as +26-28 % (was +27-28 %); the homepage ranking and transfer figures are redrawn.
+
+### Non-proportionality: load error of the criteria against f_NP (phase 4)
+
+- `examples/np_errors.py` joins the load-equivalent error of every base method to the factor
+  f_NP (and F) of each assessed test and summarises bias and RMS per approach, method and dataset
+  in three f_NP classes, with a within-dataset contrast strong - proportional.
+  `examples/data/np_sensitivity/np_errors.csv` (with manifest), `docs/images/np_errors.png`,
+  guide section in `docs/np-sensitivity.md`, `tests/test_np_errors.py`.
+- Median RMS ratio strong / proportional: integral 0.93 / 1.32, critical plane 1.09 / 1.64,
+  invariant 1.33 / 1.84 (failures / limit states); invariant bias shift -0.07 on failures.
+
+### Non-proportionality: material descriptors and Kanazawa rotation factor (phase 3)
+
+- `history.np_factor.kanazawa_rotation_factor` and `kanazawa_F_sinusoidal`: the rotation factor F
+  of Kanazawa, Miller & Brown (1979), doi:10.1111/j.1460-2695.1979.tb01357.x, by definition and by
+  Eq. (10); the two agree to 2e-5 on the paths of the paper's Table 1.
+- `eval.np_sensitivity.static_hardening` and `np_hardening_borodii_shukaev`: Eqs. (4)-(5) of
+  Borodii & Shukaev (2007), doi:10.1016/j.ijfatigue.2006.06.014; Table 3 beta reproduced (800H a
+  strict xfail). The eta_NP table gains beta, |alpha|, tau_-1/sigma_-1 and the material class, and
+  a second figure (`docs/images/np_sensitivity_materials.png`).
+- On the eight datasets with a 90 deg comparison no descriptor orders the materials by eta_NP
+  (Spearman 0.38 with beta, -0.26 with tau_-1/sigma_-1, n = 8); see `docs/np-sensitivity.md`.
+
+### Material sensitivity to non-proportional loading (eta_NP)
+
+- `multifat.eval.np_sensitivity` measures, within each dataset, the ratio
+  eta_NP = sigma_vM,a(delta) / sigma_vM,a(0) of the out-of-phase to the in-phase von Mises
+  amplitude at equal life: Basquin curves at N_ref = 1e6 cycles for S-N series (identifiability
+  rule, no extrapolation, bootstrap 95 % interval), the limits themselves for fatigue-limit
+  datasets. Pairs need the same mean state and lambda within 3 %; limits also share their
+  reference life, and a path whose limits differ by more than 10 % is not compared (mixed series).
+- `examples/np_sensitivity.py` writes `examples/data/np_sensitivity/np_sensitivity.csv` (40 pairs,
+  30 compared after d121, every skip with its reason) and `docs/images/np_sensitivity.png`; guide
+  `docs/np-sensitivity.md`. `tests/test_np_sensitivity.py` checks the rules on synthetic series
+  and that the committed CSV is current.
+- No criterion, workbook or existing output changes.
+- Bootstrap: a resample whose tests share one amplitude (tests run at few load levels) defines
+  no Basquin curve and is left out; its slope was rounding noise whose sign differed between
+  NumPy versions, so the committed interval depended on the platform.
+
+### Itoh et al. (1995) non-proportionality factor as a path descriptor
+
+- `multifat.history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor f_NP
+  (Eq. 10) and the maximum principal strain range Delta eps_I (Eq. 1) of Itoh, Sakane, Ohnami &
+  Socie (1995), doi:10.1115/1.2804541, for a strain history sampled over one period.
+- `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (f_NP of the 14 strain paths), Table A1
+  and Table 2 (Delta eps_I); the printed 1.11 % of cases 3-10 at Delta eps = 0.8 % is a strict xfail
+  (the paper's Table A1 implies 1.117 %).
+- The low-cycle criterion Delta eps_NP = (1 + alpha f_NP) Delta eps_I is not implemented (alpha is
+  the additional cyclic hardening under strain control). No registered model, workbook or output
+  changes; catalogue record N52 now cites the original paper.
+### XC18 (CX18) and 30NCD16: Lasserre & Froustey 1992 data (decision d121, issue #24)
+
+- `2_CX18`: the Summary holds XC18 (Lasserre & Froustey 1992, doi:10.1016/0142-1123(92)90087-S,
+  Tables 2 and 4): sigma_-1 = 310, tau_-1 = 179, Rm 520, Re 350 MPa, E 210000 MPa, instead of the
+  30NCD16 values; the combined limits 230/133 MPa are at 0 and 45 deg (Table 4), not 60 and 90.
+- `4_30NCD16`: the five XC18 rows (12-16) are cleared.
+- Overlays: `set_case` accepts a row number, checked against authors and specimen name, for
+  workbooks whose specimen names repeat. Only the CX18 and 30NCD16 outputs change (regression
+  snapshot against `main`).
+- Homepage ranking: CX18 enters the fatigue-limit block (maintainer, revising d110; 3 assessed
+  limit states, RMS 0.01-0.17 instead of 0.78-0.85 with the 30NCD16 limits); the 30NCD16 column
+  loses the five XC18 rows. Every other cell is unchanged. GGG60 stays out (issue #24).
+
+### Citation: authors
+
+- `CITATION.cff` and `pyproject.toml` list the authors as Andrea Chiocca, Tommaso Grossi, Michele
+  Sgamma and A. Arda Akay. The licence and its copyright line are unchanged.
+
+### 34CrNiMo6_Pallares: axial and torsional mean-stress fatigue limits (decision d120)
+
+- New fatigue-limit dataset `Experimental_Data/20_34CrNiMo6_Pallares.xlsx`, built by
+  `tools/build_pallares_34crnimo6.py` from the transcription in
+  `Experimental_Data/sources/Pallares2018/`: strengths at 2e6 cycles of one 34CrNiMo6 steel, axial at
+  R = -2, -1, -0.5, 0.05 (Pallares-Santasmartas et al., Metals 2018, doi:10.3390/met8040213) and
+  torsional with a mean shear stress of 0-500 MPa (Int J Fatigue 2018,
+  doi:10.1016/j.ijfatigue.2018.04.008). E and nu are not given and are Null.
+- `tests/test_pallares_dataset.py` reproduces the Crossland errors of the Metals paper (Table 5) and
+  the "no effect" errors of the IJF paper (Table 4; one printed value is a strict xfail).
+- Karolczuk et al. 2015 and Sahadi et al. 2017 are not imported (no per-test data in absolute units;
+  see d120). Existing workbooks and outputs are unchanged.
+
+### CARSPA: Carpinteri-Spagnoli criterion for hard metals, re-implemented from the source
+
+- `CARSPA` is enabled again, now as a case-level model built from Carpinteri & Spagnoli (2001)
+  Eqs. (22)-(27), the Euler-angle averaging of Carpinteri et al. (1999) and the notation of
+  Carpinteri, Brighenti & Spagnoli (2000). The critical plane is constructed: its normal lies at
+  $\delta = 67.5[1-(\tau_{af}/\sigma_{af})^2]$ deg from the weighted mean direction $\hat 1$
+  ($W = (\sigma_1/\sigma_{af})^{m_\sigma}$ above $c\,\sigma_{af}$, $c = 0.5$), and
+  $\sigma_{eq} = \sqrt{N_{max}^2 + (\sigma_{af}/\tau_{af})^2 C_a^2}$. The archived plane-scan proxy and
+  its `CARSPA_ext` variant are removed.
+- Maintainer decisions (23 Nov 2026): the fixed frame is mirrored before the averaging and the normal
+  mirrored back, so that the folding of the published second reduction does not depend on the sign
+  of the loads; `m_sigma` (new optional constant) falls back to $-1/b$ from `b_fat`, and a case whose
+  weighted principal frames differ raises `MissingParamsError` without either. New optional
+  constant `c_CARSPA`.
+- Scope: hard metals, $1/\sqrt3 \le \tau_{af}/\sigma_{af} \le 1$ (`MaterialScopeError`: GJS600,
+  Al7075-T651 Wang, AISI316L); $N_m < -N_a$ on the critical plane (`LoadingScopeError`).
+- Tables 2-4 of the 2001 paper (30 Nishihara-Kawamoto limits): error index from the printed
+  $\eta_{cal}$ on all rows; $\eta_{cal}$ and end-to-end error index on 27 rows. Three
+  $\beta = 90°$ rows print $\eta_{cal} = 0$ against 2.3-3.5° (strict xfails, unexplained).
+- Guide `docs/method-guides/CARSPA.md`, LaTeX sheet, audit row, catalogue I_CARSPA and R01,
+  notation rows, tests `tests/methods/test_carspa.py`. Existing models' outputs are unchanged.
+
+### 42CrMo4_FABEST_bar: FABEST mean-stress series (decision d119)
+
+- New dataset `Experimental_Data/19_42CrMo4_FABEST_bar.xlsx`, converted from the FABEST source by
+  `tools/convert_fabest.py --bar`. It holds the PBS solid-bar series: FAB110 (R = -1) is the design
+  set, and FAB111-FAB114 (R = 0, 0.3, -2, -5) are 38 assessed mean-stress failures. Taum1 is taken
+  from the PBS tube of the same batch (ratio 0.89, see `PROVENANCE.md`).
+- The dataset is added to the homepage ranking. The tube dataset and every existing output are
+  unchanged.
+
+### Ranking: torsion limits are a reference; MATSUBARA input count (decision d118)
+
+- In the fatigue-limit block of the load-error ranking the pure R = -1 torsion limit states are a
+  reference, like the pure axial ones: they are tau_-1, an input of most limit criteria, which
+  reproduced them with zero error. The limit rows of `examples/data/load_error_ranking.csv`
+  change (Ti6Al4V_Delahay drops out, two assessed states left); the life rows are identical.
+- MATSUBARA declares the static strength (sigma_T = 1.84 Su) as input: p_in = 1.
+
+### FABEST scatter by laboratory (issue #71 open question)
+
+- `examples/batch_reference.laboratory_components` splits the scatter of the fully reversed axial
+  strength between FABEST series into a within-laboratory and a between-laboratory part (one-way
+  random effects). On one specimen drawing: 0.031 and 0.062 in ln S (three laboratories, seven
+  series). Written to `fabest_laboratories.csv` of the 42CrMo4 batch comparison; documented in
+  `docs/batch-comparison.md`. No model output changes.
+
+### Method taxonomy: approach, quantity, non-proportionality (issue #61)
+
+- Every catalogue record gains `approach` (`invariant`, `critical_plane`, `integral`,
+  `incremental`, `path`: the step that reduces the history to a scalar, after the review
+  article's families i-v), `quantity` (`stress`, `strain`, `energy`), `np_sensitivity`
+  (`emergent`, `explicit`), `taxonomy_tags`, `taxonomy_basis` and `taxonomy_note`. The generator
+  validates the vocabulary; `primary_family` is unchanged.
+- Maintainer decisions (23 Nov 2026): mesoscopic is a tag, not a class; an explicit
+  non-proportionality factor is an attribute, not a family; hybrids take the class of their final
+  reduction. Hence DANGVAN, MOREL and PAPADOPOULOS (2001 form, maximum over planes) are
+  `critical_plane`, PCR is `critical_plane` and PI `integral`, TVEIT2025 is `incremental`.
+- The 56 registry-backed records are classified from their code; the others from the catalogue
+  principle (`catalogue_principle`), or left `partial`/`undetermined` when the entry does not
+  decide.
+- Records whose original paper was reviewed carry the basis `source`: Mei & Dong (2016) and
+  Lu & Martinez-Esnaola (2021) are `invariant` with an explicit non-proportionality term (their path
+  measure multiplies or adds to an in-plane equivalent range), Deng et al. (2023) is
+  `critical_plane` with an explicit factor; the CARSPA note cites the plane construction of the 2001
+  paper and its averaging reference.
+- New `multifat.models.taxonomy` and generated `docs/METHOD_TAXONOMY.md`. `multifat-rank` and
+  `registry.complexity_table()` group by approach instead of the code directory: energy
+  critical-plane methods move from "Energy" to "Critical plane", PCR and MOREL from "Integral" to
+  "Critical plane". Model outputs are unchanged.
+
+### BOLCHOUN: substitute amplitude and out-of-phase damage (roadmap N53)
+
+- Added `BOLCHOUN`, Bolchoun, Baumgartner & Kaufmann (2017), constant-amplitude branch with a native
+  life: substitute amplitude $\sigma_{a,s} = \iint_{\mathbf n}\sigma_{n,a}\,d\mathbf n$ (Eq. 12),
+  out-of-phase measure $F_{OP}$ (Eq. 9, exact ellipse area for one harmonic), Woehler curve
+  interpolation by $f_I = \tau_{max,a}/\sigma_{max,a}$ (Eq. 11), and
+  $D_{total,C}^2 = D_{IP,C}^2 \pm D_{OP,C}^{2k_{I,C}/k_{I,OP}}$ (Eqs. 14-15, minus sign of Section 8 when
+  out-of-phase loading is less damaging).
+- The pipeline fits the out-of-phase Woehler curve on the most populated fully reversed out-of-phase
+  tension-torsion path of a dataset (`eval/material_fits.out_of_phase_fill`, constants `sigma_f_OP`,
+  `b_OP`, `lambda_OP`, `delta_OP`); its tests become design points. Mean stresses are out of scope.
+- Runs on 42CrMo4_Reis and 42CrMo4_FABEST; other datasets skip it (means, or no identifiable path).
+  Existing models' outputs are unchanged.
+- Guide `docs/method-guides/BOLCHOUN.md`, LaTeX sheet, audit row, catalogue N53, tests
+  `tests/methods/test_bolchoun.py`.
+
 ### Palmgren and Bastenaire master-curve models (issue #38, decision d117)
 
 - Added Palmgren ($\mathrm{DP} = a(N + B)^b + \mathrm{DP}_\infty$, $p = 4$) and Bastenaire ($N = \frac{A}{\mathrm{DP} - \mathrm{DP}_\infty}\exp[-\alpha(\mathrm{DP} - \mathrm{DP}_\infty)]$, $p = 3$) master-curve models to `multifat.eval.sn_curves`.

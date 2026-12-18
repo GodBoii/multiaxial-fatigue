@@ -20,15 +20,15 @@ FABER phase: Plain/smooth CA candidate or scoped point formulation; original loa
 
 External source discovery: no_accessible_source_identified; not integrated or independently validated. Consult the linked inventory for exact variant, language, license, evidence and reuse restrictions. External code does not count as integrated WG4.3 implementation.
 
-Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete.
+Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves.
 
-Existing implementation: [src/multifat/models/cp_methods/mswt.py](../../src/multifat/models/cp_methods/mswt.py); symbol `MSWT`. Existing tests: [tests/test_method_audit.py](../../tests/test_method_audit.py).
+Existing implementation: [src/multifat/models/cp_methods/mswt.py](../../src/multifat/models/cp_methods/mswt.py); symbol `MSWT`. Existing tests: [tests/methods/test_mswt.py](../../tests/methods/test_mswt.py), [tests/test_method_audit.py](../../tests/test_method_audit.py).
 
 Reuse: Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.
 
 Expected inputs: a_MSWT optional (default 0.5). Expected output: Damage parameter; empirical fitted life only where curve inversion is valid.
 
-Known restrictions: Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity.
+Known restrictions: Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15).
 
 ## Acceptance criteria
 
@@ -42,7 +42,7 @@ Known restrictions: Scalar reported form only; attribution/scope review pending;
 - [ ] Update `docs/catalogue/methods.json`, attach Issue/PR and validation evidence, regenerate documentation and pass `python tools/generate_method_docs.py --check`.
 - [ ] Review implementation completeness separately from validation; never promote validation merely because numerical tests pass.
 
-Validation lead: docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.
+Validation lead: tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures).
 
 Dependencies: confirm source/version and measured parameters first; consult [ROADMAP.md](../../ROADMAP.md) for shared cycle, quadrature, native-life and data prerequisites. G01/G02 share a paper but retain distinct laws; other candidate dependencies require specification, not automatic coupling.
 

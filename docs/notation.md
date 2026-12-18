@@ -62,6 +62,8 @@ normal(s) themselves.
 | Per-plane damage and metric arrays | - | `damage`, `metric` | - | model |
 | Number of cycles to failure | N_f | `Nf` | Nf_cycles | cycles |
 | Survival probability of a fitted master curve | P_s | `P_s` | - | - |
+| Degree of a damage parameter in the stress amplitude on its design loading (life-suppression threshold on `dp_degree * k`, d136) | d | `dp_degree` | - | - |
+| Exponent of the master curve DP = A N^b | b | `exponent_b` | - | - |
 | Master-curve (S-N) model: basquin, kohout_vechet, stromeyer, palmgren, bastenaire | - | `sn_model` | - | - |
 | Master-curve fatigue limit / asymptote | DP_inf | `DP_inf` | - | model |
 | Master-curve damage parameter at the observed life | DP_e | `DP_fit` | - | model |
@@ -81,6 +83,22 @@ normal(s) themselves.
 | Kind of FE analysis (`linear_elastic`, `elastic_plastic`) and role of its steps (`time_sample`, `unit_case`) | - | `analysis_type`, `step_role` | - | - |
 | Per-case inputs of a native life law | - | `aux` | - | model |
 | Fitted constants of a native life law | - | `fit` | - | model |
+| Substitute stress amplitude: hemisphere integral of the normal stress amplitudes (Bolchoun 2017, Eq. 12) | sigma_a,s | `sigma_as` | - | MPa |
+| Out-of-phase measure: area swept by the shear vectors over all planes (Bolchoun 2017, Eq. 9) | F_OP | `F_OP` | - | MPa^2 |
+| Woehler curve interpolation factor tau_max,a / sigma_max,a (Bolchoun 2017, Eq. 11) | f_I | `f_I` | - | - |
+| Basquin coefficient and exponent of the out-of-phase calibration curve, sigma_a = sigma_f,OP (2N)^b_OP (axial amplitude) | - | `sigma_f_OP`, `b_OP` | fitted | MPa, - |
+| Shear-to-axial amplitude ratio and phase of the out-of-phase calibration path | lambda, delta | `lambda_OP`, `delta_OP` | fitted | -, degrees |
+| Principal Euler angles, rotations about Z, Y' and the 3-axis (Carpinteri et al. 1999, matrix 2) | phi, theta, psi | `phi`, `theta`, `psi` | - | rad |
+| Principal directions 1, 2, 3 (sigma_1 >= sigma_2 >= sigma_3) as vectors / as the columns of one matrix | 1, 2, 3 | `e1`, `e2`, `e3`, `axes` | - | - |
+| Exponent of the weight function, inverse slope of the R = -1 tension S-N curve (Carpinteri et al. 1999, Eq. 11) | m_sigma | `m_sigma` | m_sigma | - |
+| Weight-function threshold, W = 0 below sigma_1 = c sigma_af (Carpinteri & Spagnoli 2001, Eq. 23) | c | `c`, `c_CARSPA` | c_CARSPA | - |
+| Critical-plane normal of CARSPA and its angle from the mean direction 1^ (Carpinteri & Spagnoli 2001, Eq. 24) | w, delta | `w`, `delta` | - | -, rad |
+| Mean / amplitude of the normal stress and amplitude of the shear stress on a plane (Carpinteri & Spagnoli 2001) | N_m, N_a, C_a | `N_m`, `N_a`, `C_a` | - | MPa |
+| Non-proportionality factor of a strain path and maximum principal strain range (Itoh et al. 1995, Eqs. 10 and 1) | f_NP, Delta eps_I | `f_np`, `delta_eps_I` | - | -, strain |
+| Largest absolute principal strain of a history and its sample index (Itoh et al. 1995, Eq. 3) | eps_Imax, A | `eps_I_max`, `i_max` | - | strain, - |
+| Material sensitivity to non-proportional loading: out-of-phase over in-phase von Mises amplitude at equal life (`eval/np_sensitivity.py`) | eta_NP | `eta_NP` | - | - |
+| Reference life of the finite-life comparison of `eta_NP` / reference life of a fatigue limit | N_ref, N_lim | `N_ref`, `N_lim` | - | cycles |
+| Static hardening sigma_u / sigma_y - 1 (Borodii & Shukaev 2007, Eq. 4) | beta | `beta_s` | - | - |
 
 ## Rules
 

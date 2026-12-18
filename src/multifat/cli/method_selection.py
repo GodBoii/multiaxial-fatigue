@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
-from multifat.models.references import ensure_enabled
+from multifat.models.references import ensure_enabled, warn_withdrawn
 from multifat.models.registry import available_cp_methods, available_direct_models, model_names
 
 
@@ -71,6 +71,8 @@ def select_method_variants(
     seen: set[str] = set()
     critical_plane = available_cp_methods()
     for name in requested:
+        if warn_withdrawn(name):
+            continue
         entry = resolve_method_tag(name)
         candidates = [entry]
         if (

@@ -5,7 +5,7 @@ Eqs. (19)-(25), variant MMP_WP (Walker mean-stress correction with the factor of
 
     sigma_a = sqrt(1/2 [(s_x,a - s_y,a)^2 + (s_y,a - s_z,a)^2 + (s_z,a - s_x,a)^2
                         + 2 kappa^2 (t_xy,a^2 + t_yz,a^2 + t_zx,a^2)])                     (19)
-    sigma_m = sqrt(1/2 [(same with mean values)] + 2 X_m^2 (t_xy,m^2 + t_yz,m^2 + t_zx,m^2))  (24)
+    sigma_m = sqrt(1/2 [(same with mean values) + 2 X_m^2 (t_xy,m^2 + t_yz,m^2 + t_zx,m^2)])  (24)
     sigma_a^w (sigma_a + beta_P sigma_m)^(1-w) <= f_-1                                    (20)
     beta_P = s_1,max / (s_1,max - s_3,min)  if |s_1,max| >= |s_3,min|, else
              s_3,min / (s_1,max - s_3,min)                                                 (22)
@@ -21,7 +21,7 @@ tension (beta_P = 1, Eq. 21) and repeated torsion (beta_P = 1/2, Eq. 25) are met
 Repository choices:
   - DP = D_p / f_-1, the fatigue index (1 on the fatigue limit, Delta FI = 100 (DP - 1));
   - maintainer decision: missing f_0 (Sig0) is estimated from Su and f_-1 by Boehme et al. (2026)
-    Eq. (1), as for PCR and MMMH; missing t_0 (Tau0) from 4 t_-1/t_0 - 2 f_-1/f_0 = 1 (Zenner,
+    Eq. (1), as for MMMH; missing t_0 (Tau0) from 4 t_-1/t_0 - 2 f_-1/f_0 = 1 (Zenner,
     quoted as the paper's Eq. 23);
   - maintainer decision: with harmonics, each component amplitude is sqrt(sin^2 + cos^2) with the
     sign of its in-phase (sin) part, so proportional loading is exact and the criterion stays
@@ -39,6 +39,7 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
+from ..errors import MaterialScopeError
 from .stress_invariants import harmonic_parts, peak_principal_stress
 
 _SHEAR = ((0, 1), (1, 2), (2, 0))
@@ -49,7 +50,7 @@ def mmp_constants(f_m1: float, t_m1: float, f_0: float, t_0: float) -> tuple[flo
     kappa = f_m1 / t_m1
     w = np.log(f_0 / f_m1) / np.log(2.0)
     if not 0.0 < w < 1.0:
-        raise ValueError(
+        raise MaterialScopeError(
             f"MMP: Walker exponent w = {w:.4g} outside (0, 1) needs f_-1 < f_0 < 2 f_-1"
         )
     X_m = 2.0 * kappa * ((2.0 * t_m1 / t_0) ** (1.0 / (1.0 - w)) - 1.0)

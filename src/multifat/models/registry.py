@@ -19,7 +19,7 @@ from .cp_adapter import CPModelAdapter
 from .base import FatigueModel
 from .comparison import capabilities_for_model
 from .errors import LoadingScopeError
-from .references import ensure_enabled, method_reference
+from .references import check_not_withdrawn, ensure_enabled, method_reference, warn_withdrawn
 
 # CP (critical-plane) plane-level methods
 from .cp_methods.fs import FatemiSocie
@@ -53,11 +53,13 @@ from .cp_methods.gsa import GSA
 
 # Case-level integral and hybrid methods
 from .integral_methods.bohme_papuga import BohmePapuga
+from .integral_methods.bolchoun import Bolchoun
 from .integral_methods.caim import CAIM
 from .energy_based_methods.swtd import SWTD
 from .invariant_methods.ottosen import OttosenReduced
 from .invariant_methods.tveit2025 import Tveit2025
 from .cp_methods.dangvan import DangVan
+from .cp_methods.car_spa import CarSpa
 from .invariant_methods.crossland import Crossland
 from .invariant_methods.goncalves_araujo_mamiya import GoncalvesAraujoMamiya
 from .invariant_methods.golos import Golos
@@ -67,7 +69,7 @@ from .invariant_methods.matsubara import Matsubara
 from .invariant_methods.sines import Sines
 from .integral_methods.papadopoulos import Papadopoulos
 from .integral_methods.polar_damage_sum import PolarDamageSumFS, PolarDamageSumSWT
-from .integral_methods.papuga_ruzicka import PapugaCriticalPlane, PapugaIntegral
+from .integral_methods.papuga_ruzicka import PapugaIntegral
 from .integral_methods.robert_fogue_bahuaud import RobertFogueBahuaud
 from .integral_methods.sih import SIH
 from .invariant_methods.vu_halm_nadot import VuHalmNadot
@@ -115,11 +117,13 @@ def available_direct_models():
 
     return {
         "BP": BohmePapuga(),
+        "BOLCHOUN": Bolchoun(),
         "CAIM": CAIM(),
         "SWTD": SWTD(),
         "OTT": OttosenReduced(),
         "TVEIT2025": Tveit2025(),
         "DANGVAN": DangVan(),
+        "CARSPA": CarSpa(),
         "CROSSLAND": Crossland(),
         "WANG2018": Wang2018(),
         "WANG2022": Wang2022(),
@@ -132,7 +136,6 @@ def available_direct_models():
         "PDS_FS": PolarDamageSumFS(),
         "SINES": Sines(),
         "PAPADOPOULOS": Papadopoulos(),
-        "PCR": PapugaCriticalPlane(),
         "PI": PapugaIntegral(),
         "RFB": RobertFogueBahuaud(),
         "SIH": SIH(),
@@ -155,7 +158,9 @@ _available_direct_models = available_direct_models
 
 def base_models():
     """Instantiate every registered base model, mapping its name to its instance."""
-    return {**available_cp_methods(), **available_direct_models()}
+    models = {**available_cp_methods(), **available_direct_models()}
+    check_not_withdrawn(models)
+    return models
 
 
 def model_names(*, include_variants: bool = False) -> list[str]:
@@ -217,6 +222,8 @@ def get_models(names: Iterable[str]):
 
     out: list[FatigueModel] = []
     for n in names:
+        if warn_withdrawn(n):
+            continue
         ensure_enabled(n)
         if n in direct:
             out.append(direct[n])
@@ -300,20 +307,12 @@ def model_complexity(model):
 def complexity_table() -> list[dict[str, Any]]:
     """Return the complexity summary records across all base models."""
     from .complexity import get_model_complexity
-
-    family_map = {
-        "cp_methods": "Critical plane",
-        "invariant_methods": "Invariant",
-        "integral_methods": "Integral",
-        "energy_based_methods": "Energy",
-    }
+    from .taxonomy import approach_label
 
     rows: list[dict[str, Any]] = []
     for name, model in base_models().items():
         comp = get_model_complexity(model)
-        inner = getattr(model, "_m", model)
-        pkg = type(inner).__module__.split(".")[2]
-        fam = family_map.get(pkg, pkg)
+        fam = approach_label(name)
         rows.append(
             {
                 "Method": name,

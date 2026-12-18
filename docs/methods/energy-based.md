@@ -14,20 +14,20 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 1 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 7 | 0 | 2 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 46 | 2 | 66 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 ¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
@@ -46,7 +46,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | ID | Method / scope | Implementation | Validation | Priority | Counted |
 | --- | --- | --- | --- | --- | --- |
 | [I_SWT](../../METHODS.md#i_swt) | Smith–Watson–Topper (repository plane extension) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_YU](../../METHODS.md#i_mgse_yu) | Yu generalized strain energy (repository damage-plane adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](../../METHODS.md#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MGSE_ZHU](../../METHODS.md#i_mgse_zhu) | Zhu weighted generalized strain energy | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_MSWT](../../METHODS.md#i_mswt) | Scalar modified SWT reported by Zhu (2018) | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_LI](../../METHODS.md#i_li) | Li et al. (2021) improved strain energy density | Requires review | basic_numerical_tests | Existing | Yes |
@@ -113,7 +113,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 ### I_MGSE_YU
 
-**Yu generalized strain energy (repository damage-plane adaptation)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
 
 | Field | Evidence / task |
 | --- | --- |
@@ -128,10 +128,10 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | No additional material constants; physical stress/strain tensors |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures. |
 | Python implementation | [src/multifat/models/cp_methods/mgse_yu.py](../../src/multifat/models/cp_methods/mgse_yu.py); MGSE_Yu |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Maximum-damage scan is an explicit adaptation of the near-maximum-shear plane description; RSS ellipse convention. Original restricted search is outside the declared scope. |
+| Automated tests | [tests/methods/test_mgse_yu.py](../../tests/methods/test_mgse_yu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Maximum shear strain plane (d132), ties to the larger MGSE; _ext keeps the maximum-damage plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
@@ -142,7 +142,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
 | Provenance / prior status | I_MGSE_YU; Already implemented, active |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_YU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_YU%5D+Yu+generalized+strain+energy+%28repository+damage-plane+adaptation%29) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_YU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_YU%5D+Yu+generalized+strain+energy+%28maximum+shear+strain+plane%29) (no live Issue linked) |
 
 ### I_MGSE_ZHU
 
@@ -155,21 +155,21 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Reference | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
 | Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
-| Formulation evidence | Inherited repository audit, not repeated |
-| Principle | tau_max*gamma_a+k_MGSE*sigma_max*epsilon_a |
+| Formulation evidence | Checked against Zhu, Yu, Correia, De Jesus & Berto (2018) Eqs. (7)-(12) and Tables 1 and 3 on the publisher PDF supplied by the maintainer (2026-12-10) |
+| Principle | tau_max*gamma_a+k_MGSE*sigma_n,max*epsilon_n,a on the maximum shear strain plane |
 | Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
 | Inputs / material parameters | k_MGSE optional (default 1) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_zhu.py: zhu_k_mgse equals the elastic part of Eq. (12) with the Table 1 constants; critical plane (maximum shear strain) under tension and torsion; Table 3 k_MGSE is not the mean of Eq. (12) over 5e3-5e4 cycles (strict xfail, the paper chose the values by trial and error). tests/test_method_audit.py: closed-form plane value. |
 | Python implementation | [src/multifat/models/cp_methods/mgse_zhu.py](../../src/multifat/models/cp_methods/mgse_zhu.py); MGSE_Zhu |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Weighting and original plane rule require full-source verification. |
+| Automated tests | [tests/methods/test_mgse_zhu.py](../../tests/methods/test_mgse_zhu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Eq. (12) assumes the normal strain amplitude on the maximum shear strain plane equals the axial one (Eq. 8); the model evaluates the real plane strain, so under fully reversed tension MGSE is 0.8-0.9 of its torsional value at the same life (kept as printed, d131). k_MGSE from the elastic part of Eq. (12) over 1e4-2e6 cycles (repository convention). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Weighting and original plane rule require full-source verification. Add an independently calculated original-paper case before declaring complete. |
+| Missing tasks | Life benchmarks of Figs. 5-9 (strain-life curves, not the elastic master curve) are not reproduced. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Weighting and original plane rule require full-source verification. Add an independently calculated original-paper case before declaring complete. |
+| Development disposition | source_review; Original source checked (d131); remaining gap: life benchmarks of the paper. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
@@ -194,13 +194,13 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | a_MSWT optional (default 0.5) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures). |
 | Python implementation | [src/multifat/models/cp_methods/mswt.py](../../src/multifat/models/cp_methods/mswt.py); MSWT |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. |
+| Automated tests | [tests/methods/test_mswt.py](../../tests/methods/test_mswt.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete. |
+| Missing tasks | Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
 | Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete. |
 | Roadmap rank | — |
@@ -227,10 +227,10 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | L_LI optional (default 1) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear. |
 | Python implementation | [src/multifat/models/cp_methods/li.py](../../src/multifat/models/cp_methods/li.py); LI |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Exact coefficient formulation remains provisional pending original full text. |
+| Automated tests | [tests/methods/test_li.py](../../tests/methods/test_li.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete. |

@@ -22,7 +22,7 @@ External source discovery: no_accessible_source_identified; not integrated or in
 
 Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. Add an independently calculated original-paper case before declaring complete.
 
-Existing implementation: [src/multifat/models/cp_methods/mkbm.py](../../src/multifat/models/cp_methods/mkbm.py); symbol `MKBM`. Existing tests: [tests/test_method_audit.py](../../tests/test_method_audit.py).
+Existing implementation: [src/multifat/models/cp_methods/mkbm.py](../../src/multifat/models/cp_methods/mkbm.py); symbol `MKBM`. Existing tests: [tests/methods/test_mkbm.py](../../tests/methods/test_mkbm.py), [tests/test_method_audit.py](../../tests/test_method_audit.py).
 
 Reuse: Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.
 
@@ -42,7 +42,7 @@ Known restrictions: Source reproduction and plane rule not fully established; no
 - [ ] Update `docs/catalogue/methods.json`, attach Issue/PR and validation evidence, regenerate documentation and pass `python tools/generate_method_docs.py --check`.
 - [ ] Review implementation completeness separately from validation; never promote validation merely because numerical tests pass.
 
-Validation lead: docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.
+Validation lead: tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures.
 
 Dependencies: confirm source/version and measured parameters first; consult [ROADMAP.md](../../ROADMAP.md) for shared cycle, quadrature, native-life and data prerequisites. G01/G02 share a paper but retain distinct laws; other candidate dependencies require specification, not automatic coupling.
 

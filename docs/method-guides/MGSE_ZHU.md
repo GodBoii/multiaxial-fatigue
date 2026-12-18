@@ -12,22 +12,52 @@
   normal energy contribution $\sigma_{n,\max}\varepsilon_{n,a}$ with $k_\mathrm{MGSE}$.
 - **Mean stress:** enters through $\tau_{\max}$ and the tensile peak normal stress $\sigma_{n,\max}$.
 - **Proposed for:** multiaxial fatigue life prediction of both ductile and brittle metals.
-- **Status:** implemented for the declared repository scope ("requires review" in the catalogue).
-  Plane values, `zhu_k_mgse`, and pipeline calibration are tested; full-source reproduction of the
-  paper's life benchmarks remains outside current tests.
+- **Status:** checked against the original article (December 2026, d131). Plane values, the
+  critical-plane rule, `zhu_k_mgse` against Eq. (12) and pipeline calibration are tested in
+  [`tests/methods/test_mgse_zhu.py`](../../tests/methods/test_mgse_zhu.py); Table 3 is not
+  reproducible from Eq. (12) (strict `xfail`) and the life benchmarks of Figs. 5-9 are not
+  reproduced.
 
 ## Original formulation
 
-Zhu et al. (2018, Eqs. 7–12, pp. 7–8):
+Zhu et al. (2018, Eqs. 7–12, p. 281):
 
 ```math
 \mathrm{MGSE} = \tau_{\max}\,\frac{\Delta\gamma}{2} + k_\mathrm{MGSE}\,\sigma_{n,\max}\,\frac{\Delta\varepsilon_n}{2},
 ```
 
-where $k_\mathrm{MGSE}$ is a material-dependent weighting constant. In Eq. (12), $k_\mathrm{MGSE}$
-is expressed as a function of life $N_f$ from the axial and torsional strain–life constants, and
-Section 4.1 (pp. 12–13) averages it over a chosen finite-life range ($5000$–$50\,000$ cycles for
-most metals in the paper), recommending $k_\mathrm{MGSE} = 1$ when fatigue properties are unavailable.
+where $\tau_{\max}$ and $\sigma_{n,\max}$ are the maximum shear and normal stresses and $\Delta\gamma$,
+$\Delta\varepsilon_n$ the shear and normal strain ranges on the critical plane, the plane of maximum
+shear strain. The right-hand side of Eq. (7) is the torsional strain–life curve,
+$\frac{\tau_f'^2}{G}(2N_f)^{2b_0} + \tau_f'\gamma_f'(2N_f)^{b_0+c_0}$. For fully reversed tension,
+Eqs. (8)–(11) set
+
+```math
+\frac{\Delta\varepsilon_n}{2} = \frac{\sigma_f'}{E}(2N_f)^b + \varepsilon_f'(2N_f)^c,\qquad
+\frac{\Delta\gamma}{2} = (1+\nu_e)\frac{\sigma_f'}{E}(2N_f)^b + (1+\nu_p)\varepsilon_f'(2N_f)^c,\qquad
+\tau_{\max} = \sigma_{n,\max} = \frac{\sigma_f'}{2}(2N_f)^b,
+```
+
+which gives Eq. (12):
+
+```math
+k_\mathrm{MGSE} = \frac{\frac{\tau_f'^2}{G}(2N_f)^{2b_0} + \tau_f'\gamma_f'(2N_f)^{b_0+c_0}
+ - \frac12\left[(1+\nu_e)\frac{\sigma_f'^2}{E}(2N_f)^{2b} + (1+\nu_p)\sigma_f'\varepsilon_f'(2N_f)^{b+c}\right]}
+{\frac12\left[\frac{\sigma_f'^2}{E}(2N_f)^{2b} + \sigma_f'\varepsilon_f'(2N_f)^{b+c}\right]}.
+```
+
+Section 4.1 (p. 283) takes $k_\mathrm{MGSE}$ from Eq. (12) over a finite-life range ($5000$–$50\,000$
+cycles for the ductile alloys, lower lives for the sintered iron) and recommends
+$k_\mathrm{MGSE} = 1$ for ductile materials when fatigue properties are unavailable.
+
+**Findings on the source (d131).** (i) Eq. (8) sets the normal strain amplitude on the maximum
+shear strain plane equal to the axial strain amplitude; on that plane it is $\frac{1-\nu}{2}$ of it.
+Eq. (12) therefore does not make MGSE equal under fully reversed tension and torsion when the
+plane strain is evaluated: with elastic strains the tension value is
+$\left[(1+\nu) + k\frac{1-\nu}{2}\right] / \left[(1+\nu) + k\right]$ of the torsional one at the
+same life (0.88 for $k = 0.3$, 0.79 for $k = 0.6$, $\nu = 0.3$). (ii) Table 3 is not the mean of
+Eq. (12) over $5000$–$50\,000$ cycles with the Table 1 constants (TC4 0.35 against 0.84); the paper
+says the values were found "through some trials and errors".
 
 ## Repository implementation
 
@@ -39,13 +69,15 @@ On every candidate plane (normal = local $z$ axis, shear components $xz, yz$):
 ```
 
 with $\gamma_a = \Delta\gamma/2$ and $\varepsilon_{n,a} = \Delta\varepsilon_n/2$. DP has units of
-MPa ($\mathrm{MJ/m^3}$). Because the selection metric is DP itself, `MGSE_ZHU` and `MGSE_ZHU_ext`
-return identical values.
+MPa ($\mathrm{MJ/m^3}$). `MGSE_ZHU` is DP on the plane of maximum $\gamma_a$ (ties towards the
+larger DP); `MGSE_ZHU_ext` is the largest DP over all planes.
 
 **Repository choices**
 
-- *Critical plane.* Maximises the full weighted MGSE value over all candidate planes; the
-  plane rule and weighting remain provisional pending full-source review.
+- *Critical plane.* Maximum shear strain amplitude, as in the paper (maintainer decision d131;
+  until December 2026 the plane maximised DP itself, now the `_ext` value).
+- *Eq. (12) as printed.* `k_MGSE` is not corrected for finding (i); the model evaluates the real
+  plane normal strain (maintainer decision d131).
 - *Shear path quantities.* Uses the default `rss` non-proportional shear range and the 720-sample
   harmonic maximum $\tau_{\max}$ via `NEEDS_TAU_MAX` (falling back to endpoint max outside
   `prepare_planes`).
@@ -139,11 +171,12 @@ dp_torsion, _ = evaluate(zhu, params, zero, t_a * T)
 A_z = 2 * (1 + nu) - k * nu
 B_z = (2 - k) * (1 + nu)
 c_star = min(1.0, A_z / (2 * B_z))
-tension = s_a**2 / E * (A_z * c_star - B_z * c_star**2)
+tension = s_a**2 / E * (A_z / 2 - B_z / 4)  # c = 1/2: maximum shear strain plane
+ext = s_a**2 / E * (A_z * c_star - B_z * c_star**2)  # maximum-DP plane
 torsion = 2 * (1 + nu) * t_a**2 / E
 
 assert abs(dp_tension - tension) < 1e-7 * tension
-assert abs(dp_tension - ext_tension) < 1e-12
+assert abs(ext_tension - ext) < 1e-7 * ext
 assert abs(dp_torsion - torsion) < 1e-8 * torsion
 
 k_eq12 = zhu_k_mgse(1200.0, -0.08, 700.0, -0.075, E, nu)
@@ -157,7 +190,7 @@ print(f"Zhu Eq. (12) k_MGSE (sample Basquin): {k_eq12:.4f}")
 Output:
 
 ```text
-MGSE_ZHU tension 300 MPa (k=0.8): 0.401654 MPa (MGSE_ZHU_ext 0.401654 MPa)
+MGSE_ZHU tension 300 MPa (k=0.8): 0.355500 MPa (MGSE_ZHU_ext 0.401654 MPa)
 MGSE_ZHU torsion 200 MPa (k=0.8): 0.520000 MPa
 Zhu Eq. (12) k_MGSE (sample Basquin): 0.7063
 ```
@@ -172,20 +205,26 @@ uv run multifat-pipeline --material Al7075_T6 --models MGSE_ZHU --results-dir Re
 
 - **Life:** master curve (`Nf_expected`).
 - **DP comparison:** supported against `DP_fit`.
-- `MGSE_ZHU` and `MGSE_ZHU_ext` are identical because the selection metric equals the DP.
+- `MGSE_ZHU` is DP on the maximum shear strain plane; `MGSE_ZHU_ext` the maximum DP.
 
 ## Verification and limitations
 
 - [`tests/test_method_audit.py`](../../tests/test_method_audit.py) checks the closed-form plane
   value; [`tests/test_pipeline.py`](../../tests/test_pipeline.py) checks that `k_MGSE` calibration
   does not depend on whether other models (`MDC`) are also requested.
+- [`tests/methods/test_mgse_zhu.py`](../../tests/methods/test_mgse_zhu.py) checks `zhu_k_mgse`
+  against the elastic part of Eq. (12) with the Table 1 constants, the critical plane under
+  tension and torsion, and records Table 3 as a strict `xfail` (finding ii).
 - Elastic-only `zhu_k_mgse` averaged over $10^4$–$2\times 10^6$ cycles is a repository convention
   differing from Zhu et al.'s $5000$–$50\,000$ cycle range; experimental benchmarks from the paper
   are not reproduced.
+- Under fully reversed tension the DP is below the torsional DP at the same life (finding i), so
+  tension and torsion tests do not collapse on one master curve unless $k_\mathrm{MGSE}$ is
+  calibrated on the data.
 
 ## References
 
 - S.-P. Zhu, Z.-Y. Yu, J. Correia, A. De Jesus, F. Berto (2018), Evaluation and comparison of
   critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials,
-  *International Journal of Fatigue* 113, 213–229.
+  *International Journal of Fatigue* 112, 279–288.
   <https://doi.org/10.1016/j.ijfatigue.2018.03.028>

@@ -17,8 +17,10 @@ Law* variant (Baumel & Seeger), as summarized in Zhao et al. (2020):
   ψ = 1                       if (σ_u/E) <= 0.003
       1.375 - 125 (σ_u/E)     otherwise
 
-These relations were developed for steels. They are still the fallback when
-the workbook does not provide fatigue properties, with a warning.
+These relations were developed for steels. They are the fallback when the workbook
+does not provide fatigue properties, with a warning, for a material declared as steel
+or whose class is not declared (Summary column "Material class"); a material declared
+as another class gets no estimate (issue #176).
 """
 
 from __future__ import annotations
@@ -76,6 +78,19 @@ def ensure_axial_fatigue_props(params: Mapping[str, float]) -> AxialFatigueProps
             epsilon_f=float(params["epsilon_f"]),
             b=float(params["b_fat"]),
             c=float(params["c_fat"]),
+        )
+
+    # The uniform material law is used in its steel form only (issue #176): a material declared
+    # as another class gets no estimate, and the model needing it is skipped.
+    material_class = params.get("material_class")
+    if material_class not in (None, "steel"):
+        from multifat.models.errors import MissingParamsError
+
+        raise MissingParamsError(
+            "uniform material law",
+            ["sigma_f", "epsilon_f", "b_fat", "c_fat"],
+            hint=f"the steel-form estimate does not apply to a material declared as "
+            f"{material_class!r} (issue #176)",
         )
 
     # Estimate from Su and E

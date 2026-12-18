@@ -55,6 +55,7 @@ The model returns $\mathrm{DP} = \sigma_{eq,CAIM}/s_{-1}$ (1 on the fatigue limi
 - *Life.* The index is the DP of the shared master curve
   ([README](README.md#from-damage-parameter-to-life-the-master-curve)).
 - No `_ext` variant.
+- *Material scope (d125).* $f_{-1} < t_{-1}$ ($\kappa^2 < 1$) raises `MaterialScopeError`: with $b = 1 > a$ the 45° planes of reversed torsion exceed the limit, so the torsion limit is not reproduced (GJS600: index 1.12 at $t_{-1}$).
 
 ## Material constants and inputs
 

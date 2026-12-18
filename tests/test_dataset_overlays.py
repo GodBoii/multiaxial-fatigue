@@ -21,6 +21,7 @@ from multifat.imp import overlays as overlays_mod
 from multifat.imp.overlays import (
     OverlayError,
     _apply_one,
+    _column_index,
     apply_overlay_to_workbook,
     load_overlay,
     overlay_path,
@@ -30,16 +31,8 @@ from multifat.report.subsets import dataset_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "Experimental_Data"
-OVERLAID = [
-    "Al7075_T6",
-    "2_CX18",
-    "3_25CrMo4",
-    "4_30NCD16",
-    "7_982FA",
-    "8_AISI316L",
-    "14_42CrMo4_Reis",
-    "1_Ti6Al4V_Meneghetti",
-]
+# Every workbook has an overlay since the Material class column (issue #176, d147).
+OVERLAID = sorted(p.stem for p in FOLDER.glob("*.xlsx"))
 
 
 def _sha256(path: Path) -> str:
@@ -67,7 +60,7 @@ def test_overlay_reproduces_expected_fingerprint(stem):
 
 def test_aisi316l_counts_match_provenance():
     block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    assert len(block["cases"]) == 39
+    assert len(block["cases"]) == 31  # d128: the author's corrected workbook, no added rows
     assert len(block["runouts"]) == 13
 
 
@@ -80,9 +73,24 @@ def test_overlay_off_gives_the_as_supplied_dataset():
     assert off["material"]["E_MPa"] != on["material"]["E_MPa"]
 
 
-def test_no_overlay_for_workbooks_without_one():
-    block = load_material_workbook(FOLDER / "15_Ti6Al4V_Berto.xlsx")["Ti6Al4V_Berto"]
+def test_no_overlay_for_workbooks_without_one(tmp_path):
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).parent))
+    from workbook_factory import write_workbook
+
+    block = next(iter(load_material_workbook(write_workbook(tmp_path / "W.xlsx")).values()))
     assert block["overlay"] is None
+    assert "material_class" not in block["material"]
+
+
+@pytest.mark.parametrize("stem", OVERLAID)
+def test_every_workbook_declares_its_material_class(stem):
+    """Issue #176 (d147): the class gates the steel-form uniform material law."""
+    (block,) = load_material_workbook(FOLDER / f"{stem}.xlsx").values()
+    assert block["material"]["material_class"] in {
+        "steel", "cast iron", "aluminium alloy", "titanium alloy"
+    }  # fmt: skip
 
 
 def test_folder_import_applies_overlays_by_default():
@@ -175,7 +183,7 @@ def test_renamed_copy_keeps_its_overlay(tmp_path):
     copy.write_bytes((FOLDER / "8_AISI316L.xlsx").read_bytes())
     (block,) = load_material_workbook(copy).values()
     assert block["overlay"]["name"] == "8_AISI316L.overlay.json"
-    assert len(block["cases"]) == 39
+    assert len(block["cases"]) == 31
 
 
 def test_modified_workbook_is_not_overlaid(tmp_path):
@@ -222,92 +230,17 @@ def test_experimental_data_manifest_is_current():
         ), f"{path.name}: dataset_fingerprint differs from MANIFEST.json"
 
 
-# The five uniaxial and one non-proportional PSI rows were added from the
-# publication using nominal (uncorrected) stresses. The 2026-10-29 correction
-# applies only to their axial amplitudes, never to torsional amplitudes.
-@pytest.mark.parametrize(
-    ("specimen", "original", "corrected"),
-    [
-        ("Uniaxial_10", 240, 277.4),
-        ("Uniaxial_11", 260, 300.5),
-        ("Uniaxial_12", 290, 335.2),
-        ("Uniaxial_13", 300, 346.7),
-        ("Uniaxial_14", 330, 381.4),
-        ("Non_prop_12", 233, 269.7),
-    ],
-)
-def test_aisi316l_psi_axial_corrections_are_loaded(specimen, original, corrected):
+def test_aisi316l_has_only_the_authors_corrected_tests():
+    """d128: the eight Janssens Table-4 points that d056 added from the paper are not in the
+    author's corrected workbook (28 Oct 2026) and are no longer added."""
     raw = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    op = next(
-        item
-        for item in raw["operations"]
-        if item["op"] == "add_case" and item["values"]["Specimen name"] == specimen
-    )
-    metadata = op["psi_axial_stress_correction"]
-    assert (
-        metadata.get("uncorrected_amplitude_MPa", metadata.get("published_rounded_amplitude_MPa"))
-        == original
-    )
-    assert metadata["multiplier"] == pytest.approx(1.1558)
-    assert op["values"]["Amplitute AXIAL stress  (MPa)"] == pytest.approx(corrected)
-    source_amplitude = metadata.get("original_record_amplitude_MPa", original)
-    assert corrected == pytest.approx(round(source_amplitude * 1.1558, 1))
-
+    assert not [op for op in raw["operations"] if op["op"] == "add_case"]
     block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    cases = [case for case in block["cases"].values() if case["meta"]["specimen_id"] == specimen]
-    assert len(cases) == 1
-    case = cases[0]
-    assert case["harmonics"]["S_sin"][1, 1] == pytest.approx(corrected)
-    assert case["harmonics"]["S_cos"][1, 1] == pytest.approx(0.0)
-    assert case[1][1]["stress"][1, 1] == pytest.approx(corrected)
-    assert len(block["cases"]) == 39
-    assert len(block["runouts"]) == 13
-
-
-@pytest.mark.parametrize(
-    ("specimen", "shear"),
-    [
-        ("Torsional_8", 150.1),
-        ("Torsional_9", 155.9),
-        ("Non_prop_12", 134.7),
-    ],
-)
-def test_aisi316l_psi_torsional_amplitudes_are_unchanged(specimen, shear):
-    raw = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    op = next(
-        item
-        for item in raw["operations"]
-        if item["op"] == "add_case" and item["values"]["Specimen name"] == specimen
-    )
-    assert op["values"]["Amplitute SHEAR stress  (MPa)"] == pytest.approx(shear)
-    block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    case = next(case for case in block["cases"].values() if case["meta"]["specimen_id"] == specimen)
-    sin_shear = case["harmonics"]["S_sin"][0, 1]
-    cos_shear = case["harmonics"]["S_cos"][0, 1]
-    assert (sin_shear**2 + cos_shear**2) ** 0.5 == pytest.approx(shear)
-    if specimen == "Non_prop_12":
-        assert case["meta"]["phase_tor_deg"] == pytest.approx(90.0)
-
-
-def test_aisi316l_psi_correction_scope_is_six_of_eight_added_cases():
-    overlay = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    added = [op for op in overlay["operations"] if op["op"] == "add_case"]
-    corrected = [op for op in added if "psi_axial_stress_correction" in op]
-    assert len(added) == 8
-    assert len(corrected) == 6
-    assert {op["values"]["Specimen name"] for op in added} - {
-        op["values"]["Specimen name"] for op in corrected
-    } == {"Torsional_8", "Torsional_9"}
-    nonprop = next(op for op in corrected if op["values"]["Specimen name"] == "Non_prop_12")
-    assert nonprop["psi_axial_stress_correction"]["original_record_amplitude_MPa"] == 233.35
-    assert nonprop["psi_axial_stress_correction"]["applied_amplitude_MPa"] == 269.7
-    assert nonprop["psi_shear_source_precision"]["original_record_amplitude_MPa"] == 134.7
-    for spec in ("Torsional_8", "Torsional_9"):
-        op = next(item for item in added if item["values"]["Specimen name"] == spec)
-        assert "psi_axial_stress_correction" not in op
-        assert op["psi_shear_source_precision"]["correction_type"].startswith(
-            "published figure rounding"
-        )
+    names = {
+        c["meta"]["specimen_id"] for c in [*block["cases"].values(), *block["runouts"].values()]
+    }
+    added = {"Uniaxial_10", "Uniaxial_14", "Torsional_8", "Torsional_9", "Non_prop_12"}
+    assert not names & added
 
 
 def test_reis_fatigue_limits_are_the_authors_trend_lines_at_1e6():
@@ -385,3 +318,138 @@ def test_al7075_limits_at_the_pedranz_basis_and_measured_plastic_terms():
     assert not block["identity_issues"]
     off = load_material_workbook(FOLDER / "Al7075_T6.xlsx", overlay=False)["Al7075_T6"]
     assert off["material"]["Tensile_fatigue_limit_MPa"] == 150.0
+
+
+def _axial_torsion_limits(block):
+    """(sigma_a, tau_a, phase) of the limit states, phases from the harmonic tensors."""
+    import numpy as np
+
+    out = []
+    for entry in block["runouts"].values():
+        h = entry["harmonics"]
+        sa = float(np.hypot(h["S_sin"][1, 1], h["S_cos"][1, 1]))
+        ta = float(np.hypot(h["S_sin"][0, 1], h["S_cos"][0, 1]))
+        if sa and ta:
+            cos_d = (h["S_sin"][1, 1] * h["S_sin"][0, 1] + h["S_cos"][1, 1] * h["S_cos"][0, 1]) / (
+                sa * ta
+            )
+            phase = round(float(np.degrees(np.arccos(np.clip(cos_d, -1, 1)))))
+        else:
+            phase = 0
+        out.append((round(sa), round(ta), phase))
+    return sorted(out)
+
+
+def test_xc18_limits_follow_lasserre1992_table4():
+    """d121: the CX18 workbook holds XC18 (Lasserre & Froustey 1992, Tables 2 and 4)."""
+    block = load_material_workbook(FOLDER / "2_CX18.xlsx")["CX18"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (310, 179)
+    assert (mat["Tensile_strength_MPa"], mat["Yield_strength_MPa"], mat["E_MPa"]) == (
+        520,
+        350,
+        210000,
+    )
+    assert _axial_torsion_limits(block) == [
+        (0, 179, 0),
+        (230, 133, 0),
+        (230, 133, 45),
+        (242, 140, 90),
+        (310, 0, 0),
+    ]
+
+
+def test_30ncd16_no_longer_holds_the_xc18_rows():
+    """d121: the five XC18 rows (Table 4) are cleared from 30NCD16; its Table 3 rows remain."""
+    block = load_material_workbook(FOLDER / "4_30NCD16.xlsx")["30NCD16"]
+    limits = _axial_torsion_limits(block)
+    assert len(limits) == 27  # d127: six duplicated limit states (rows 20, 29, 36-39) removed
+    assert not {(310, 0, 0), (0, 179, 0), (242, 140, 90)} & set(limits)
+    assert (485, 280, 0) in limits and (480, 277, 90) in limits
+
+
+@pytest.mark.parametrize(
+    "stem, material, rows, loadings",
+    [
+        ("2_CX18", "CX18", range(2, 7), ["bending"]),
+        # d123: Summary row 3 and Dataset rows 29-39 are Froustey & Lasserre 1989 (plane bending);
+        # rows 17-28 are not printed in that paper and stay as supplied
+        # (d127 cleared rows 29 and 36-39, duplicates of rows 6 and 8-11)
+        ("4_30NCD16", "30NCD16", [*range(2, 12), *range(30, 36)], ["bending", "plane bending"]),
+    ],
+)
+def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
+    """d122/d123: Lasserre & Froustey 1992 and 1989 combine bending and torsion, not tension."""
+    path = FOLDER / f"{stem}.xlsx"
+    block = load_material_workbook(path)[material]
+    assert [s.get("loading") for s in block["fatigue_limit_sources"]["Sigm1"]] == loadings
+    wb = load_workbook(path, data_only=True)
+    apply_overlay_to_workbook(wb, path)
+    ws = wb["Dataset"]
+    column = _column_index(ws, "derived from (AXIAL/BENDING) load")
+    labels = {r: ws.cell(r, column).value for r in range(2, ws.max_row + 1)}
+    assert {labels[r] for r in rows} == {"BENDING"}
+    assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # unchecked rows
+    assert all(labels[r] is None for r in (20, 29, 36, 37, 38, 39)) or stem != "4_30NCD16"
+
+
+def test_s65a_workbook_holds_bomas2010_sae52100():
+    """d124: every row is a smooth variant of Bomas et al. 2010 Table 3 (SAE 52100, 1e7 cycles)."""
+    block = load_material_workbook(FOLDER / "13_S65A.xlsx")["S65A"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (866, 541)
+    assert (mat["Tensile_strength_MPa"], mat["Yield_strength_MPa"], mat["E_MPa"]) == (
+        2467,
+        2115,
+        202000,
+    )
+    assert [s.get("loading") for s in block["fatigue_limit_sources"]["Sigm1"]] == ["push-pull"]
+    wb = load_workbook(FOLDER / "13_S65A.xlsx", data_only=True)
+    apply_overlay_to_workbook(wb, FOLDER / "13_S65A.xlsx")
+    ws = wb["Dataset"]
+    col = {
+        h: _column_index(ws, h)
+        for h in ("Mean AXIAL stress  (MPa)", "Amplitute AXIAL stress  (MPa)")
+    }
+    # S_m = S_a (1 + R) / (1 - R) for the R = 0.1, 0.4, 0.5, 0.6 variants 4-7 (rows 3-6)
+    for row, ratio in ((3, 0.1), (4, 0.4), (5, 0.5), (6, 0.6)):
+        s_a = ws.cell(row, col["Amplitute AXIAL stress  (MPa)"]).value
+        s_m = ws.cell(row, col["Mean AXIAL stress  (MPa)"]).value
+        assert s_m == pytest.approx(s_a * (1 + ratio) / (1 - ratio), abs=0.1)
+
+
+def test_santus_limits_follow_benedetti2022_table12():
+    """d126: 412 / 328 MPa at 5e6 cycles (Table 12); the supplied 433 / 344 MPa have no source."""
+    block = load_material_workbook(FOLDER / "6_42CrMo4_Santus.xlsx")["42CrMo4_Santus"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (412, 328)
+
+
+def test_set_case_by_row_checks_authors_and_specimen():
+    wb = load_workbook(FOLDER / "2_CX18.xlsx", data_only=True)
+    op = {
+        "op": "set_case",
+        "row": 4,
+        "authors": "Lasserre S, Froustey C.",
+        "specimen": "SPECIMEN_2",
+        "field": "Phase TORSIONAL load (°)",
+        "from": 60,
+        "to": 0,
+    }
+    with pytest.raises(OverlayError, match="Specimen name"):
+        _apply_one(wb, op)
+    _apply_one(wb, op | {"specimen": "SPECIMEN_1"})
+
+
+@pytest.mark.parametrize(
+    "stem, sig0, tau0",
+    [("3_25CrMo4", 600.0, None), ("5_34Cr4", 640.0, None), ("22_34Cr4_FKM105", 530.0, 350.0)],
+)
+def test_fatlim_repeated_load_limits(stem, sig0, tau0):
+    """d133: s_0 and t_0 of Boehme & Papuga (2024), Table 2 (maximum stress of the R = 0 cycle)."""
+    (block,) = load_material_workbook(FOLDER / f"{stem}.xlsx").values()
+    material = block["material"]
+    assert material["Tensile_fatigue_R0_MPa"] == sig0
+    assert material["Torsional_fatigue_R0_MPa"] == tau0
+    # a maximum stress, not an amplitude: s_0 / 2 below s_-1
+    assert sig0 / 2 < material["Tensile_fatigue_limit_MPa"] < sig0

@@ -177,6 +177,12 @@ uv run multifat-compare --results_dir Results/current --out_dir Results/Comparis
     --common-methods BP SWT --comparison-metric life --flag_filter other
 ```
 
+`--min-measured-life 1e4` also writes the error statistics of the failures whose *measured* life
+is at least $10^4$ cycles (`summary_error_stats_min_life.csv`, its `_by_role` companion and
+`min_life_definition.txt`). It filters the statistics only: calibration, design sets, predictions,
+figures and `summary_error_stats.csv` keep every failure, and the cut is never applied to the
+predicted life (issue #14). Report both sets of statistics.
+
 ### Direct Script Invocation
 Standalone execution shims also exist in `scripts/` matching upstream naming (`0_calibrate_material_params.py`, `1_run_material.py`, `2_compare_results.py`, `3_pipeline.py`, and `3_review_subsets.py`). See [`scripts/README.md`](../scripts/README.md).
 

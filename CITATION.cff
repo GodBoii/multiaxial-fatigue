@@ -13,6 +13,10 @@ authors:
     given-names: Andrea
   - family-names: Grossi
     given-names: Tommaso
+  - family-names: Sgamma
+    given-names: Michele
+  - family-names: Akay
+    given-names: A. Arda
 license: MIT
 repository-code: "https://github.com/andreachiocca/multiaxial-fatigue"
 keywords:

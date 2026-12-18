@@ -12,11 +12,37 @@ from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/catalogue/methods.json"
-STATUSES = ["fully_implemented", "partially_implemented", "not_implemented", "requires_review"]
+# Issue #61 taxonomy (decision of 23 Nov 2026): where the history becomes a scalar, what the damage
+# parameter is built from, and whether a term acts only on non-proportional loading
+APPROACHES = ["invariant", "critical_plane", "integral", "incremental", "path"]
+QUANTITIES = ["stress", "strain", "energy"]
+NP_SENSITIVITIES = ["emergent", "explicit"]
+TAXONOMY_TAGS = [
+    "mesoscopic",
+    "native_life",
+    "probabilistic",
+    "nonlocal_gradient",
+    "damage_accumulation",
+    "application_specific",
+]
+TAXONOMY_BASES = ["code", "source", "catalogue_principle", "partial", "undetermined"]
+STATUSES = [
+    "fully_implemented",
+    "partially_implemented",
+    "not_implemented",
+    "requires_review",
+    "withdrawn",
+]
 LABEL = dict(
     zip(
         STATUSES,
-        ["Fully implemented", "Partially implemented", "Not implemented", "Requires review"],
+        [
+            "Fully implemented",
+            "Partially implemented",
+            "Not implemented",
+            "Requires review",
+            "Withdrawn",
+        ],
     )
 )
 ISSUE_IDS = [
@@ -84,8 +110,11 @@ def validate(data):
                 if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict):
                     active.update(ast.literal_eval(k) for k in n.value.keys)
     disabled = set(literal_assignment("src/multifat/models/references.py", "DISABLED_METHODS"))
+    withdrawn = set(literal_assignment("src/multifat/models/references.py", "WITHDRAWN_METHODS"))
     impl = {m["registry_name"]: m for m in entries if m["record_type"] == "implementation"}
-    assert set(impl) == active | disabled, "Catalogue/registry drift"
+    assert set(impl) == active | disabled | withdrawn, "Catalogue/registry drift"
+    for name in withdrawn:
+        assert impl[name]["implementation_status"] == "withdrawn" and not impl[name]["enabled"]
     for m in entries:
         assert m["implementation_status"] in STATUSES
         assert m["feasibility"] in "ABCD"
@@ -96,6 +125,16 @@ def validate(data):
             "independently_validated",
         }
         assert m["canonical_id"] is None or m["canonical_id"] in ids
+        assert m["approach"] in APPROACHES + [None], m["id"]
+        assert m["quantity"] in QUANTITIES + [None], m["id"]
+        assert m["np_sensitivity"] in NP_SENSITIVITIES + [None], m["id"]
+        assert set(m["taxonomy_tags"]) <= set(TAXONOMY_TAGS), m["id"]
+        assert m["taxonomy_basis"] in TAXONOMY_BASES, m["id"]
+        assert isinstance(m["taxonomy_note"], str), m["id"]
+        if m["registry_name"]:
+            # a registered method is classified from its code, on all three axes
+            assert m["taxonomy_basis"] == "code", m["id"]
+            assert m["approach"] and m["quantity"] and m["np_sensitivity"], m["id"]
         assert not m["canonical_id"] or not m["count_in_progress"]
         assert not m["doi"] or m["doi"].startswith("https://doi.org/")
         for p in ([m["module"]] if m["module"] else []) + m["test_files"]:
@@ -183,7 +222,15 @@ def overview(entries):
     c = collections.Counter(m["implementation_status"] for m in counted)
     rows.append(["**TOTAL**", *[c[s] for s in STATUSES], len(counted)])
     return table(
-        ["Primary family", "Fully implemented¹", "Partial", "Missing", "Requires review", "Total"],
+        [
+            "Primary family",
+            "Fully implemented¹",
+            "Partial",
+            "Missing",
+            "Requires review",
+            "Withdrawn",
+            "Total",
+        ],
         rows,
     )
 
@@ -365,7 +412,7 @@ def roadmap(entries):
             (e for e in entries if e["roadmap_rank"] is not None), key=lambda e: e["roadmap_rank"]
         )
     ]
-    txt = "# Suggested implementation roadmap\n\nThese are research recommendations, not formally agreed WG4.3 commitments. No new fatigue law is implemented by this documentation change. Preserve the audit baseline and select one original formulation per PR.\n\n## Existing-code evidence and restoration\n\nFirst resolve LIU2021 Eq. (27), then MGSE_ZHU, MKBM, LI and scalar MSWT scope. Their code is active but completeness remains unestablished. Restore CARSPA plane orientation, Dang Van simultaneous shakedown/shear–hydrostatic history, the bounded OTT reduction/full-model distinction, physically paired SWTD directions and the actual ZHU_EDP work/path model in separate tasks. Prepared briefs specify evidence and acceptance criteria.\n\n"
+    txt = "# Suggested implementation roadmap\n\nThese are research recommendations, not formally agreed WG4.3 commitments. No new fatigue law is implemented by this documentation change. Preserve the audit baseline and select one original formulation per PR.\n\n## Existing-code evidence and restoration\n\nFirst resolve LIU2021 Eq. (27), then MGSE_ZHU, MKBM, LI and scalar MSWT scope. Their code is active but completeness remains unestablished. Dang Van simultaneous shakedown/shear–hydrostatic history, the bounded OTT reduction/full-model distinction, physically paired SWTD directions and the actual ZHU_EDP work/path model in separate tasks. Prepared briefs specify evidence and acceptance criteria.\n\n"
     txt += roadmap_explanation(entries)
     txt += "## FABER WG4.3 phase and external-code prerequisites\n\nThis programme supports a review article in preparation. Near-term implementation targets plain/smooth CA fatigue, P/NP only where the chosen law supports it. Gradient, volume, notch, structural and VA/random targets below are retained as potential future/reference tracks, not current capabilities or formal commitments. Each row now states that boundary.\n\nBefore writing a missing law from scratch, inspect [external sources](docs/EXTERNAL_IMPLEMENTATIONS.md): openfat may help Crossland/Sines; FLife provides a COIN-LiWI amplitude kernel; ASU shares G35 model/case scripts, but no reuse grant was identified. Source availability changes preparation tasks, not scientific validation or priority automatically. FS-Sol/FI-Sol can help benchmark existing proportional branches. ECP remains future geometry work. No licenses or third-party code are adopted here.\n\n"
     txt += "## Ordered programme across families\n\n"
@@ -651,7 +698,8 @@ def readme_navigation(entries):
             f'[{f}](docs/METHOD_INDEX.md#family-{f.lower().replace(" / ","-").replace(" ","-")})'
             for f in families
         )
-        + ".\n\n"
+        + ". The [method taxonomy](docs/METHOD_TAXONOMY.md) classifies every record by how it "
+        "reduces the multiaxial history to a scalar (issue #61).\n\n"
     )
     active = [m for m in entries if m["enabled"]]
     txt += (
@@ -762,6 +810,83 @@ def browse(entries):
     return txt
 
 
+APPROACH_TEXT = {
+    "invariant": "Invariants or fixed-frame components of the whole cycle; no plane search "
+    "(review family i).",
+    "critical_plane": "A maximum over material planes (and possibly time) of a plane quantity "
+    "(review family ii).",
+    "integral": "An average or integral over all planes (review family iii).",
+    "incremental": "Internal variables integrated along the history (review family iv).",
+    "path": "A geometric measure of the load path is itself the damage scalar (review family v).",
+}
+
+
+def taxonomy(entries):
+    """Markdown page of the issue #61 classification, generated from the catalogue."""
+    txt = (
+        "# Method taxonomy\n\nGenerated by `python tools/generate_method_docs.py` from the "
+        "`approach`, `quantity`, `np_sensitivity`, `taxonomy_tags` and `taxonomy_basis` fields of "
+        "[methods.json](catalogue/methods.json) (issue #61). The classes are mutually exclusive: "
+        "a method belongs to the class of the step that reduces the multiaxial history to a "
+        "scalar. Hybrids are classified by that final reduction, and the reason is in the note. "
+        "`primary_family` is kept unchanged for backward compatibility.\n\n"
+        "## Axes\n\n"
+    )
+    txt += table(
+        ["Approach", "Reduction to a scalar"], [[f"`{a}`", APPROACH_TEXT[a]] for a in APPROACHES]
+    )
+    txt += (
+        "\n- **Quantity**: `stress`, `strain` or `energy` (stress times strain).\n"
+        "- **Non-proportionality**: `explicit` when a term or a calibrated curve acts only on "
+        "non-proportional loading; `emergent` when the response to it follows from the reduction "
+        "alone.\n"
+        "- **Tags**: " + ", ".join(f"`{x}`" for x in TAXONOMY_TAGS) + ". Mesoscopic is a tag, not "
+        "a class: Dang Van, Papadopoulos (2001) and Morel take a maximum over planes.\n"
+        "- **Basis**: `code` (registered, read from the module), `source` (from the reviewed original paper), `catalogue_principle` (from the "
+        "catalogue entry, source not reviewed), `partial` (approach not determinable from the "
+        "entry), `undetermined`.\n\n"
+    )
+    reg = [m for m in entries if m["registry_name"] and m["enabled"]]
+    txt += "## Registered methods\n\n"
+    txt += table(
+        ["Approach"] + QUANTITIES,
+        [
+            [f"`{a}`"]
+            + [
+                ", ".join(
+                    sorted(
+                        f"`{m['registry_name']}`"
+                        + ("*" if m["np_sensitivity"] == "explicit" else "")
+                        for m in reg
+                        if m["approach"] == a and m["quantity"] == q
+                    )
+                )
+                or "-"
+                for q in QUANTITIES
+            ]
+            for a in APPROACHES
+        ],
+    )
+    txt += "\n\\* explicit non-proportionality term.\n\n## All records\n\n"
+    txt += table(
+        ["ID", "Registry", "Approach", "Quantity", "NP", "Tags", "Basis", "Note"],
+        [
+            [
+                m["id"],
+                f"`{m['registry_name']}`" if m["registry_name"] else "",
+                m["approach"] or "",
+                m["quantity"] or "",
+                m["np_sensitivity"] or "",
+                ", ".join(m["taxonomy_tags"]),
+                m["taxonomy_basis"],
+                m["taxonomy_note"],
+            ]
+            for m in entries
+        ],
+    )
+    return txt
+
+
 def build_parser() -> argparse.ArgumentParser:
     args = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     args.add_argument("--check", action="store_true")
@@ -779,6 +904,7 @@ def main():
         "ROADMAP.md": roadmap(entries),
         "docs/COUNT_RECONCILIATION.md": reconciliation(entries),
         "docs/METHOD_INDEX.md": browse(entries),
+        "docs/METHOD_TAXONOMY.md": taxonomy(entries),
     }
     for family in sorted({m["primary_family"] for m in entries}):
         name = family.lower().replace(" / ", "-").replace(" ", "-")

@@ -20,7 +20,7 @@ numbers are checked on every CI run.
 
 ## Available guides
 
-All 53 registered criteria have a dedicated guide below, grouped by family.
+All 54 registered criteria have a dedicated guide below, grouped by family.
 
 | Guide | Registry name | Family | Damage parameter (DP) | Material constants |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ All 53 registered criteria have a dedicated guide below, grouped by family.
 | [Ellyin–Kujawski](EK.md) | `EK` | Energy-based, distortional | $\Delta W_d\,(1 + \alpha\sigma_m/\bar{\sigma})/\bar{\rho}^{\,n}$ (MJ/m$^3$) | `E`, `nu`; `alpha_EK`, `n_EK`, `K_prime`, `n_prime` |
 | [Liu–Mahadevan](LIUMAHADEVAN.md) | `LIUMAHADEVAN` | Critical plane, stress (native life) | $\sqrt{[\sigma_{a,c}(1+\eta\sigma_{m,c}/f)/f]^2 + (\tau_{a,c}/t)^2 + k(\sigma^H_a/f)^2}/\beta$ (index) | `Sigm1`, `Taum1`, `sigma_f`, `b_fat`, `tau_f`, `b0` |
 | [Shear stress intensity hypothesis](SIH.md) | `SIH` | Integral (sphere average) | $\{\tfrac{15}{8\pi}\iint[a\tau_a^2(1+m\tau_m^2)+b\sigma_a^2(1+n\sigma_m)]\,d\Omega\}^{1/2}/\sigma_W$ (index) | `Sigm1`, `Taum1`; `Sig0` for means |
+| [Carpinteri–Spagnoli](CARSPA.md) | `CARSPA` | Critical plane, stress (constructed plane) | $\sqrt{N_{max}^2 + (\sigma_{af}/\tau_{af})^2 C_a^2}$ on the plane at $\delta$ from the mean direction $\hat 1$ (MPa) | `Sigm1`, `Taum1`; `m_sigma` or `b_fat` |
 | [Wang et al. 2018](WANG2018.md) | `WANG2018` | Critical plane, stress (weighted plane) | $\sqrt{[\tau_a + k_\tau\lvert\tau_m\rvert]^2 + \tfrac13[\sigma_a + k_\sigma\sigma_m]^2}$ (MPa) | `Sigm1`, `Taum1` |
 | [Wang et al. 2022](WANG2022.md) | `WANG2022` | Critical plane, stress | $\sqrt{C_a^2 + k(1 - \sqrt{N_{\max}N_a}/2\sigma_y)^2N_a^2}$ (MPa) | `Sigm1`, `Taum1`, `Sy` |
 | [Zhang–Yao](ZHANGYAO.md) | `ZHANGYAO`, `ZHANGYAO_ext` | Critical plane, stress | $\sqrt{C_a^2 - C_aN^* + (t_{-1}^2/f_{-1}^2)(f_{-1}+2C_a)N^*}/t_{-1}$ (index) | `Sigm1`, `Taum1`; `Su` |
@@ -73,8 +74,8 @@ All 53 registered criteria have a dedicated guide below, grouped by family.
 | [Papadopoulos](PAPADOPOULOS.md) | `PAPADOPOULOS` | Mesoscopic, integral | $\gamma_N/t_{-1}$, Eq. (41) (index) | `Sigm1`, `Taum1` |
 | [Robert–Fogue–Bahuaud](RFB.md) | `RFB` | Integral | $\frac{1}{s_{-1}}\sqrt{\langle(a\tau_a + b\sigma_{n,a} + d\sigma_{n,m})^2\rangle}$ (index) | `Sigm1`, `Taum1`; `Sig0` or `Su` |
 | [Böhme–Papuga](BP.md) | `BP` | Integral | $\sqrt{\langle a\tau_a^2 + b\sigma_{n,a}^2 + c\tau_a\tau_m + d\sigma_{n,a}\sigma_{n,m}\rangle}/s_{-1}$ (index) | `Sigm1`, `Taum1`, `Sig0`/`Tau0` or `Su` |
+| [Bolchoun–Baumgartner–Kaufmann](BOLCHOUN.md) | `BOLCHOUN` | Integral, native life | $\sigma_{a,s}=\iint\sigma_{n,a}\,d\mathbf n$; $D^2 = D_{IP}^2 \pm D_{OP}^{2k_{I,C}/k_{I,OP}}$ (life) | `sigma_f`, `b_fat`, `tau_f`, `b0`; out-of-phase curve fitted |
 | [CAIM](CAIM.md) | `CAIM` | Critical plane + integral | $\sqrt{\max(a\tau_a^2 + b\sigma_{n,a}^2) + \langle c\tau_a\tau_m + d\sigma_{n,a}\sigma_{n,m}\rangle}/s_{-1}$ (index) | as BP |
-| [Papuga–Růžička PCr](PCR.md) | `PCR` | Critical plane, stress | $\max\sqrt{a_c C_a^2 + b_c(N_a + t_{-1}N_m/f_0)}/f_{-1}$ (index) | `Sigm1`, `Taum1`, `Sig0` or `Su` |
 | [Papuga–Růžička PI](PI.md) | `PI` | Integral | $\sqrt{\langle a_I C_a^2 + b_I(N_a + \kappa N_m)\rangle}/f_{-1}$ (index) | `Sigm1`, `Taum1` |
 | [Morel](MOREL.md) | `MOREL` | Mesoscopic, native life | $T_S/T_{S,\lim}$ (index); life from Eq. (38) | `Sigm1`, `Taum1`; $p, q, r$ fitted |
 
@@ -139,6 +140,14 @@ not the life law of the original author. The life error is
 $\mathrm{Error\_ln} = \ln(N_{f,\exp}/\hat N_f)$ and the damage-space error is
 $\mathrm{Error\_log10\_dp} = \log_{10}(\mathrm{DP\_fit}/\mathrm{CP\_value})$ (see
 [comparison capabilities](../comparison-capabilities.md#error-statistics-and-observation-roles)).
+
+Lives are not predicted when the curve is too flat: when the stress-equivalent inverse slope
+$k_\sigma = d\,k$, with $k = -1/b$, exceeds 15 (`K_SLOPE_MAX`); only the DP errors remain. $d$
+(`dp_degree`) is the degree of DP in the stress amplitude on the design loading: 2 for the
+energy criteria (SWT, VSE, MGSE_YU, MGSE_ZHU, MSWT, LI, GSE, GSA, KUJAWSKI2021, SWTD, EK, PDS_FS),
+4 for PDS_SWT (an integral of $D_{SWT}^2$), 1 otherwise, also for criteria whose DP mixes powers
+of the stress (decision d136). The same threshold thus means the same S–N slope in stress for
+every criterion.
 
 ### Calibration of method constants
 

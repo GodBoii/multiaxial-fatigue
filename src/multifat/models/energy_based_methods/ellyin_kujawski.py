@@ -133,6 +133,8 @@ class EllyinKujawski:
     """Ellyin & Kujawski (1993) Eq. (16): elastic form, with the plastic Masing term via K', n'."""
 
     name = "EK"
+
+    dp_degree = 2  # DP quadratic in the stress amplitude (elastic energy) (d136)
     optional_params = {
         "alpha_EK": "0.5 (per the paper, Eq. 18)",
         "n_EK": "1.0 (per the paper, p.61)",
@@ -148,6 +150,15 @@ class EllyinKujawski:
     ) -> CaseResult:
         E, nu = float(params["E"]), float(params["nu"])
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
+        # Eq. (14) takes eps_zz from the in-plane strains (plane stress in the x-y plane); a
+        # stress with z components is outside that scope (scientific review)
+        for part in (S_mean, S_sin, S_cos):
+            p = np.asarray(part, dtype=float)
+            scale = max(1.0, float(np.max(np.abs(p))))
+            if max(abs(p[0, 2]), abs(p[1, 2]), abs(p[2, 2])) > 1e-9 * scale:
+                raise LoadingScopeError(
+                    "EK: the constraint factor assumes plane stress in the x-y plane"
+                )
         if harmonics is not None and "E_sin" in harmonics:
             E_sin, E_cos = (np.asarray(harmonics[k], dtype=float) for k in ("E_sin", "E_cos"))
         else:

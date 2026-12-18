@@ -481,12 +481,15 @@ def test_run_report_notes_flat_curve_and_bound_constant():
 
     (model,) = get_models(["LI"])
     flat = SimpleNamespace(fit=lambda suffix: {"b": -0.04})
-    steep = SimpleNamespace(fit=lambda suffix: {"b": -0.1})
+    steep = SimpleNamespace(fit=lambda suffix: {"b": -0.2})
     bound = {"at_bound": {"L_LI": [0.0, 20.0]}}
     notes = _life_notes(model, flat, "", {"L_LI"}, bound)
     assert "no life predictions" in notes and "k = -1/b = 25" in notes
     assert "L_LI at the search bound" in notes
     assert _life_notes(model, steep, "", set(), bound) == ""
+    # d136: LI's DP is quadratic in the stress, so k = 10 is a stress-equivalent 20 > 15
+    middle = SimpleNamespace(fit=lambda suffix: {"b": -0.1})
+    assert "stress-equivalent 2 k = 20" in _life_notes(model, middle, "", set(), bound)
 
 
 def test_loading_outside_a_criterion_scope_is_skipped_not_failed(tmp_path):
@@ -544,6 +547,19 @@ def test_fatigue_limit_only_run_finishes_with_the_comparison(tmp_path, capsys):
     assert e.value.code == 0
     assert (out / "FatigueLimit" / "CROSSLAND_CX18_FI.csv").is_file()
     assert "no life results to compare" in capsys.readouterr().out
+    # d139: the R = -1 axial and torsion references (inputs sigma_-1, tau_-1) are design rows
+    import pandas as pd
+
+    fi = pd.read_csv(out / "FatigueLimit" / "CROSSLAND_CX18_FI.csv")
+    reference = fi["Loading_type"].isin(["Tensile", "Torsion"])
+    assert set(fi.loc[reference, "Validation_level"]) == {"design"}
+    assert set(fi.loc[~reference, "Validation_level"]) == {"within_batch"}
+    import json
+
+    manifest = json.loads((out / "CX18_validation.json").read_text("utf-8"))
+    assert manifest["validation_level"] == "within_batch" and manifest["design_material"] is None
+    assert manifest["fatigue_limits"]["Sigm1"][0]["value_MPa"] == 310.0
+    assert set(manifest["levels"]) == {"design", "within_batch", "cross_batch", "runout"}
 
 
 def test_compare_still_rejects_a_folder_without_results(tmp_path):

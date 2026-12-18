@@ -284,12 +284,17 @@ def test_rearranged_block_damage_equals_the_damage_of_one_more_tiled_block():
 def test_event_damage_parameters_available_for_native_life_methods():
     from multifat.history.assess import event_damage_parameters
 
-    h = _block([0.0, 1.0, -0.5, 0.8, -1.0, 0.3, 0.0], strain=False)
+    # MDC is limited to fully reversed loading (no mean normal stress on the critical plane).
+    h = _block([0.0, 1.0, -1.0, 0.8, -0.8, 0.0], strain=False, mean=0.0)
     (model,) = get_models(["MDC"])
     rows = event_damage_parameters(h, model, _params(model), R_list=R_LIST)
     assert rows and all(np.isfinite(r["dp"]) and r["count"] > 0.0 for r in rows)
     with pytest.raises(IneligibleHistoryError, match="native"):
         _assess(h, name="MDC")
+    with pytest.raises(IneligibleHistoryError, match="loading scope"):
+        event_damage_parameters(
+            _block([0.0, 1.0, -0.5, 0.0], strain=False), model, _params(model), R_list=R_LIST
+        )
 
 
 def test_event_damage_parameters_still_refuse_missing_strain_and_nonproportional():

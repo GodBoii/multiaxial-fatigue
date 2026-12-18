@@ -20,6 +20,7 @@ RANKING_CSV = DATA_DIR / "load_error_ranking.csv"
 
 RANKING_MATERIALS: tuple[str, ...] = (
     "42CrMo4_FABEST",
+    "42CrMo4_FABEST_bar",
     "Al7075_T651_Wang",
     "42CrMo4_Santus",
     "42CrMo4_Reis",
@@ -27,13 +28,20 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "Al7075_T6",
     "Ti6Al4V_Meneghetti",
     "Ti6Al4V_Berto",
-    # fatigue-limit datasets (d110; CX18 and GGG60 left out until #24 resolves their data)
+    "Al2024_T3_Gates",  # d143
+    "Al6082_T6_Susmel",  # d144
+    "Al7075_T651_Karolczuk",  # d145
+    # fatigue-limit datasets (d110; GGG60 left out until #24 resolves its data)
     "25CrMo4",
+    "CX18",  # XC18 data of Lasserre & Froustey 1992 (d121)
     "30NCD16",
-    "34Cr4",
+    "34Cr4",  # Heidenreich et al. 1984 batch (d129)
+    "34Cr4_Zenner1983",  # d129
+    "34Cr4_FKM105",  # d129
     "982FA",
     "S65A",
     "Ti6Al4V_Delahay",
+    "34CrNiMo6_Pallares",  # d120
 )
 
 

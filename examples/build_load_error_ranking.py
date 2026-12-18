@@ -5,7 +5,7 @@ Error_load = ln(1/s*) on the assessed failures (Flag = 1), and the fraction with
 the load. Regenerate after any model or dataset change:
 
     uv run multifat-pipeline --material 42CrMo4_Santus --material 42CrMo4_Reis --material AISI316L \
-        --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST \
+        --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST --material 42CrMo4_FABEST_bar --material Al2024_T3_Gates --material Al6082_T6_Susmel --material Al7075_T651_Karolczuk \
         --models all \
         --jobs 4 --results-dir <tmp_dir>
     uv run python examples/build_load_error_ranking.py <tmp_dir>
@@ -23,12 +23,14 @@ files, run in the same results folder:
 A limit state has the same load-equivalent error: FI_load = 1/s - 1 is the stress-scaled fatigue
 index (multifat.eval.endurance), so Error_load = ln(1/s) = ln(1 + FI_load), exactly and for any
 damage parameter. As the R = -1 uniaxial tension failures of a life dataset are its design set,
-the pure R = -1 axial limit states of a limit dataset are its reference and are left out; the
-torsion limits are assessed, as the torsion failures are. The column Assessment tells the two
+the pure R = -1 axial and torsion limit states of a limit dataset are its reference and are left
+out: they are sigma_-1 and tau_-1, inputs of most limit criteria, which would reproduce them
+exactly (decision d118, revising d110). The column Assessment tells the two
 kinds apart (fatigue_life, fatigue_limit), since a limit dataset rests on 3-48 limit states.
 
-Only base methods are kept (no _ext variants). Methods with fewer than 3 finite errors on a
-material are left out for that material.
+Only base methods are kept (no _ext variants). Methods with fewer than 3 errors on a material,
+or with a non-finite error on any assessed test of it (decision d125), are left out for that
+material.
 """
 
 from __future__ import annotations
@@ -44,6 +46,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from multifat.eval.endurance import is_reference  # noqa: E402,F401 (np_errors imports it here)
+
 from examples.homepage_data import (  # noqa: E402
     RANKING_CSV,
     RANKING_MATERIALS,
@@ -54,10 +58,10 @@ from examples.homepage_data import (  # noqa: E402
 OUT = RANKING_CSV
 
 
-# Limit datasets left out until their data errors are resolved (issue #24, decision d110); every
+# Limit datasets left out until their data errors are resolved (issue #24, decision d110; CX18
+# corrected and included, d121); every
 # method would otherwise be judged on the data error, not on its criterion.
 UNDER_REVIEW = {
-    "CX18": "Summary holds the 30NCD16 limits (710 / 450 MPa), not those of its rows (310 / 179)",
     "GGG60": "axial amplitudes about twice the Summary limit (ranges entered as amplitudes?)",
 }
 
@@ -74,19 +78,6 @@ def _row(material: str, method: str, errors: np.ndarray, assessment: str) -> dic
         Error_load_rms=float(np.sqrt(np.mean(errors**2))),
         Within_20pct=float(np.mean(np.abs(np.expm1(errors)) <= 0.2)),
         Assessment=assessment,
-    )
-
-
-def is_axial_reference(case: dict, tol: float = 1e-9) -> bool:
-    """True for a pure uniaxial R = -1 axial limit state (no mean, axial amplitude only)."""
-    h = case["harmonics"]
-    amplitude = np.hypot(np.asarray(h["S_sin"], float), np.asarray(h["S_cos"], float))
-    others = amplitude.copy()
-    others[1, 1] = 0.0
-    return bool(
-        float(np.abs(np.asarray(h["S_mean"], float)).max()) <= tol
-        and amplitude[1, 1] > tol
-        and float(others.max()) <= tol
     )
 
 
@@ -108,9 +99,7 @@ def _limit_states(material: str) -> tuple[list[bool], list[str]]:
 
     data, resolved = runmod.load_material(material)
     cases = list(data[resolved]["runouts"].values())
-    return [is_axial_reference(c) for c in cases], [
-        str(c["meta"].get("specimen_id", "")) for c in cases
-    ]
+    return [is_reference(c) for c in cases], [str(c["meta"].get("specimen_id", "")) for c in cases]
 
 
 def build(results_dir: Path) -> pd.DataFrame:
@@ -123,7 +112,9 @@ def build(results_dir: Path) -> pd.DataFrame:
         if method.endswith("_ext"):
             continue
         errors = pd.to_numeric(frame.loc[frame["Flag"] == 1, "Error_load"], errors="coerce")
-        errors = errors[np.isfinite(errors)].to_numpy()
+        if not np.isfinite(errors).all():
+            continue  # incomplete cell: not every assessed test has a finite error (d125)
+        errors = errors.to_numpy()
         if errors.size < 3:
             continue
         rows.append(_row(str(frame["Material"].iloc[0]), method, errors, "fatigue_life"))
@@ -138,6 +129,8 @@ def build(results_dir: Path) -> pd.DataFrame:
         if material not in states:
             states[material] = _limit_states(material)
         errors = limit_errors(path, *states[material])
+        if errors.size < sum(not r for r in states[material][0]):
+            continue  # incomplete cell (d125)
         if errors.size >= 3:
             rows.append(_row(material, method, errors, "fatigue_limit"))
     return pd.DataFrame(rows).sort_values(["Material", "Method"])

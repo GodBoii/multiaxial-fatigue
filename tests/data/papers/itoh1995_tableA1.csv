@@ -1,0 +1,21 @@
+# Itoh, Sakane, Ohnami & Socie (1995) J. Eng. Mater. Technol. 117:285-292, doi:10.1115/1.2804541.
+# Table A1, p.292: eps_I(t), cos xi(t) and |sin xi(t)| eps_I(t) (%) at the points a-h of the
+# strain paths of cases 6 and 10 (Delta eps = Delta gamma/sqrt(3) = 0.8 %). eps_pct and gam_pct
+# (gamma/sqrt(3), %) are the coordinates of the points read from Fig. A4, p.292 (not printed).
+case,point,eps_pct,gam_pct,eps_I,cos_xi,sin_eps_I
+6,a,0.4,0.4,0.56,1.00,0.000
+6,b,0.3,0.2,0.36,0.98,0.072
+6,c,0.1,0.2,0.21,0.95,0.064
+6,d,0.1,0.0,0.10,0.65,0.075
+6,e,-0.1,0.0,0.10,-0.65,0.075
+6,f,-0.1,-0.2,0.21,-0.95,0.064
+6,g,-0.3,-0.2,0.36,-0.98,0.072
+6,h,-0.4,-0.4,0.56,-1.00,0.000
+10,a,0.4,0.4,0.56,1.00,0.00
+10,b,0.0,0.4,0.35,0.76,0.23
+10,c,-0.4,0.4,0.56,0.14,0.55
+10,d,-0.4,0.0,0.40,-0.65,0.30
+10,e,-0.4,-0.4,0.56,-1.00,0.00
+10,f,0.0,-0.4,0.35,-0.76,0.23
+10,g,0.4,-0.4,0.56,-0.14,0.55
+10,h,0.4,0.0,0.40,0.65,0.30

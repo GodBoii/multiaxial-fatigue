@@ -5,11 +5,18 @@ load path when measured with the J2 norm ||s|| = sqrt(s:s / 2) (Eqs. 38-39). For
 history S(t) = M + A sin t + B cos t the path is a centred ellipse, hence the enclosing hypersphere
 shares the centre dev(M) and its radius equals the semi-major axis, i.e. the largest eigenvalue of
 the Gram matrix built from dev(A) and dev(B). In the bending-torsion case this reduces to Eq. (44).
+
+The minimum circumscribed ellipsoid (MCE) alternative of Papuga, Cízová & Karolczuk (2021),
+Materials 14:206, doi:10.3390/ma14010206, Eq. (57), takes the quadratic combination of the
+semi-axes, sqrt(a^2 + b^2) = sqrt(||dev A||^2/2 + ||dev B||^2/2): the trace of the same Gram matrix.
+Both rules coincide for proportional loading (a line, b = 0).
 """
 
 from __future__ import annotations
 
 import numpy as np
+
+from ..errors import MaterialScopeError
 
 
 def _deviatoric(T: np.ndarray) -> np.ndarray:
@@ -17,12 +24,20 @@ def _deviatoric(T: np.ndarray) -> np.ndarray:
     return T - np.trace(T) / 3.0 * np.eye(3)
 
 
-def sqrt_j2_amplitude(S_sin: np.ndarray, S_cos: np.ndarray) -> float:
+J2_RULES = ("mcc", "mce")
+
+
+def sqrt_j2_amplitude(S_sin: np.ndarray, S_cos: np.ndarray, rule: str = "mcc") -> float:
+    """sqrt(J2,a) of a single-harmonic history: hypersphere radius (``"mcc"``) or MCE (``"mce"``)."""
+    if rule not in J2_RULES:
+        raise ValueError(f"unknown sqrt(J2,a) rule {rule!r}; choose {J2_RULES}")
     S_sin_dev, S_cos_dev = _deviatoric(S_sin), _deviatoric(S_cos)
     g_ss, g_cc, g_sc = (
         0.5 * np.sum(x * y)
         for x, y in ((S_sin_dev, S_sin_dev), (S_cos_dev, S_cos_dev), (S_sin_dev, S_cos_dev))
     )
+    if rule == "mce":
+        return float(np.sqrt(max(0.0, g_ss + g_cc)))  # sqrt(a^2 + b^2), Papuga et al. Eq. (57)
     return float(np.sqrt(max(0.0, 0.5 * (g_ss + g_cc + np.hypot(g_ss - g_cc, 2.0 * g_sc)))))
 
 
@@ -73,3 +88,24 @@ def harmonic_parts(S0, S1, harmonics):
         start, end = np.asarray(S0, dtype=float), np.asarray(S1, dtype=float)
         return 0.5 * (start + end), 0.5 * (start - end), np.zeros((3, 3))
     return tuple(np.asarray(harmonics[key], dtype=float) for key in ("S_mean", "S_sin", "S_cos"))
+
+
+HYDROSTATIC_RATIO_MIN = 1.0 / np.sqrt(3.0)  # t_-1/f_-1 below which the I1 weight turns negative
+
+
+def require_positive_hydrostatic_weight(model: str, f_m1: float, t_m1: float) -> None:
+    """Raise MaterialScopeError when t_-1/f_-1 < 1/sqrt(3).
+
+    Criteria calibrated on the fully reversed tension and torsion limits as
+    sqrt(J2,a) + kappa * sigma_H <= t_-1 (Crossland and its relatives) get
+    kappa = 3 t_-1/f_-1 - sqrt(3) < 0 below this ratio: a tensile hydrostatic stress, mean or
+    amplitude, would then lower the damage, which is physically inverted. The model is skipped
+    on such a material (eligibility out_of_scope), not run on an inverted formula.
+    """
+    t_over_f = float(t_m1) / float(f_m1)
+    if t_over_f < HYDROSTATIC_RATIO_MIN:
+        raise MaterialScopeError(
+            f"{model}: t_-1/f_-1 = {t_over_f:.4f} < 1/sqrt(3) = {HYDROSTATIC_RATIO_MIN:.4f}; the "
+            "hydrostatic weight of the criterion would be negative (tensile stress lowering "
+            "the damage)"
+        )

@@ -66,6 +66,25 @@ For fatigue-life methods, report native-life errors when the model predicts life
 
 **If `all_eligible` uses every failure observation available for one material, no independent within-material failure set remains.** Report training fit and, if possible, validation against a separate campaign, material batch or external dataset. Otherwise state that independent validation was unavailable.
 
+### 5a. Independence levels in the outputs (decision d139)
+
+Every result CSV ends with `Validation_level`:
+
+| Level | Rows | Meaning |
+|---|---|---|
+| `design` | Flag = 0 | master-curve design set, tests behind a fitted constant, and the R = -1 reference limit states of a fatigue-limit dataset: in-sample |
+| `within_batch` | Flag = 1 | assessed rows of the batch whose constants and master curve are used: unused by any fit of the result, but from the same batch |
+| `cross_batch` | Flag = 1 of a transfer | assessed failures of another batch, with constants, design set and master curve of the design batch (`--design-material`, issue #71) |
+| `runout` | Flag = 2 | censored, outside every error statistic |
+
+The R = -1 fatigue limits are material properties, used as the original papers use them; they
+may come from the same campaign as the assessed tests. `<MATERIAL>_validation.json` records the
+level of the run, the definitions above and the source rows and references of the limits, so
+this shared origin is disclosed rather than hidden. The tests behind each fitted constant are in
+`<MATERIAL>_calibration.json` (`design_case_ids`). The ranking uses `within_batch`; a
+`cross_batch` comparison is reported where independent batches exist (42CrMo4, Ti6Al4V; see
+[the batch comparison](batch-comparison.md)).
+
 ## 6. Source-review inventory
 
 The following entries describe the **current repository implementation or literature link**, not a completed verification of the original authors' calibration rules.
@@ -75,7 +94,7 @@ The following entries describe the **current repository implementation or litera
 | Fatemi–Socie (`FS`) | The current calibrator fits `k_FS` through fatigue-scatter minimisation on selected reversed axial and torsional failures. | Fatemi & Socie (1988), DOI [10.1111/j.1460-2695.1988.tb01169.x](https://doi.org/10.1111/j.1460-2695.1988.tb01169.x). Verify the applicable variant, coefficient identification and curve-calibration sequence. The plane-selection convention may change the calibration procedure. |
 | Findley (`FIN`) | `k_FI` is currently fitted with the same generic scatter objective; shear-amplitude definition is recorded. | Findley (1959), DOI [10.1115/1.4008327](https://doi.org/10.1115/1.4008327). Verify fatigue-strength inputs, normal/shear stress conventions and the calibration relation for this implementation. |
 | Li (`LI`) | `L_LI` is fitted through the generic scatter objective. | Li et al. (2021), DOI [10.1016/j.euromechsol.2021.104353](https://doi.org/10.1016/j.euromechsol.2021.104353). Check the source's coefficient definition, constraints and required data. |
-| MGSE and modified SWT (`MGSE_ZHU`, `MSWT`) | `k_MGSE` and `a_MSWT` can be fitted by scatter minimisation; the pipeline also provides a source-linked elastic `k_MGSE` estimate. | Zhu et al. (2018), DOI [10.1016/j.ijfatigue.2018.03.028](https://doi.org/10.1016/j.ijfatigue.2018.03.028). Establish whether the printed relation or an optimised variant is the source-defined default for each parameter. |
+| MGSE and modified SWT (`MGSE_ZHU`, `MSWT`) | `k_MGSE` and `a_MSWT` can be fitted by scatter minimisation; the pipeline also provides a source-linked elastic `k_MGSE` estimate. | Zhu et al. (2018), DOI [10.1016/j.ijfatigue.2018.03.028](https://doi.org/10.1016/j.ijfatigue.2018.03.028). Resolved: `k_MGSE` is Eq. (12) as printed (d131; Table 3 values were chosen by trial and error and are not reproduced by it); `a_MSWT` has no formula in the source, which brings the tension and torsion DP-N curves together (Section 4.1), so scatter minimisation is its data form (`tests/methods/test_mswt.py`). |
 | Fatigue-limit criteria | Several criteria derive coefficients from endurance limits, without optimising life scatter. | Verify each formula and its stress-ratio, mean-stress and endurance-limit conventions. Do not impose a universal life-based calibration. |
 | Methods with native fatigue life (`MDC`, `MOREL`, `MMCCM`, etc.) | Native-life outputs and fitted material curves coexist with the generic damage-parameter framework. | Verify the original life model's parameter identification independently of any repository master curve. |
 | `TVEIT2025` in open PR #21 | The proposed implementation uses hand-entered `A`, `C`, `K`, `L`; stage-2 calibration is not yet implemented. | Tveit et al. (2025), DOI [10.1016/j.mechmat.2025.105452](https://doi.org/10.1016/j.mechmat.2025.105452), notably the identification equations and independent identifiability of its constants. Keep this entry provisional until PR #21 is integrated. |
@@ -104,7 +123,7 @@ For each record, retain:
 - **separate** coefficient-fitting and master-curve design observations, fitted fatigue-law and master-curve parameters, and held-out validation-group IDs, so calibration leakage cannot be disguised as independent prediction;
 - numerical result, warnings/fallbacks (never implicit), environment and Git revision, required data dependencies, and any parent calibration ID for reuse or adaptation.
 
-The current pipeline writes a JSON sidecar and overwrites it on reruns; historical `Calibrations/` records exist but are **not automatically created by the current pipeline**. Replacing the sidecar with an immutable store plus a latest-run pointer is a planned implementation, not a completed feature. A compact user-facing pointer to the chosen archived JSON should accompany every result, with a flag if it was the source-defined default or a user-forced fit.
+**Implementation status (16 December 2026).** The pipeline archives every calibration as an append-only record `<archive>/<MATERIAL>/<calibration_id>.json` (issue #15: content-signature identity, exclusive creation, equivalent reruns reuse the record); the latest-run sidecar `<MATERIAL>_calibration.json` is the latest-run pointer and names its record, and the run report carries `calibration_id` with every result. Record schema 1.1 adds the `calibration_mode` of every run and a `procedures` block that states, per constant, the kind of procedure, its verification status against the source, the reference, the objective and search interval of scatter fits, and whether the workbook supersedes the value ([calibration workflow](calibration-workflow.md)). Per-coefficient observation IDs (`design_case_ids`), identifiability (`unidentified`, `plateau`, `at_bound`), data hashes and overlay identity, Git revision and implementation revision were already recorded; held-out observations are in `<MATERIAL>_validation.json` (d139). Not yet recorded: a `parent_calibration_id` for adapted records, and the full field set of the [draft schema v2](data/calibration-record-v2.schema.json).
 
 ## 7. Proposed comparison experiment for Issue #14
 
@@ -116,7 +135,53 @@ Before changing the production calibration, run a focused, reproducible comparis
 
 For the methods whose original calibration is verified, evaluate (a) the authors' prescribed calibration, (b) `all_eligible` with a declared alternative objective, and (c) at least one predefined subset. Save selected observation IDs and grouped hold-out IDs for every fit. Compare fitted constants, fit residuals, independent prediction errors, sensitivity to the selection, eligibility failures and computation time. Never fabricate a validation result when all observations are used for fitting.
 
-**This comparison remains to be executed.** No numerical comparison, scientific approval or new user-facing calibration mode is claimed in this first documentation phase.
+### 7a. First comparison: author procedures against scatter minimisation (decision d140)
+
+`multifat-pipeline --calibration-mode author` calibrates the two constants whose original
+procedure differs from production: `k_FI` by Findley (1959) Eq. (30) from the ratio of the R = -1
+limits, and `L_LI` by Li et al. (2021) Eqs. (31)-(32) with the elastic torsion curve (lives still
+from the master curve). `examples/calibration_experiment.py` runs FIN and LI with both strategies,
+within batch and across batches (d139 levels); results in
+`examples/data/calibration_experiment/` (revision 2026-12-14).
+
+Constants:
+
+| Run | k_FI scatter | k_FI author | L_LI scatter | L_LI author |
+|---|---|---|---|---|
+| 42CrMo4_Santus | 0.896 | 0.735 | 7.07 | 6.70 |
+| Ti6Al4V_Berto | 0.451 | 0.816 | 3.73 | 3.24 |
+| Ti6Al4V_Meneghetti | infeasible | 0.953 | infeasible | unavailable (torsion curve: 4 tests, 0.79 decades) |
+| AISI316L | 0.098 | 0.060 | 0.78 | unavailable (torsion curve not identifiable) |
+
+RMS of the load-equivalent error on the tests assessed under both strategies (n tests):
+
+| Method | Level | Design -> target | n | scatter | author |
+|---|---|---|---|---|---|
+| FIN | within batch | Santus | 9 | 0.286 | 0.260 |
+| FIN | within batch | Berto | 31 | 0.132 | 0.101 |
+| FIN | cross batch | Santus -> FABEST | 79 | 0.271 | 0.280 |
+| FIN | cross batch | Santus -> Reis | 25 | 0.232 | 0.242 |
+| FIN | cross batch | Berto -> Meneghetti | 10 | 0.202 | 0.179 |
+| LI | within batch | Santus | 9 | 0.179 | 0.196 |
+| LI | within batch | Berto | 31 | 0.146 | 0.163 |
+| LI | cross batch | Santus -> FABEST | 79 | 0.446 | 0.443 |
+| LI | cross batch | Santus -> Reis | 25 | 0.406 | 0.404 |
+| LI | cross batch | Berto -> Meneghetti | 10 | 0.201 | 0.212 |
+
+Reading:
+
+- Findley's own procedure uses no fatigue test, so under it the torsion failures are assessed
+  too (Santus 18 against 9, Berto 39 against 31). On the tests both assess it is at least as
+  accurate within batch, and within 0.01-0.02 across batches, in both directions. Its constant
+  depends only on the R = -1 limits, whose provenance `<MATERIAL>_validation.json` records.
+- Li's procedure gives a slightly larger error within batch (+0.017) and the same across batches
+  (within 0.011); it needs an identifiable torsion curve, which Meneghetti and AISI316L lack.
+- AISI316L and Meneghetti have no identifiable master curve, so neither criterion is assessed on
+  them; only the constants are compared.
+- Five assessments per method on two material families are not enough to choose a production
+  default: the differences are of the order of the batch-to-batch differences of the same steel
+  (see the batch comparison). Maintainer decision (15 December 2026): the author procedures stay
+  optional (`--calibration-mode author`); production keeps scatter minimisation.
 
 ## 8. Required calibration record
 

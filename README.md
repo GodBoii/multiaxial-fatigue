@@ -34,7 +34,7 @@ Python 3.10+ and [uv](https://docs.astral.sh/uv/), from the repository root:
 
 ```bash
 uv sync
-uv run multifat-pipeline --material AISI316L --jobs 4
+uv run multifat-pipeline --material Al7075_T6 --jobs 4
 ```
 
 `multifat-pipeline` takes a workbook path, `--material NAME` (the file name without its ordering
@@ -61,7 +61,7 @@ Outputs go to `Results/current/`. A model that cannot run on a material (missing
 unidentifiable fit) is listed as skipped in `<MATERIAL>_run_report.tsv` with its reason. The others
 still run.
 
-Run single steps with `multifat-run --model BP --material AISI316L` (workbook constants only),
+Run single steps with `multifat-run --model BP --material Al7075_T6` (workbook constants only),
 `multifat-calibrate` or `multifat-compare`. Without uv, `python -m pip install -e .` installs the
 same console scripts. The numbered scripts in `scripts/` (from
 `scripts/0_calibrate_material_params.py` to `scripts/3_pipeline.py`) are thin shims for them.
@@ -89,7 +89,7 @@ an equivalent stress in MPa for stress models such as Findley and Crossland, an 
 MJ/m³ for SWT, a dimensionless fatigue index for endurance criteria such as BP and CAIM. Fatigue
 life $N_f$ comes from mapping $DP$ through the material's calibrated uniaxial Basquin curve
 ($DP = A \cdot N_f^b$), or from the method's native life law where the source gives one (MDC,
-MMCCM, MOREL). See [BP/CAIM usage](docs/bp-caim-usage.md) and
+MMCCM, MOREL, TVEIT2025, LIUMAHADEVAN, BOLCHOUN). See [BP/CAIM usage](docs/bp-caim-usage.md) and
 [architecture](docs/architecture.md).
 
 ## Results at a glance
@@ -125,11 +125,16 @@ so this is a like-for-like comparison, not an independent validation
   tests are torsional. Ti6Al4V_Meneghetti is not shown: only MOREL, which has its own life law, is
   scored there, because its design tests (6 axial failures over 0.39 decades of life) do not
   identify a master curve ([issue #74](https://github.com/andreachiocca/multiaxial-fatigue/issues/74)).
-- **Fatigue-limit datasets** (right block, decision d110): a limit state has the same error,
-  $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index. The
-  pure R = -1 axial limits are the reference and are left out; torsion and multiaxial limits are
-  assessed. These datasets rest on 3 to 40 limit states, so the block has its own mean rank.
-  CX18 and GGG60 are left out until their data errors are resolved
+- **Fatigue-limit datasets** (right block, decisions d110 and d118): a limit state has the same
+  error, $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index.
+  The pure R = -1 axial and torsion limits are $\sigma_{-1}$ and $\tau_{-1}$, inputs of the limit
+  criteria, so they are left out; multiaxial and mean-stress limits are assessed. These datasets
+  rest on 3 to 25 assessed limit states (3 for CX18), so the block has its own mean rank. Ti6Al4V_Delahay
+  keeps only two assessed limit states and is not shown.
+  CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121).
+  34Cr4 is split into its three batches (d129). 25CrMo4 rests on data still to be checked against
+  its source: its limit states are finite-cycle survivals and its pressure channels are unverified. GGG60 is left out until its
+  data error is resolved
   ([issue #24](https://github.com/andreachiocca/multiaxial-fatigue/issues/24)).
 
 Data in `examples/data/load_error_ranking.csv`, rebuilt with `examples/build_load_error_ranking.py`:
@@ -143,12 +148,14 @@ the same 42CrMo4 +QT steel (Santus: Su = 875 MPa; Reis and FABEST: about 1100 MP
 was calibrated on one batch and used to predict the tests of another:
 
 - constants from the **weaker** batch (Santus) misjudge the load of the stronger batches by
-  **+27–28 %**, on the safe side;
+  **+26–28 %**, on the safe side;
 - constants from a **stronger** batch predict the Santus tests **non-conservatively**
   (−10 % from Reis, −15 % from FABEST);
-- the two high-strength batches transfer well into each other (−2 % and +13 %).
+- the two high-strength batches transfer well into each other (−2 % and +11 %).
 
-Without tests on the batch, a margin of about 15–25 % on the load is needed. The same analysis
+For this one steel, predicting the Santus tests from another batch needed a further margin of
+about 13–23 % on the load (two transfers, 18 tests); it is an example of the size of the effect,
+not a general design margin. The same analysis
 covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparison.md)
 ([issue #71](https://github.com/andreachiocca/multiaxial-fatigue/issues/71)).
 
@@ -158,40 +165,43 @@ covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparis
 
 <!-- METHOD_NAVIGATION_START -->
 
-**66 missing method candidates** are available to explore: 54 have preliminary A/B feasibility (a new criterion or manageable extensions). Pick by scientific interest and available references/data; an off-roadmap proposal is welcome.
+**65 missing method candidates** are available to explore: 53 have preliminary A/B feasibility (a new criterion or manageable extensions). Pick by scientific interest and available references/data; an off-roadmap proposal is welcome.
 
-Browse contribution opportunities by family: [Critical plane](docs/METHOD_INDEX.md#family-critical-plane) · [Energy based](docs/METHOD_INDEX.md#family-energy-based) · [Integral and hybrid](docs/METHOD_INDEX.md#family-integral-and-hybrid) · [Invariant based](docs/METHOD_INDEX.md#family-invariant-based) · [Mesoscopic and damage](docs/METHOD_INDEX.md#family-mesoscopic-and-damage) · [Nonlocal and gradient](docs/METHOD_INDEX.md#family-nonlocal-and-gradient) · [Probabilistic](docs/METHOD_INDEX.md#family-probabilistic) · [Specialized](docs/METHOD_INDEX.md#family-specialized) · [Strain based](docs/METHOD_INDEX.md#family-strain-based) · [Stress based](docs/METHOD_INDEX.md#family-stress-based) · [Tensor and path based](docs/METHOD_INDEX.md#family-tensor-and-path-based).
+Browse contribution opportunities by family: [Critical plane](docs/METHOD_INDEX.md#family-critical-plane) · [Energy based](docs/METHOD_INDEX.md#family-energy-based) · [Integral and hybrid](docs/METHOD_INDEX.md#family-integral-and-hybrid) · [Invariant based](docs/METHOD_INDEX.md#family-invariant-based) · [Mesoscopic and damage](docs/METHOD_INDEX.md#family-mesoscopic-and-damage) · [Nonlocal and gradient](docs/METHOD_INDEX.md#family-nonlocal-and-gradient) · [Probabilistic](docs/METHOD_INDEX.md#family-probabilistic) · [Specialized](docs/METHOD_INDEX.md#family-specialized) · [Strain based](docs/METHOD_INDEX.md#family-strain-based) · [Stress based](docs/METHOD_INDEX.md#family-stress-based) · [Tensor and path based](docs/METHOD_INDEX.md#family-tensor-and-path-based). The [method taxonomy](docs/METHOD_TAXONOMY.md) classifies every record by how it reduces the multiaxial history to a scalar (issue #61).
 
-**Available in the current API:** [FS](METHODS.md#i_fs), [FIN](METHODS.md#i_fin), [SWT](METHODS.md#i_swt), [MATAKE](METHODS.md#i_matake), [MCD](METHODS.md#i_mcd), [MGSE_YU](METHODS.md#i_mgse_yu), [MGSE_ZHU](METHODS.md#i_mgse_zhu), [MSWT](METHODS.md#i_mswt), [MKBM](METHODS.md#i_mkbm), [LIU2021](METHODS.md#i_liu2021), [LI](METHODS.md#i_li), [GSE](METHODS.md#i_gse), [GSA](METHODS.md#i_gsa), [BP](METHODS.md#i_bp), [CAIM](METHODS.md#i_caim), [DANGVAN](METHODS.md#i_dangvan), [OTT](METHODS.md#i_ott), [SWTD](METHODS.md#i_swtd), [CROSSLAND](METHODS.md#n01), [SINES](METHODS.md#n02), [PAPADOPOULOS](METHODS.md#n03), [MWCM](METHODS.md#n04), [WANG2022](METHODS.md#n05), [ZHANGYAO](METHODS.md#n06), [GAM](METHODS.md#n08), [MATSUBARA](METHODS.md#n09), [NINIC](METHODS.md#n11), [GOLOS](METHODS.md#n13), [SIH](METHODS.md#n15), [LIUMAHADEVAN](METHODS.md#n16), [WANG2018](METHODS.md#n17), [KHALIJ](METHODS.md#n19), [VHN](METHODS.md#n20), [SSF](METHODS.md#n24), [KUJAWSKI2021](METHODS.md#n26), [MWHS](METHODS.md#n28), [PBP](METHODS.md#n37), [TVEIT2025](METHODS.md#c02), [PCR](METHODS.md#g01), [PI](METHODS.md#g02), [KAKUNO](METHODS.md#g04), [MMP](METHODS.md#g05), [MDC](METHODS.md#g06), [MMMH](METHODS.md#g07), [COIN](METHODS.md#g08), [VSE](METHODS.md#g15), [EK](METHODS.md#g16), [MMCCM](METHODS.md#g22), [MOREL](METHODS.md#g23), [RFB](METHODS.md#g41), [LIU2025](METHODS.md#n58), [PDS_SWT](METHODS.md#n59), [PDS_FS](METHODS.md#n60). Each link states the implemented scope and evidence; active does not automatically mean source completeness is established.
+**Available in the current API:** [FS](METHODS.md#i_fs), [FIN](METHODS.md#i_fin), [SWT](METHODS.md#i_swt), [MATAKE](METHODS.md#i_matake), [MCD](METHODS.md#i_mcd), [MGSE_YU](METHODS.md#i_mgse_yu), [MGSE_ZHU](METHODS.md#i_mgse_zhu), [MSWT](METHODS.md#i_mswt), [MKBM](METHODS.md#i_mkbm), [LIU2021](METHODS.md#i_liu2021), [LI](METHODS.md#i_li), [GSE](METHODS.md#i_gse), [GSA](METHODS.md#i_gsa), [BP](METHODS.md#i_bp), [CAIM](METHODS.md#i_caim), [CARSPA](METHODS.md#i_carspa), [DANGVAN](METHODS.md#i_dangvan), [OTT](METHODS.md#i_ott), [SWTD](METHODS.md#i_swtd), [CROSSLAND](METHODS.md#n01), [SINES](METHODS.md#n02), [PAPADOPOULOS](METHODS.md#n03), [MWCM](METHODS.md#n04), [WANG2022](METHODS.md#n05), [ZHANGYAO](METHODS.md#n06), [GAM](METHODS.md#n08), [MATSUBARA](METHODS.md#n09), [NINIC](METHODS.md#n11), [GOLOS](METHODS.md#n13), [SIH](METHODS.md#n15), [LIUMAHADEVAN](METHODS.md#n16), [WANG2018](METHODS.md#n17), [KHALIJ](METHODS.md#n19), [VHN](METHODS.md#n20), [SSF](METHODS.md#n24), [KUJAWSKI2021](METHODS.md#n26), [MWHS](METHODS.md#n28), [PBP](METHODS.md#n37), [BOLCHOUN](METHODS.md#n53), [TVEIT2025](METHODS.md#c02), [PI](METHODS.md#g02), [KAKUNO](METHODS.md#g04), [MMP](METHODS.md#g05), [MDC](METHODS.md#g06), [MMMH](METHODS.md#g07), [COIN](METHODS.md#g08), [VSE](METHODS.md#g15), [EK](METHODS.md#g16), [MMCCM](METHODS.md#g22), [MOREL](METHODS.md#g23), [RFB](METHODS.md#g41), [LIU2025](METHODS.md#n58), [PDS_SWT](METHODS.md#n59), [PDS_FS](METHODS.md#n60). Each link states the implemented scope and evidence; active does not automatically mean source completeness is established.
 
 <!-- METHOD_NAVIGATION_END -->
 
-Each registered method has a paper-reproduction test in `tests/methods/` and is checked against its
-original publication (transcribed tables in `tests/data/papers/`, each citing DOI, table and page).
+Most registered methods have a paper-reproduction test in `tests/methods/` that checks them against
+their original publication (transcribed tables in `tests/data/papers/`, each citing DOI, table and
+page). For MGSE_YU, LI, MGSE_ZHU and MSWT, whose sources print no per-test predictions, the tests
+check the implemented equations against the life relations and constants of the papers; part of
+Zhu et al.'s Table 3 is not reproduced (strict `xfail`, decision d131 and the MSWT guide).
 Departures from the source (shear-amplitude rule, elastic strains, repository adaptations) are
 listed per method in the [method audit](docs/method-audit.md) and the
 [complete catalogue](METHODS.md).
 
-The [method guides](docs/method-guides/README.md) document all 46 currently registered criteria
+The [method guides](docs/method-guides/README.md) document all 54 currently registered criteria
 one by one: the published equations, what the code computes and where it departs from the source,
 the calibration, and a worked example whose numbers are checked by the test suite.
 
 <!-- METHOD_PROGRESS_START -->
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 1 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 7 | 0 | 2 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 46 | 2 | 66 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 <!-- METHOD_PROGRESS_END -->
 
@@ -203,7 +213,7 @@ experimental data.
 
 <!-- METHOD_RECONCILIATION_START -->
 
-The catalogue contains **66 missing method/scoped candidates**; the roadmap selects **6** for an initial, dependency-aware programme. The other **60 remain available for proposals**. The complete index retains **164 research records**, including **119 identifiable method/scoped records** and **45 bundles, related sources, unresolved overlaps/leads and wider workstreams** outside that progress denominator. These are not 164 independent fatigue theories.
+The catalogue contains **65 missing method/scoped candidates**; the roadmap selects **6** for an initial, dependency-aware programme. The other **59 remain available for proposals**. The complete index retains **164 research records**, including **119 identifiable method/scoped records** and **45 bundles, related sources, unresolved overlaps/leads and wider workstreams** outside that progress denominator. These are not 164 independent fatigue theories.
 
 <!-- METHOD_RECONCILIATION_END -->
 
@@ -247,7 +257,7 @@ source of truth.
 | `src/multifat/cli/` | `multifat-pipeline`, `-calibrate`, `-run`, `-compare` (shims `scripts/0_`-`scripts/3_*.py`) |
 | `src/multifat/imp/`, `src/multifat/planes/` | Workbook contract and import (`imp/schema.py`); candidate planes |
 | `src/multifat/models/` | Criteria, plane adapter, registry and source metadata |
-| `src/multifat/eval/` | Plane search, calibration, material fits, life curves, fatigue index error |
+| `src/multifat/eval/` | Plane search, calibration, material fits, life curves, fatigue index error, material sensitivity to non-proportional loading ([guide](docs/np-sensitivity.md)) |
 | `src/multifat/report/` | CSV export, observation identities and common subsets |
 | `src/multifat/history/` | General load histories: time-history contract, rainflow, events, damage per event and Miner accumulation into a life, and an assessment table per FE node ([spec](docs/load-histories.md)) |
 | `src/multifat/fe/` | FE histories: CSV exchange, Abaqus nodal reports, Ansys text and optional native solid RST conversion, HDF5 store and VTK importer ([CSV and solver importers](docs/fe-csv-format.md#solver-importers), [file spec](docs/fe-input-format.md); extras `fe`, `ansys`) |
@@ -262,19 +272,30 @@ and [notation](docs/notation.md) for the symbols.
 ## Scope and maturity
 
 Single-frequency harmonic cycles, elastic strains, damage-parameter assessment, a fitted life curve
-per method and native life laws where the source gives one (MDC, MMCCM, MOREL). General periodic
+per method and native life laws where the source gives one (MDC, MMCCM, MOREL, TVEIT2025,
+LIUMAHADEVAN, BOLCHOUN). General periodic
 paths, variable amplitude, plasticity, notches and gradients, and probabilistic methods are future
 work, and the corresponding catalogue entries stay listed. Out-of-phase shear ranges follow each
-source where it prescribes one (longest chord for FS, MKBM, LI, LIU2021), and the circumscribed
-circle for MATAKE and MCD, as restated by Papadopoulos et al. (1997). The other critical-plane
-methods keep the RSS convention; `--shear-amplitude-algorithm` selects another amplitude.
+source where it prescribes one (longest chord for FS, MKBM, LI, LIU2021, MWCM, MMCCM, VSE, MWHS,
+LIU2025 and ZHANGYAO; the circumscribed circle, equal to it for one harmonic, for MATAKE and MCD, as
+restated by Papadopoulos et al. (1997)). The other critical-plane methods keep the RSS convention; `--shear-amplitude-algorithm` selects another amplitude.
 
 The CSVs in `Results/archive/pre-audit/` predate the numerical audit and are kept as history only
 (see [Results/README.md](Results/README.md)). The experimental collection is the revised
 October 2026 set (upstream 71eaac3, 15 workbooks, of which 7 fatigue-limit sets and 2 notched-only), plus `16_42CrMo4_FABEST` from the FABEST database (doi:10.5281/zenodo.23359038) and the fatigue-limit
 set `17_Ti6Al4V_Delahay`, built from Delahay & Palin-Luc 2006 (doi:10.1016/j.ijfatigue.2005.06.048),
 and the life set `18_Al7075_T651_Wang` (52 tension-torsion tests with mean stresses), built from
-Wang et al. 2018 (doi:10.1016/j.tafmec.2017.10.007).
+Wang et al. 2018 (doi:10.1016/j.tafmec.2017.10.007), and the life set `19_42CrMo4_FABEST_bar`
+(the FABEST mean-stress series on solid bars, R = 0, 0.3, -2, -5).
+The fatigue-limit set `20_34CrNiMo6_Pallares` (axial and torsional strengths with mean stresses at
+2e6 cycles) is built from Pallares-Santasmartas et al. 2018 (doi:10.3390/met8040213 and
+doi:10.1016/j.ijfatigue.2018.04.008).
+The life set `23_Al2024_T3_Gates` (48 fully reversed tension-torsion tests on 2024-T3 tubes) is
+built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
+The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
+built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
+The life set `25_Al7075_T651_Karolczuk` (82 bending-torsion tests on 7075-T651, in phase) is
+built from Karolczuk, Kluger & Palin-Luc 2021 (doi:10.1016/j.ijfatigue.2021.106174).
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

@@ -12,6 +12,9 @@ Eq. (64), hence kappa is independent of t_-1. The fatigue index returned is LHS 
 
 Repository choices:
   - the printed Eq. (64) coefficient, so reversed tension at f_-1 gives f_-1 / (sqrt(3) t_-1);
+  - sqrt(J2,a) is the hypersphere radius (MCC), the default ``np_j2_rule = "mcc"``; the minimum
+    circumscribed ellipsoid sqrt(a^2 + b^2) of Papuga, Cízová & Karolczuk (2021), Eq. (57), is
+    available as ``np_j2_rule = "mce"`` (option ``--j2-amplitude mce``);
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons.
 
@@ -37,13 +40,14 @@ def sines_kappa(f_m1: float, sigma_f: float) -> float:
     return np.sqrt(3.0) * f_m1 / sigma_f
 
 
-def sines_index(S_mean, S_sin, S_cos, t_m1: float, kappa: float) -> float:
+def sines_index(S_mean, S_sin, S_cos, t_m1: float, kappa: float, rule: str = "mcc") -> float:
     _, sigma_H_m = hydrostatic_amplitude_mean(S_mean, S_sin, S_cos)
-    return (sqrt_j2_amplitude(S_sin, S_cos) + kappa * sigma_H_m) / t_m1
+    return (sqrt_j2_amplitude(S_sin, S_cos, rule) + kappa * sigma_H_m) / t_m1
 
 
 class Sines:
     name = "SINES"
+    np_j2_rule = "mcc"  # sqrt(J2,a) rule; see multifat.eval.j2_amplitude_option
 
     def required_params(self) -> set[str]:
         return {"Sigm1", "Taum1", "Su"}
@@ -62,5 +66,7 @@ class Sines:
         f_m1, t_m1, su = (float(params[k]) for k in ("Sigm1", "Taum1", "Su"))
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(
-            values={"": sines_index(S_mean, S_sin, S_cos, t_m1, sines_kappa(f_m1, su))}
+            values={
+                "": sines_index(S_mean, S_sin, S_cos, t_m1, sines_kappa(f_m1, su), self.np_j2_rule)
+            }
         )

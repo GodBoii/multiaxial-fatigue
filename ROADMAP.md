@@ -4,11 +4,11 @@ These are research recommendations, not formally agreed WG4.3 commitments. No ne
 
 ## Existing-code evidence and restoration
 
-First resolve LIU2021 Eq. (27), then MGSE_ZHU, MKBM, LI and scalar MSWT scope. Their code is active but completeness remains unestablished. Restore CARSPA plane orientation, Dang Van simultaneous shakedown/shear–hydrostatic history, the bounded OTT reduction/full-model distinction, physically paired SWTD directions and the actual ZHU_EDP work/path model in separate tasks. Prepared briefs specify evidence and acceptance criteria.
+First resolve LIU2021 Eq. (27), then MGSE_ZHU, MKBM, LI and scalar MSWT scope. Their code is active but completeness remains unestablished. Dang Van simultaneous shakedown/shear–hydrostatic history, the bounded OTT reduction/full-model distinction, physically paired SWTD directions and the actual ZHU_EDP work/path model in separate tasks. Prepared briefs specify evidence and acceptance criteria.
 
 ## Why the roadmap is shorter than the catalogue
 
-This roadmap selects **6 of 66 missing method/scoped candidates** for an initial programme. **60 remain outside the sequence**: 51 with preliminary A/B feasibility and 9 requiring major extensions. They remain contribution opportunities, including medium/low-priority candidates. The five existing repairs and five existing-source reviews above form separate tracks.
+This roadmap selects **6 of 65 missing method/scoped candidates** for an initial programme. **59 remain outside the sequence**: 50 with preliminary A/B feasibility and 9 requiring major extensions. They remain contribution opportunities, including medium/low-priority candidates. The five existing repairs and five existing-source reviews above form separate tracks.
 
 Selection balances recognized CA fatigue relevance, additional scientific capability, methodological diversity, reuse of current utilities, reference/benchmark leads, material data and shared prerequisites. Numerical simplicity is not the sole criterion: volumetric, mesoscopic and probabilistic extensions are deliberately retained. Order is advisory and may change when original papers/data establish better feasibility.
 

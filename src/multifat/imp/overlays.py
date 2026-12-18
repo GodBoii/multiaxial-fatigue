@@ -104,7 +104,18 @@ def _apply_one(wb, op: dict[str, Any]) -> None:
         cell.value = op["to"]
     elif kind == "set_case":
         ws = wb["Dataset"]
-        row = _dataset_row(ws, op["authors"], op["specimen"])
+        if "row" in op:
+            # Specimen names need not be unique: the row is then given by number and checked
+            # against its authors and specimen name, as for drop_case.
+            row = op["row"]
+            for header, value in (("Authors", op["authors"]), ("Specimen name", op["specimen"])):
+                current = ws.cell(row, _column_index(ws, header)).value
+                if not _same(current, value):
+                    raise OverlayError(
+                        f"Dataset row {row} {header!r} is {current!r}, expected {value!r}"
+                    )
+        else:
+            row = _dataset_row(ws, op["authors"], op["specimen"])
         cell = ws.cell(row, _column_index(ws, op["field"]))
         if not _same(cell.value, op["from"]):
             raise OverlayError(

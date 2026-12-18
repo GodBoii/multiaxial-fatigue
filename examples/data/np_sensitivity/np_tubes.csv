@@ -1,0 +1,40 @@
+material,group,D_o_mm,D_i_mm,t_over_rm,shear_radius,tau_scale,method,kind,mean_ax,mean_tor,N_lim,N_ref,lam,lam_IP,delta,n_IP,n_OP,sigma_vM_a_IP,sigma_vM_a_OP,eta_NP,eta_low,eta_high,n_boot_valid,b_common,p_slope,eta_overlap,N_overlap,status,reason
+42CrMo4_Reis,small_solid,6.3,0,,outer,1,common_slope,finite_life,0,0,,,0.577,0.577,90,8,6,,,,,,,-0.0647761,0.00261198,1.06224,178384,skipped,IP and OP slopes differ (p = 0.003 < 0.05)
+42CrMo4_Reis,small_solid,6.3,0,,outer,1,n_ref,finite_life,0,0,,1e+06,0.577,0.577,90,8,6,,,,,,,,,,,skipped,IP: N_ref outside the lives 4.11e+03-5.64e+05; OP: N_ref outside the lives 5.64e+04-6.18e+05
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,0,0,1e+07,,0.5,0.5,90,1,1,970.991,802.986,0.826975,,,,,,,,ok,
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,0,0,1e+07,,1,1,90,1,1,928,880,0.948276,,,,,,,,ok,
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,510,0,1e+07,,0.5,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.243,0.241,90,1,1,414.041,412.196,0.995545,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.485,0.485,60,1,2,410.192,411.498,1.00318,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,152,1.5e+06,,0.485,,60,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.485,0.485,90,1,1,410.192,412.804,1.00637,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,153,1.5e+06,,0.485,0.485,90,1,1,412.804,411.498,0.996835,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.971,0.971,90,1,1,426.419,438.155,1.02752,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,1.941,1.941,90,1,1,427.949,452.503,1.05738,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,212,0,1.5e+06,,0.971,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,284,0,1.5e+06,,0.485,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,0,1.5e+06,,0.25,0.249,90,1,1,415.931,414.095,0.995586,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,0,1.5e+06,,0.5,0.5,60,1,2,415.383,416.706,1.00318,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,157,1.5e+06,,0.5,,60,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,0,1.5e+06,,0.5,0.5,90,1,1,415.383,418.029,1.00637,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,158,1.5e+06,,0.5,0.5,90,1,1,418.029,416.706,0.996835,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,0,1.5e+06,,1,1,90,1,1,436,448,1.02752,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,0,0,1.5e+06,,2,2,90,1,1,439.877,465.116,1.05738,,,,,,,,ok,
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,212,0,1.5e+06,,1,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+34Cr4,thin_tube,34,32,0.0606061,outer,1,limits,fatigue_limit,284,0,1.5e+06,,0.5,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
+42CrMo4_FABEST,thin_tube,8.1,7,0.145695,mean,0.932099,common_slope,finite_life,0,0,,,0.538,0.538,90,18,21,,,1.02064,0.988807,1.05213,2000,-0.0638979,0.510866,1.01722,137834,ok,
+42CrMo4_FABEST,thin_tube,8.1,7,0.145695,mean,0.932099,n_ref,finite_life,0,0,,1e+06,0.538,0.538,90,18,21,584.919,584.847,0.999877,0.883549,1.07268,2000,,,,,ok,
+42CrMo4_FABEST,thin_tube,8.1,7,0.145695,outer,1,common_slope,finite_life,0,0,,,0.577,0.577,90,18,21,,,1.02064,0.988812,1.05207,2000,-0.0638979,0.510866,1.01722,137834,ok,
+42CrMo4_FABEST,thin_tube,8.1,7,0.145695,outer,1,n_ref,finite_life,0,0,,1e+06,0.577,0.577,90,18,21,605.089,605.014,0.999877,0.884662,1.073,2000,,,,,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,30,6,6,,,1.03314,1.00575,1.05957,1963,-0.0587558,0.219461,1.03817,119822,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,45,6,6,,,1.03568,0.99296,1.08474,1957,-0.0430699,0.131912,1.03992,123948,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,90,6,5,,,1.06302,1.01921,1.10285,1742,-0.0579768,0.142375,1.0658,88369,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,30,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,45,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,90,6,5,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; OP: 0.46 < 1.0 decades of life; slope -0.0018 not distinct from 0 (SE 0.0442); IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 5.13e+04-1.47e+05
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,30,6,6,,,1.03314,1.00575,1.05957,1963,-0.0587563,0.219444,1.03817,119822,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,45,6,6,,,1.03568,0.992961,1.08474,1957,-0.0430707,0.131912,1.03992,123948,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,90,6,5,,,1.06302,1.01921,1.10285,1742,-0.0579777,0.142367,1.0658,88369,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,30,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,45,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,90,6,5,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; OP: 0.46 < 1.0 decades of life; slope -0.0018 not distinct from 0 (SE 0.0442); IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 5.13e+04-1.47e+05

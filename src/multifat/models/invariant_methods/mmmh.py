@@ -33,6 +33,7 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
+from ..errors import MaterialScopeError
 from .coin_liwi import coin_amplitude
 from .stress_invariants import harmonic_parts, peak_principal_stress
 
@@ -82,7 +83,7 @@ def mmmh_index(S_mean, S_sin, S_cos, f_m1: float, t_m1: float, M: float) -> floa
     """(sigma_eq,a + M sigma_eq,m)/s_-1 on the endurance-limit Haigh line, k_a = s_-1/t_-1."""
     k_a = f_m1 / t_m1
     if not 0.0 < k_a <= 2.0:
-        raise ValueError("MMMH needs 0 < k_a = Sigm1/Taum1 <= 2 (Eq. 1)")
+        raise MaterialScopeError("MMMH needs 0 < k_a = Sigm1/Taum1 <= 2 (Eq. 1)")
     return (mmmh_amplitude(S_sin, S_cos, k_a) + M * mmmh_mean(S_mean, S_sin, S_cos)) / f_m1
 
 

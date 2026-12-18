@@ -4,16 +4,18 @@ Eq. (27), p.95: de*/2 = dgamma_max/2 + (1 + sigma_n,max/sigma_y) de_n/2 on the m
 range plane. Thin-walled tube, Eqs. (1)-(3), (7)-(8), (13), (15)-(16), pp.91-92. Paper misprint:
 the mean-strain terms of Eqs. (9) and (10) are swapped (Eq. 9 carries the normal-strain means of
 Eq. 7, Eq. 10 the shear means of Eq. 8); Eqs. (15)-(16) are consistent with (7)-(8).
+The elastic uniaxial and torsion values match the life relation, Eqs. (33)-(38), p.95-96.
 For general paths Eq. (19), p.92, defines dgamma as the longest chord of the shear path, which
 the repository uses for MKBM (np_shear_rule = "longest_chord", finding F3).
 """
 
 import numpy as np
 import pytest
-from _paper import frame_with_normal, rotate
+from _paper import bending_torsion, frame_with_normal, rotate
 
 from multifat.eval.evaluator import best_cp_for_case
 from multifat.models.cp_methods.mkbm import MKBM
+from multifat.planes.sampling import build_R_list
 
 Z = np.zeros((3, 3))
 A = lambda nu: np.diag([1.0, -nu, -nu])  # noqa: E731  axial strain pattern, Eq. (1)
@@ -139,3 +141,29 @@ def test_out_of_phase_shear_range_is_longest_chord_eq19():
     )
     longest_chord = 2 * 2 * 0.002  # engineering: 2 x (tensor chord 2a)
     assert best.by_metric == pytest.approx(0.5 * longest_chord, rel=1e-12)
+
+
+def _best(method, params, sigma, tau, E, nu):
+    """Plane search on R = -1 bending/torsion with elastic strains."""
+    S = bending_torsion(sigma, tau)
+    strain = ((1 + nu) * S - nu * np.trace(S) * np.eye(3)) / E
+    return best_cp_for_case(
+        S0=S, S1=-S, E0=strain, E1=-strain, R_list=build_R_list(), method=method, params=params
+    )
+
+
+@pytest.mark.parametrize("nu", [0.25, 0.3, 0.33])
+def test_mkbm_uniaxial_is_the_elastic_part_of_eq35(nu):
+    """R = -1 tension: A sigma_a/E + C sigma_a^2/(E sigma_y), A = 1 + nu + 0.5 (1 - nu),
+    C = (1 - nu)/4 (Eqs. 33-38 with the elastic Poisson ratio)."""
+    E, sy, s_a = 200000.0, 380.0, 300.0
+    best = _best(MKBM(), {"E": E, "nu": nu, "Sy": sy}, s_a, 0.0, E, nu)
+    A, C = 1 + nu + 0.5 * (1 - nu), (1 - nu) / 4
+    assert best.by_metric == pytest.approx(A * s_a / E + C * s_a**2 / (E * sy), rel=1e-9)
+
+
+def test_mkbm_torsion_has_no_normal_term():
+    """R = -1 torsion: Delta eps_n = 0 on the maximum shear strain plane (Eq. 27)."""
+    E, nu, t = 200000.0, 0.3, 200.0
+    best = _best(MKBM(), {"E": E, "nu": nu, "Sy": 380.0}, 0.0, t, E, nu)
+    assert best.by_metric == pytest.approx(t * 2 * (1 + nu) / E, rel=1e-9)

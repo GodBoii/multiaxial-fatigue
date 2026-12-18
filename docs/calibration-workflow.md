@@ -37,6 +37,22 @@ file. Archived files are created exclusively and never replaced. The run report 
 in its `calibration_id` column, and `calibration_procedure` records the version of the calibration
 rules (2 since PR #34).
 
+Since record schema 1.1 (issue #14, protocol section 6a) every record also holds
+`record_schema`, the `calibration_mode` of the run (`scatter`, the production default, or
+`author`) and a `procedures` block with one entry per constant in `params`:
+
+| Field | Meaning |
+|---|---|
+| `kind` | `scatter_minimisation`, `basquin_fit`, `source_equation`, `author_procedure`, `estimate`, `supplied` or `unknown` |
+| `verification` | relation to the constant's original source: `maintainer_defined` (k_FS), `repository_alternative` (k_FI, L_LI, scatter k_MGSE: the source prescribes another procedure), `repository_choice` (a_MSWT, k_PDS: no reproducible source objective), `source_equation_repository_interval` (k_MGSE from Zhu Eq. 12 over 1e4-2e6 cycles), `implementation_tested` (author procedures), `repository_fit`, `estimate_not_identifiable`, `inherited` |
+| `reference`, `label` | where the procedure is defined, and the record's own `source` text |
+| `objective`, `search` | for scatter minimisation: the objective and the search interval |
+| `used` | `false` when the workbook already supplies the constant: the models take the workbook's value, so the calibrated one is recorded but not applied |
+
+The observations behind each value stay in `design_case_ids`, the held-out ones in
+`<MATERIAL>_validation.json` (d139). The descriptors are derived from labels the calibration
+already writes; an unrecognised label gives `unknown`, never an invented procedure.
+
 Reuse a record with `--calibration-id ID` (one workbook; the same archive) or `--constants FILE`.
 A pipeline record is **rejected** when its provenance lacks `implementation_revision` or
 `failure_fingerprint` (insufficiently documented) or when it was made with another implementation
@@ -67,9 +83,10 @@ The same selection also applies to fatigue-limit datasets.
 
 This change selects **how a critical plane is evaluated**; it does not
 change method constants, numerical search algorithms or the choice of
-calibration procedure. The immutable calibration JSON archive and
-author-prescribed coefficient-fitting modes remain future Issue #14 work.
-The current pipeline still overwrites its latest-run calibration sidecar.
+calibration procedure. The pipeline keeps the append-only archive described above (issue #15)
+next to the latest-run sidecar `<MATERIAL>_calibration.json`, which is overwritten by design and
+points to its archived record through `calibration_id`; author-prescribed procedures are
+available for k_FI and L_LI (`--calibration-mode author`, d140).
 
 ## Calibration stages
 

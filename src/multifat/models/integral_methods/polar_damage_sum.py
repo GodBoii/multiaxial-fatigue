@@ -127,6 +127,7 @@ class _PolarDamageSum:
 
 class PolarDamageSumSWT(_PolarDamageSum):
     name = "PDS_SWT"
+    dp_degree = 4  # DP = integral of D_SWT^2, quartic in the stress amplitude (d136)
     kind = "SWT"
     fitted_constants = ()
     input_classes = ("elastic constants",)
@@ -140,6 +141,7 @@ class PolarDamageSumSWT(_PolarDamageSum):
 
 class PolarDamageSumFS(_PolarDamageSum):
     name = "PDS_FS"
+    dp_degree = 2  # DP = integral of D_FS^2, about quadratic in the stress amplitude (d136)
     kind = "FS"
     fitted_constants = ("k_PDS",)
     input_classes = ("elastic constants", "static strength")

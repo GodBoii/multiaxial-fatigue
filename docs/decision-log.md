@@ -559,7 +559,7 @@ ledgers.
 ### d110
 * **Date:** 2026-11-11
 * **Topic:** Fatigue-limit datasets in the load-error ranking (#37)
-* **Status:** Active
+* **Status:** Revised by [d118](#d118) (torsion limits are now a reference)
 * **Decision:** Maintainer: add the fatigue-limit datasets to the homepage ranking as a separate block of columns with its own mean rank; leave the cross-batch comparison (#71) unchanged; leave out CX18 and GGG60 until #24 resolves their data. A limit state enters with $e_L = \ln(1/s) = \ln(1 + FI_{load})$. The pure R = -1 axial limit states are the reference of the fatigue index and are left out, as the design failures of a life dataset; torsion and multiaxial limits are assessed. Methods need at least 3 assessed limit states on a material.
 * **Rationale:** $FI_{load} = 1/s - 1$ (`eval/endurance.py`, d063) and $e_L = \ln(1/s^*)$ (`eval/load_error.py`) are the same load factor, so the conversion is exact for any damage parameter and needs no new method. The cross-batch comparison cannot use the limit datasets: no material has two limit batches, and Ti6Al4V_Delahay shares no load path with the Ti6Al4V life batches. A limit dataset has 3 to 40 assessed states against 4 to 76 failures, so its columns are not pooled into the life mean rank. CX18 (Summary limits of 30NCD16) and GGG60 (axial amplitudes about twice the Summary limit) give RMS errors of 0.78-0.85 for every method alike, which would measure the data error, not the criteria.
 * **Implementation:** `examples/build_load_error_ranking.py` (reads `FatigueLimit/*_FI.csv`, column `Assessment` appended), `examples/plot_load_error_ranking.py` (two blocks), `examples/homepage_data.py` (limit materials; their fingerprint includes the run-outs through the new opt-in `dataset_fingerprint(block, runouts=True)`, since a limit dataset has no failures). The life rows of the CSV are unchanged.
@@ -633,6 +633,274 @@ ledgers.
 * **Rationale:** Completes the planned master-curve models in Issue #38. Palmgren captures low-cycle curvature towards static strength while retaining a high-cycle endurance limit. Bastenaire captures hyperbolic endurance behavior with exponential acceleration at high stresses, avoiding power-law slope artifacts without numerical root-finding.
 * **Effect:** Default Basquin regression is bit-for-bit unchanged. CLI tools `--sn-model {basquin,kohout_vechet,stromeyer,palmgren,bastenaire}` accept the new models.
 
+### d118
+* **Date:** 2026-11-23
+* **Topic:** Reference limit states of the ranking and the complexity count of MATSUBARA
+* **Status:** Active
+* **Decision:** Maintainer:
+  1. In the fatigue-limit block of the load-error ranking, the pure R = -1 torsion limit states are a reference, as the pure R = -1 axial ones already are, and are left out of the assessment (revises d110).
+  2. MATSUBARA declares the static strength as a characterisation input ($p_{in} = 1$).
+* **Rationale:**
+  1. $\sigma_{-1}$ and $\tau_{-1}$ are inputs of most limit criteria, which reproduce the pure torsion limit exactly. Assessing it gave those criteria an error of zero by construction and biased the ranking towards them. With three limit states, a bootstrap draw of zeros only also made $\ln(\mathrm{RMS})$ undefined. In life datasets the torsion failures stay assessed: the master curve is fitted on tension only.
+  2. Without the optional constant `sigma_T`, the criterion uses $\sigma_T = 1.84\,S_u$, so it needs $S_u$. Its empty `required_params` gave $p_{in} = 0$.
+* **Effect:** The limit-dataset rows of `examples/data/load_error_ranking.csv` change; the life rows and every model output are unchanged. The complexity table changes for MATSUBARA only.
 
+### d119
+* **Date:** 2026-11-23
+* **Topic:** FABEST mean-stress series as a dataset of their own (#65, #71)
+* **Status:** Active
+* **Decision:** Maintainer:
+  - The PBS solid-bar series of FABEST form the new dataset `19_42CrMo4_FABEST_bar`, with FAB110 (R = -1) as design set and FAB111-FAB114 (R = 0, 0.3, -2, -5) as assessed tests.
+  - Taum1 is the torsion strength of the PBS tube curves of the same batch.
+  - The tube dataset `16_42CrMo4_FABEST` is unchanged.
+* **Rationale:** The mean-stress series are on 6 mm solid bars, not on the tube, which is about 25 % stronger at 1e6 cycles. Adding them to the tube dataset would mix the specimen effect with the mean-stress effect, because the design curve comes from the tube. A bar dataset designed on the bar's own fully reversed curve isolates the mean stress. FABEST has no torsion curve on the bar.
+* **Effect:** A new finite-life dataset with 51 failures (38 assessed mean-stress failures). The ratio Taum1/Sigm1 = 0.89 is high and affects the criteria that use it (`Experimental_Data/PROVENANCE.md`). Existing workbooks and outputs are unchanged.
+* **Follow-up (maintainer, 15 December 2026):** Taum1 = 366.5 MPa from the tube stays, declared in `Experimental_Data/PROVENANCE.md`; no torsion value is estimated for the bar.
 
+### d120
+* **Date:** 2026-11-23
+* **Topic:** New fatigue-limit dataset from Pallares-Santasmartas et al. 2018 (34CrNiMo6); the other candidates of the review's former Table 2
+* **Status:** Active
+* **Decision:** Maintainer request: import the experimental data of the papers listed in the former Table 2 of the WG4.3 review. Result:
+  - `20_34CrNiMo6_Pallares`: 9 fatigue strengths at 2e6 cycles of one 34CrNiMo6 steel, 4 axial with mean stress (Metals 8 (2018) 213, doi:10.3390/met8040213, Table 3) and 5 torsional with mean shear stress (Int J Fatigue 113 (2018) 54-68, doi:10.1016/j.ijfatigue.2018.04.008, Table 3). Sigm1 = 615 and Taum1 = 432.5 MPa are the R = -1 rows; E and nu are Null (not given).
+  - Karolczuk, Kurek & Lagoda 2015 (EN AW-6082-T6, doi:10.15632/jtam-pl.53.2.421) is not imported: the paper gives no per-test stresses or lives, only figures, and the combined-loading amplitudes are not reported.
+  - Sahadi et al. 2017 (Waspaloy, doi:10.1016/j.ijfatigue.2017.01.019) is not imported: Table 1 gives stresses normalised by an undisclosed reference stress (the uniaxial data are Rolls-Royce's), all tests are at R = 0.05 with first-cycle yielding, and there is no fully reversed test to calibrate on.
+  - The plain EN-GJS-600-3 tests of Benedetti et al. 2022 are not imported: in ductile cast iron the fatigue strength of plain specimens is controlled by internal defects.
+* **Rationale:** Only tabulated data in absolute units, with the fully reversed reference strengths of the same material, can be assessed without reconstructing values from figures.
+* **Effect:** A new fatigue-limit dataset (7 assessed limit states: 3 axial with mean stress, 4 torsional with mean shear stress). Existing workbooks and outputs are unchanged.
+
+### d121
+* **Date:** 2026-11-30
+* **Topic:** XC18 and 30NCD16 data of Lasserre & Froustey 1992 (issue #24)
+* **Status:** Active
+* **Decision:** From the paper supplied by the maintainer (Lasserre & Froustey, Int J Fatigue 14 (1992) 113-120, doi:10.1016/0142-1123(92)90087-S), by overlay:
+  - `2_CX18` (the file name of XC18): the Summary takes the XC18 values of Table 2 and Table 4 (name XC18, E 210000, Rm 520, Re 350, sigma_-1 310, tau_-1 179 MPa) instead of the 30NCD16 values of Table 1; the two combined limits 230/133 MPa get the phases of Table 4, 0 and 45 deg, instead of 60 and 90 deg (new overlay form `set_case` by row number, checked against authors and specimen name, as `drop_case`).
+  - `4_30NCD16`: rows 12-16, the five XC18 limits of Table 4, are cleared (`drop_case`); the 30NCD16 limits of Table 3 (rows 2-11) and of the 1989 paper are unchanged.
+* **Rationale:** Table 4 of the paper is the only source of these five limits. The material values must belong to the tests they are used with: with the 30NCD16 limits every criterion assessed XC18 at about twice its strength, and the XC18 rows in 30NCD16 were assessed with the 30NCD16 constants.
+* **Effect:** Only CX18 and 30NCD16 fatigue-limit outputs change (regression snapshot). CX18 enters the homepage ranking (maintainer, 2026-11-30, revising the exclusion of d110; GGG60 stays out). Not changed: the file name (CX18) and the duplicated 30NCD16 rows of the 1989 and 1992 papers (same four limits in both, kept as published).
+
+### d122
+* **Date:** 2026-12-03
+* **Topic:** Loading of the Lasserre & Froustey 1992 limits (CX18, 30NCD16)
+* **Status:** Active
+* **Decision:** By overlay, the rows of Lasserre & Froustey, Int J Fatigue 14 (1992) 113-120, doi:10.1016/0142-1123(92)90087-S, are recorded as bending, not axial:
+  - Dataset column `derived from (AXIAL/BENDING) load`: `AXIAL` -> `BENDING` on CX18 rows 2-6 and 30NCD16 rows 2-11 (rows 12-16 are cleared by d121);
+  - Summary column `Axial fatigue limit loading` added, `bending` on row 2 of both workbooks.
+  The 30NCD16 rows of the 1989 paper (Summary row 3, Dataset rows 17-39, doi:10.1016/0142-1123(89)90436-2) are left as supplied until that paper is checked.
+* **Rationale:** p. 114 describes the bending-torsion machine (fixed specimen, moments from servohydraulic jacks) and p. 115 states that the multiaxial stress state "was obtained by combining bending and torsion loadings", with S = Sm + Sa sin wt "for the bending mode". The paper does not say whether these tests used plane or rotating bending, so the generic `bending` is recorded. A bending limit carries a stress gradient and is usually higher than the push-pull one (FatPy separates fat_lim_ten_m1 and fat_lim_ben_m1).
+* **Effect:** No number changes: the dataset fingerprints are unchanged (the label is not a stress), and the loading is reported in the validation report only. Criteria still treat the bending stress as the axial slot; the gradient is not modelled.
+
+### d123
+* **Date:** 2026-12-09
+* **Topic:** Loading of the Froustey & Lasserre 1989 limits (30NCD16)
+* **Status:** Active
+* **Decision:** From the paper supplied by the maintainer (Froustey & Lasserre, Int J Fatigue 11 (1989) 169-175, doi:10.1016/0142-1123(89)90436-2), by overlay on `4_30NCD16`:
+  - Summary row 3 (660 / 410 MPa): `Axial fatigue limit loading` = `plane bending`;
+  - Dataset rows 29-39, which are tests 1-11 of Table 1 (p. 172, S_m = 300 MPa, values and phases checked one by one): `AXIAL` -> `BENDING`.
+  Dataset rows 17-28 (bending means 450-600 MPa, a shear mean of 200 MPa on rows 21-22) are not printed in the 1989 paper; they stay as supplied, with their source open (possibly Froustey's 1987 thesis, ref. 5 of the paper).
+* **Rationale:** p. 171: "660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion"; "The results presented are relative to the plane bending and torsion tests". The 1992 rows (d122) keep the generic `bending`: that paper does not say plane or rotating.
+* **Effect:** No number changes (dataset fingerprints unchanged); the validation report states the loading.
+### d124
+* **Date:** 2026-12-09
+* **Topic:** The S65A workbook holds Bomas et al. 2010 (SAE 52100 bainitic)
+* **Status:** Active
+* **Decision:** From the paper supplied by the maintainer (Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x), by a new overlay `13_S65A`:
+  - Summary rows 2 and 6 take the values of the cited paper: material SAE 52100 (100Cr6, bainitic), E 202000, Rm 2467, Rp0.2 2115 MPa (p. 127), sigma_-1 866 and tau_-1 541 MPa at 1e7 cycles (Table 3, variants 1 and 8, smooth specimens), K = 866/541; `Axial fatigue limit loading` = `push-pull` (longitudinal force, p. 128);
+  - Dataset row 5 (variant 6, R_S = 0.5, S_D = 417 MPa): mean stress 1668 -> 1251 MPa, S_m = S_D (1 + R)/(1 - R); the supplied value used R = 0.6 (variant 7).
+  The file name and material id stay `S65A`, as `CX18` (d121).
+* **Rationale:** the 11 Dataset rows are exactly the 11 smooth variants of Bomas Table 3 (1, 4-8, 11, 14, 17-19; checked value by value), but the Summary held 1000.8 / 946.7 / 583.8 / 370.7 MPa, the S65A Ni-Cr-Mo steel of Gough (37.8 / 24.0 tsi), another material: every criterion assessed the 52100 limits with the constants of a steel about half as strong. Specimens: solid, d = 6 mm, ground, surface residual stresses -479 MPa (axial) and -384 MPa (tangential) within 10 um (p. 127), which no repository criterion models.
+* **Effect:** S65A fatigue-limit outputs change (all models); LIU2025 and ZHANGYAO now run on S65A. The homepage ranking, the NP outputs and the MCC/MCE comparison are regenerated. The notched variants (Kt 2.06, 4.09) stay outside the plain-specimen scope.
+
+### d125
+* **Date:** 2026-12-09
+* **Topic:** Scientific review of the repository (six independent reviews): scope, plane search, ranking
+* **Status:** Active
+* **Decision (maintainer, 9 Dec 2026, where a choice was needed):**
+  - *Material scope.* A criterion whose calibration on the fully reversed limits makes it physically inverted or singular on a material is skipped (`MaterialScopeError`, eligibility `out_of_scope`), not run: CROSSLAND, VHN, PI, PBP, GAM and KAKUNO for t_-1/f_-1 < 1/sqrt(3) (hydrostatic or I1 weight < 0, a tensile stress lowering the damage; AISI316L 0.53, Al7075_T651_Wang 0.573); CAIM for f_-1 < t_-1 (torsion limit not met, GJS600). PBP raises `LoadingScopeError` beyond the zero of its reference line instead of an infinite index. LIUMAHADEVAN, MMP, MMMH and GAM material checks become `MaterialScopeError` (they were reported as failed). OTT keeps the source's exponent cap; its consequence for torsion is documented.
+  - *Plane search.* The conjugates of the best planes are explored (a ring of normals in each best plane, refined on the metric). Before, which of two conjugate planes the search found depended on the frame of the stress tensor, and with it the tie rule (MDC up to 12 % in tau_r on a 45 deg case).
+  - *Ranking.* A method is scored on a dataset only if every assessed test has a finite load error; before, the non-finite tests were dropped for that method only (LIUMAHADEVAN 17 of 31 tests on Ti6Al4V_Berto, MMCCM 14 of 21 on AISI316L), comparing it on an easier subset.
+  - *Smaller fixes.* S-N identifiability (#74) for every S-N model and the Basquin reason kept; EK restricted to x-y plane stress; relative test for the harmonic shear direction.
+* **Open (need the source or a decision):** MDC mean stress (sigma_max read as the plane amplitude), MGSE_ZHU Eq. (12) k_MGSE (tension and torsion not equalised), MSWT history of the a_MSWT conversion, CARSPA frame dependence out of phase, LIU2025 3-D tie rule, the k > 15 life-suppression threshold (depends on the degree of DP), the direction of the master-curve regression, a paired bootstrap for the SE of Z, 34Cr4 Summary row 2, the AISI316L Table-4 points, FABEST_bar sigma_-1, the pressure columns of 25CrMo4 and 34Cr4.
+* **Effect:** numbers change for the models and datasets concerned; ranking, NP outputs and the article regenerated.
+
+### d126
+* **Date:** 2026-12-09
+* **Topic:** 42CrMo4_Santus fatigue limits
+* **Status:** Active
+* **Decision (maintainer):** the Summary limits are those of Benedetti et al. 2022, Table 12 (doi:10.1016/j.ijfatigue.2022.106787): 412 MPa axial and 328 MPa torsion at 5x10^6 cycles, instead of the unsourced 433 / 344 MPa at 2x10^6 (overlay `6_42CrMo4_Santus`).
+* **Rationale:** 433 / 344 MPa lie above 12 of the 17 Santus axial failures (361-421 MPa) and above two torsion failures (330, 340 MPa); PROVENANCE issue 3 had recorded the mismatch with Table 12. Some Santus failures remain below 412 MPa: the Santus and Benedetti axial strengths differ by about 50 MPa, which bears on d101 (one batch).
+
+### d127
+* **Date:** 2026-12-09
+* **Topic:** Duplicated 30NCD16 limit states
+* **Status:** Active
+* **Decision (maintainer):** each limit state counts once. Dataset row 20 (a copy of row 7, in neither the 1989 paper nor its Table 1) and rows 29, 36-39 (Froustey & Lasserre 1989 Table 1 tests 1, 8-11, the same tests as Lasserre & Froustey 1992 Table 3, rows 6, 8-11) are cleared; the 1992 copies are kept. 30NCD16 goes from 33 to 27 limit states. This revises the "kept as published" of d121.
+
+### d128
+* **Date:** 2026-12-10
+* **Topic:** AISI316L: the eight Janssens Table-4 points added by d056 are removed
+* **Status:** Active (revises d056, N8)
+* **Decision (maintainer):** the overlay no longer adds Uniaxial_10-14, Torsional_8-9 and Non_prop_12. The dataset is the author's corrected workbook (Janssens, 28 October 2026), which does not contain them.
+* **Rationale:** d056 took these points from the paper (Janssens et al. 2018, Table 4) and applied to their axial stresses a factor 1.1558 inferred by the repository, not given by the author. They were five of the eleven points that fixed the master curve, at 1 Hz, with lives that do not fall with stress (300.5 MPa: 1.4e4, 335.2: 1.6e4, 346.7: 2.1e4 cycles) and up to 1.44 Rp0.2; at 277.4 MPa their life (3.7e4) was a third of the corrected tests at the same stress.
+* **Effect:** AISI316L keeps 31 failures and 13 run-outs. Its six R = -1 axial failures lie between 271.6 and 289 MPa: the master curve is not identifiable (slope -0.0006 +- 0.011, #74), so the master-curve criteria are skipped on AISI316L and only native-life models are scored there.
+
+### d129
+* **Date:** 2026-12-10
+* **Topic:** 34Cr4 split into its three batches
+* **Status:** Active
+* **Decision (maintainer):** as for 42CrMo4_Reis (d055), one dataset per batch: `5_34Cr4` keeps Heidenreich, Richter & Zenner 1984 (Dataset rows 2-21, Rm 795 MPa; overlay); `21_34Cr4_Zenner1983` (rows 22-27, Rm 858) and `22_34Cr4_FKM105` (Heidenreich, FKM-Heft 105, rows 28-42, Rm 710) are derived workbooks written by `tools/split_34cr4.py` from the supplied file. The 1984 batch takes sigma_-1 = 410 and tau_-1 = 256 MPa from its own pure R = -1 limit states (Dataset rows 2-3); its Summary row gave 560 / 410 MPa, inconsistent with them. Papadopoulos et al. (1997), Table 2, list 34Cr4 with the same 410 / 256 MPa.
+* **Rationale:** every criterion was calibrated on the average of the three batches (439 / 290 MPa), which belongs to none of them. The original sources are not available to the repository; the values of the two other batches are those of the compiled workbook. The FKM-105 lives 1500000...1500014 (autofill) are set to 1.5e6; ν = 0.3 where the batch gives none (d059). Open: FKM row 33 (radial mean 131.8 against axial 231.8 MPa) and the pressure columns (see PROVENANCE); row 33 closed by d141.
+
+### d130
+* **Date:** 2026-12-10
+* **Topic:** MDC: mean normal stress on the critical plane is out of scope
+* **Status:** Active
+* **Decision (maintainer):** MDC raises `LoadingScopeError` when the critical plane (largest shear amplitude, ties towards the larger |sigma_n,m|) carries a mean normal stress above 1e-9 of the largest stress component; such tests are reported as skipped. Mean shear alone stays in scope.
+* **Rationale:** Margetin, Ďurka & Chmelko (2016) derive k (Eq. 7) from the fully reversed axial curve, where the 45 deg plane normal stress has amplitude = maximum = sigma_a/2, and test only fully reversed proportional tension-torsion (Table 4). Eq. (4) writes the amplitude, Eqs. (7)-(8) the maximum: with a mean they differ and the paper does not choose. Ignoring the mean (previous behaviour) or reading sigma_max = sigma_m + sigma_a would both extend the method beyond its source.
+* **Effect:** MDC is no longer assessed on tests with a mean normal stress on its critical plane; fully reversed results are unchanged. Implemented through a general adapter hook (`scope_probe`, `check_scope`).
+
+### d131
+* **Date:** 2026-12-10
+* **Topic:** MGSE_ZHU: critical plane and k_MGSE after reading the original article
+* **Status:** Active
+* **Decision (maintainer):** (1) the critical plane is the plane of maximum shear strain amplitude, as in Zhu et al. (2018) (Eq. 8 text, after Yu et al. 2017), ties towards the larger MGSE; `MGSE_ZHU_ext` keeps the maximum MGSE. (2) `k_MGSE` is kept as Eq. (12) prints it.
+* **Rationale:** the repository maximised MGSE itself, which is not the paper's rule. Eq. (12) follows from Eqs. (7)-(11) with the normal strain amplitude on the maximum shear strain plane set equal to the axial strain amplitude (Eq. 8), whereas the plane carries (1 - nu)/2 of it; the repository evaluates the real plane strain and does not correct the published constant. Consequence: under fully reversed tension MGSE is [(1 + nu) + k (1 - nu)/2]/[(1 + nu) + k] of its torsional value at the same life (elastic). Table 3 values are not the mean of Eq. (12) over 5e3-5e4 cycles (TC4 0.35 against 0.84); the paper says they were found "through some trials and errors" (strict xfail).
+* **Effect:** MGSE_ZHU values change wherever the maximum-MGSE plane differed from the maximum shear strain plane (e.g. R = -1 tension: 45 deg plane); `_ext` values are unchanged.
+
+### d132
+* **Date:** 2026-12-11
+* **Topic:** MGSE_YU: critical plane of Yu et al. (2017)
+* **Status:** Active
+* **Decision (maintainer, "come d131"):** the critical plane is the plane of maximum shear strain amplitude, ties towards the larger MGSE; `MGSE_YU_ext` keeps the maximum MGSE over all planes.
+* **Rationale:** Yu, Zhu, Liu & Liu (2017), Materials 10:923, p. 4: the critical planes of MGSA and MGSE "are close to the maximum shear strain plane". The repository maximised MGSE itself, which made MGSE_YU identical to GSE (Ince & Glinka 2014) on every case. Same rule as MGSE_ZHU (d131), whose source takes it from Yu et al.
+* **Effect:** MGSE_YU values change wherever the maximum-MGSE plane differs from the maximum shear strain plane (R = -1 tension: 45 deg plane, DP = (3 + nu) sigma_a^2/(4E) instead of (2 + nu)^2 sigma_a^2/(4(1 + nu)E)); `_ext` values are unchanged and equal GSE.
+
+### d133
+* **Date:** 2026-12-11
+* **Topic:** Repeated-load fatigue limits of 25CrMo4 and 34Cr4 from FatLim
+* **Status:** Active
+* **Decision (maintainer):** the overlays add the R = 0 limits of Böhme & Papuga (2024), Table 2 (doi:10.1111/ffe.14281), as `Sig0`/`Tau0` (Summary columns `Tensile/Torsional fatigue limit R=0 (MPa)`): `3_25CrMo4` (TAK) s_0 = 600 MPa; `5_34Cr4` (HRZ) s_0 = 640 MPa; `22_34Cr4_FKM105` (Hei) s_0 = 530, t_0 = 350 MPa. `21_34Cr4_Zenner1983` is not in FatLim and keeps none.
+* **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
+* **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
+
+### d134
+* **Date:** 2026-12-14
+* **Topic:** CARSPA frame dependence out of phase (d125 item 1)
+* **Status:** Active
+* **Decision (maintainer):** CARSPA stays as published and is applied only in the specimen frame of Carpinteri et al. (Y = specimen axis, Z = free-surface normal), the frame of every workbook. The model declares `requires_specimen_frame = True`; `fe.bridge.check_eligibility` (`IneligibleMethodError`) and `history.eligibility.check_event_eligibility` (`IneligibleHistoryError`) refuse it, since FE and history inputs declare no surface normal and reference axis. A declared local surface frame (d125 option b) may come with the FE surface frames.
+* **Rationale:** averaging Euler angles in a fixed frame is not frame-invariant, so out of phase sigma_eq depends on the frame (up to 377 -> 312 MPa for a 90 deg rotation about the surface normal). The frame-invariant variant (principal frame at the largest sigma_1) is not the published method: the index I of Tables 2-4 moves by 32-34 points against 2, i.e. the empirical angle of Eq. (24) and the validation belong to the specimen-frame averaging.
+* **Effect:** no dataset number changes; CARSPA is refused on FE histories and load histories.
+
+### d136
+* **Date:** 2026-12-14
+* **Topic:** Life-suppression threshold on the stress-equivalent slope (d125 item 4)
+* **Status:** Active
+* **Decision (maintainer):** lives are suppressed when `dp_degree * k > K_SLOPE_MAX` (15), with `dp_degree` the degree of DP in the stress amplitude on the design loading: 2 for SWT, VSE, MGSE_YU, MGSE_ZHU, MSWT, LI, GSE, GSA, KUJAWSKI2021, SWTD, EK and PDS_FS, 4 for PDS_SWT (Eq. 12 integrates D_SWT^2), 1 by default. New capability attribute `dp_degree`, forwarded by `CPModelAdapter`. Criteria whose DP mixes powers of the stress (GOLOS 1.54, KHALIJ 1.67, MDC 1.11, ZHANGYAO 0.63, PI and VHN 0.84, measured as log2 DP(2s)/DP(s) under R = -1 tension) keep 1; `tests/test_dp_degree.py` checks every declared degree against that measurement.
+* **Rationale:** an energy DP is quadratic in the stress, so its k is half the stress slope; the same threshold on k meant k_sigma = 30 for energy criteria and 15 for stress criteria.
+* **Effect:** no output changes on the supplied workbooks: the largest stress-equivalent slope of a criterion with `dp_degree` > 1 is 13.0 (42CrMo4_Santus), every curve keeps its life mode.
+
+### d137
+* **Date:** 2026-12-14
+* **Topic:** Dataset-level paired bootstrap of Z (d125 item 3)
+* **Status:** Active
+* **Decision (maintainer):** the cell bootstrap stays the SE of Z, of the 1-SE selection and of lambda; a dataset-level paired bootstrap is reported beside it (`report.ranking.paired_dataset_bootstrap`, 2000 resamples, seed 0): `SE_dataset` per method and, for each pair, the mean difference of z over the shared datasets, its SE and the share of resamples in which the first method is better. `multifat-rank` and `multifat-compare --rank` write `ranking_paired_se.csv` and `ranking_paired_pairs.csv`.
+* **Rationale:** the cell bootstrap ignores the choice of datasets and the correlation of methods scored on the same datasets. Pairs are compared on their shared datasets (a repository refinement of the d125 prototype, which differenced the two Z over their own coverages): otherwise the difficulty of the datasets each method covers enters the comparison, as for SIH (on its six datasets Böhme-Papuga is better in 28 % of resamples, while the difference of the two Z would say 5 %).
+* **Effect:** new output files only; every existing output is unchanged. On the d133 ranking the median SE is 0.046 (cells) and 0.106 (datasets); Böhme-Papuga - CAIM: dZ = -0.033 +- 0.016 over 15 shared datasets, P = 0.99.
+
+### d135
+* **Date:** 2026-12-14
+* **Topic:** LIU2025 tie rule in three dimensions (d125 item 2)
+* **Status:** Active
+* **Decision (maintainer):** planes tied on the shear amplitude are resolved, as in Liu, Xie & Hao (2025), towards the larger normal stress peak sigma_n,m + dsigma_n/2; the larger damage decides only between planes tied on that peak too. New extension point: a critical-plane method may define `tie_key_on_planes(*, S0r, S1r)`; `plane_search` narrows the tied planes to the largest key (one plane per basin) and, when the tied planes form a continuum with different keys, follows it towards the largest key (`explore_tie_key`). `best_from_pool` applies the key as well.
+* **Rationale:** it is the paper's own rule. In 3-D the tied planes can form a cone (alternating uniaxial component), on which the former larger-damage rule chose planes up to 2.2 % higher in DP, out of the surface the paper considers.
+* **Effect:** LIU2025 only. Life datasets: DP moves by at most 4e-9 (relative). Fatigue-limit datasets: where the surface planes of maximum shear amplitude form a continuum (90 deg out-of-phase tension-torsion with sigma_a = 2 tau_a) or the larger-damage plane changed with the trial load of the load-scaling search, FI changes: 34Cr4 0.092 -> 0.055 (one case, now equal to the paper's surface-plane rule, DP 432.94 against 451.13), 34Cr4 FKM-105 -0.067 -> -0.112, 34Cr4 Zenner 1983 0.235 -> 0.079; elsewhere FI moves by at most 4e-5 (relative), the precision of the plane on a flat key. LIU2025 runs about six times slower on the fatigue-limit datasets (exploration in every trial load).
+
+### d138
+* **Date:** 2026-12-14
+* **Topic:** Direction of the master-curve regression (d125 item 5)
+* **Status:** Active
+* **Decision (maintainer):** the master curve keeps regressing ln DP on ln N (`fit_power_law_with_survival_std`); the ASTM E739 direction (ln N on ln DP) is reported as a sensitivity in `docs/research/d125-open-items.md`, section 5.
+* **Rationale:** the ranking metric is a load error, for which DP on life is the natural direction, and run-outs are placed in DP. The ASTM direction is unstable when DP barely varies over the design set (AISI316L) and would need its own identifiability test.
+* **Effect:** none on the outputs; the sensitivity is documentation.
+
+### d139
+* **Date:** 2026-12-14
+* **Topic:** Independence levels of the results and R = -1 limit provenance (issue #14)
+* **Status:** Active
+* **Decision (maintainer):** every result CSV gets a last column `Validation_level`: `design` (Flag = 0; in a fatigue-limit dataset also the R = -1 axial and torsion reference limit states, inputs of the criteria, d118), `within_batch` (Flag = 1 of an ordinary run), `cross_batch` (Flag = 1 of a cross-batch transfer, issue #71) and `runout` (Flag = 2). The ranking stays on `within_batch`; a cross-batch table is reported where batches exist (42CrMo4, Ti6Al4V). The R = -1 fatigue limits stay material properties, as in the original papers; a per-run `<MATERIAL>_validation.json` records the level, the definitions and the source rows and references of the limits (disclosed, not excluded).
+* **Rationale:** a Flag = 1 row is not used by any fit of its result, but it may share the batch, the campaign or the R = -1 limits with the fitted data; the label states which independence a statistic has, without changing any number.
+* **Effect:** a column appended to every result CSV and a new JSON file per run; every existing column and number is unchanged.
+
+### d140
+* **Date:** 2026-12-14
+* **Topic:** Author calibration mode for k_FI and L_LI and the calibration experiment (issue #14)
+* **Status:** Active
+* **Decision (maintainer):** an optional `--calibration-mode author` (production default `scatter` unchanged) calibrates k_FI by Findley (1959) Eq. (30) from the ratio of the workbook R = -1 limits at the same life, and L_LI by Li et al. (2021) Eqs. (31)-(32) on the grid 0..10 step 0.01 with the elastic torsion curve (Basquin tau_f', b0) and the master curve kept for lives. An unavailable procedure leaves the constant out, never filled by the scatter fit. `examples/calibration_experiment.py` compares the two strategies within batch and across batches (Santus -> Reis, FABEST; Meneghetti <-> Berto), on all assessed tests and on the tests both assess.
+* **Rationale:** the protocol's default is the original authors' procedure, but production stays unchanged until the comparison is reviewed. The other plane constants already follow their sources or a maintainer-defined rule (k_MGSE Eq. 12, a_MSWT scatter as the data form, k_FS scatter).
+* **Effect:** no change to production outputs; new option, module and experiment script.
+* **Follow-up (maintainer, 15 December 2026):** after the experiment (protocol section 7a), the author procedures stay optional; production keeps scatter minimisation for k_FI and L_LI.
+
+### d141
+* **Date:** 2026-12-15
+* **Topic:** FKM-105 row 33 and the origin of the six HRZ rows outside the FatLim validation set
+* **Status:** Active
+* **Decision (maintainer):** by overlay on `22_34Cr4_FKM105`, Dataset row 33 takes the hoop mean 231.8 MPa (supplied 131.8; also its pressure-flag column and the radial load ratio). The six rows of `5_34Cr4` outside the FatLim validation set (5, 6, 7, 10, 12, 20) stay.
+* **Rationale:** row 33 is FatLim item Hei06 (Heidenreich, FKM-Heft 105, 1983): S11 = S22 = 190 / 231.8 MPa at 180 deg in the FatLim web database, and the same mean ratio in the validation set (hoop 224.9 = 0.97025 x 231.8 MPa). The six HRZ rows are FatLim items HRZ15-17 (marked "experiment referenced only by Weber") and HRZ04, HRZ06, HRZ18 of the same group, with the same loads (`Experimental_Data/PROVENANCE.md`, section "The FatLim web database").
+* **Effect:** `22_34Cr4_FKM105` fatigue-limit outputs change for the row-33 limit state (regression snapshot); the dataset fingerprint (properties and failures) does not. The FKM-105 stresses stay nominal, as the workbook and the FatLim web database (hoop = axial, no radial stress; maintainer, 15 December 2026); the inner-surface (Lamé) stresses of the FatLim validation set are not adopted until FKM-Heft 105 states which surface the reported stresses refer to.
+
+### d142
+* **Date:** 2026-12-15
+* **Topic:** Kim et al. (2004), 5 % Cr work roll steel: transcribed, import deferred (issue #65)
+* **Status:** Active
+* **Decision (maintainer):** the 42 tests of Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689, doi:10.1016/j.ijfatigue.2003.11.005, Tables 2-4, are transcribed in `Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv`, but no workbook is built until the load representation supports arbitrary periodic paths: every test used a triangular waveform, and the single-harmonic representation would change the shape of the out-of-phase paths (measured phases 50-108 deg). When imported, Sigm1 and Taum1 will be the repository's Basquin fits of the R = -1 axial and torsion series of Table 2 at 1e6 cycles (torsion interpolated, axial extrapolated about one decade), declared as a repository choice.
+* **Rationale:** the paper gives no fatigue limits; a sinusoidal substitute for a triangular out-of-phase path is a different load path, not a representation of the test.
+* **Effect:** none on outputs (no workbook).
+
+### d143
+* **Date:** 2026-12-15
+* **Topic:** Al2024_T3_Gates: life dataset from Gates & Fatemi (2017) (issue #65)
+* **Status:** Active
+* **Decision (maintainer, scope of d142):** the 48 single-harmonic tests of Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042, Table 2 (uniaxial, torsion, in-phase, 90 deg out-of-phase, cyclic torsion with static axial stress) form the life workbook `23_Al2024_T3_Gates`; the 4 triangular-path tests stay in the transcription only (d142). Sigm1 and Taum1 are the authors' Basquin strengths at 1e6 cycles from the Table 1 constants (173.4 and 141.6 MPa).
+* **Rationale:** the tests are load-controlled with sinusoidal waveforms (Section 2), so one harmonic represents them exactly; the paper's own strength coefficients and exponents give the Basquin strengths d142 asks for without a repository refit.
+* **Effect:** a new life dataset (45 failures, 3 run-outs); no existing output changes.
+
+### d144
+* **Date:** 2026-12-15
+* **Topic:** Al6082_T6_Susmel: life dataset from Susmel & Petrone (2003) (issue #65)
+* **Status:** Active
+* **Decision (maintainer):** the 44 bending-torsion tests of Susmel & Petrone, ESIS Publication 31 (2003) 83-104, doi:10.1016/S1566-1369(03)80006-7, Tables 2-5, form the life workbook `24_Al6082_T6_Susmel`. The 28 multiaxial tests (Tables 4-5) keep the measured values as printed; the 8 bending and 8 torsion tests (Tables 2-3) enter as nominal fully reversed loading (small means and parasitic cross components set to zero), so that they form the R = -1 design sets. Sigm1 = 133.0 MPa (plane bending) and Taum1 = 76.8 MPa are the authors' Woehler curves of Fig. 13 at N_Ref = 2e6 cycles. Poisson's ratio, not given by the paper, is the declared value nu = 0.33.
+* **Rationale:** the authors fitted Fig. 13 on the measured stresses (reproduced in `tests/test_susmel_dataset.py`), so the assessed tests keep them; with every value as printed no calibration test is a pure R = -1 test under the shared selector (#77) and no master curve could be fitted. The nominal calibration tests move the Fig. 13 strengths by at most 0.5 %.
+* **Effect:** a new life dataset (44 failures); no existing output changes.
+
+### d145
+* **Date:** 2026-12-16
+* **Topic:** Al7075_T651_Karolczuk: life dataset from Karolczuk, Kluger & Palin-Luc (2021) (issue #65)
+* **Status:** Active
+* **Decision (maintainer request; scope as d142-d144):** the 82 fully reversed tests of Karolczuk, Kluger & Palin-Luc, Int J Fatigue 147 (2021) 106174, doi:10.1016/j.ijfatigue.2021.106174, Table 1 (plane bending, torsion, and in-phase bending-torsion at tau_a/sigma_a = 1.02 and 0.50), with the nominal stresses as printed, form the life workbook `25_Al7075_T651_Karolczuk`. Sigm1 = 234.5 MPa (plane bending) and Taum1 = 127.4 MPa are the authors' Kohout-Vechet curves (Table 2) at 1e6 cycles; nu = 0.33 is declared, as d144.
+* **Rationale:** sinusoidal, proportional, fully reversed loading is represented exactly by one harmonic; the authors' own S-N curves give the strengths d142 asks for. The batch differs from `18_Al7075_T651_Wang`, so the dataset is separate.
+* **Effect:** a new life dataset (78 failures, 4 run-outs); no existing output changes.
+
+### d146
+* **Date:** 2026-12-16
+* **Topic:** 25CrMo4 checked on Troost, Akin & Klubberg (1987): E and series 3/11
+* **Status:** Active
+* **Decision (maintainer):** by overlay on `3_25CrMo4`: Summary E 127000 -> 217000 MPa (Table 1, p. 482: 2.17e5 N/mm2); Dataset row 12 (series 3/11) axial mean 170 -> 255 MPa (Table 2 and the caption of Fig. 3: sigma_xm/sigma_W = 0.75, sigma_W = 340 MPa), with its axial load ratio and mean axial load.
+* **Rationale:** the paper is the source the workbook cites. E with swapped digits makes every strain-based criterion wrong on this dataset; the 3/11 mean contradicts the paper twice (FatLim row 280 carries the same 170 MPa, likely the same transcription). The other ten limit states and the Summary limits agree with Tables 1-2.
+* **Effect:** `3_25CrMo4` fatigue-limit outputs change (strain-based criteria through E, every criterion on the row-12 limit state); dataset fingerprint changes. `IMPLEMENTATION_REVISION` 2026-12-16.
+
+### d147
+* **Date:** 2026-12-16
+* **Topic:** Material class and the steel-form uniform material law (issue #176)
+* **Status:** Active
+* **Decision (maintainer):** every workbook declares its material family in a Summary column `Material class` (`steel`, `cast iron`, `aluminium alloy`, `titanium alloy`, `other`), added by overlay to all 25 workbooks: steel for the 15 steel workbooks, cast iron for GJS600 and GGG60, aluminium alloy for Al7075_T6, Al7075_T651_Wang, Al2024_T3_Gates, Al6082_T6_Susmel and Al7075_T651_Karolczuk, titanium alloy for the three Ti-6Al-4V workbooks. The uniform material law, implemented in its steel form (Baumel & Seeger as summarised by Zhao et al. 2020), estimates missing strain-life constants (calibration: epsilon_f, c_fat, gamma_f, c0; models: the sigma_f fallback of GSA and the tau_f fallback of LIU2021) only for a steel or an undeclared class; for another class no estimate is made and the models that need one are skipped with the reason.
+* **Rationale:** the steel form does not hold for aluminium and titanium alloys or cast irons; the Al/Ti form of Baumel & Seeger (1990) is not available to the repository, so no estimate is better than a wrong one. The class is declared, never guessed from the material name. An undeclared class keeps the former behaviour for workbooks outside the repository.
+* **Effect:** outputs change on the aluminium, titanium and cast-iron datasets where an estimate was used; steel datasets are unchanged (regression snapshot). Every dataset fingerprint changes (the class is a material property). `IMPLEMENTATION_REVISION` 2026-12-16b. The new overlay on `15_Ti6Al4V_Berto` re-saves the workbook in memory, which moves a few formula-cell stresses by less than 1e-12 (relative) and changes their `Case_id`/`Observation_id` hashes. Follow-up: the Al/Ti form once Baumel & Seeger (1990) is available.
+
+### d148
+* **Date:** 2026-12-16
+* **Topic:** k_MGSE from the Basquin constants the models use (issue #177)
+* **Status:** Active
+* **Decision (maintainer):** Zhu et al. (2018) Eq. (12) takes sigma_f, b_fat, tau_f and b0 from the workbook where it gives them and from the fit on the R = -1 tests otherwise; the source label names the constants taken from the workbook, and only the tests behind fitted constants are design points of k_MGSE.
+* **Rationale:** the models take the workbook's constants first, so a k_MGSE from the fitted curves described a different material law from the one the MGSE criteria then evaluated.
+* **Effect:** k_MGSE, read only by MGSE_ZHU, changes where Eq. (12) applies and the workbook gives Basquin constants: `23_Al2024_T3_Gates` (all four; 1.862 -> 1.587), `14_42CrMo4_Reis` (sigma_f, b_fat; 2.080 -> 1.784), `16_42CrMo4_FABEST` (sigma_f, b_fat; 1.056 -> 1.311). `19_42CrMo4_FABEST_bar` is unchanged because its k_MGSE comes from the scatter search. Regression snapshot: no other output changes. `IMPLEMENTATION_REVISION` 2026-12-16c.
 

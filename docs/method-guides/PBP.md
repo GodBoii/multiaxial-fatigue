@@ -32,6 +32,7 @@ calibrated to yield $\rho_{\mathrm{ref}} = 1$ at reversed axial loading ($\sqrt{
 **Repository choices and departures.**
 - *Retained $\sqrt{3}$ in Eq. (6):* Eq. (B.5) in the paper's appendix drops the $\sqrt{3}$ factor of Eq. (6); the repository retains $\sqrt{3}$ so pure reversed axial tension produces $\rho_{\mathrm{ref}} = 1$.
 - *Endurance-limit index only:* The repository exposes the normalized endurance-limit index $\Gamma / \sqrt{J_{2A,\rho}}$ (`0.0` if $\Gamma = 0$, `inf` if $\sqrt{J_{2A,\rho}} \le 0$). The paper's finite-life slope Eqs. (9)–(11) with $k_\rho$ is not implemented; life prediction uses the shared master curve.
+- *Scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError` (the reference line would rise with $\rho$); a load beyond the zero of the reference line, $\sqrt{J_{2A,\rho}} \le 0$ (possible when $t_{-1} > f_{-1}/\sqrt3$), raises `LoadingScopeError` instead of an infinite index.
 
 ## Material constants and inputs
 

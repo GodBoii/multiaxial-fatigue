@@ -34,6 +34,8 @@ from multifat.eval.findley_calibration import (
     amplitude_identity,
     require_stress_harmonics,
 )
+from multifat.eval.j2_amplitude_option import SELECTIONS as J2_SELECTIONS
+from multifat.eval.j2_amplitude_option import apply_j2_amplitude, j2_rule
 from multifat.eval.shear_amplitude_option import SELECTIONS, apply_shear_amplitude, plane_rule
 from multifat.models.references import IMPLEMENTATION_REVISION
 from multifat.models.registry import get_models
@@ -53,6 +55,7 @@ MODEL_NAME = "FS"  # defaults to the author/maintainer plane-selection rule
 # Findley only (FIN, FIN_ext): method_default is the production MCE path; mcc_harmonic,
 # mce_harmonic and rss run the explicit harmonic assessment, calibrated with the same option.
 SHEAR_AMPLITUDE_ALGORITHM = "method_default"
+J2_AMPLITUDE = "method_default"  # sqrt(J2,a) rule (multifat.eval.j2_amplitude_option)
 
 
 DCMESH_N1 = 20
@@ -66,6 +69,8 @@ SN_MODEL = "basquin"
 # for fast native models, "path" for cycle-by-cycle models such as TVEIT2025)
 LOAD_ERROR_METHOD = "auto"
 MAKE_PLOTS = True
+# Largest stress-equivalent inverse slope k_sigma = dp_degree * k of a master curve that still
+# gives lives (d136): a DP of degree d in the stress amplitude has k = k_sigma / d.
 K_SLOPE_MAX = 15.0
 
 # Workbook material keys -> model parameter names.
@@ -248,6 +253,8 @@ def build_params(mat_prop: dict) -> dict:
         collected[param_name] = float(raw) if raw is not None else None
     for extra_name, extra_val in (mat_prop.get("extra") or {}).items():
         collected.setdefault(extra_name, float(extra_val))
+    # Declared material class (issue #176): gates the steel-form empirical estimates.
+    collected["material_class"] = mat_prop.get("material_class")
     return collected
 
 
@@ -317,6 +324,8 @@ class Evaluation:
     aux: list[dict] = field(default_factory=list)
     # Explicit Findley amplitude of the run (see shear_amplitude_for); None for production
     amplitude: dict | None = None
+    # Explicit sqrt(J2,a) rule of the run (see j2_amplitude_for); None for production
+    j2_amplitude: dict | None = None
     # Master-curve shift: z standard deviations of ln DP, and the survival probability Phi(z)
     stdnum: float = 0.0
     survival_probability: float = 0.5
@@ -330,6 +339,9 @@ class Evaluation:
     life_curve: Any = None
     # Design set of the master curve: "tension" (default) or "torsion" (model.design_loading)
     design_loading: str = "tension"
+    # Independence of the assessed rows (issue #14, d139): "within_batch", or "cross_batch" when
+    # the constants, design set and master curve come from another batch (design_data)
+    validation_level: str = "within_batch"
     # Aux values of the design points (native-life fit), lined up with cal["series"]["N"]
     design_aux: list[dict] = field(default_factory=list)
     # Cases that fed the material-constant fit: reported as design points (Flag = 0)
@@ -399,6 +411,14 @@ def shear_amplitude_for(base_name: str, selection: str) -> dict | None:
     return {**amplitude_identity(selection), "selected_option": selection}
 
 
+def j2_amplitude_for(selection: str) -> dict | None:
+    """Explicit sqrt(J2,a) rule of a run, or None for the production path (method_default)."""
+    rule = j2_rule(selection)  # validates the selection
+    if rule is None:
+        return None
+    return {"selected_option": selection, "rule": rule}
+
+
 def harmonic_case_or_skip(case: dict, material: str, base_name: str, case_id: int) -> bool:
     """False, with a RuntimeWarning, when an explicit assessment cannot use this case."""
     try:
@@ -414,17 +434,32 @@ def harmonic_case_or_skip(case: dict, material: str, base_name: str, case_id: in
 
 
 def write_assessment_metadata(
-    csv_path: str | Path, *, method: str, result_label: str, amplitude: dict
+    csv_path: str | Path,
+    *,
+    method: str,
+    result_label: str,
+    amplitude: dict | None,
+    j2_amplitude: dict | None = None,
 ) -> Path:
     """Sidecar next to an explicit-amplitude CSV: what was selected, resolved and computed."""
     metadata = {
         "schema_version": 1,
         "method": method,
         "result_label": result_label,
-        "selected_option": amplitude["selected_option"],
-        "resolved_algorithm": amplitude["algorithm"],
-        "definition_version": amplitude["definition_version"],
-        "evaluation_path": amplitude["evaluation_path"],
+    }
+    if amplitude:
+        metadata |= {
+            "selected_option": amplitude["selected_option"],
+            "resolved_algorithm": amplitude["algorithm"],
+            "definition_version": amplitude["definition_version"],
+            "evaluation_path": amplitude["evaluation_path"],
+        }
+    if j2_amplitude:
+        metadata |= {
+            "j2_selected_option": j2_amplitude["selected_option"],
+            "j2_rule": j2_amplitude["rule"],
+        }
+    metadata |= {
         "multifat_version": multifat.__version__,
         "implementation_revision": IMPLEMENTATION_REVISION,
         "csv_sha256": hashlib.sha256(Path(csv_path).read_bytes()).hexdigest(),
@@ -448,6 +483,7 @@ def evaluate_model(
     extra_design_ids=(),
     shear_amplitude_algorithm: str = "method_default",
     design_data: dict | None = None,
+    j2_amplitude: str = "method_default",
     load_error_method: str | None = None,
 ) -> Evaluation:
     """Calibrate on the uniaxial R = -1 design points, then score every remaining case once.
@@ -487,6 +523,14 @@ def evaluate_model(
             stacklevel=2,
         )
         amplitude = None
+    j2 = j2_amplitude_for(j2_amplitude)
+    if j2 and not apply_j2_amplitude(mdl, j2_amplitude):
+        warnings.warn(
+            f"{base_name} exposes no sqrt(J2,a) rule: --j2-amplitude {j2_amplitude} is ignored for it",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        j2 = None
 
     # Fail early, before the possibly costly calibration.
     absent = [k for k in mdl.required_params() if params.get(k, None) is None]
@@ -541,12 +585,14 @@ def evaluate_model(
         calibrations[base_name],
         model=mdl,
         amplitude=amplitude,
+        j2_amplitude=j2,
         stdnum=float(stdnum),
         survival_probability=float(NormalDist().cdf(stdnum)),
         sn_model=sn_model,
         load_error_method=load_error_method,
     )
     result.design_loading = design_loading
+    result.validation_level = "within_batch" if design_data is None else "cross_batch"
     result.observations = observation_index(data[material])
     result.data = data
     if require_variant is not None and not native_prediction:
@@ -754,6 +800,7 @@ def write_native_variant(
         out_dir=str(results_dir),
         survival_probability=ev.survival_probability,
         sn_model=ev.sn_model,
+        validation_level=ev.validation_level,
         method_name=method_name,
         material_name=ev.material,
         metric_mode="Nf_direct",
@@ -913,10 +960,12 @@ def design_identities(ev: Evaluation, variant_key: str, n_rows: int) -> list[dic
     return [ev.observations[("case", i)] for i in case_ids]
 
 
-def metric_mode(exponent_b) -> tuple[str, float]:
+def metric_mode(exponent_b, dp_degree: float = 1.0) -> tuple[str, float]:
     """("Nf", k) when the master curve DP = A N^b can be inverted for life, else ("DP_DIFF", k).
 
-    k = -1/b; a non-negative, nonfinite or flat slope (k > K_SLOPE_MAX) gives no usable life.
+    k = -1/b; a non-negative, nonfinite or flat slope gives no usable life. Flat means a
+    stress-equivalent slope dp_degree * k > K_SLOPE_MAX, with dp_degree the degree of DP in the
+    stress amplitude (2 for an energy criterion, decision d136).
     """
     try:
         b_float = float(exponent_b)
@@ -925,7 +974,7 @@ def metric_mode(exponent_b) -> tuple[str, float]:
     if (not np.isfinite(b_float)) or b_float >= 0.0:
         return "DP_DIFF", np.inf
     slope_k = -1.0 / b_float
-    if np.isfinite(slope_k) and slope_k > K_SLOPE_MAX:
+    if np.isfinite(slope_k) and dp_degree * slope_k > K_SLOPE_MAX:
         return "DP_DIFF", slope_k
     return "Nf", slope_k
 
@@ -934,10 +983,15 @@ def _is_basquin(curve: dict) -> bool:
     return curve.get("sn_model", "basquin") == "basquin"
 
 
-def life_mode(curve: dict) -> tuple[str, float]:
+def dp_degree_of(model) -> float:
+    """Degree of the model's DP in the stress amplitude on its design loading (default 1)."""
+    return float(getattr(model, "dp_degree", 1))
+
+
+def life_mode(curve: dict, dp_degree: float = 1.0) -> tuple[str, float]:
     """metric_mode for any master-curve model; a valid non-Basquin curve is always invertible."""
     if _is_basquin(curve):
-        return metric_mode(curve["b"])
+        return metric_mode(curve["b"], dp_degree)
     return ("Nf", np.nan) if curve.get("valid") else ("DP_DIFF", np.nan)
 
 
@@ -986,7 +1040,7 @@ def write_variant(
     # When k gets very large (nearly flat curve), the predicted N is meaningless.
     # Then switch to the DP log-ratio metric:
     #   Error_ln_dp = ln(DP_point / DP_fit(Nf_exp))
-    error_mode, slope_k = life_mode(curve)
+    error_mode, slope_k = life_mode(curve, dp_degree_of(ev.model))
 
     if verbose:
         print(
@@ -1119,8 +1173,13 @@ def write_variant(
         "dcmesh_n2": DCMESH_N2,
     }
 
-    amplitude = ev.amplitude
-    label = f"{base_name}.{amplitude['algorithm']}{variant_key}" if amplitude else None
+    amplitude, j2 = ev.amplitude, ev.j2_amplitude
+    label = None
+    if amplitude or j2:
+        parts = [base_name]
+        parts += [amplitude["algorithm"]] if amplitude else []
+        parts += [f"j2_{j2['rule']}"] if j2 else []
+        label = ".".join(parts) + variant_key
     n_design = len(np.atleast_1d(N_d))
     load_error_d = load_errors(
         ev, variant_key, design_case_ids(ev, n_design), np.atleast_1d(N_d), native=False
@@ -1130,6 +1189,7 @@ def write_variant(
         out_dir=str(results_dir),
         survival_probability=ev.survival_probability,
         sn_model=ev.sn_model,
+        validation_level=ev.validation_level,
         method_name=model_name,  # keep filename compatibility
         result_label=label,
         material_name=ev.material,
@@ -1169,9 +1229,9 @@ def write_variant(
         material_meta=material_meta,
         extra_meta=extra_meta,
     )
-    if amplitude:
+    if amplitude or j2:
         write_assessment_metadata(
-            csv_path, method=model_name, result_label=label, amplitude=amplitude
+            csv_path, method=model_name, result_label=label, amplitude=amplitude, j2_amplitude=j2
         )
     return csv_path
 
@@ -1210,6 +1270,7 @@ def main():
         plane_set,
         require_variant=variant_key,
         shear_amplitude_algorithm=SHEAR_AMPLITUDE_ALGORITHM,
+        j2_amplitude=J2_AMPLITUDE,
         load_error_method=LOAD_ERROR_METHOD,
     )
     csv_path = write_variant(ev, variant_key, RESULTS_DIR, make_plots=MAKE_PLOTS, verbose=True)
@@ -1221,7 +1282,7 @@ def cli(argv=None) -> None:
     import argparse
 
     global MODEL_NAME, MATERIAL_NAME, RESULTS_DIR, MAKE_PLOTS, SHEAR_AMPLITUDE_ALGORITHM
-    global SURVIVAL_PROBABILITY, SN_MODEL, LOAD_ERROR_METHOD
+    global SURVIVAL_PROBABILITY, SN_MODEL, J2_AMPLITUDE, LOAD_ERROR_METHOD
     arg_parser = argparse.ArgumentParser()
     arg_parser.add_argument("--model", default=MODEL_NAME)
     arg_parser.add_argument("--material", default=MATERIAL_NAME)
@@ -1255,6 +1316,15 @@ def cli(argv=None) -> None:
         "each method's own rule. Needs a calibration made with the same option",
     )
     arg_parser.add_argument(
+        "--j2-amplitude",
+        default=J2_AMPLITUDE,
+        choices=J2_SELECTIONS,
+        help="sqrt(J2,a) of every model exposing a rule (CROSSLAND, SINES): mcc = minimum "
+        "circumscribed hypersphere (Papadopoulos 1997), mce = minimum circumscribed ellipsoid "
+        "sqrt(a^2 + b^2) (Papuga et al. 2021, Eq. 57); method_default keeps each model's rule "
+        "(mcc). Both rules coincide on the proportional calibration tests",
+    )
+    arg_parser.add_argument(
         "--load-error-method",
         default=LOAD_ERROR_METHOD,
         choices=LOAD_ERROR_METHODS,
@@ -1265,6 +1335,7 @@ def cli(argv=None) -> None:
     opts = arg_parser.parse_args(argv)
     exp.OVERLAYS_ENABLED = not opts.no_overlay
     SHEAR_AMPLITUDE_ALGORITHM = opts.shear_amplitude_algorithm
+    J2_AMPLITUDE = opts.j2_amplitude
     stdnum_for_survival(opts.survival_probability)  # reject invalid values before any work
     SURVIVAL_PROBABILITY = opts.survival_probability
     SN_MODEL = opts.sn_model

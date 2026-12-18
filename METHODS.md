@@ -14,20 +14,20 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 1 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 7 | 0 | 2 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 46 | 2 | 66 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 ¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
@@ -59,7 +59,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | [I_FIN](#i_fin) | Findley | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MATAKE](#i_matake) | Matake (tension-only repository adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MCD](#i_mcd) | McDiarmid (surface-crack repository scope) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CARSPA](#i_carspa) | Carpinteri–Spagnoli | Partially implemented | not_tested | High | Yes |
+| [I_CARSPA](#i_carspa) | Carpinteri–Spagnoli | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N04](#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N05](#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N06](#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
@@ -72,7 +72,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | [R01](#r01) | Original Carpinteri–Spagnoli | Not implemented | not_tested | High | related_publication |
 | [R02](#r02) | Dang Van elastic-shakedown CA formulation | Not implemented | not_tested | High | related_publication |
 | [R04](#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | Not implemented | not_tested | High | related_scope |
-| [G01](#g01) | Papuga–Růžička critical-plane criterion (PCR; later PCRN) | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G01](#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | not_tested | High | Yes |
 | [G03](#g03) | Papuga QCP mean-stress development | Not implemented | not_tested | Medium | Yes |
 | [G06](#g06) | Margetin–Ďurka–Chmelko (MDC) | Fully implemented | reference_examples_reproduced | High | Yes |
 | [G10](#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | Not implemented | not_tested | Medium | Yes |
@@ -124,7 +124,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | Field | Evidence / task |
 | --- | --- |
 | Reference / DOI | Multiaxial high-cycle fatigue criterion for hard metals, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(00)00075-x |
-| WG4.3 completeness / validation | Partially implemented; not_tested |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | possible_or_related_source; [EXT06](docs/EXTERNAL_IMPLEMENTATIONS.md#ext06); not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_carspa) |
@@ -275,12 +275,12 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### G01
 
-**Papuga–Růžička critical-plane criterion (PCR; later PCRN)** — J PAPUGA, M RUZICKA (2008)
+**Papuga–Růžička critical-plane criterion (PCR; withdrawn)** — J PAPUGA, M RUZICKA (2008)
 
 | Field | Evidence / task |
 | --- | --- |
 | Reference / DOI | Two new multiaxial criteria for high cycle fatigue computation, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.02.015 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| WG4.3 completeness / validation | Withdrawn; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g01) |
@@ -376,7 +376,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | ID | Method / scope | Implementation | Validation | Priority | Counted |
 | --- | --- | --- | --- | --- | --- |
 | [I_SWT](#i_swt) | Smith–Watson–Topper (repository plane extension) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (repository damage-plane adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MGSE_ZHU](#i_mgse_zhu) | Zhu weighted generalized strain energy | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_MSWT](#i_mswt) | Scalar modified SWT reported by Zhu (2018) | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_LI](#i_li) | Li et al. (2021) improved strain energy density | Requires review | basic_numerical_tests | Existing | Yes |
@@ -422,7 +422,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### I_MGSE_YU
 
-**Yu generalized strain energy (repository damage-plane adaptation)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
 
 | Field | Evidence / task |
 | --- | --- |
@@ -803,7 +803,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | [N03](#n03) | Papadopoulos, specified 2001 formulation | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N15](#n15) | Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion | Fully implemented | reference_examples_reproduced | Medium | Yes |
 | [N50](#n50) | Grubisic–Simbürger formulation | Not implemented | not_tested | Low | Yes |
-| [N53](#n53) | Substitute-amplitude/NP-damage method, CA branch | Not implemented | not_tested | Medium | Yes |
+| [N53](#n53) | Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch | Fully implemented | reference_examples_reproduced | Medium | Yes |
 | [G02](#g02) | Papuga–Růžička integral criterion (PI; later PIN) | Fully implemented | reference_examples_reproduced | High | Yes |
 | [G41](#g41) | Robert–Fogue–Bahuaud integral life criterion | Fully implemented | reference_examples_reproduced | High | Yes |
 | [L01](#l01) | Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996) | Not implemented | not_tested | Low | unresolved_lead |
@@ -874,12 +874,12 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### N53
 
-**Substitute-amplitude/NP-damage method, CA branch** — Alexandre Bolchoun, Jörg Baumgartner, Heinz Kaufmann (2017)
+**Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch** — Alexandre Bolchoun, Jörg Baumgartner, Heinz Kaufmann (2017)
 
 | Field | Evidence / task |
 | --- | --- |
 | Reference / DOI | A new method for fatigue life evaluation under out-of-phase variable amplitude loadings and its application to thin-walled magnesium welds, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.01.012 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n53) |
@@ -1923,11 +1923,11 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### N52
 
-**Itoh NP strain correction / criterion** — #16 Mei–Dong (2016); #31 Deng (2023)
+**Itoh NP strain correction / criterion** — Itoh, Sakane, Ohnami & Socie (1995)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #16 Mei–Dong (2016); #31 Deng (2023); Original DOI unverified |
+| Reference / DOI | Itoh, Sakane, Ohnami & Socie (1995), Nonproportional low cycle fatigue criterion for type 304 stainless steel, Journal of Engineering Materials and Technology 117:285-292; https://doi.org/10.1115/1.2804541 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |

@@ -179,7 +179,7 @@ def test_censored_fit_with_runouts_prevents_infinite_lives_on_failures():
 
     data = load_material_workbook(Path("Experimental_Data") / "8_AISI316L.xlsx")
     uniax = extract_uniaxial_tension(data)["AISI316L"]
-    assert len(uniax["points"]) == 11
+    assert len(uniax["points"]) == 6  # d128: the author-corrected tests only
     assert len(uniax["runouts"]) == 3
 
     N_f = np.array([p["Nf_cycles"] for p in uniax["points"]])
@@ -187,25 +187,31 @@ def test_censored_fit_with_runouts_prevents_infinite_lives_on_failures():
     N_r = np.array([p["Nf_cycles"] for p in uniax["runouts"]])
     DP_r = np.array([p["sigma_a_MPa"] for p in uniax["runouts"]])
 
+    # 271.6-289 MPa: no S-N model is determined by these failures (identifiability gate, #74)
     for model in ("kohout_vechet", "stromeyer", "bastenaire"):
         fit = fit_sn_curve(N_f, DP_f, model=model, N_runout=N_r, DP_runout=DP_r)
+        assert not fit["valid"] and "not identifiable" in fit["reason"]
+
+    # on a curve with a knee and run-outs the censored fits give finite lives above DP_inf
+    rng = np.random.default_rng(7)
+    N_k = np.logspace(4.0, 6.3, 14)
+    DP_k = (400.0 * N_k**-0.12 + 180.0) * np.exp(rng.normal(0, 0.005, N_k.size))
+    N_kr, DP_kr = np.full(3, 1e7), np.array([182.0, 185.0, 188.0])
+    for model in ("kohout_vechet", "stromeyer", "bastenaire"):
+        fit = fit_sn_curve(N_k, DP_k, model=model, N_runout=N_kr, DP_runout=DP_kr)
         assert fit["valid"], fit["reason"]
         assert fit["n_runout"] == 3
-        # DP_inf is strictly below the lowest failure load (271.6 MPa)
         dp_inf = fit["params"]["DP_inf"]
-        assert dp_inf < float(np.min(DP_f))
+        assert dp_inf < float(np.min(DP_k))
         assert fit["params"]["sigma_inf"] == dp_inf
-        # All failure points produce finite predicted lives
-        pred_lives = curve_life(fit, DP_f)
-        assert np.all(np.isfinite(pred_lives))
-        assert np.all(pred_lives > 0)
-        # Load at or below DP_inf predicts infinite life
+        pred_lives = curve_life(fit, DP_k)
+        assert np.all(np.isfinite(pred_lives)) and np.all(pred_lives > 0)
         assert np.isinf(curve_life(fit, dp_inf))
         assert np.isinf(curve_life(fit, 0.9 * dp_inf))
 
-    # Palmgren has 4 parameters and requires LCF tests to identify B; on HCF-only AISI 316L it is rejected
+    # Palmgren (4 parameters) is rejected on the six AISI 316L failures as well
     fit_palmgren = fit_sn_curve(N_f, DP_f, model="palmgren", N_runout=N_r, DP_runout=DP_r)
-    assert not fit_palmgren["valid"] and "not identifiable" in fit_palmgren["reason"]
+    assert not fit_palmgren["valid"]
 
     # On LCF-HCF data with run-outs, Palmgren is identifiable and prevents infinite lives
     rng = np.random.default_rng(42)

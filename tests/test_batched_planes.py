@@ -38,6 +38,8 @@ class _ScalarOnly:
         self._m, self.name = method, method.name
         self.np_shear_rule = getattr(method, "np_shear_rule", "rss")
         self.ext_variant = getattr(method, "ext_variant", True)
+        if hasattr(method, "tie_key_on_planes"):  # the method's tie rule (d135) is not batching
+            self.tie_key_on_planes = method.tie_key_on_planes
 
     def evaluate_on_plane(self, **kw):
         return self._m.evaluate_on_plane(**kw)

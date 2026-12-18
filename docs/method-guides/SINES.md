@@ -53,6 +53,17 @@ a dimensionless index with the exact enclosing radius of the single-harmonic dev
 - *Life.* The index is the DP of the shared master curve
   ([README](README.md#from-damage-parameter-to-life-the-master-curve)), a repository extension of a
   fatigue-limit criterion.
+- *Deviatoric amplitude (option).* The default $\sqrt{J_{2,a}}$ is the minimum circumscribed
+  hypersphere (MCC) of Papadopoulos et al. (1997). `multifat-run --j2-amplitude mce` (or
+  `np_j2_rule = "mce"`) uses instead the minimum circumscribed ellipsoid of
+  [Papuga, Cízová & Karolczuk (2021)](https://doi.org/10.3390/ma14010206), Eq. (57),
+  $\sqrt{J_{2,a}} = \sqrt{a^2+b^2}$ with $a, b$ the semi-axes of the deviatoric ellipse. The two
+  coincide on proportional paths, so the calibration on fully reversed tension and torsion is the
+  same; out of phase, the MCE value is larger. In tension-torsion it gives
+  $\sqrt{J_{2,a}} = \sqrt{\sigma_a^2/3 + \tau_a^2}$ whatever the phase shift (their Eq. 81).
+  For the 74 out-of-phase FatLim tests the thesis of Cízová (2021, CTU Prague, Table 6.2) reports
+  a mean error of the Sines index of $-8.7\,\%$ with MCC and $+5.7\,\%$ with MCE. The output is labelled
+  `<MODEL>.j2_mce_<material>.csv` with a `.meta.json` sidecar ([shear amplitudes](../shear-amplitude.md)).
 
 ## Material constants and inputs
 

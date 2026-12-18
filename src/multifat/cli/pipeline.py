@@ -28,11 +28,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from multifat.eval.endurance import is_reference
 from multifat.cli import run as runmod
 import numpy as np
 
 import multifat.imp.experimental_data as exp
 from multifat.eval.fitting import stdnum_for_survival
+from multifat.eval.j2_amplitude_option import SELECTIONS as J2_SELECTIONS
+from multifat.eval.j2_amplitude_option import apply_j2_amplitude
 from multifat.eval.shear_amplitude_option import resolved_algorithm
 from multifat.imp.schema import WorkbookError, material_id, workbook_files
 from multifat.models.errors import (
@@ -96,6 +99,8 @@ class Job:
     # Master-curve model (--sn-model); an attribute only, so the legacy 11-item tuple form of a
     # Job is unchanged
     sn_model: str = "basquin"
+    # sqrt(J2,a) rule (--j2-amplitude, multifat.eval.j2_amplitude_option); an attribute only
+    j2_amplitude: str = "method_default"
     # Native-life load-error solver (--load-error-method; issue #37)
     load_error_method: str = "auto"
 
@@ -259,6 +264,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
             survival_probability=survival_probability,
             sn_model=sn_model,
             design_data=design_data,
+            j2_amplitude=job.j2_amplitude,
             load_error_method=load_error_method,
         )
     except MissingParamsError as exc:
@@ -369,7 +375,8 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
 
     notes = []
     if capabilities_for_model(model).life_prediction != "native":
-        mode, slope_k = runmod.life_mode(evaluation.fit(suffix))
+        degree = runmod.dp_degree_of(model)
+        mode, slope_k = runmod.life_mode(evaluation.fit(suffix), degree)
         curve = evaluation.fit(suffix)
         if mode == "Nf" and curve.get("sn_model", "basquin") != "basquin":
             dp = np.array([v.get(suffix, np.nan) for v in evaluation.values], dtype=float)
@@ -380,11 +387,15 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
                     f"{curve['sn_model']} fatigue limit; their life errors are undefined"
                 )
         if mode == "DP_DIFF":
-            shape = (
-                f"k = -1/b = {slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
-                if math.isfinite(slope_k)
-                else "b >= 0"
-            )
+            if not math.isfinite(slope_k):
+                shape = "b >= 0"
+            elif degree == 1:
+                shape = f"k = -1/b = {slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
+            else:
+                shape = (
+                    f"k = -1/b = {slope_k:.3g}, stress-equivalent {degree:g} k = "
+                    f"{degree * slope_k:.3g} > {runmod.K_SLOPE_MAX:g}"
+                )
             notes.append(f"no life predictions: master curve too flat ({shape}); DP errors only")
     for name in sorted(set(adopted) & set(calibration.get("at_bound", {}))):
         low, high = calibration["at_bound"][name]
@@ -403,7 +414,7 @@ def _absent_suppliable_constants(
 ) -> set[str]:
     """Constants a selected model needs, calibration can supply, and the workbook does not have."""
     from multifat.cli.calibrate import CALIBRATED
-    from multifat.eval.material_fits import BASQUIN_KEYS, PLASTIC_KEYS
+    from multifat.eval.material_fits import BASQUIN_KEYS, OP_CURVE_KEYS, PLASTIC_KEYS
     from multifat.models.registry import get_models, stress_only_models
 
     if data is None:
@@ -411,7 +422,7 @@ def _absent_suppliable_constants(
     else:
         material = material_id(workbook.stem)
     params = runmod.build_params(runmod.exp.get_material_properties(data, material))
-    supplied = set(CALIBRATED.values()) | set(BASQUIN_KEYS) | set(PLASTIC_KEYS)
+    supplied = set(CALIBRATED.values()) | set(BASQUIN_KEYS) | set(PLASTIC_KEYS) | set(OP_CURVE_KEYS)
     absent = {name for name in supplied if params.get(name) is None}
     if params.get("E") is None or params.get("nu") is None:  # strain models are skipped anyway
         names = [name for name in names if name in stress_only_models()]
@@ -644,9 +655,17 @@ def run_workbook(
     sn_model: str = "basquin",
     calibration_archive: Path | None = None,
     design_workbook: Path | None = None,
+    j2_amplitude: str = "method_default",
+    calibration_mode: str = "scatter",
     load_error_method: str = "auto",
 ) -> list[Outcome]:
     """Run the selected models on one workbook.
+
+    `calibration_mode` "author" calibrates k_FI and L_LI by the procedures of Findley (1959)
+    and Li et al. (2021) instead of the production scatter minimisation (issue #14, d140).
+
+    `j2_amplitude` (multifat.eval.j2_amplitude_option) sets the sqrt(J2,a) rule of the models
+    exposing one (CROSSLAND, SINES); their outputs are then labelled ``<MODEL>.j2_<rule>``.
 
     With `design_workbook` (cross-batch transfer, issue #71) the failures of `workbook` are
     predicted from another batch: the Summary properties, the calibrated constants, the design
@@ -693,11 +712,22 @@ def run_workbook(
     )
     if classification["workflow"] not in ("fatigue_life", "fatigue_limit"):
         raise WorkbookError(workbook.name, "", "", "; ".join(classification["reasons"]))
+    _dump_validation_manifest(
+        results_dir,
+        material,
+        data[material],
+        classification["workflow"],
+        None if design_workbook is None else material_id(design_workbook.stem),
+    )
     if classification["workflow"] == "fatigue_limit" and design_workbook is not None:
         raise WorkbookError(workbook.name, "", "", "a transfer needs fatigue-life datasets")
     if classification["workflow"] == "fatigue_limit":
-        results, sidecar = _evaluate_fatigue_limit(workbook, material, requested, results_dir, jobs)
+        results, sidecar = _evaluate_fatigue_limit(
+            workbook, material, requested, results_dir, jobs, j2_amplitude
+        )
         sidecar["provenance"] = provenance(workbook, data, survival_probability, sn_model)
+        if j2_amplitude != "method_default":  # recorded only when selected: default runs unchanged
+            sidecar["provenance"]["settings"]["j2_amplitude"] = j2_amplitude
         sidecar["status"] = "not_applicable"
         sidecar["reason"] = "fatigue-limit dataset: constants from the R = -1 limits"
         if constants:
@@ -748,6 +778,7 @@ def run_workbook(
             # k_MGSE comes from Zhu (2018) Eq. (12) on the Basquin fits whenever they are
             # identifiable, so it must not depend on which other models were requested.
             constants=bool(needed - set(CALIBRATED.values())) or "k_MGSE" in needed,
+            calibration_mode=calibration_mode,
         )
     elif calibrate:
         sidecar["status"] = "not_applicable"
@@ -774,13 +805,30 @@ def run_workbook(
             "target_material": material_id(target_workbook.stem),
             "target_provenance": provenance(target_workbook, None, survival_probability, sn_model),
         }
-    from multifat.cli.records import CALIBRATION_PROCEDURE, archive_record
+    from multifat.cli.records import (
+        CALIBRATION_PROCEDURE,
+        RECORD_SCHEMA,
+        archive_record,
+        describe_procedures,
+    )
 
     sidecar["calibration_procedure"] = CALIBRATION_PROCEDURE
+    # Issue #14 (protocol 6a): the mode is recorded for every run, and each constant states how
+    # it was obtained and how that relates to its source.
+    sidecar["record_schema"] = RECORD_SCHEMA
+    sidecar.setdefault("calibration_mode", calibration_mode)
+    if sidecar.get("params"):
+        sidecar["procedures"] = describe_procedures(
+            sidecar, (data.get(material) or {}).get("material")
+        )
     if sidecar.get("params"):
         # A persistent, never-overwritten copy; the results refer to it by calibration_id
         archive = calibration_archive or results_dir / "calibrations"
         sidecar["calibration_id"], _, _ = archive_record(sidecar, archive, material)
+    if j2_amplitude != "method_default":  # recorded only when selected: default runs unchanged
+        sidecar.setdefault("provenance", {}).setdefault("settings", {})[
+            "j2_amplitude"
+        ] = j2_amplitude
     (results_dir / f"{material}_calibration.json").write_text(
         json.dumps(sidecar, indent=1, default=float), encoding="utf-8"
     )
@@ -806,6 +854,7 @@ def run_workbook(
             survival_probability=survival_probability,
             design_workbook=None if design_workbook is None else str(design_workbook),
             sn_model=sn_model,
+            j2_amplitude=j2_amplitude,
             load_error_method=load_error_method,
         )
         for base_name, suffixes in suffixes_by_base.items()
@@ -819,17 +868,71 @@ def run_workbook(
     _dump_run_report(results_dir, material, results, sidecar.get("calibration_id", ""))
     _dump_master_curves(results_dir, material, results)
     if classification["roles"]["limit_state"] and design_workbook is None:
-        _evaluate_declared_limits(workbook, material, requested, results_dir, jobs)
+        _evaluate_declared_limits(workbook, material, requested, results_dir, jobs, j2_amplitude)
     return results
 
 
-def _evaluate_declared_limits(workbook: Path, material: str, requests, dest: Path, jobs: int):
+VALIDATION_LEVELS = {
+    "design": "in-sample: the master-curve design set, the tests behind a fitted constant, and the "
+    "R = -1 reference limit states of a fatigue-limit dataset (Flag = 0)",
+    "within_batch": "assessed failures or limit states of the batch whose constants and master "
+    "curve are used; not used by any fit of the result, but from the same batch (Flag = 1)",
+    "cross_batch": "assessed failures of another batch: constants, design set and master curve "
+    "come from the design batch (cross-batch transfer, issue #71) (Flag = 1)",
+    "runout": "censored observations, outside every error statistic (Flag = 2)",
+}
+
+
+def _dump_validation_manifest(
+    dest: Path, material: str, block: dict, workflow: str, design_material: str | None
+) -> Path:
+    """``<MATERIAL>_validation.json``: independence level and R = -1 limit provenance (d139).
+
+    The level of the assessed rows of every result of this run, the definitions of the levels,
+    and where the R = -1 fatigue limits come from. The limits are material properties, used as
+    the original papers use them; they may come from the same campaign as the assessed tests,
+    which this record discloses rather than excludes (issue #14). The tests behind each fitted
+    constant are in ``<MATERIAL>_calibration.json`` (``design_case_ids``).
+    """
+    from multifat.models.references import IMPLEMENTATION_REVISION
+    from multifat.report.subsets import dataset_fingerprint
+
+    record = {
+        "schema": "multifat-validation-manifest/1",
+        "material": material,
+        "workflow": workflow,
+        "validation_level": "within_batch" if design_material is None else "cross_batch",
+        "design_material": design_material,
+        "levels": VALIDATION_LEVELS,
+        "fatigue_limits": block.get("fatigue_limit_sources") or {},
+        "fatigue_limit_policy": (
+            "R = -1 fatigue limits are material properties (decision d139): they may come from "
+            "the same campaign as the assessed tests; their source rows and references are listed"
+        ),
+        "dataset_fingerprint": dataset_fingerprint(block),
+        "implementation_revision": IMPLEMENTATION_REVISION,
+    }
+    path = dest / f"{material}_validation.json"
+    path.write_text(json.dumps(record, indent=1, default=float), encoding="utf-8")
+    return path
+
+
+def _evaluate_declared_limits(
+    workbook: Path,
+    material: str,
+    requests,
+    dest: Path,
+    jobs: int,
+    j2_amplitude: str = "method_default",
+):
     """Fatigue index of the declared fatigue limits of a mixed life workbook (d113, issue #18).
 
     The life outcomes stay the workbook's result (run report, eligibility); the limit states are
     reported apart, in ``FatigueLimit/`` with their own run report and endurance constants.
     """
-    results, sidecar = _evaluate_fatigue_limit(workbook, material, requests, dest, jobs)
+    results, sidecar = _evaluate_fatigue_limit(
+        workbook, material, requests, dest, jobs, j2_amplitude
+    )
     _dump_run_report(dest / "FatigueLimit", material, results)
     (dest / "FatigueLimit" / f"{material}_fatigue_limit.json").write_text(
         json.dumps(sidecar, indent=1, default=float), encoding="utf-8"
@@ -894,7 +997,7 @@ def _dump_run_report(
 FI_COLUMNS = [
     "Material", "Method", "Loading_type", "Specimen_id", "N_ref", "DP", "DP_ref_axial",
     "DP_ref_torsion", "FI_axial", "FI_torsion", "FI_load", "Implementation_revision",
-    "Method_reference",
+    "Method_reference", "Validation_level",
 ]  # fmt: skip
 
 
@@ -912,7 +1015,8 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
     from multifat.models.references import IMPLEMENTATION_REVISION, method_reference
     from multifat.models.registry import get_models, stress_only_models
 
-    workbook, base_name, suffix, dest = job
+    workbook, base_name, suffix, dest, *rest = job
+    j2_amplitude = rest[0] if rest else "method_default"
     model_tag = base_name + suffix
     start = time.perf_counter()
     adopted: dict = {}
@@ -920,6 +1024,9 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
         warnings.simplefilter("always")
         try:
             (model,) = get_models([base_name])
+            if j2_amplitude != "method_default" and apply_j2_amplitude(model, j2_amplitude):
+                # labelled as the life outputs of multifat-run: <MODEL>.j2_<rule><variant>
+                model_tag = f"{base_name}.j2_{model.np_j2_rule}{suffix}"
             data, material = runmod.load_material(workbook)
             block = data[material]
             params = runmod.build_params(runmod.exp.get_material_properties(data, material))
@@ -985,7 +1092,8 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
                         [material, model_tag, loading, case["meta"].get("specimen_id", ""),
                          case["meta"]["Nf_cycles"], row["DP"], row["DP_ref_axial"], row["DP_ref_torsion"],
                          row["FI_axial"], row["FI_torsion"], row["FI_load"], IMPLEMENTATION_REVISION,
-                         citation["url"] or citation["citation"]]
+                         citation["url"] or citation["citation"],
+                         "design" if is_reference(case) else "within_batch"]
                     )  # fmt: skip
             outcome = Outcome(
                 model_tag,
@@ -1022,11 +1130,21 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
     return outcome, adopted
 
 
-def _evaluate_fatigue_limit(workbook: Path, material: str, requests, dest: Path, jobs: int):
+def _evaluate_fatigue_limit(
+    workbook: Path,
+    material: str,
+    requests,
+    dest: Path,
+    jobs: int,
+    j2_amplitude: str = "method_default",
+):
     """Every model on a fatigue-limit dataset; returns the outcomes and the sidecar payload."""
     import pandas as pd
 
-    queue = [(str(workbook), request.base_name, request.suffix, str(dest)) for request in requests]
+    queue = [
+        (str(workbook), request.base_name, request.suffix, str(dest), j2_amplitude)
+        for request in requests
+    ]
     if jobs > 1:
         with ProcessPoolExecutor(jobs) as pool:
             pairs = list(pool.map(_fatigue_limit_model, queue))
@@ -1052,9 +1170,9 @@ def _evaluate_fatigue_limit(workbook: Path, material: str, requests, dest: Path,
 def _calibratable_keys() -> set[str]:
     """Constants the pipeline can calibrate or fit when a workbook does not provide them."""
     from multifat.cli.calibrate import CALIBRATED
-    from multifat.eval.material_fits import BASQUIN_KEYS, PLASTIC_KEYS
+    from multifat.eval.material_fits import BASQUIN_KEYS, OP_CURVE_KEYS, PLASTIC_KEYS
 
-    return set(CALIBRATED.values()) | set(BASQUIN_KEYS) | set(PLASTIC_KEYS)
+    return set(CALIBRATED.values()) | set(BASQUIN_KEYS) | set(PLASTIC_KEYS) | set(OP_CURVE_KEYS)
 
 
 def _eligibility_status(outcome: Outcome, calibrate: bool) -> str:
@@ -1193,11 +1311,27 @@ def main(cli_args=None) -> None:
     parser.add_argument("--no-compare", action="store_true")
     parser.add_argument("--plots", action="store_true")
     parser.add_argument(
+        "--calibration-mode",
+        default="scatter",
+        choices=("scatter", "author"),
+        help="plane constants k_FI and L_LI: scatter minimisation (production) or the original "
+        "papers' procedures, Findley (1959) Eq. (30) and Li et al. (2021) Eqs. (31)-(32) "
+        "(issue #14)",
+    )
+    parser.add_argument(
         "--sn-model",
         default="basquin",
         choices=runmod.SN_MODELS,
         help="master curve converting the damage parameter to life; native life laws and the "
         "calibration of plane constants are not affected",
+    )
+    parser.add_argument(
+        "--j2-amplitude",
+        default="method_default",
+        choices=J2_SELECTIONS,
+        help="sqrt(J2,a) of every model exposing a rule (CROSSLAND, SINES): mcc (hypersphere) or "
+        "mce (Papuga et al. 2021, Eq. 57); outputs labelled <MODEL>.j2_<rule>. Use a separate "
+        "--results-dir: the comparison of a folder assumes one rule per model",
     )
     parser.add_argument(
         "--load-error-method",
@@ -1322,6 +1456,8 @@ def main(cli_args=None) -> None:
                 sn_model=args.sn_model,
                 calibration_archive=args.calibration_archive,
                 design_workbook=design_workbook,
+                j2_amplitude=args.j2_amplitude,
+                calibration_mode=args.calibration_mode,
                 load_error_method=args.load_error_method,
             )
         except WorkbookError as exc:

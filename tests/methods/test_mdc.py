@@ -20,6 +20,7 @@ from _paper import bending_torsion, load_table
 from multifat.eval.evaluator import best_cp_for_case
 from multifat.models.cp_methods.mcdiarmid import McDiarmid
 from multifat.models.cp_methods.mdc import MDC, mdc_equivalent_shear, mdc_life
+from multifat.models.errors import LoadingScopeError
 from multifat.models.registry import get_models
 from multifat.planes.sampling import build_R_list
 
@@ -64,3 +65,29 @@ def test_table4_nf_com(r):
 def test_table4_mcdiarmid_column(r):
     damage = _best(McDiarmid(), {"Su": 680.0, "Taum1": 244.0}, r.sigma_a, r.tau_a).by_metric
     assert mdc_life(damage, 550.0, -0.0736) == pytest.approx(r.Nf_mcd, rel=0.04)
+
+
+def _case(model, S0, S1):
+    return model.evaluate_case(S0=S0, S1=S1, E0=Z, E1=Z, params=P50, R_list=build_R_list())
+
+
+def test_mean_normal_stress_on_critical_plane_is_out_of_scope():
+    """Maintainer decision 2026-12-10: Eqs. (7)-(8) hold for fully reversed loading only."""
+    (model,) = get_models(["MDC"])
+    S = bending_torsion(200.0, 150.0)
+    fully_reversed = _case(model, S, -S).values
+    assert fully_reversed[""] == pytest.approx(_best(MDC(), P50, 200.0, 150.0).by_metric)
+    assert set(fully_reversed) == {"", "_ext"}
+    # R = 0 tension-torsion: mean normal stress on the maximum shear amplitude plane.
+    with pytest.raises(LoadingScopeError, match="mean normal stress"):
+        _case(model, S, Z)
+    # A static axial stress under alternating torsion also loads the critical plane.
+    with pytest.raises(LoadingScopeError):
+        _case(model, bending_torsion(100.0, 150.0), bending_torsion(100.0, -150.0))
+
+
+def test_mean_shear_alone_stays_in_scope():
+    """A static torsion puts no mean normal stress on the critical plane (amplitudes only)."""
+    (model,) = get_models(["MDC"])
+    v = _case(model, bending_torsion(0.0, 250.0), bending_torsion(0.0, -50.0)).values[""]
+    assert v == pytest.approx(mdc_equivalent_shear(0.0, 150.0, *CONST), rel=1e-9)

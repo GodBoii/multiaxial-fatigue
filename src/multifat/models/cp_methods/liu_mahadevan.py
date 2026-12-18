@@ -52,7 +52,7 @@ import numpy as np
 
 from ..base import CaseResult
 from ..comparison import ComparisonCapabilities
-from ..errors import LoadingScopeError, MissingParamsError
+from ..errors import LoadingScopeError, MaterialScopeError, MissingParamsError
 from ..invariant_methods.stress_invariants import harmonic_parts
 
 CONE_POINTS = 720
@@ -66,7 +66,7 @@ _LIFE_KEYS = ("sigma_f", "b_fat", "tau_f", "b0")
 def material_angle(s: float) -> tuple[float, float, float]:
     """alpha (rad), beta and k of Eq. (19) / Table 1 for s = t_-1 / f_-1."""
     if not s >= S_MIN:
-        raise ValueError(
+        raise MaterialScopeError(
             f"LIUMAHADEVAN: t_-1/f_-1 = {s:.3f} < {S_MIN}; below the Tresca ratio the worst plane of "
             "the alpha-cone no longer meets the torsion limit (repository restriction)"
         )

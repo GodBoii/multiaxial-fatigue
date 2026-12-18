@@ -26,7 +26,8 @@ Repository choices:
     tau_eq is the larger damage);
   - constant tau_max (W undefined, e.g. 90 deg out of phase with tau_a/sigma_a = 0.5, Eqs. 8-9):
     the critical plane is the plane of largest maximum normal stress max_t sigma_phi(t), searched
-    on N_PHI planes (Section 3.2); a zero sum of signed angles (e.g. pure tension) gives phi_hat >= 0;
+    on N_PHI planes (Section 3.2); a zero sum of signed angles (e.g. pure tension), within
+    SIGN_RTOL of the sum of the magnitudes, gives phi_hat >= 0;
   - f_0, t_0 are the workbook Sig0, Tau0, else Eq. (19); t_0 by Eq. (19) uses f_0 as given or
     estimated. Constants violating Eq. (17) (k_tau <= 0 or k_sigma <= 0, or a negative root)
     raise MaterialScopeError;
@@ -50,6 +51,7 @@ from ..invariant_methods.stress_invariants import harmonic_parts
 
 N_T = 3600  # instants per cycle for Eqs. (3)-(7)
 N_PHI = 3600  # planes over [0, pi) for the constant-tau_max fallback
+SIGN_RTOL = 1e-9  # |sum phi W| below this fraction of sum |phi| W counts as a zero sum
 SCOPE_RTOL = 1e-9
 FLAT_RTOL = 1e-9  # tau_max variation below this fraction of its maximum counts as constant
 _T = np.linspace(0.0, 2.0 * np.pi, N_T, endpoint=False)
@@ -102,6 +104,10 @@ def weighted_plane_angle(sigma, tau) -> float | None:
     phi = np.where(np.isnan(phi), 0.0, phi)  # sigma = tau = 0 only where tau_max (weight) is 0
     magnitude = np.sum(np.abs(phi) * weight) / np.sum(weight)
     signed = np.sum(phi * weight) / np.sum(weight)
+    # A sum that vanishes by symmetry is rounding noise whose sign differs between platforms
+    # (FatLim cross-check, tests/methods/test_cizova2021_tentor.py): treat it as zero.
+    if abs(signed) <= SIGN_RTOL * magnitude:
+        return float(magnitude)
     return float(-magnitude if signed < 0.0 else magnitude)
 
 

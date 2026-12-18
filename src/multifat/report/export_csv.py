@@ -195,6 +195,9 @@ def save_fatigue_csv(
     Error_load_design=None,
     # Master-curve model behind Nf_expected and DP_fit (issue #38); adds a last column when given
     sn_model: str | None = None,
+    # Independence level of the Flag = 1 rows (issue #14, d139): "within_batch" or "cross_batch";
+    # adds a last column Validation_level ("design" for Flag = 0, "runout" for Flag = 2)
+    validation_level: str | None = None,
 ) -> str:
     """Export a lightweight results CSV.
 
@@ -221,7 +224,8 @@ def save_fatigue_csv(
     Dataset_fingerprint follow. With a survival probability, Survival_probability follows
     them: the probability P_s of the master curve that Nf_expected and DP_fit refer to.
     Error_load (load-equivalent error ln(1/s*), empty for run-outs) and SN_model (the master-curve
-    model, multifat.eval.sn_curves) are appended last.
+    model, multifat.eval.sn_curves) follow; Validation_level (issue #14) is appended last:
+    design (Flag = 0), within_batch or cross_batch (Flag = 1), runout (Flag = 2).
 
     Notes:
       * Parameters Error_dp / Error_dp_design are deprecated aliases kept only to avoid breaking older scripts.
@@ -439,6 +443,9 @@ def save_fatigue_csv(
     with_load = Error_load is not None or Error_load_design is not None
     model_tail = [str(sn_model)] if sn_model is not None else []
 
+    def _level(level) -> list:
+        return [str(level)] if validation_level is not None else []
+
     def _load(values, i: int) -> list:
         if not with_load:
             return []
@@ -469,6 +476,7 @@ def save_fatigue_csv(
             + (["Survival_probability"] if survival_probability is not None else [])
             + (["Error_load"] if with_load else [])
             + (["SN_model"] if sn_model is not None else [])
+            + (["Validation_level"] if validation_level is not None else [])
         )
 
         if have_design:
@@ -512,6 +520,7 @@ def save_fatigue_csv(
                     + tail
                     + _load(Error_load_design, i)
                     + model_tail
+                    + _level("design")
                 )
 
         for i, (ne, cp, npred, err) in enumerate(zip(N_exp, CP, N_pred, err_other)):
@@ -544,6 +553,7 @@ def save_fatigue_csv(
                 + tail
                 + _load(Error_load, i)
                 + model_tail
+                + _level(validation_level)
             )
 
         nan = float("nan")
@@ -571,6 +581,7 @@ def save_fatigue_csv(
                 + tail
                 + _load(None, i)
                 + model_tail
+                + _level("runout")
             )
 
     return path

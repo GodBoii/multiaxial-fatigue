@@ -13,8 +13,13 @@ reproduces the axial curve under pure axial loading (``sigma_a,cr = tau_a,cr = s
 and the torsional curve under pure torsion.
 
 Repository choices: Eqs. (7)-(8) write ``sigma_max`` in place of the ``sigma_a,cr``
-in Eq. (4); taking ``sigma_max = sigma_a,cr`` (no mean-stress effect) reproduces every
-``Nf_com`` entry of Table 4 within 0.3% in ``tau_r``. When ``k < 0`` produces a negative
+in Eq. (4); taking ``sigma_max = sigma_a,cr`` reproduces every ``Nf_com`` entry of Table 4
+within 0.3% in ``tau_r``. Eq. (7) follows from the fully reversed axial curve, where the
+normal stress on the 45 deg plane has amplitude = maximum = sigma_a/2, and the paper tests only
+fully reversed proportional tension-torsion, so a mean normal stress is undefined: loading with
+a mean normal stress on the critical plane raises LoadingScopeError (maintainer decision,
+2026-12-10; the plane is found first with the same rule, ties towards the larger |sigma_m|).
+Before that decision the mean was silently ignored. When ``k < 0`` produces a negative
 radicand at low normal stress, the radicand is clamped to zero. Critical-plane ties on
 shear-stress amplitude are broken in favour of the larger ``tau_r``. ``MDC`` uses native
 Basquin inversion via ``mdc_life`` (``tau_r = tau'_f (2 N_f)^b_tau``) with
@@ -27,13 +32,14 @@ from typing import Mapping
 
 import numpy as np
 
-from multifat.models.errors import MissingParamsError
+from multifat.models.errors import LoadingScopeError, MissingParamsError
 from multifat.models.utils.batch import check_planes, pypow2
 
 from ..base import CPPlaneResult
 from ..comparison import ComparisonCapabilities
 
 _PARAM_KEYS = ("sigma_f", "b_fat", "tau_f", "b0")
+MEAN_TOL = 1e-9  # relative tolerance on |sigma_m| at the critical plane (fully reversed loading)
 
 
 def _extract_constants(
@@ -72,6 +78,30 @@ def mdc_life(tau_r, tau_f: float, b_tau: float):
     return 0.5 * (np.asarray(tau_r, dtype=float) / tau_f) ** (1.0 / b_tau)
 
 
+def _plane_parts(S0r, S1r):
+    """Shear range, normal amplitude and normal mean on each plane."""
+    d_tau = np.sqrt(pypow2(S0r[:, 0, 2] - S1r[:, 0, 2]) + pypow2(S0r[:, 1, 2] - S1r[:, 1, 2]))
+    sigma_a = 0.5 * np.abs(S0r[:, 2, 2] - S1r[:, 2, 2])
+    sigma_m = 0.5 * (S0r[:, 2, 2] + S1r[:, 2, 2])
+    return d_tau, sigma_a, sigma_m
+
+
+class _CriticalMean:
+    """Same plane rule as MDC; damage |sigma_m|, to read the mean normal stress on the critical plane."""
+
+    name = "MDC"
+
+    def required_params(self) -> set[str]:
+        return set()
+
+    def evaluate_on_planes(
+        self, *, S0r, E0r, S1r, E1r, params: Mapping[str, float], tau_max=None, strain_ranges=None
+    ):
+        check_planes(S0r, E0r, S1r, E1r)
+        d_tau, _, sigma_m = _plane_parts(S0r, S1r)
+        return np.abs(sigma_m), d_tau
+
+
 class MDC:
     """MDC critical-plane criterion: maximum shear-amplitude plane, damage tau_r (Eq. 8)."""
 
@@ -81,6 +111,20 @@ class MDC:
     )
     fitted_constants = ("tau_f", "b0")
     input_classes = ("S-N curves",)
+    scope_probe = _CriticalMean()
+
+    def check_scope(self, sigma_m: float, *, S0, S1, harmonics=None) -> None:
+        """Raise LoadingScopeError for a mean normal stress on the critical plane."""
+        arrays = [np.asarray(S0, float), np.asarray(S1, float)]
+        if harmonics is not None:
+            arrays += [np.asarray(harmonics[k], float) for k in ("S_mean", "S_sin", "S_cos")
+                       if harmonics.get(k) is not None]  # fmt: skip
+        scale = max(max(float(np.max(np.abs(a))) for a in arrays), 1e-300)
+        if abs(sigma_m) > MEAN_TOL * scale:
+            raise LoadingScopeError(
+                "MDC: mean normal stress on the critical plane; Eqs. (7)-(8) are derived and "
+                "validated for fully reversed loading only"
+            )
 
     def required_params(self) -> set[str]:
         return set(_PARAM_KEYS)
@@ -120,10 +164,7 @@ class MDC:
     ):
         check_planes(S0r, E0r, S1r, E1r)
         sigma_f, b_sigma, tau_f, b_tau = _extract_constants(params)
-        d_tau_xz = S0r[:, 0, 2] - S1r[:, 0, 2]
-        d_tau_yz = S0r[:, 1, 2] - S1r[:, 1, 2]
-        d_tau = np.sqrt(pypow2(d_tau_xz) + pypow2(d_tau_yz))
-        sigma_a = 0.5 * np.abs(S0r[:, 2, 2] - S1r[:, 2, 2])
+        d_tau, sigma_a, _ = _plane_parts(S0r, S1r)
         return (
             mdc_equivalent_shear(sigma_a, 0.5 * d_tau, sigma_f, b_sigma, tau_f, b_tau),
             d_tau,

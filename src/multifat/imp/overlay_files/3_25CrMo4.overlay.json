@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "3_25CrMo4.xlsx",
  "base_sha256": "3fcc36daf35c12806b467b1005d4d5450d4284b618b758597705cc34c3afe17b",
- "expected_fingerprint": "75af4a6143a08a9000ba6df062b33141eb0625daf0523f6037193bcdf088d69c",
+ "expected_fingerprint": "401637f3675fd6c8983f7c1c30e81eb13ba82aa0de4ef5077ad001e900fb13fd",
  "operations": [
   {
    "op": "set_summary",
@@ -33,6 +33,119 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Tensile fatigue limit R=0 (MPa)",
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 600,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "N",
+   "field": "Tensile fatigue limit R=0 (MPa)",
+   "from": null,
+   "to": 600,
+   "decision": "d133",
+   "source": "Böhme & Papuga 2024, Fatigue Fract Eng Mater Struct 47:2139-2155, doi:10.1111/ffe.14281, Table 2 p. 2142, FatLim subset TAK (Troost, Akin, Klubberg 1987): s_0 = 600 MPa (maximum stress of the R = 0 cycle; s_0 > s_-1 rules out an amplitude)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 127000,
+   "to": 217000,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: Elastizitaetsmodul E = 2.17 10^5 N/mm2 (mean of 8 hollow specimens); the supplied 127000 MPa swaps the first digits (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 127000,
+   "to": 217000,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: Elastizitaetsmodul E = 2.17 10^5 N/mm2 (mean of 8 hollow specimens); the supplied 127000 MPa swaps the first digits (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Mean AXIAL stress  (MPa)",
+   "from": 170,
+   "to": 255,
+   "decision": "d146",
+   "source": "Troost, Akin & Klubberg 1987, Table 2 p. 482, series 3/11 (Lastfall 3): sigma_xm/sigma_W = 0.75 with sigma_W = 340 MPa, i.e. 255 MPa, as for Lastfall 2 and in the caption of Fig. 3 (sigma_xm/sigma_W = 0.75, sigma_ym/sigma_W = 0.62, tau_xym/sigma_W = 0.26); the supplied 170 MPa (0.5 sigma_W, also in FatLim row 280) contradicts both (maintainer, 16 December 2026)"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Load ratio (AXIAL)",
+   "from": -0.11688311688311688,
+   "to": 0.0851063829787234,
+   "decision": "d146",
+   "source": "R = (255 - 215)/(255 + 215) after the mean-stress correction of row 12"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Mean AXIAL load (N)",
+   "from": 14014.016509133355,
+   "to": 21021.024763700032,
+   "decision": "d146",
+   "source": "axial load scaled with the corrected mean stress (255/170), as row 11"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }

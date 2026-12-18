@@ -20,7 +20,7 @@
 
 ## Original formulation
 
-Zhu et al. (2018, Eq. 13, p. 8) write the modified SWT parameter on the maximum-damage plane as:
+Zhu et al. (2018, Eq. 13, p. 281) write the modified SWT parameter on the maximum-damage plane as:
 
 ```math
 \mathrm{DP}_{\mathrm{MSWT}} = 2\,a\,\Delta\varepsilon\,\langle\sigma_{\max}\rangle
@@ -31,7 +31,13 @@ where $\langle x \rangle = \max(x, 0)$, $\Delta\varepsilon$ is the normal strain
 $\sigma_{\max}$ is the maximum normal stress, and $\Delta\gamma$ and $\Delta\tau$ are the
 engineering shear strain and shear stress ranges on the candidate plane. Under plastic
 incompressibility ($\nu_p = 0.5$), $a \le 0.375$ favours shear planes, $0.375 < a < 0.5$ gives
-mixed planes, and $a \ge 0.5$ favours tensile planes.
+mixed planes, and $a \ge 0.5$ favours tensile planes. Zhu et al. predict life with Eq. (15),
+p. 281, which is Eq. (13) on the axial plane of a fully reversed axial test with the Basquin and
+Coffin–Manson curves:
+
+```math
+\mathrm{DP}_{\mathrm{MSWT}} = 4a\,\frac{\sigma_f'^2}{E}\,(2N_f)^{2b} + 4a\,\sigma_f'\,\varepsilon_f'\,(2N_f)^{b+c}.
+```
 
 ## Repository implementation
 
@@ -54,11 +60,14 @@ Because the selection metric equals DP itself, `MSWT` and `MSWT_ext` return iden
 - *Shear rule.* Non-proportional shear range uses the default `rss` convention.
 - *Constant validation and default.* `a_MSWT` is validated finite in $[0, 1]$ (raising `ValueError`
   outside); when omitted in `multifat-run`, it defaults to `0.5` with a `RuntimeWarning`.
-- *Weighting correction (2026-10-18, finding U2).* Earlier revisions halved the shear coefficient,
-  giving half its intended weight; when loading pre-fix upstream calibration records, `load_constants`
+- *Weighting correction (2026-10-18, finding U2).* Earlier revisions evaluated
+  $a\,\langle\sigma_{\max}\rangle\,\Delta\varepsilon/2 + (1-a)\,\Delta\gamma\,\Delta\tau/4$, which gave the
+  shear term twice its intended weight relative to the normal term; the lives are those of Eq. (13)
+  with $a' = a/(2 - a)$. When loading pre-fix upstream calibration records, `load_constants`
   automatically converts old values via $a' = a / (2 - a)$.
 - *Life curve.* Uses the shared power-law master curve $\mathrm{DP} = A N_f^b$
-  ([README](README.md#from-damage-parameter-to-life-the-master-curve)).
+  ([README](README.md#from-damage-parameter-to-life-the-master-curve)) instead of Eq. (15), which
+  needs the strain–life constants $\sigma_f', \varepsilon_f', b, c$.
 
 ## Material constants and inputs
 
@@ -70,8 +79,9 @@ Because the selection metric equals DP itself, `MSWT` and `MSWT_ext` return iden
 
 ## Calibration
 
-1. **Original procedure (Zhu et al., 2018, Section 4.1, p. 14).** Identify $a$ by bringing the
-   axial and torsional damage-parameter–versus–life curves as close together as possible.
+1. **Original procedure (Zhu et al., 2018, Section 4.1, pp. 283–284).** Identify $a$ by bringing the
+   axial and torsional damage-parameter–versus–life curves as close together as possible. Table 3
+   gives 0.35 (TC4), 0.38 (GH4169), 0.32 (wrought Ti-6Al-4V) and 0.5 (sintered porous iron).
 2. **Repository (`multifat-pipeline`).** When `a_MSWT` is absent from the workbook and `--constants`,
    the pipeline searches $a_\mathrm{MSWT} \in [0, 1]$ to minimise the $\ln N_f$ scatter of the
    $R = -1$ tension and torsion failures around one master curve. Unlike arbitrary search bounds,
@@ -171,17 +181,22 @@ uv run multifat-pipeline --material Al7075_T6 --models MSWT --results-dir Result
 
 ## Verification and limitations
 
+- [`tests/methods/test_mswt.py`](../../tests/methods/test_mswt.py) checks the source: Eq. (13) of the
+  repository on the axial plane equals Eq. (15) with the Table 1 constants of Zhu et al. (2018), and
+  $a = 1$ gives four times the SWT product. The Section 4.1 rule applied to the Table 1 curves over
+  $10^2$–$10^6$ cycles reproduces $a = 0.32$ for wrought Ti-6Al-4V (0.318), but not TC4 (0.30
+  against 0.35) or GH4169 (0.35 against 0.38): the paper does not say which data or life range it
+  used (strict `xfail`).
 - [`tests/test_method_audit.py`](../../tests/test_method_audit.py) verifies the Eq. (13) scalar
   value; [`tests/test_pipeline.py`](../../tests/test_pipeline.py) verifies the $a/(2-a)$ migration
   on legacy calibration records.
-- Attribution/scope review and experimental benchmark reproduction from Zhu et al. (2018) remain
-  outside current tests.
+- No experimental life of the paper is reproduced: its test data are given only in figures.
 
 ## References
 
 - S.-P. Zhu, Z.-Y. Yu, J. Correia, A. De Jesus, F. Berto (2018), Evaluation and comparison of
   critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials,
-  *International Journal of Fatigue* 113, 213–229.
+  *International Journal of Fatigue* 112, 279–288.
   <https://doi.org/10.1016/j.ijfatigue.2018.03.028>
 - Y. Jiang (2000), A fatigue criterion for general multiaxial loading, *Fatigue & Fracture of
   Engineering Materials & Structures* 23(1), 19–32.

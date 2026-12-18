@@ -143,6 +143,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
     from multifat.eval import plane_search
 
     damage, metric = evaluate_planes(method, pool, params)
+    key_fn = getattr(method, "tie_key_on_planes", None)
     return plane_search.select_with_ties(
         method.name,
         damage,
@@ -151,6 +152,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
         metric,
         BestCP,
         critical_only=plane_search.critical_only(method),
+        selection_tie_key=None if key_fn is None else key_fn(S0r=pool.S0r, S1r=pool.S1r),
     )
 
 
@@ -295,7 +297,10 @@ def _apply_harmonic_overrides(
     zero = np.abs(span) <= eps
     len_sin = np.sqrt(_rowwise_dot(sin_vec, sin_vec))
     len_cos = np.sqrt(_rowwise_dot(cos_vec, cos_vec))
-    pick_sin = len_sin > eps
+    # relative test: stress (MPa) and elastic strain on the same plane must take the same
+    # direction; an absolute eps picked the sine direction for one and the cosine for the other
+    # on near-degenerate planes (VSE -29 %, scientific review)
+    pick_sin = len_sin > 1e-10 * np.maximum(len_sin, len_cos)
     direction = np.where(pick_sin[:, None], sin_vec, cos_vec)
     dir_norm = np.where(pick_sin, len_sin, len_cos)
     active = ~zero & (dir_norm > eps)

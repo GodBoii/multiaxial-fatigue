@@ -17,7 +17,10 @@ enclosing the deviatoric path (p. 6) without giving a construction; because the
 Hershey-Hosford norm is centrally symmetric, the minimal ball for a single-harmonic
 history is centred at ``S_mean`` and its radius is maximized over 720 phase angles,
 reproducing in-phase Table A.1 rows exactly and incremental out-of-phase rows within
-about 0.8 percentage points.
+about 0.8 percentage points. With ``m`` at the cap (t_-1/f_-1 >= 0.5852) the criterion no
+longer meets the torsion limit: reversed torsion at t_-1 gives sigma_e,a = t_-1/0.5852 instead
+of b_-1 (e.g. +21 % on 42CrMo4_FABEST, +41 % on 42CrMo4_Reis); torsion tests are then
+over-predicted in damage (scientific review, d125; the cap follows the source).
 """
 
 from __future__ import annotations

@@ -108,7 +108,8 @@ Infinite values are written as the string `"inf"`.
 `IneligibleHistoryError` names the reason. Refused: a curve of another method or variant; a method
 with a **native life law** (`native_life`), because accumulation through a single Basquin curve of its
 damage parameter is not its formulation; a strain-needing method on a history without strain; a method
-declaring `requires_nonlocal`; an event outside a criterion's loading scope (`LoadingScopeError`, for
+declaring `requires_nonlocal`; a method declaring `requires_specimen_frame` (CARSPA, defined in the
+specimen frame of its paper, which a history does not declare; decision d134); an event outside a criterion's loading scope (`LoadingScopeError`, for
 example GOLOS, defined for fully reversed in-phase plane stress only), reported with the method and
 the event; a missing variant; a non-proportional history (unless allowed). Native-life methods stay
 usable for damage parameters per event through `event_damage_parameters(history, model, params,
@@ -145,12 +146,14 @@ Matrix of the enabled registered methods (`python -m multifat.history.eligibilit
 | `ZHANGYAO` | no | no | no | yes |  |
 | `KUJAWSKI2021` | yes | no | no | yes |  |
 | `BP` | no | no | no | yes |  |
+| `BOLCHOUN` | no | yes | yes | refused | native life law |
 | `CAIM` | no | no | no | yes |  |
 | `SWTD` | yes | no | no | yes |  |
 | `OTT` | no | no | no | yes |  |
 | `TVEIT2025` | no | yes | no | refused | native life law |
 | `LIUMAHADEVAN` | no | yes | no | refused | native life law |
 | `DANGVAN` | no | no | no | yes |  |
+| `CARSPA` | no | no | no | refused | needs the specimen frame |
 | `CROSSLAND` | no | no | no | yes |  |
 | `SIH` | no | no | no | yes |  |
 | `WANG2018` | no | no | yes | yes |  |
@@ -164,7 +167,6 @@ Matrix of the enabled registered methods (`python -m multifat.history.eligibilit
 | `PDS_FS` | yes | no | yes | yes |  |
 | `SINES` | no | no | no | yes |  |
 | `PAPADOPOULOS` | no | no | no | yes |  |
-| `PCR` | no | no | no | yes |  |
 | `PI` | no | no | no | yes |  |
 | `RFB` | no | no | no | yes |  |
 | `VHN` | no | no | no | yes |  |
@@ -195,6 +197,36 @@ history, native-life method, missing strain, a material without a setup) is reco
 `status` and the run continues; `on_refusal="raise"` stops at the first. The checks that make this
 exact (proportional node histories) and the approximations are those above; nothing here validates a
 criterion.
+
+## Non-proportionality factor of a strain path
+
+`history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor $f_{NP}$ and the
+maximum principal strain range $\Delta\varepsilon_I$ of Itoh, Sakane, Ohnami and Socie (1995),
+J. Eng. Mater. Technol. 117:285-292, [doi:10.1115/1.2804541](https://doi.org/10.1115/1.2804541),
+for a strain history sampled uniformly in time over one period:
+
+$$
+f_{NP}=\frac{1.57}{T\,\varepsilon_{I\max}}\int_0^T\left|\sin\xi(t)\right|\varepsilon_I(t)\,dt,\qquad
+\Delta\varepsilon_I=\max_t\left[\varepsilon_{I\max}-\cos\xi(t)\,\varepsilon_I(t)\right],
+$$
+
+with $\varepsilon_I(t)$ the largest absolute principal strain, $\varepsilon_{I\max}$ its maximum over
+the cycle and $\xi(t)$ the angle between their directions on Mohr's circle (twice the angle between
+the principal directions). $f_{NP}=0$ for a proportional path and about 1 for the circular
+(90 deg out-of-phase) path in the $\gamma/\sqrt3$-$\varepsilon$ plane. It is a **path measure**:
+the low-cycle criterion $\Delta\varepsilon_{NP}=(1+\alpha f_{NP})\Delta\varepsilon_I$ (Eq. 9),
+whose $\alpha$ is the additional cyclic hardening under 90 deg out-of-phase strain control, is not
+implemented. `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (all 14 paths), Table A1 and
+Table 2 of the paper; the repository choices (sign of $\cos\xi$, three-dimensional angle, ties,
+sampling) are in the module docstring.
+
+`history.np_factor.kanazawa_rotation_factor(E_hist, surface_normal)` returns the rotation factor
+$F$ of Kanazawa, Miller and Brown (1979), Fatigue Fract. Eng. Mater. Struct. 2:217-228,
+[doi:10.1111/j.1460-2695.1979.tb01357.x](https://doi.org/10.1111/j.1460-2695.1979.tb01357.x): the
+shear strain range at 45° to the plane of maximum shear strain range, over that maximum, on the
+planes perpendicular to the free surface. `kanazawa_F_sinusoidal(lam, phi, nu)` is its closed form
+for sinusoidal axial-torsion straining (Eq. 10), which the definition reproduces
+(`tests/methods/test_kanazawa_np_factor.py`).
 
 ## Limits
 

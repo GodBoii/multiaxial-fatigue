@@ -270,3 +270,31 @@ def fatigue_index_summary(df, material: str):
             }
         )
     return pd.DataFrame(records)
+
+
+def _pure_reversed(case: dict, slot: tuple[int, int], tol: float) -> bool:
+    h = case["harmonics"]
+    amplitude = np.hypot(np.asarray(h["S_sin"], float), np.asarray(h["S_cos"], float))
+    others = amplitude.copy()
+    i, j = slot
+    others[i, j] = others[j, i] = 0.0
+    return bool(
+        float(np.abs(np.asarray(h["S_mean"], float)).max()) <= tol
+        and amplitude[i, j] > tol
+        and float(others.max()) <= tol
+    )
+
+
+def is_axial_reference(case: dict, tol: float = 1e-9) -> bool:
+    """True for a pure uniaxial R = -1 axial limit state (no mean, axial amplitude only)."""
+    return _pure_reversed(case, (1, 1), tol)
+
+
+def is_torsion_reference(case: dict, tol: float = 1e-9) -> bool:
+    """True for a pure R = -1 torsion limit state (no mean, axial-hoop shear amplitude only)."""
+    return _pure_reversed(case, (0, 1), tol)
+
+
+def is_reference(case: dict, tol: float = 1e-9) -> bool:
+    """Reference limit state: sigma_-1 or tau_-1 itself, an input of the criteria (d118)."""
+    return is_axial_reference(case, tol) or is_torsion_reference(case, tol)

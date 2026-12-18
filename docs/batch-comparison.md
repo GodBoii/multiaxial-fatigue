@@ -27,7 +27,7 @@ tests on the same material from different sources. This page asks:
   the S-N curves. A transfer therefore tests the data of the two batches, not the methods.
 - **Direction matters for safety.** Calibrating on the softer Santus batch is conservative for the
   other two. Calibrating on Reis or FABEST is non-conservative for Santus: the load must be reduced
-  by a further 15–25 % to cover 95 % of the Santus tests.
+  by a further 13–23 % to cover 95 % of the Santus tests.
 
 These are descriptive results for one steel and three sources. They do not rank the methods in
 general.
@@ -225,7 +225,7 @@ every assessed failure of the batches compared.
 
 ## Results: 42CrMo4
 
-Run of 10 November 2026. 43 methods ran on every batch. TVEIT2025 was skipped (constants not
+Run of 10 December 2026. 45 methods ran on every batch. TVEIT2025 was skipped (constants not
 supplied), GOLOS is out of scope, and SSF runs only where its published surface applies.
 
 ### The batches without any method
@@ -252,6 +252,22 @@ The yardstick, from the FABEST database (`fabest_summary.csv`; one material batc
 | Axial, all unnotched | 27 | 4 | 484–658 | 0.081 | 0.31 |
 | Axial, one drawing (tube 8.1/7 mm) | 7 | 3 | 561–655 | 0.063 | 0.15 |
 | Torsion, all unnotched | 3 | 2 | 397–432 | 0.046 | 0.09 |
+
+Split by laboratory (`fabest_laboratories.csv`): a one-way random-effects analysis of variance
+of ln S between the axial series, with the laboratory as group. On one specimen drawing the
+geometry and the finish are fixed, so the between-laboratory part is the laboratory effect
+(machine, alignment, control, operator):
+
+| Axial series | Laboratories (series) | SD between series of one laboratory | SD between laboratories | One series, any laboratory |
+| --- | --- | --- | --- | --- |
+| One drawing (tube 8.1/7 mm) | CTU (2), PBS (2), PSI (3) | 0.031 | 0.062 | 0.070 |
+| All unnotched | CTU (20), PBS (3), PSI (3), TUO (1) | 0.061 | 0.079 | 0.100 |
+
+- **The laboratory weighs twice as much as the series.** On the same drawing, CTU tests about
+  12 % weaker than PBS and PSI. With three laboratories the estimate is rough (two degrees of
+  freedom), but it agrees with the spread of all 27 series.
+- Over all series, the within-laboratory part includes the specimen types that CTU varied on
+  purpose (solid and hollow, hourglass and dog-bone, turned and ground).
 
 Variance split (`reference_components.csv`). The variance of ln S between the datasets is the
 sum of a material-batch part and a test-series part; the latter is taken from FABEST:
@@ -334,9 +350,9 @@ method-free prediction $q(B|A) - q(A|A)$ (`transfer_prediction.csv`):
   other. It does not discriminate between methods; their ranking in a transfer is inherited
   from their own-batch bias.
 - **Nearly all of the shift is on the axial path**, in line with the method-free comparison.
-- **Direction.** From Santus to the stronger batches the median bias is +0.24 to +0.25
-  (conservative). From Reis or FABEST to Santus it is −0.09 and −0.17 (non-conservative). Between
-  Reis and FABEST it is +0.13 and −0.01.
+- **Direction.** From Santus to the stronger batches the median bias is +0.23 to +0.25
+  (conservative). From Reis or FABEST to Santus it is −0.11 and −0.17 (non-conservative). Between
+  Reis and FABEST it is +0.11 (Reis to FABEST) and −0.02 (FABEST to Reis).
 
 ![Load factor covering 95 % of the tests](images/batch_comparison_42CrMo4_designer.png)
 
@@ -346,23 +362,24 @@ normal model of $e_L$ (`transfer_designer.csv`, median over the methods, same te
 
 | Target | Own batch | From Santus | From Reis | From FABEST |
 | --- | --- | --- | --- | --- |
-| Santus | 1.10 | — | 1.26 | 1.35 |
+| Santus | 1.11 | — | 1.26 | 1.37 |
 | Reis | 1.08 | 0.92 | — | 1.14 |
-| FABEST | 1.17 | 0.96 | 1.09 | — |
+| FABEST | 1.17 | 0.96 | 1.11 | — |
 
-Without tests on the batch, a designer who takes the constants from a stronger lot of the same
-steel needs 15–25 % more margin on the load.
+In this steel, a designer who takes the constants from a stronger lot needed 13–23 % more margin on
+the load to cover the Santus tests (two transfers, 18 target tests, normal model of $e_L$); this is
+the size of the effect here, not a general design margin.
 
 ### SSF on a batch it was not fitted on
 
 The SSF surface is published for the Reis batch (decision [d103](decision-log.md#d103)). Applied
 to FABEST with Reis's torsion curve (`transfer_cells.csv`):
 
-| Path ($n$) | SSF bias | SSF RMS | Median RMS, other 43 methods |
+| Path ($n$) | SSF bias | SSF RMS | Median RMS, other methods (47-48) |
 | --- | --- | --- | --- |
 | T (20) | −0.003 | 0.040 | 0.089 |
 | AT-IP (18) | +0.002 | 0.040 | 0.192 |
-| AT-NP (21) | −0.028 | 0.075 | 0.167 |
+| AT-NP (21) | −0.028 | 0.075 | 0.161 |
 | A (20) | +0.168 | 0.172 | 0.193 |
 
 The explanation is in the method-free comparison: the torsion and multiaxial curves of Reis and
@@ -379,7 +396,7 @@ skipped on Santus, whose torsion tests with a mean shear are outside its R = −
   ($b = -0.002 \pm 0.027$), and 4 torsion failures for MWHS. Since decision
   [d106](decision-log.md#d106) the master-curve methods are skipped there, and only the native
   MOREL runs. FS, FIN, MDC, MMCCM and LIUMAHADEVAN cannot be calibrated on it either.
-- **Transfer from Berto.** `Ti6Al4V_Meneghetti` can still be predicted from `Ti6Al4V_Berto` (42 methods,
+- **Transfer from Berto.** `Ti6Al4V_Meneghetti` can still be predicted from `Ti6Al4V_Berto` (50 methods,
   Berto's curves and Summary). The shift equals its method-free prediction: −0.227 on the axial
   path and +0.147 in torsion (`transfer_prediction.csv`). The reverse transfer is skipped for the
   same reason as the own batch.
@@ -398,7 +415,10 @@ skipped on Santus, whose torsion tests with a mean shear are outside its R = −
 
 ## Open questions
 
-1. **More FABEST series.** Importing the other unnotched FABEST series
-   ([#65](https://github.com/andreachiocca/multiaxial-fatigue/issues/65)) would let the
-   series scatter be estimated per laboratory and specimen type, and would firm up the torsion
-   yardstick, which rests on three series.
+1. **More FABEST series.** The laboratory split above is computed from all the unnotched
+   fully reversed series of the source file, without importing them. Importing the other
+   unnotched series as datasets ([#65](https://github.com/andreachiocca/multiaxial-fatigue/issues/65))
+   would add assessed tests only where a laboratory also tested mean stresses (PBS: R = 0, 0.3,
+   -2 and -5 on the same tube; UNIOVI: R = 0.1 on solid specimens, without fully reversed
+   design tests). The torsion yardstick still rests on three series: FABEST has no other unnotched
+   torsion series.

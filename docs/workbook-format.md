@@ -23,6 +23,11 @@ axial R = -1 fatigue limit was obtained: `push-pull`, `rotating bending`, `plane
 or `bending`. The value is kept with the source of `Sigm1`, reported in the validation
 summary, and maps the limit onto the FatPy keys `fat_lim_ten_m1` (push-pull) or
 `fat_lim_ben_m1` (bending). It does not change the limit value used by the models.
+An optional column `Material class` declares the material family: `steel`, `cast iron`,
+`aluminium alloy`, `titanium alloy` or `other` (one value for the whole Summary). The
+uniform material law, implemented in its steel form, estimates missing strain-life
+constants only for `steel` or an undeclared class; for another class no estimate is made
+and the models that need it are skipped (issue #176).
 
 | Parameter | Header contains | Required at load |
 |---|---|---|
@@ -152,11 +157,13 @@ constants are missing is skipped and reported; the other models still run.
 | ZHANGYAO | `Sigm1`, `Taum1` | `Su`: needed only when a plane carries a mean normal stress |
 | KUJAWSKI2021 | - | - |
 | BP | `Sigm1`, `Taum1` | `Sig0`: Boehme et al. 2026 Eq. (1) from Su and Sigm1; `Tau0`: Boehme et al. 2026 Eq. (2); `Su`: only to estimate Sig0 |
+| BOLCHOUN | `b0`, `b_OP`, `b_fat`, `delta_OP`, `lambda_OP`, `sigma_f`, `sigma_f_OP`, `tau_f` | - |
 | CAIM | `Sigm1`, `Taum1` | `Sig0`: Boehme et al. 2026 Eq. (1) from Su and Sigm1; `Tau0`: Boehme et al. 2026 Eq. (2); `Su`: only to estimate Sig0 |
 | SWTD | - | - |
 | OTT | `Sigm1`, `Taum1` | `m_OTT`: m(kappa = Taum1/Sigm1), not allowed to exceed 2.767; `A_OTT`: 2 Sigm1/Sig0 - 1; `Sig0`: Boehme et al. 2026 Eq. (1), obtained from Su and Sigm1; `Su`: used only for estimating Sig0 |
 | TVEIT2025 | `A_TVEIT`, `C_TVEIT`, `K_TVEIT`, `L_TVEIT` | `Sigm1_TVEIT`: Sigm1 of the workbook; `Taum1_TVEIT`: Taum1 of the workbook; `npts_TVEIT`: 1001; `min_blocks_TVEIT`: 400; `max_blocks_TVEIT`: 60000; `tol_alpha_TVEIT`: 0.01; `tol_damage_TVEIT`: 0.001 |
 | DANGVAN | `Sigm1`, `Taum1` | - |
+| CARSPA | `Sigm1`, `Taum1` | `m_sigma`: -1/b_fat; needed only when the principal directions rotate within the window; `b_fat`: only to estimate m_sigma; `c_CARSPA`: 0.5 (Tables 2-4 of the source) |
 | CROSSLAND | `Sigm1`, `Taum1` | - |
 | WANG2018 | `Sigm1`, `Taum1` | `Sig0`: Eq. (19): sqrt(2) Sigm1; `Tau0`: Eq. (19): 4 Taum1 / (2 Sigm1 / Sig0 + 1) |
 | WANG2022 | `Sigm1`, `Sy`, `Taum1` | - |
@@ -169,7 +176,6 @@ constants are missing is skipped and reported; the other models still run.
 | PDS_FS | `Sy`, `k_PDS` | - |
 | SINES | `Sigm1`, `Su`, `Taum1` | - |
 | PAPADOPOULOS | `Sigm1`, `Taum1` | - |
-| PCR | `Sigm1`, `Taum1` | `Sig0`: Boehme et al. 2026 Eq. (1) from Su and Sigm1; `Su`: only to estimate Sig0 |
 | PI | `Sigm1`, `Taum1` | - |
 | RFB | `Sigm1`, `Taum1` | `Sig0`: estimated from Su and Sigm1 by Eq. (1) of Boehme et al. 2026; `Su`: used only to estimate Sig0 |
 | SIH | `Sigm1`, `Taum1` | `Sig0`: required for mean stresses (Table 1); `Tau0`: Eq. (7): 4 Taum1 / (2 Sigm1 / Sig0 + 1) |

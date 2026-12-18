@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Sequence
 
 from multifat.cli.compare import collect_all_results
-from multifat.report.ranking import evaluate_ranking
+from multifat.report.ranking import evaluate_ranking, write_paired_bootstrap
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -125,6 +125,19 @@ def format_ranking_summary(res) -> str:
             )
             lines.append(f"  - {fam:15s}: {counts_str}")
 
+    # 5. Dataset-level paired bootstrap (d137)
+    paired = res.paired_bootstrap
+    if paired is not None and not paired.se.empty:
+        lines.append(
+            f"\n5. Dataset-Level Paired Bootstrap ({paired.n_boot} resamples of the datasets):"
+        )
+        lines.append("-" * 80)
+        se = paired.se.sort_values("Z").head(10).copy()
+        se["Z"] = se["Z"].map(lambda x: f"{x:+.3f}")
+        se["SE_dataset"] = se["SE_dataset"].map(lambda x: f"{x:.3f}")
+        lines.append(se.to_string(index=False))
+        lines.append("  (ranking_paired_pairs.csv: dZ, SE_dZ and P_A_better for every pair)")
+
     lines.append("=" * 80)
     return "\n".join(lines)
 
@@ -176,6 +189,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     cells_path = out_dir / "ranking_cell_stats.csv"
     res.cell_stats.drop(columns=["_errors"]).to_csv(cells_path, index=False)
+    write_paired_bootstrap(res.paired_bootstrap, out_dir)
 
     if not res.loading_type_stats.empty:
         lt_path = out_dir / "ranking_loading_type_stats.csv"

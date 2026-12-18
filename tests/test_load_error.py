@@ -42,7 +42,7 @@ def test_non_homogeneous_damage_parameter_has_no_degree():
     )
 
 
-@pytest.mark.parametrize("name", ["FIN", "SWT", "FS", "PCR"])
+@pytest.mark.parametrize("name", ["FIN", "SWT", "FS", "PI"])
 @pytest.mark.parametrize("ratio", [0.8, 1.0, 1.3])
 def test_scaled_load_reaches_the_master_curve(name, ratio):
     """DP(s* x) = DP_fit with s* = exp(-e_L), for closed-form and iterative paths alike."""

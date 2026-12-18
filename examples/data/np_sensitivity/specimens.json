@@ -1,0 +1,50 @@
+{
+ "_about": "Specimen geometry of the multiaxial in-phase / out-of-phase tests, for the thin-tube study of examples/np_tubes.py (docs/np-sensitivity.md). The study and the grouping (thin tubes; small solid specimens kept apart) follow an idea of J. Papuga (personal communication to the maintainer, December 2026): in a thin-walled tube the whole wall is near the peak stress, so the out-of-phase effect on crack nucleation is not masked by a stress gradient; very small solid specimens may also be dominated by nucleation, but in torsion they keep the relative surface gradient chi = 2/d.",
+ "thin_wall_rule": "t / r_m <= 0.2 (r_m mean radius); the strict thin-shell bound t / r_m <= 0.1 is reported per dataset",
+ "datasets": {
+  "42CrMo4_FABEST": {
+   "group": "thin_tube",
+   "D_o_mm": 8.1,
+   "D_i_mm": 7.0,
+   "evidence": "Experimental_Data/PROVENANCE.md (PBS hollow hourglass, outer/inner diameter 8.1/7 mm); workbook Diameter 8.1",
+   "shear_radius": "not stated by the source (assumed outer surface)"
+  },
+  "Al7075_T651_Wang": {
+   "group": "thin_tube",
+   "D_o_mm": 12.5,
+   "D_i_mm": 10.5,
+   "evidence": "Wang et al., Theor. Appl. Fract. Mech. 96 (2018), doi:10.1016/j.tafmec.2017.10.007, Fig. 1; Experimental_Data/PROVENANCE.md; workbook Diameter 12.5",
+   "shear_radius": "not stated by the source (assumed outer surface)"
+  },
+  "34Cr4": {
+   "group": "thin_tube",
+   "D_o_mm": 34.0,
+   "D_i_mm": 32.0,
+   "evidence": "workbook only (Diameter 34, Hole diameter 32, hollow cylinder); the original report (Heidenreich, FKM-Heft 105, 1983) is not checked",
+   "shear_radius": "not stated in the workbook (assumed outer surface)"
+  },
+  "42CrMo4_Reis": {
+   "group": "small_solid",
+   "D_o_mm": 6.3,
+   "D_i_mm": 0.0,
+   "evidence": "Anes et al., Int. J. Fatigue 62 (2014) 21-33, doi:10.1016/j.ijfatigue.2013.05.004, Fig. 2 (solid hourglass, minimum diameter 6.3 mm); workbook Diameter 6.3 for the multiaxial rows",
+   "shear_radius": "outer surface (solid section)"
+  },
+  "S65A": {
+   "group": "small_solid",
+   "D_o_mm": 6.0,
+   "D_i_mm": 0.0,
+   "evidence": "Bomas et al., Fatigue Fract. Eng. Mater. Struct. 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 and Fig. 1 (smooth solid specimens, net diameter 6 mm, ground, axial force + torsional moment); SAE 52100 bainitic (decision d124); workbook Diameter 6",
+   "shear_radius": "outer surface (solid section)"
+  }
+ },
+ "excluded": {
+  "25CrMo4": "hollow cylinder 33.6/32 mm, axial + torsion + internal pressure: the workbook copies the pressure amplitude into the radial-stress columns, and the meaning of the channels has to be checked on Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488 before use",
+  "AISI316L": "tube, but out-of-phase tests only (no in-phase reference)",
+  "Al7075_T6": "solid 14 mm specimens (not small)",
+  "30NCD16": "solid specimens in bending-torsion (Lasserre & Froustey 1992), stress gradient",
+  "CX18": "solid specimens in bending-torsion (Lasserre & Froustey 1992), stress gradient",
+  "982FA": "solid specimens in bending-torsion (Nishihara & Kawamoto 1945), stress gradient",
+  "Ti6Al4V_Delahay": "plane bending-torsion, stress gradient"
+ }
+}

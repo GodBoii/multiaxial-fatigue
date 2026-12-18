@@ -11,8 +11,9 @@ non-integer, and this holds for every row in such a group.
 
 Open decisions are listed at the end of each section; every changed cell carries an Excel comment.
 
-**Overlay layer.** Five workbooks carry corrections that are not in their supplied files: `2_CX18`,
-`3_25CrMo4`, `4_30NCD16`, `7_982FA` and `8_AISI316L`. Those files are kept byte-identical to the
+**Overlay layer.** Eleven workbooks carry corrections that are not in their supplied files: `1_Ti6Al4V_Meneghetti`,
+`2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `13_S65A`,
+`14_42CrMo4_Reis` and `Al7075_T6` (the list is `src/multifat/imp/overlay_files/`). Those files are kept byte-identical to the
 version their source supplied (`upstream` 71eaac3 and later). Each correction is a machine-readable
 operation in `src/multifat/imp/overlay_files/<stem>.overlay.json`, with its decision and source, the value it replaces
 (checked on every application) and the SHA-256 of the file it applies to. The importer applies it in
@@ -43,7 +44,7 @@ What the revised files contain compared with the previous workbooks (`tools/audi
 |---|---|---|---|
 | `14_42CrMo4_Reis.xlsx` (new) | the 29 Anes/Reis rows of the previous 42CrMo4_Santus.xlsx (25 failures, 4 run-outs, including N1), in the revised layout; Summary rows Anes IJF 58 and FFEMS 37 with E 206000, nu 0.3, Su 1100, Sy 980 and the strain-life constants sigma_f 1154 MPa, b -0.061, epsilon_f 0.180, c -0.53 (new Summary columns) | Anes et al., IJF 58 (2014) Table 1 p. 2 | d055 |
 | `15_Ti6Al4V_Berto.xlsx` (new) | the 48 Berto rows of the previous Ti6Al4V_andrea_(AXIAL).xlsx; Summary E 110000, nu 0.3, Su 978, Sy 894, fatigue limits 475.74 / 388.25 MPa at 2e6 cycles, R = -1 | Berto et al., FFEMS 38 (2015): Table 1 p. 3, text p. 9, Table 3 p. 5 | d055 |
-| `8_AISI316L.xlsx` | N6: torsional phase 90 on Non_prop_1-11; N8: the 8 Janssens Table 4 rows (Uniaxial_10-14, Torsional_8-9, Non_prop_12) | Janssens 2018 Table 4 p. 4 | d056 |
+| `8_AISI316L.xlsx` | N6: torsional phase 90 on Non_prop_1-11; N8: the 8 Janssens Table 4 rows (Uniaxial_10-14, Torsional_8-9, Non_prop_12), removed again on 2026-12-10 (d128: not in the author's corrected workbook) | Janssens 2018 Table 4 p. 4 | d056, d128 |
 | `8_AISI316L.xlsx` | Summary: Janssens E 193000, nu 0.3; Braun E, nu set to Null (were 219000 / 0.29) | Zhu et al. 2019 p. 8; Braun 2024 p. 8 gives 219 GPa / 0.29 as the X-ray elastic constants of the (220) planes for residual stresses, not bulk values | d056 |
 | `8_AISI316L.xlsx` | Braun plain rows: Mean AXIAL stress Null -> sigma_a (17 rows) | R = 0 tests, Braun 2024 Fig. 13(i); values of the previous workbook (load ratio 0) | ruling, see below |
 | `2_CX18`, `4_30NCD16`, `3_25CrMo4`, `7_982FA` | nu Null -> 0.3 on every Summary source row | Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123 ("nu_Stahl = 0,30"); not given in the FatLim tables (Boehme & Papuga 2024 Table 1) | d059 |
@@ -88,13 +89,377 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
 - Fatigue-limit datasets: the pure R = -1 rows do not match the Summary limits used as reference, so the
   fatigue index errors mostly measure that mismatch until it is resolved:
   - CX18: rows 2-3 give 310 / 179 MPa, as FatLim's XC18 (Boehme & Papuga 2024 Table 1: 332 / 186 MPa),
-    but the Summary holds the 30NCD16 values 710 / 450 MPa.
+    but the Summary holds the 30NCD16 values 710 / 450 MPa. Resolved 2026-11-30 (d121): the overlay sets
+    the XC18 values of Lasserre & Froustey 1992 (Tables 2 and 4: Rm 520, Re 350, E 210000, 310 / 179 MPa)
+    and the phases 0 and 45 deg of Table 4 for the two 230 / 133 MPa limits (supplied: 60 and 90 deg).
   - 30NCD16: rows 2-3 give 710 / 450 MPa (Summary average 685 / 430 over the 1992 and 1989 papers); rows
-    12-13 give 310 / 179 MPa, the XC18 values again.
-  - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa.
-  - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa).
+    12-16 give 310 / 179 MPa and the combined XC18 limits of Table 4 again. Resolved 2026-11-30 (d121):
+    the overlay clears rows 12-16.
+  - CX18, 30NCD16: the 1992 rows are labelled `AXIAL` in `derived from (AXIAL/BENDING) load`, but
+    Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion. Resolved 2026-12-03 (d122): the
+    overlays record `BENDING` on those rows and `bending` in a new Summary column `Axial fatigue limit
+    loading`. Resolved 2026-12-09 (d123) for the 1989 paper (doi:10.1016/0142-1123(89)90436-2): Summary row 3
+    is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper: source
+    open (possibly Froustey's 1987 thesis). Resolved 2026-12-09 (d127): row 20 (a copy of row 7) and rows 29,
+    36-39 (the 1992 tests of rows 6, 8-11 published again in 1989) are cleared; 27 limit states remain.
+  - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa. Resolved 2026-12-09 (d124):
+    the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
+    Table 3), while the Summary held Gough's S65A steel; the overlay sets the Bomas values (Rm 2467, Rp0.2 2115,
+    E 202000, 866 / 541 MPa at 1e7) and corrects the mean stress of row 5 (R = 0.5: 1251, not 1668 MPa).
+  - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa). Resolved 2026-12-10 (d129): the three batches
+    are separate datasets (`5_34Cr4` = Heidenreich et al. 1984 with 410 / 256 MPa from its rows 2-3, as in
+    Papadopoulos et al. 1997 Table 2; `21_34Cr4_Zenner1983`; `22_34Cr4_FKM105`, written by `tools/split_34cr4.py`).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
+
+## Material class of every workbook (d147, 16 December 2026)
+
+Every overlay adds a Summary column `Material class` (header, each source row and the Average row),
+so that family-specific empirical estimates are applied only where they hold (issue #176):
+
+| Class | Workbooks |
+|---|---|
+| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105` |
+| cast iron | `11_GJS600`, `12_GGG60` |
+| aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
+| titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
+
+Thirteen workbooks had no overlay before; theirs holds only this column. Every dataset fingerprint
+changes with it (the class is a material property); the supplied files are unchanged.
+
+A workbook with an overlay is re-saved in memory before its Dataset sheet is read, which can change
+the last binary digit of a formula cell. For `15_Ti6Al4V_Berto`, which had no overlay before, this
+moves a few stresses by less than 1e-12 (relative) and therefore changes their `Case_id` and
+`Observation_id` hashes; no reported number changes at the printed precision.
+
+## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
+
+**Source.** Troost, Akin & Klubberg, Konstruktion 39 (1987) H. 12, 479-488 (library copy supplied by
+the maintainer, scanned; not committed). Table 1 (p. 482): 25CrMo4 hollow specimens (Fig. 1:
+D_a 33.6, D_i 32.0, L_0 40 mm), Rm 801, Rp0.2 672 MPa, E 2.17e5 MPa (means of 8 tubes); staircase
+limits (P = 50 %, N_G = 2e6, 20 Hz): sigma_W 340 (20 tubes), sigma_zSchw 600 (6 tubes + 20 bars),
+tau_W 228 MPa (15 tubes). Table 2: 11 series of three synchronous sinusoidal stresses sigma_x,
+sigma_y (tangential, from internal pressure) and tau_xy, about 15 specimens each.
+
+| Workbook row | Series | Loading (ratios to sigma_xa or sigma_W) | sigma_xA50 (MPa) | Agreement |
+|---|---|---|---|---|
+| 2, 3 | 1/1, 1/2 | sigma_ya = sigma_xa, tau = 0.5 sigma_xa, sigma_xm = sigma_W, sigma_ym = 0.65 sigma_W; phases (60, 90), (180, 90) | 205.0, 185.0 | equal |
+| 4-11 | 2/3-2/10 | sigma_ya = 0.75 sigma_xa, tau = 0.5 sigma_xa, sigma_xm = 0.75 sigma_W, sigma_ym = 0.62 sigma_W | 207.5-223.6 | equal |
+| 12 | 3/11 | as Lastfall 2 with tau_m = 0.26 sigma_W, phases (90, 135) | 215.0 | **axial mean**: 0.75 sigma_W = 255 MPa in Table 2 and in the caption of Fig. 3; the workbook (and FatLim row 280) has 170 MPa |
+
+Findings and decisions (maintainer, 16 December 2026, d146):
+
+- **E.** The Summary has E = 127000 MPa; Table 1 gives 2.17e5 MPa (first digits swapped):
+  corrected by overlay to 217000 MPa.
+- **Row 12 (series 3/11).** Axial mean corrected by overlay to 255 MPa (load ratio and axial load
+  updated with it). The workbook row no longer matches FatLim row 280, which has the same 170 MPa.
+- **Rows 2-4.** Rows 2-3 are Lastfall 1 (1/1, 1/2) and row 4 is 2/3 of Table 2: they are tests of
+  this paper. FatLim has neither Lastfall 1 nor 2/3; its row 281 (218.8 MPa, phases 0/0) is not in
+  Table 2.
+- **Radial channel.** The paper treats the thin-walled tube as a biaxial plane stress state at the
+  surface (Eq. 1: sigma_x, sigma_y, tau_xy); no radial stress is used. The workbook's "RADIAL"
+  columns hold the tangential stress (hoop slot), consistent with this.
+- The workbook enters the limit states with N = 1e6 cycles; the paper's limit life is
+  N_G = 2e6 (the Summary has 2e6). Not changed (the limit states are read as limits).
+
+**FKM-105 (Table 3).** Table 3 lists, as data of others, six series of Heidenreich, Zenner and
+Richter on 34Cr4 tubes (D 34, d 32, L_0 50 mm; Rm 710, Rp0.2 550, sigma_W 343, sigma_zSchw 530,
+tau_W 204 MPa; N_G = 1.5e6, 15 Hz) with sigma_ya/sigma_xa = 1, tau_xa/sigma_xa = 0.47 and
+sigma_xm = sigma_ym = 1.22 sigma_xa: the nominal description that `22_34Cr4_FKM105` keeps (d141).
+They are workbook rows 35-40 (Hei08-Hei13; 205, 175, 181, 195, 180 and 192 MPa; the workbook has
+205.1 for row 35). Reference [26] of the paper identifies FKM-Heft 105: Heidenreich, Zenner &
+Richter, *Schubspannungsintensitaetshypothese - Dauerschwingfestigkeit bei mehrachsiger
+Beanspruchung*, Abschlussbericht IABG-Vorhaben Nr. 59, Forschungskuratorium Maschinenbau, Heft 105,
+Ottobrunn 1983.
+
+## 25_Al7075_T651_Karolczuk.xlsx (Karolczuk, Kluger & Palin-Luc 2021, added 2026-12-16)
+
+**Source.** Karolczuk, Kluger & Palin-Luc, Int J Fatigue 147 (2021) 106174,
+doi:10.1016/j.ijfatigue.2021.106174 (paper supplied by the maintainer; found through the Chen et
+al. 2024 index, issue #65). Transcription: `sources/Karolczuk2021/al7075_t651_table1.csv`
+(Section 2.1 properties, Table 1 tests, Table 2 Kohout-Vechet curves). Built by
+`tools/build_karolczuk_al7075.py`; `tests/test_karolczuk_dataset.py` reproduces the coefficients
+of determination of Table 2 (0.909 and 0.977) from the transcribed failures and the printed
+curves. Cross-check with the Chen et al. 2024 files of this material: 72 lives equal, 4 are the
+means of two repeated tests (Chen averages repetitions), and 4 Chen files carry amplitudes that
+differ from Table 1 (e.g. bending 254 MPa stored as 327 MPa); the page is followed.
+
+**Scope (d145).** 7075-T651 extruded bar (16 mm, banded microstructure), smooth hourglass
+specimens (gauge diameter 9-11 mm, Kt 1.04 bending, 1.02 torsion), R = -1 sinusoidal loading at
+5-30 Hz, life = 20 % stiffness drop. A different batch from `18_Al7075_T651_Wang`.
+
+| Series | Tests | Run-outs |
+|---|---|---|
+| plane bending | 21 | 2 |
+| torsion | 21 | 2 |
+| in phase, tau_a/sigma_a = 1.02 | 20 | 0 |
+| in phase, tau_a/sigma_a = 0.50 | 20 | 0 |
+
+Nominal stress amplitudes as printed (Kt not applied); bending in the axial column with
+"derived from" = BENDING (gradient not modelled, as d122).
+
+**Summary.** E 72000, Su 560, Sy 504 MPa (Section 2.1); nu = 0.33, not given by the paper
+(declared value, as d144). Sigm1 = 234.5 MPa (plane bending) and Taum1 = 127.4 MPa are the
+authors' Kohout-Vechet curves at 1e6 cycles (repository choice, d142).
+
+**Open points.**
+- All multiaxial tests are proportional: the dataset tests the axial-torsion interaction, not
+  the out-of-phase response.
+- The torsion curve falls below the 101 MPa run-outs beyond about 3e6 cycles (asymptote
+  72 MPa): the Kohout-Vechet fits use the failures only.
+- Taum1/Sigm1 = 0.54 at 1e6 cycles (0.46 at 2e6), low for an aluminium alloy; the bending values
+  are nominal surface stresses of a gradient loading.
+
+## 24_Al6082_T6_Susmel.xlsx (Susmel & Petrone 2003, added 2026-12-15)
+
+**Source.** Susmel & Petrone, in Carpinteri, de Freitas & Spagnoli (Eds.), *Biaxial/Multiaxial
+Fatigue and Fracture*, ESIS Publication 31, Elsevier 2003, pp. 83-104,
+doi:10.1016/S1566-1369(03)80006-7 (library copy supplied by the maintainer, scanned pages; found
+through the Chen et al. 2024 index, issue #65). Transcription:
+`sources/Susmel2003/al6082_t6_tables.csv` (properties of p. 88, the Woehler curves of Fig. 13 and
+the 44 tests of Tables 2-5, read on the page images). Built by `tools/build_susmel_al6082.py`;
+`tests/test_susmel_dataset.py` reproduces the Fig. 13 curves from the transcribed tests
+(bending k = 6.968 against 6.98, 66.51 against 66.5 MPa; torsion 7.996 against 7.99, 76.77
+against 76.8 MPa).
+
+**Scope (d144).** Extruded 6082-T6 bar (slightly anisotropic), solid polished specimens
+(d = 20 mm), fully reversed plane bending and torsion, 4 Hz, force control, life = 2 % bending or
+torsion stiffness drop, all 44 specimens failed:
+
+| Table | Loading | Tests | Workbook stresses |
+|---|---|---|---|
+| 2 | bending | 8 | nominal: bending amplitude only (design set) |
+| 3 | torsion | 8 | nominal: shear amplitude only (design set) |
+| 4 | bending-torsion, lambda > 1, delta about 0 and 126 deg | 6 + 6 | as printed (measured) |
+| 5 | bending-torsion, lambda < 1, delta about 0 and 90 deg | 7 + 9 | as printed (measured) |
+
+The printed values of Tables 2-3 carry small means (up to 7 MPa) and a parasitic cross component
+(3-5 MPa shear in bending; 13-24 MPa bending in torsion, from the plays of the ball-socket joints,
+p. 90). The authors' own curves of Fig. 13 are fitted on these measured stresses (p. 101; the
+reproduction confirms it). The workbook keeps them in the assessed tests and sets them to zero in
+the calibration tests, so that these form R = -1 design sets (maintainer, 15 December 2026); the
+Fig. 13 reference strengths move by at most 0.5 %.
+
+**Summary.** E 69400, Su 343, Sy 301 MPa (p. 88; the lowest recorded curve, Fig. 4, gives
+Sy = 252 MPa); nu = 0.33, not given by the paper: a declared repository value (maintainer,
+15 December 2026, d144), so that the strain-based criteria run. Sigm1 = 2 x 66.5 =
+133.0 MPa (plane bending) and Taum1 = 76.8 MPa, the Fig. 13 curves at N_Ref = 2e6 cycles
+(repository choice: the paper gives no fatigue limits).
+
+**Open points.**
+- Waveform not stated; the crossplots of Fig. 6 are a line and an ellipse, as for sinusoidal
+  signals, so one harmonic per channel is used.
+- Bending carries a stress gradient (d = 20 mm), not modelled (as d122).
+- Figure labels that differ from Table 5 (P35BT10, P27BT6/P28BT7) and the swapped phase legend of
+  Fig. 14 are listed in the transcription header; the tables are used.
+
+## 23_Al2024_T3_Gates.xlsx (Gates & Fatemi 2017, added 2026-12-15)
+
+**Source.** Gates & Fatemi, Int J Fatigue 100 (2017) 322-336, doi:10.1016/j.ijfatigue.2017.03.042
+(paper supplied by the maintainer; found through the Chen et al. 2024 index, issue #65).
+Transcription: `sources/Gates2017/al2024_t3_table2.csv` (Table 1 properties and strain-life
+constants; the 52 tests of Table 2). The text layer of the PDF prints the minus sign as a control
+character: the negative means of the three strain-controlled uniaxial tests (-9.1, -10.8,
+-14.9 MPa), the four STSA tests with a compressive static stress (-92, -150 MPa) and the negative
+exponents of Table 1 were read on the page image. Built by `tools/build_gates_al2024.py`;
+`tests/test_gates_dataset.py` checks the printed von Mises amplitudes and ratios k against the
+transcribed stresses.
+
+**Scope (d143).** 2024-T3, thin-walled tubes (outer 29 mm, inner 26 mm, polished inside and out),
+fully reversed paths, stresses at the outer surface (midlife values):
+
+| Path | Tests | Run-outs | Workbook |
+|---|---|---|---|
+| uniaxial | 12 (3 strain-controlled) | 3 | yes |
+| torsion | 15 (2 strain-controlled) | 0 | yes |
+| in-phase, k = 0.58-0.62 | 6 | 0 | yes |
+| 90 deg out-of-phase, k = 0.58-0.61 | 7 | 0 | yes |
+| cyclic torsion with static axial stress (STSA), +-92 and +-150 MPa | 8 | 0 | yes |
+| triangular path (Fig. 5), k = 0.5 and 2 | 4 | 0 | no: not one harmonic (d142) |
+
+**Summary.** E 73.4 GPa (Table 1; the text of Section 2 says 73.7 GPa), nu 0.343, Su 495, Sy 330 MPa,
+strain-life constants of Table 1 on reversals (sigma_f 1194 MPa, b -0.133, epsilon_f 0.066,
+c -0.445, tau_f 439 MPa, b0 -0.078, gamma_f 0.834, c0 -0.705). Sigm1 = 173.4 and Taum1 = 141.6 MPa
+are the authors' Basquin strengths at 1e6 cycles, sigma_f (2N)^b and tau_f (2N)^b0 (repository
+choice, d142/d143: the paper gives no fatigue limits).
+
+**Open points.**
+- Life is crack initiation defined as a 3 % change of the displacement or rotation amplitude
+  (cracks of about 10-15 mm), recorded as "stiffness decrease".
+- The shortest lives (128-819 cycles, strain-controlled, amplitudes above the cyclic yield
+  strength 415 MPa) are low-cycle fatigue; the repository builds strains elastically from E and nu.
+- Taum1/Sigm1 = 0.82, high for an aluminium alloy; the 170-174 MPa uniaxial run-outs lie about at
+  Sigm1.
+
+## Kim et al. 2004, 5 % Cr work roll steel: transcribed, not imported (15 December 2026)
+
+**Source.** Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689,
+doi:10.1016/j.ijfatigue.2003.11.005 (paper supplied by the maintainer). Transcription:
+`sources/Kim2004/work_roll_steel_tables.csv` (properties of Section 2; Table 2: 19 uniaxial tests
+in four series, means 0, 300, -100 and -300 MPa, and 6 torsion tests; Tables 3-4: 17 fully
+reversed axial-torsional tests with measured phases 7-108 deg). The minus signs of Table 2 were
+read on the page image (text extraction drops them). Solid specimens, d = 6 mm, ground and
+polished, HRC 64-65, load control, triangular waveform, all tests to separation.
+
+**Not a workbook (d142).** The triangular out-of-phase paths are not single harmonics; the import
+waits for arbitrary periodic loading. When imported, Sigm1 and Taum1 come from Basquin fits of the
+R = -1 series at 1e6 cycles (repository choice). Section 5 quotes a test at Delta sigma = 350 MPa,
+R = 0.125 that matches no row of Table 2. The Chen et al. (2024) files of these tests scale the
+R = -1 uniaxial and torsion peaks by pi/2 (`docs/research/chen2024-dataset-assessment.md`).
+
+## Load cases matched with FatLim, 15 December 2026
+
+The 286 FatLim load cases of Papuga et al. (2018), doi:10.1111/ffe.12822, are in
+`tests/data/papers/cizova2021_fatlim.csv` (redistributed with the permission of J. Papuga, without
+FatLim item IDs). `tools/crosscheck_fatlim.py` matches each limit state of the fatigue-limit
+workbooks (with overlays) to a FatLim case by its loads: amplitude and mean of the axial, hoop,
+radial and torsion channels within 1 MPa, phases against the axial channel within 1.5 deg.
+
+| Workbook | Limit states | Matched FatLim cases | FatLim R = -1 limits | Workbook rows without a FatLim case |
+|---|---|---|---|---|
+| `13_S65A` | 11 | 9 (rows 34-42) | 866 / 541, as the workbook | 2, 7: the R = -1 references |
+| `5_34Cr4` (HRZ) | 20 | 12 (rows 172-183) | 410 / 256, as the workbook (d129) | 2, 3 (references); 5, 6, 7, 10, 12, 20 |
+| `3_25CrMo4` (TAK) | 11 | 8 (rows 273-280) | 340 / 228, as the workbook | 2, 3, 4 |
+| `4_30NCD16` | 27 | 11 (rows 99-110 but 106) | **695 / 415** (workbook Summary 685 / 430, reference rows 710 / 450) | 2, 3 and 14 more |
+| `22_34Cr4_FKM105` (Hei) | 15 | none (see below) | 343 / 204 | all |
+| `12_GGG60`, `2_CX18`, `7_982FA` | 27, 5, 10 | none: FatLim holds other test series of these materials | – | all |
+| `21_34Cr4_Zenner1983`, `20_34CrNiMo6_Pallares`, `17_Ti6Al4V_Delahay` | 6, 9, 4 | none: not in FatLim | – | all |
+
+Findings:
+
+- **34Cr4 (HRZ).** The 12 FatLim items (Böhme & Papuga 2024 count 12) are 12 workbook rows, which
+  explains the "12 against 20" of the section below: the two R = -1 references and six more rows
+  are not in FatLim: 218 / 218 and 122 / 244 MPa in phase, 382 / 95 in phase and 380 / 95 at
+  90 deg, 315 / 157.5 at 120 deg, and 354 MPa axial with a static torsion of 177 MPa. Whether
+  FatLim left them out (other batch, repeated test) or the workbook adds them needs Heidenreich,
+  Richter & Zenner (1984).
+- **25CrMo4 (TAK).** Eight workbook rows are FatLim cases. Rows 2-4 (hoop mean 221 MPa with
+  axial mean 340 MPa, and one row at axial mean 255 MPa) match none; FatLim has twelve other cases
+  with the same limits (rows 216-226 and 281: biaxial normal-stress and normal-shear paths) that
+  the workbook does not hold. Rows 2-4 and the radial channel: checked on Troost, Akin & Klubberg
+  (1987), section "3_25CrMo4.xlsx checked on Troost" (d146).
+- **34Cr4 FKM-105 (Hei).** FatLim gives the stresses of the pressurised tube with hoop ≈ 0.97 times
+  the axial stress and a radial stress of about -0.06 times the axial mean (e.g. FatLim row 157:
+  axial 225 / 274.5, hoop 218.3 / 266.3, radial 13.2 / -16.1 MPa); the workbook has hoop = axial and
+  no radial stress, so no case matches within 1 MPa. Matched on the axial and torsion channels
+  (and the hoop phase), the 8 FatLim items (Böhme & Papuga 2024 count 8) are the workbook rows 32,
+  33, 35, 36, 38, 39, 40 and 41, which explains the "8 against 15": FatLim does not hold rows 28-30
+  (axial with mean stress), 31 (in-phase equibiaxial), 34 (compressive axial mean with tensile
+  hoop mean), 37 (proportional with torsion) and 42 (torsion with mean stress). The workbook
+  row 33 (hoop mean 131.8 against axial mean 231.8 MPa) is FatLim row 158, whose hoop mean is
+  224.9 MPa: with the workbook's hoop = axial convention, 131.8 is a typing error for 231.8.
+- **30NCD16.** The 11 matched cases carry the FatLim limits 695 / 415 MPa, against 685 / 430 in the
+  workbook Summary and 710 / 450 in its reference rows (d123, d127).
+- No data change: the findings are recorded for the maintainer's decisions (FKM-105 row 33, the
+  FKM-105 stress definition, the six HRZ rows, the 25CrMo4 rows 2-4). Row 33 and the six HRZ rows:
+  next section and d141.
+
+### The FatLim web database (PragTic), groups HRZ and Hei, 15 December 2026
+
+The FatLim database at www.pragtic.com/experiments.php ("Show Selected Experiments" and "Show
+Group", accessed 15 December 2026) holds more items than the validation set above. Stresses are
+listed as S11 (axial), S22 (tangential) and S12 (shear) amplitudes and means, with phases.
+
+- **HRZ** (Heidenreich, Richter & Zenner, Konstruktion 36 (1984) 99-104; 34Cr4) has 18 items,
+  HRZ01-HRZ18, all tension + torsion. The 12 items of the validation set are HRZ01-03, 05 and
+  07-14. The six workbook rows of `5_34Cr4` without a FatLim case are the other six items:
+
+  | Workbook row | Loads (MPa) | FatLim item | FatLim comment |
+  |---|---|---|---|
+  | 5 | 218 / 218, in phase | HRZ15 | "experiment referenced only by Weber" |
+  | 6 | 122 / 244, in phase | HRZ16 | "experiment referenced only by Weber" |
+  | 7 | 382 / 95, in phase | HRZ17 | "experiment referenced only by Weber" |
+  | 10 | 315 / 157.5, 120 deg | HRZ04 | none |
+  | 12 | 380 / 95, 90 deg | HRZ06 | none |
+  | 20 | 354 axial, static torsion 177 | HRZ18 | none |
+
+  So the six rows come from the same test group as the other HRZ rows, with the same loads.
+  HRZ15-17 are known only through Weber (presumably B. Weber, PhD thesis, INSA Lyon 1999, which
+  compiled multiaxial fatigue limits), not through the 1984 paper as read by Papuga. HRZ04, HRZ06
+  and HRZ18 are cited to the 1984 paper but are not in the validation set; Papuga et al. (2018)
+  give no item-level reason. HRZ04 (120 deg) is equivalent by symmetry to HRZ02 (60 deg) for an
+  isotropic criterion. The rows stay in `5_34Cr4` (maintainer, 15 December 2026); their origin is
+  closed by Heidenreich, Richter & Zenner (1984), requested from the library.
+- **Hei** (Heidenreich, FKM-Heft 105, 1983; 34Cr4) has 16 items. Hei01-Hei15 are the 15 workbook
+  rows 28-42 (rows 29 and 30 are Hei02 and Hei03, pressure only, S22 = 253 / 308.7 and
+  245 / 298.9 MPa, recorded in the workbook in the axial slot); Hei16 (S11 and S22 200 / 244 MPa,
+  the axial channel at twice the frequency) is not in the workbook. The database lists S22 equal to
+  S11 and no radial stress, as the workbook; the validation set (`cizova2021_fatlim.csv`) instead
+  has hoop = 0.97025 S22 and radial = -0.06055 hoop, the ratio -(D^2 - d^2)/(D^2 + d^2) of the
+  inner surface of the D = 34, d = 32 mm tube (Lamé). In that file the radial amplitude carries the
+  phase of the hoop amplitude with a positive sign, while radial = -p is in antiphase with the hoop
+  stress; the radial means are negative, as they should be.
+  The repository keeps the nominal description (maintainer, 15 December 2026, d141) until
+  FKM-Heft 105 states which surface its stresses refer to.
+- **Row 33** of `22_34Cr4_FKM105` is Hei06: S11 = S22 = 190 / 231.8 MPa at 180 deg. The hoop mean
+  131.8 MPa of the workbook is a typo, corrected to 231.8 MPa by overlay (d141).
+
+## Cross-check with the WG4.3 dataset on Zenodo, 15 December 2026
+
+The COST CA23109 WG4.3 record *Multiaxial Fatigue Dataset for Benchmark and Verification of
+Multiaxial Criteria* (doi:10.5281/zenodo.23083493, published 2026-10-30, CC BY 4.0) holds twelve
+workbooks with the same structure as the October 2026 collection. Downloaded on 15 December 2026
+(MD5 checked against the record) and compared by content with `tools/compare_workbooks.py`
+(observations: failure or run-out, life, harmonic stress tensors; Summary: E, nu, Sy, Su and the
+R = -1 limits). The files differ byte by byte from ours, as any re-saved xlsx does.
+
+| Repository workbook | Zenodo file | Against our workbook as supplied | Against our overlaid data |
+|---|---|---|---|
+| `10_En3B`, `11_GJS600` | `En3B`, `GJS600` | same (notched only, no plain observation) | same |
+| `12_GGG60` | `GGG60` | same (27 observations) | same |
+| `13_S65A` | `S65A` | same | differs: d124 (Bomas 2010 SAE 52100 properties and limits) |
+| `1_Ti6Al4V_Meneghetti` | `Ti6Al4V` | same | differs: d109 (the 4 Delahay run-outs removed) and the Summary properties of the overlay |
+| `2_CX18` | `CX18` | same | differs: d121/d122 (XC18 properties of Lasserre & Froustey 1992, bending label) |
+| `3_25CrMo4` | `25CrMo4` | same | differs only by nu = 0.3 (d059) and the FatLim s0 (d133) |
+| `4_30NCD16` | `30NCD16` | same | differs: d123/d127 (loading of the 1989 limits, duplicated limit states removed) |
+| `5_34Cr4` | `34Cr4` | same | differs: d129 (the three batches split; HRZ only) |
+| `6_42CrMo4_Santus` | `42CrMo4_QT` | same | differs: d126 (R = -1 limits 412 / 328 MPa instead of 433 / 344) |
+| `7_982FA` | `982FA` | same | differs only by nu = 0.3 (d059) |
+| `8_AISI316L` | `AISI316L` | **differs**: 26 of 44 observations and Sigm1 (241 against 278.5 MPa) | differs (also N6, N8, E, nu) |
+
+Findings:
+
+- For eleven of the twelve materials the Zenodo record is the October 2026 collection as
+  supplied: the corrections of the repository (overlays and decisions listed above) are not in
+  the published record.
+- `AISI316L.xlsx` on Zenodo is another version than the author-corrected workbook of the
+  repository (d128): the axial amplitudes of the eleven non-proportional rows are lower by
+  about 13 % (e.g. Non_prop_1: 170 against 196.1 MPa), the torsion amplitudes are rounded to
+  integers, and Sigm1 is 241 MPa (278.5 MPa in the author-corrected workbook, 271.6 MPa after
+  d114). It does not match the earlier version recorded in
+  `8_AISI316L.before-author-correction.overlay.json` either.
+- No repository data changes: the record is reported here for the maintainers of the WG4.3
+  dataset (issue #65).
+
+## Cross-check with FatLim (Böhme & Papuga 2024, Table 2), 11 December 2026
+
+Böhme & Papuga, Fatigue Fract Eng Mater Struct 47 (2024) 2139-2155, doi:10.1111/ffe.14281
+(PDF supplied by the maintainer), Table 2 lists the FatLim subsets with their static and
+fatigue-limit constants (Papuga et al., Int J Fatigue 145 (2021) 106093). The FatLim data
+itself is not public, so only the constants and the item counts can be compared.
+
+| Workbook | FatLim subset | FatLim: Rm, Re, s_-1, s_0, t_-1, t_0 [MPa]; items (no mean stress / total) | Workbook Summary | Agreement |
+|---|---|---|---|---|
+| `3_25CrMo4` | TAK (Troost, Akin, Klubberg 1987) | 801, 672, 340, 600, 228, –; 0/9 | Rm 801, Re 672, 340 / 228; E 127000; 11 rows | constants agree; FatLim has 9 items against 11 rows; no E in FatLim |
+| `5_34Cr4` | HRZ (Heidenreich, Richter, Zenner 1984) | 795, –, 410, 640, 256, –; 5/12 | Rm 795, Re 657, 560 / 410 (supplied); 410 / 256 since d129 | confirms d129 (410 / 256); the supplied 560 / 410 and Re 657 are not in FatLim |
+| `22_34Cr4_FKM105` | Hei (Heidenreich, FKM-Heft 105, 1983) | 710, 550, 343, 530, 204, 350; 0/8 | Rm 710, Re 550, 343 / 204; 15 rows | constants agree; FatLim has 8 items against 15 rows |
+| `21_34Cr4_Zenner1983` | not in FatLim | – | Rm 858, Re 700, 415 / 256 | no cross-check |
+
+Findings:
+
+- The Troost, Akin & Klubberg (1987) tests combine three phase-shifted loads (axial, torsion and
+  internal pressure: "drei phasenverschoben schwingende Lastspannungen"), so the radial (pressure)
+  channel of `3_25CrMo4` belongs to the source design. Its amplitudes and phases remain unchecked
+  against the paper.
+- FatLim counts fewer items than the workbooks for TAK (9 against 11) and Hei (8 against 15), and
+  for HRZ (12 against the 20 rows of `5_34Cr4`, which include its two pure R = -1 limits). The
+  difference may be duplicates or tests FatLim excludes; it cannot be resolved without the FatLim
+  data or the original papers.
+- FatLim gives repeated-load limits s_0 and t_0 (TAK 600; HRZ 640; Hei 530 / 350 MPa, maximum
+  stress of the R = 0 cycle). Added by the overlays as `Sig0`/`Tau0` (decision d133, 11 December
+  2026); `22_34Cr4_FKM105` gets its own overlay.
+- FatLim also holds a second 25CrMo4 batch (Mie, Mielke 1980: Rm 780, Re 660, 361 / 228 MPa,
+  2/15 items) that is not in the repository.
 
 ## 16_42CrMo4_FABEST.xlsx (FABEST database, added 2026-11-09)
 
@@ -126,7 +491,8 @@ the database, so the design set and the assessed tests share lab, geometry and f
 | FAB065, FAB075 | axial + torsion, 90 deg out of phase, R = -1 | 21 | 2 |
 | **Total** | | **79** | **10** |
 
-**Not converted yet.** The other 54 curves of the database: axial curves on other sizes, geometries,
+**Not converted yet.** The other 54 curves of the database (the PBS bar series FAB110-114 are now
+`19_42CrMo4_FABEST_bar`): axial curves on other sizes, geometries,
 finishes and labs, the mean-stress series (R = 0.1, 0, 0.3, -2, -3, -5), notched curves (V-notches,
 transverse hole) and fretting curves. Their axial R = -1 strengths at 1e6 cycles range from 302 to
 566 MPa, so pooling them would mix size and surface effects. They are left for later workbooks
@@ -152,6 +518,97 @@ transverse hole) and fretting curves. Their axial R = -1 strengths at 1e6 cycles
   `sigma_f` and `b_fat` from the Summary (e.g. MDC) use them instead of a fit to the HCF data.
 - Whether the shear stress of the hollow specimens refers to the outer surface or to the mean wall
   radius ("related to net section") is not stated. Values are used as given.
+
+## 20_34CrNiMo6_Pallares.xlsx (Pallares-Santasmartas et al. 2018, added 2026-11-23)
+
+**Sources.** One steel, tested by the same research group in two campaigns:
+
+- [A] Pallares-Santasmartas L, Albizuri J, Aviles A, Aviles R. Mean stress effect on the axial
+  fatigue strength of DIN 34CrNiMo6 quenched and tempered steel. Metals 8 (2018) 213,
+  doi:10.3390/met8040213 (open access): Table 2 (monotonic properties), Table 3 (axial strengths).
+- [T] Pallares-Santasmartas L, Albizuri J, Aviles A, Saintier N, Merzeau J. Influence of mean
+  shear stress on the torsional fatigue behaviour of 34CrNiMo6 steel. Int J Fatigue 113 (2018)
+  54-68, doi:10.1016/j.ijfatigue.2018.04.008: Table 2 (the same properties), Table 3 (torsional
+  strengths).
+
+Both are transcribed in `sources/Pallares2018/34crnimo6_limits.csv`.
+
+**Material.** DIN 34CrNiMo6, Thyssen-Krupp 30 mm forged bars, normalised at 900 C, oil quenched and
+tempered at 570 C (both papers); Su 1210, Sy 1084 MPa. Neither paper gives E or nu (Null). [T]
+uses the axial limit of [A] (sigma_-1 = 615 MPa) for the same steel (Section 3, Table 5).
+
+**Conversion.** `tools/build_pallares_34crnimo6.py` builds the workbook from the transcription;
+`tests/test_pallares_dataset.py` checks that the committed workbook equals the build and that the
+transcription reproduces numbers the papers derive from it: the R printed in [A] Table 3, the
+Crossland column of [A] Table 5 (-1.0, -7.5, -10.5 %, with the registered CROSSLAND), the "no effect"
+column of [T] Table 4, and c = 1145.1 MPa of [T] Table 5.
+
+**Content (decision d120).** Smooth hourglass specimens, strengths at 2e6 cycles, 9 limit states:
+
+| Load | Mean (MPa) | Amplitude (MPa) | R | s (MPa) | Specimens | Role |
+|---|---|---|---|---|---|---|
+| axial [A] | -216 | 647 | -2 | - | - | assessed |
+| axial [A] | 0 | 615 | -1 | - | - | Sigm1 (push-pull), reference |
+| axial [A] | 181 | 542 | -0.5 | - | - | assessed |
+| axial [A] | 522 | 472 | 0.05 | - | - | assessed |
+| torsion [T] | 0 | 432.5 | -1 | 7 | 15 | Taum1, reference |
+| torsion [T] | 150 | 428.6 | | 5 | 7 | assessed |
+| torsion [T] | 250 | 409.1 | | 7 | 7 | assessed |
+| torsion [T] | 350 | 394.3 | | 3 | 7 | assessed |
+| torsion [T] | 500 | 337.1 | | 5 | 7 | assessed |
+
+**Open points.**
+- The two campaigns differ in laboratory (UPV/EHU Bilbao, axial, 20 Hz; ENSAM Bordeaux, torsion,
+  50 Hz) and specimen (two hourglass geometries; [T] reports a stress relief at 190 C for 24 h and
+  surface residual stresses of -30 MPa, [A] does not report residual stresses).
+- The stresses are nominal and elastic. For tau_m = 250, 350 and 500 MPa the maximum shear stress
+  exceeds the torsional yield strength Sy/sqrt(3) = 626 MPa ([T] Section 5.3).
+- The repeated torsion limit tau_0 = 765 MPa ([T] Table 5) is not a tested load case and the R =
+  0.05 axial strength is not an R = 0 limit, so Sig0 and Tau0 are empty.
+- [T] Table 4 prints -28.2 % for tau_m = 500 MPa where the transcribed values give -28.3 % (strict
+  xfail in the test).
+
+## 19_42CrMo4_FABEST_bar.xlsx (FABEST database, PBS solid bars, added 2026-11-23)
+
+**Source.** As `16_42CrMo4_FABEST.xlsx`: FABEST database FAB_v20261014, doi:10.5281/zenodo.23359038,
+CC BY 4.0, same SHA-256. Converted by `tools/convert_fabest.py --bar` (`convert_bar`), with the
+same reading rules; `tests/test_fabest_conversion.py` checks the committed workbook.
+
+**Scope (maintainer decision d119, 2026-11-23).** The PBS mean-stress series of the database are on
+solid hourglass bars (drawing v05, d = 6 mm, turned), not on the tube of `16_42CrMo4_FABEST`. They
+form a dataset of their own, with the fully reversed curve of the same bar as design set, so that the
+assessed tests differ from the design tests only in the mean stress:
+
+| Curve | Loading | Failures | Run-outs |
+|---|---|---|---|
+| FAB110 | axial, R = -1 (design set) | 13 | 3 |
+| FAB111 | axial, R = 0 | 10 | 3 |
+| FAB112 | axial, R = 0.3 | 8 | 1 |
+| FAB113 | axial, R = -2 | 10 | 0 |
+| FAB114 | axial, R = -5 | 10 | 1 |
+| **Total** | | **51** | **8** |
+
+**Summary.**
+- E, nu, Su, Sy and the strain-life constants: as `16_42CrMo4_FABEST` (same material batch).
+- Sigm1 = 412.3 MPa: the authors' Basquin strength of FAB110 at 1e6 cycles (`SN_FL`).
+- Taum1 = 366.5 MPa: the torsion strength of the PBS tube curves FAB062/FAB072, as in
+  `16_42CrMo4_FABEST`. FABEST has no torsion curve on the bar; the value is from another specimen of
+  the same batch and laboratory (maintainer decision d119; kept and declared, maintainer, 15 December
+  2026).
+
+**Open points.**
+- **Taum1/Sigm1 = 0.89 is high for a steel** (the tube gives 0.71). The bar is weaker than the tube in
+  axial loading (412 against 517 MPa at 1e6 cycles, both Basquin extrapolations below the run-out
+  levels), and the torsion value comes from the tube. Criteria that use the ratio are affected: RFB
+  and SIH leave their validity range (0.577-0.866) and are skipped; criteria whose mean-stress
+  sensitivity follows from the ratio (e.g. GAM, NINIC) show large errors on this dataset.
+- FAB111_2 (R = 0, amplitude and mean 600 MPa) has a maximum stress of 1200 MPa, above Su = 1111
+  MPa, and failed after 19 cycles: a quasi-static failure, kept as supplied. It weighs heavily in
+  the RMS error of the high-cycle criteria on this dataset.
+- No torsion and no multiaxial tests: the dataset assesses the uniaxial mean-stress response only.
+- The other unnotched mean-stress series stay out: CTU R = -3 (FAB010, solid bar v01; a separate
+  dataset with FAB001/014/081 as design set is possible) and UNIOVI R = 0.1 (FAB090-093, dog-bone
+  bars, no fully reversed curve to design on).
 
 ## 18_Al7075_T651_Wang.xlsx (Wang, Shang, Sun & Chen 2018, added 2026-11-16)
 
@@ -285,7 +742,7 @@ Known issues:
    appears in it. ν = 0.33 is not printed there either.
 2. The Summary average mixes two heat treatments: Su 987.5 = (875 + 1100)/2 and Sy 853.5 = (727 + 980)/2
    (Santus QT vs Anes/Reis). The E standard deviation (5900 MPa) is Santus' printed st. dev.
-3. The Benedetti 2022 fatigue limits in the Summary (433 / 344 MPa) differ from Table 12 (412 / 328 MPa).
+3. The Benedetti 2022 fatigue limits in the Summary (433 / 344 MPa) differ from Table 12 (412 / 328 MPa). Resolved 2026-12-09 (d126): the overlay sets 412 / 328 MPa at 5x10^6 cycles.
 4. The 9 plain torsion R = 0.1 failures and 2 run-outs credited to Benedetti 2022 are not in that paper. The
    points at 600 MPa / 3620 cycles (axial) and 480 MPa / 2113 cycles (torsion) lie outside Fig. 11 (its axis
    starts at 10^4 cycles). The paper's supplementary files are MATLAB scripts for the control-radius

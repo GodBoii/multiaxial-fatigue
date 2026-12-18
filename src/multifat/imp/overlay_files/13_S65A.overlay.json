@@ -1,0 +1,210 @@
+{
+ "schema_version": 1,
+ "workbook": "13_S65A.xlsx",
+ "base_sha256": "efa0778484ad51afc4e1186953b4e480316c007043de27cf703b042b4c91aab0",
+ "expected_fingerprint": "3a951b03f02b38e9be554aa29a0f2d6418ef46915ae8a4735510ac3618f68ec5",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "D",
+   "field": "Material name",
+   "from": "S65A",
+   "to": "SAE 52100",
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 200637,
+   "to": 202000,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "G",
+   "field": "Tensile strength (MPa)",
+   "from": 1000.8,
+   "to": 2467,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "H",
+   "field": "Yield strength (MPa)",
+   "from": 946.7,
+   "to": 2115,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 583.8,
+   "to": 866,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 370.7,
+   "to": 541,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "M",
+   "field": "K",
+   "from": 1.5748583760453196,
+   "to": 1.600739371534196,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "E",
+   "field": "Young's modulus (MPa)",
+   "from": 200637,
+   "to": 202000,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "G",
+   "field": "Tensile strength (MPa)",
+   "from": 1000.8,
+   "to": 2467,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "H",
+   "field": "Yield strength (MPa)",
+   "from": 946.7,
+   "to": 2115,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 'Material and specimens': SAE 52100 (100Cr6) bainitic, Rm = 2467 MPa, Rp0.2 = 2115 MPa, E = 202 GPa; the Summary held the S65A values of Gough (37.8 / 24.0 tsi), another steel, while every Dataset row is a smooth-specimen variant of Bomas Table 3"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 583.8,
+   "to": 866,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 370.7,
+   "to": 541,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "M",
+   "field": "K",
+   "from": 1.5748583760453196,
+   "to": 1.600739371534196,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130: smooth specimens, medians of the endurance limits at 1e7 cycles, variant 1 (Sa, R = -1) S_D = 866 MPa, variant 8 (Ta) T_D = 541 MPa"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Axial fatigue limit loading",
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 128: 'longitudinal forces, torsional moments and combinations of these loads', S_m = 4F_m/(pi d^2), S_a = 4F_a/(pi d^2) on round specimens d = 6 mm"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Axial fatigue limit loading",
+   "from": null,
+   "to": "push-pull",
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 128: 'longitudinal forces, torsional moments and combinations of these loads', S_m = 4F_m/(pi d^2), S_a = 4F_a/(pi d^2) on round specimens d = 6 mm"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Bomas H",
+   "specimen": "SPECIMEN_6",
+   "field": "Mean AXIAL stress  (MPa)",
+   "from": 1668,
+   "to": 1251,
+   "decision": "d124",
+   "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130, variant 6: R_S = 0.5, S_D = 417 MPa, so S_m = S_D (1 + R)/(1 - R) = 1251 MPa; the supplied 1668 MPa is 417 x 1.6/0.4, the R = 0.6 of variant 7"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Bomas H",
+   "specimen": "SPECIMEN_6",
+   "field": "Load ratio (AXIAL)",
+   "from": 0.6,
+   "to": 0.5,
+   "decision": "d124",
+   "source": "Bomas et al. 2010, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130, variant 6: R_S = 0.5 (the cached ratio still read 0.6 after the mean-stress correction; scientific review)"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

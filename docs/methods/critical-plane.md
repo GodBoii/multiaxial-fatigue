@@ -14,20 +14,20 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 1 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 7 | 0 | 2 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 46 | 2 | 66 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 ¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
@@ -48,7 +48,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | [I_FIN](../../METHODS.md#i_fin) | Findley | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MATAKE](../../METHODS.md#i_matake) | Matake (tension-only repository adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MCD](../../METHODS.md#i_mcd) | McDiarmid (surface-crack repository scope) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CARSPA](../../METHODS.md#i_carspa) | Carpinteri–Spagnoli | Partially implemented | not_tested | High | Yes |
+| [I_CARSPA](../../METHODS.md#i_carspa) | Carpinteri–Spagnoli | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N04](../../METHODS.md#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N05](../../METHODS.md#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
 | [N06](../../METHODS.md#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
@@ -61,7 +61,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | [R01](../../METHODS.md#r01) | Original Carpinteri–Spagnoli | Not implemented | not_tested | High | related_publication |
 | [R02](../../METHODS.md#r02) | Dang Van elastic-shakedown CA formulation | Not implemented | not_tested | High | related_publication |
 | [R04](../../METHODS.md#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | Not implemented | not_tested | High | related_scope |
-| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; later PCRN) | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | not_tested | High | Yes |
 | [G03](../../METHODS.md#g03) | Papuga QCP mean-stress development | Not implemented | not_tested | Medium | Yes |
 | [G06](../../METHODS.md#g06) | Margetin–Ďurka–Chmelko (MDC) | Fully implemented | reference_examples_reproduced | High | Yes |
 | [G10](../../METHODS.md#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | Not implemented | not_tested | Medium | Yes |
@@ -175,30 +175,30 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; disabled; source retained, Critical plane |
+| Primary / secondary family | Critical plane; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial high-cycle fatigue criterion for hard metals, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/s0142-1123(00)00075-x |
 | Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
-| Formulation evidence | Inherited repository audit, not repeated |
-| Principle | Carpinteri & Spagnoli (2001), Multiaxial high-cycle fatigue criterion for hard metals |
-| Loading scope | No currently supported executable scope; archived proxy must not be used. |
-| Inputs / material parameters | Physical stress harmonics; Sigm1, Taum1 and published material-dependent orientation parameters |
-| Output | Damage parameter; fitted life where valid |
-| Implementation / evidence | Partially implemented; known_essential_gaps |
-| Validation / evidence | not_tested; tests/test_method_audit.py verifies disabled-name guards only. This is not numerical verification or scientific validation of the archived criterion. Restoration needs original-paper examples. |
+| Formulation evidence | Checked against the PDFs of Carpinteri & Spagnoli (2001) Eqs. (22)-(30) and Tables 1-4, Carpinteri et al. (1999) Eqs. (1)-(9), Fig. 3 and Table 1 (Euler-angle reduction), and Carpinteri, Brighenti & Spagnoli (2000) Fig. 3 and cases (a1)-(c2) (notation) (2026-11-23) |
+| Principle | Weighted mean principal directions from the reduced Euler angles (Eqs. 22-23, W = (sigma_1/sigma_af)^m_sigma for sigma_1 >= c sigma_af); critical-plane normal w at delta = 67.5 [1 - (tau_af/sigma_af)^2] deg from 1^ in the plane 1^3^ (Eq. 24); sqrt(N_max^2 + (sigma_af/tau_af)^2 C_a^2) <= sigma_af, N_max = N_m + N_a, C_a the major semi-axis of the shear ellipse (Eqs. 25-27). |
+| Loading scope | Single-harmonic CA, proportional and out of phase, mean stresses; N_m < -N_a on the critical plane out of scope (source); hard metals 1/sqrt(3) <= tau_af/sigma_af <= 1 (MaterialScopeError outside). |
+| Inputs / material parameters | Sigm1, Taum1; m_sigma (or b_fat) when the principal directions rotate within the weighted window; c_CARSPA = 0.5 by default |
+| Output | Equivalent stress amplitude sigma_eq (Eq. 27) and error index; fitted life through the shared master curve |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_carspa.py: Tables 2-4 (30 Nishihara-Kawamoto limits): error index I from the printed eta_cal for all 30 rows; eta_cal within 1.5 deg for 27 rows, 3 beta = 90 deg rows with tau_a/sigma_a = 0.2 strict xfail (table prints 0, the procedure gives 2.3-3.5 deg); end-to-end I for the 27 rows; cases (a1)-(c2) of the 2000 paper; mirror invariance; closed forms at tau_af/sigma_af = 1/sqrt(3) and 1. |
 | Python implementation | [src/multifat/models/cp_methods/car_spa.py](../../src/multifat/models/cp_methods/car_spa.py); CarSpa |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Missing the published critical-plane orientation construction; maximum-shear/max-damage scans are not that criterion. |
+| Automated tests | [tests/methods/test_carspa.py](../../tests/methods/test_carspa.py) |
+| Limitations | Hard metals only (source scope); mirror-and-return orientation of the fixed frame (repository choice); m_sigma from -1/b_fat when not supplied; right-limit directions at equal principal stresses; peak-instant directions when sigma_1 < c sigma_af everywhere; specimen frame only, refused on FE and load-history inputs (the averaging depends on the frame out of phase; d134). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | possible_or_related_source; [EXT06](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext06); not integrated or independently validated |
-| Missing tasks | Missing the published critical-plane orientation construction; maximum-shear/max-damage scans are not that criterion. Restore only after source-faithful repair and regression/reference checks. |
+| Missing tasks | Unexplained eta_cal = 0 of three beta = 90 deg rows of Tables 2-4; the later ductile-metal extensions (Carpinteri et al. 2003 onwards) are separate methods. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | repair; Archived implementation has a known essential gap and remains disabled. Missing the published critical-plane orientation construction; maximum-shear/max-damage scans are not that criterion. Restore only after source-faithful repair and regression/reference checks. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
-| Provenance / prior status | I_CARSPA; Previously attempted, disabled |
+| Provenance / prior status | I_CARSPA; Already implemented, active |
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_CARSPA.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_CARSPA+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_CARSPA%5D+Carpinteri%E2%80%93Spagnoli) (no live Issue linked) |
 
@@ -511,7 +511,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | DOI | https://doi.org/10.1016/s0142-1123(00)00075-x |
 | Reference evidence | Crossref metadata verified; R04 is comparator not original; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Incomplete/incorrect archived code; original needed |
-| Principle | Missing critical-plane orientation construction |
+| Principle | Original Carpinteri-Spagnoli (2001) criterion; implemented as I_CARSPA (registry CARSPA) |
 | Loading scope | CA, source-restricted |
 | Inputs / material parameters | Physical stress cycle and source calibration |
 | Output | Fatigue limit / damage index |
@@ -519,16 +519,16 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Validation / evidence | not_tested; Original worked CA cases |
 | Python implementation | None;  |
 | Automated tests | None for this candidate |
-| Limitations | Do not re-enable archived implementation without full source and tests |
+| Limitations | Counted under I_CARSPA |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | not_individually_searched; not integrated or independently validated |
-| Missing tasks | Missing critical-plane orientation construction |
+| Missing tasks | None beyond I_CARSPA |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | identity_or_relationship_review; Additional source/scope for I_CARSPA; no additional method count. Missing critical-plane orientation construction |
+| Development disposition | identity_or_relationship_review; Additional source/scope for I_CARSPA; no additional method count. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
-| Provenance / prior status | R01; Already reviewed; archived implementation disabled or modified variant unregistered |
+| Provenance / prior status | R01; Already reviewed; implemented as I_CARSPA |
 | Related catalogue ID | [I_CARSPA](../../METHODS.md#i_carspa) |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=R01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BR01%5D+Original+Carpinteri%E2%80%93Spagnoli) (no live Issue linked) |
 
@@ -600,7 +600,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 ### G01
 
-**Papuga–Růžička critical-plane criterion (PCR; later PCRN)** — J PAPUGA, M RUZICKA (2008)
+**Papuga–Růžička critical-plane criterion (PCR; withdrawn)** — J PAPUGA, M RUZICKA (2008)
 
 | Field | Evidence / task |
 | --- | --- |
@@ -614,22 +614,22 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Loading scope | Single-frequency harmonic CA, proportional and phase-shifted NP. |
 | Inputs / material parameters | Sigm1, Taum1; Sig0 (R = 0 fatigue limit as maximum stress) or Su for the Böhme et al. (2026) Eq. (1) estimate. |
 | Output | Fatigue index LHS / f_-1; fitted life where valid |
-| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | reference_examples_reproduced; tests/methods/test_papuga_ruzicka.py: Appendix B calibrations (reversed axial and torsion = f_-1) in both kappa branches, branch continuity, rotation invariance, out-of-phase maximum against a dense sweep. The paper prints group statistics only (Table 2). |
-| Python implementation | [src/multifat/models/integral_methods/papuga_ruzicka.py](../../src/multifat/models/integral_methods/papuga_ruzicka.py); PapugaCriticalPlane |
+| Implementation / evidence | Withdrawn; withdrawn |
+| Validation / evidence | not_tested; Withdrawn in December 2026 on the advice of the criterion's author (J. Papuga, personal communication), who regards the PCr formulation as intrinsically incorrect. tests/methods/test_papuga_ruzicka.py checks that a request for PCR, or a model citing Eq. (17) of the paper, raises WithdrawnMethodWarning and is not run. |
+| Python implementation | [src/multifat/models/integral_methods/papuga_ruzicka.py](../../src/multifat/models/integral_methods/papuga_ruzicka.py); none (PapugaCriticalPlane removed in December 2026) |
 | Automated tests | [tests/methods/test_papuga_ruzicka.py](../../tests/methods/test_papuga_ruzicka.py) |
-| Limitations | Per-test values of the 119-test set are in Papuga's thesis, not in the paper. f_0 defaults to the Böhme 2026 estimate when Sig0 is missing (the paper used Morrow or SWT estimates). Negative radicands (compressive mean) are clipped to 0. |
+| Limitations | Withdrawn: not to be implemented again (references.WITHDRAWN_METHODS). The later PCN criterion (Papuga & Halama 2019) is a separate method. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Missing tasks | None: withdrawn. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Development disposition | withdrawn; Withdrawn on the advice of the criterion's author; not a candidate for implementation. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
-| Provenance / prior status | G01; Already implemented, active |
+| Provenance / prior status | G01; Withdrawn (December 2026) |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/G01.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG01%5D+Papuga%E2%80%93R%C5%AF%C5%BEi%C4%8Dka+critical-plane+criterion+%28PCR%3B+later+PCRN%29) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/G01.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG01%5D+Papuga%E2%80%93R%C5%AF%C5%BEi%C4%8Dka+critical-plane+criterion+%28PCR%3B+withdrawn%29) (no live Issue linked) |
 
 ### G03
 
@@ -677,14 +677,14 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Checked against Margetin, Durka & Chmelko (2016) Eqs. (4)-(10) and Tables 2-4 on the PDF (2026-10-17) |
 | Principle | tau_r = sqrt(k sigma_a,cr^2 + tau_a,cr^2) on the maximum shear amplitude plane, k from the axial and torsional Basquin curves (stress-level dependent), equated to the torsional Basquin curve (Eq. 8). |
-| Loading scope | CA, fully reversed (no mean-stress term in the source); proportional in the source, NP via the repository shear rule. |
+| Loading scope | CA, fully reversed normal stress on the critical plane (out of scope otherwise, d130); proportional in the source, NP via the repository shear rule. |
 | Inputs / material parameters | sigma_f, b_fat, tau_f, b0 (axial and torsional Basquin constants); not in the current workbooks. |
 | Output | Equivalent shear amplitude tau_r (MPa) and native life from the torsional Basquin curve |
 | Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
 | Validation / evidence | reference_examples_reproduced; tests/methods/test_mdc.py: boundary conditions (Eqs. 5, 6) and Table 4 Nf_com for all 14 tests within 0.3 % in tau_r (sigma_max read as the critical-plane normal stress amplitude); repository MCD reproduces the Nf_mcd column within 4 % in life. |
 | Python implementation | [src/multifat/models/cp_methods/mdc.py](../../src/multifat/models/cp_methods/mdc.py); MDC |
 | Automated tests | [tests/methods/test_mdc.py](../../tests/methods/test_mdc.py) |
-| Limitations | Eqs. (7)-(8) write sigma_max for the sigma_a,cr of Eq. (4) (no mean-stress effect). Requires Basquin constants that the current workbooks do not contain; the Uniform Material Law fallback (b0 = b) would make k constant and is not used. |
+| Limitations | Fully reversed normal stress only: a mean normal stress on the critical plane raises LoadingScopeError (d130; the source gives no mean-stress rule, Eqs. (7)-(8) write sigma_max for the sigma_a,cr of Eq. (4)). Requires Basquin constants that the current workbooks do not contain; the Uniform Material Law fallback (b0 = b) would make k constant and is not used. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. |
@@ -849,7 +849,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Validation / evidence | reference_examples_reproduced; tests/methods/test_liu2025.py: Fig. 3 plane amplitudes (lambda = 0.866 all phases; lambda = sqrt(3) shear all phases, normal at 0 and 90 deg; 30 and 60 deg strict xfails), Eq. (24)-(26) branches, Gerber, reversed tension/torsion. Life results are figures only. |
 | Python implementation | [src/multifat/models/cp_methods/liu2025.py](../../src/multifat/models/cp_methods/liu2025.py); Liu2025 |
 | Automated tests | [tests/methods/test_liu2025.py](../../tests/methods/test_liu2025.py) |
-| Limitations | Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27). |
+| Limitations | Torsional ultimate strength rarely in workbooks (coarse Su/sqrt(3) estimate); ties go to the larger normal stress peak also on a 3-D cone of tied planes (d135); Eq. (26) silent for compressive means (linear branch used); life from the master curve, not the Basquin constants of Eq. (27). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. |

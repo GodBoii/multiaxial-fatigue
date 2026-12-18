@@ -193,6 +193,48 @@ def _summary_sources(ws, header_row: int, avg_row: int) -> list[dict]:
     return rows
 
 
+# Optional Summary column "Material class" (issue #176): the material family, which decides
+# whether family-specific empirical estimates (the uniform material law, steel form) may be
+# applied. Recorded only when declared, so undeclared workbooks keep their dataset fingerprint.
+MATERIAL_CLASS_HEADERS = ("material class",)
+MATERIAL_CLASSES = {
+    "steel": "steel",
+    "cast iron": "cast iron",
+    "aluminium alloy": "aluminium alloy",
+    "aluminum alloy": "aluminium alloy",
+    "titanium alloy": "titanium alloy",
+    "other": "other",
+}
+
+
+def summary_material_class(ws, header_row: int, avg_row: int) -> tuple[str | None, str | None]:
+    """Declared material class of a Summary (value, issue); (None, None) when not declared.
+
+    Read from the source rows and the Average row; one recognised value is required.
+    """
+    heads = {norm_text(c.value): i for i, c in enumerate(ws[header_row], start=1) if c.value}
+    column = next((heads[h] for h in MATERIAL_CLASS_HEADERS if h in heads), None)
+    if column is None:
+        return None, None
+    raw = [
+        ws.cell(row=r, column=column).value
+        for r in range(header_row + 1, avg_row + 1)
+        if not is_nullish(ws.cell(row=r, column=column).value)
+    ]
+    if not raw:
+        return None, None
+    found = {MATERIAL_CLASSES.get(norm_text(v)) for v in raw}
+    if None in found:
+        bad = sorted({str(v) for v in raw if MATERIAL_CLASSES.get(norm_text(v)) is None})
+        return None, (
+            f"material class {bad} not recognised (use one of "
+            f"{sorted(set(MATERIAL_CLASSES.values()))})"
+        )
+    if len(found) > 1:
+        return None, f"material class differs between Summary rows: {sorted(found)}"
+    return found.pop(), None
+
+
 # Optional Summary column: how the axial R = -1 fatigue limit of a source row was obtained.
 # FatPy's nomenclature separates push-pull (fat_lim_ten_m1) from bending (fat_lim_ben_m1); a
 # bending limit is usually higher than the push-pull one (stress gradient), so the distinction is
@@ -470,6 +512,11 @@ def load_material_workbook(
     identity_issues, property_issues, selected_limits, limit_sources = _summary_fatigue_limits(
         material_name, ws, header_row, avg_row
     )
+    material_class, class_issue = summary_material_class(ws, header_row, avg_row)
+    if material_class is not None:
+        material["material_class"] = material_class
+    if class_issue is not None:
+        identity_issues.append(class_issue)
     limit_keys = {
         "Sigm1": "Tensile_fatigue_limit_MPa",
         "Taum1": "Torsional_fatigue_limit_MPa",

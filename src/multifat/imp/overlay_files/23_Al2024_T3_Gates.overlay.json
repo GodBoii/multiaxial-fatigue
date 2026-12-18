@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "23_Al2024_T3_Gates.xlsx",
+ "base_sha256": "0789ed73621a16d6587e8a8ec979be5aa5c6a9280b94dd5ca3fd9ffb8336f04a",
+ "expected_fingerprint": "21eca67ccc21c7efdb64534a42c8c72dbcf8b2990f8c47f5c16f7bc804226360",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "V",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "V",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "V",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is an aluminium alloy (Summary material name); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

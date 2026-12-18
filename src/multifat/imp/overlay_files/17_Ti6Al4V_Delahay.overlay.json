@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "17_Ti6Al4V_Delahay.xlsx",
+ "base_sha256": "fd0e79f7845f76540d57319fa07b94be8b7c5ba47c6f4f5f38da3a2dd703df30",
+ "expected_fingerprint": "eea84479dc1113716050ee259af9947b5e4974339e59087a9dc8d73ae21f42d0",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is the titanium alloy Ti-6Al-4V (Summary material name); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

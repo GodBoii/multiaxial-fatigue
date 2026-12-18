@@ -95,6 +95,13 @@ $\sigma_{n,\max} = \max(\sigma_{zz,0},\,\sigma_{zz,1},\,0)$. DP has units of MPa
    axial ($f_{-1}$) and torsional ($t_{-1}$) limits yield equal DP. With elastic strains on the
    45° tension plane, $L_\mathrm{LI} = \frac{4(1+\nu)}{1-\nu}\left(\frac{t_{-1}^2}{f_{-1}^2} - \frac{1}{2}\right)$.
 
+4. **Author mode** (`multifat-pipeline --calibration-mode author`, issue #14, decision d140):
+   item 1 on elastic data. The torsion curve is the elastic term $\tau_f'^2/G\,(2N)^{2b_0}$ with
+   $\tau_f'$, $b_0$ the Basquin fit of the $R = -1$ torsion failures (the plastic term needs
+   strains the workbooks do not give); $P_F(L)$ of Eq. (32) is evaluated on the $R = -1$ uniaxial
+   failures for $L = 0, 0.01, \dots, 10$. Lives still come from the master curve. Production keeps
+   item 2; `examples/calibration_experiment.py` compares the two.
+
 All tests contributing to the fitted $L_\mathrm{LI}$ are exported as design rows (`Flag = 0`) in
 the CSV.
 
@@ -191,14 +198,19 @@ uv run multifat-pipeline --material Al7075_T6 --models LI --all-variants --resul
 
 ## Verification and limitations
 
+- [`tests/methods/test_li.py`](../../tests/methods/test_li.py) checks Li et al. (2021) with the
+  constants of its Table 1 (eight materials): in fully reversed tension the repository value is
+  the left side of Eq. (31), $\frac{\Delta\sigma\Delta\varepsilon}{8}\left[(1+\nu) + L\frac{1-\nu}{2}\right]$,
+  and in torsion the elastic part of Eq. (24).
+- The weight $L$ of Table 1 is not reproduced: Eq. (32) fits it on uniaxial tests that the paper
+  does not print, and the Table 1 strain–life curves give other values (e.g. 304 SS: $L > 10$
+  against 3.78).
 - [`tests/test_method_audit.py`](../../tests/test_method_audit.py) checks the analytical plane
   expression and confirms that reversed loading produces zero mean shear regardless of sign.
-- Exact published parameter tables from Li et al. (2021) are not reproduced in `tests/methods/`;
-  implementation status in the catalogue remains `requires_review`.
 - Workbook strains are purely elastic; cyclic plasticity is not modelled.
 
 ## References
 
-- P. Li, Y. Li, Y. Yang, B. Li, F. Wang (2021), Multiaxial fatigue life prediction for metals by
+- J. Li, X. Wang, R.-T. Li, Y.-Y. Qiu (2021), Multiaxial fatigue life prediction for metals by
   means of an improved strain energy density-based critical plane criterion, *European Journal of
   Mechanics - A/Solids* 90, 104353. <https://doi.org/10.1016/j.euromechsol.2021.104353>

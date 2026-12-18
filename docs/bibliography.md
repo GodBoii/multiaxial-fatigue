@@ -98,6 +98,10 @@ Carpinteri & Spagnoli (2001), Multiaxial high-cycle fatigue criterion for hard m
 
 Original article: https://doi.org/10.1016/S0142-1123(00)00075-X
 
+Averaging of the principal directions: Carpinteri, Macha, Brighenti & Spagnoli (1999), Expected principal stress directions under multiaxial random loading. Part I: theoretical aspects of the weight function method, https://doi.org/10.1016/S0142-1123(98)00046-2
+
+Notation of the Euler angles: Carpinteri, Brighenti & Spagnoli (2000), A fracture plane approach in multiaxial high-cycle fatigue of metals, https://doi.org/10.1046/j.1460-2695.2000.00265.x
+
 ## DANGVAN
 
 Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722.
@@ -140,6 +144,7 @@ Implemented as restated by Papadopoulos et al. (1997), Eqs. (44), (62)-(64): htt
 - MSWT lineage: Jiang (2000), *A fatigue criterion for general multiaxial loading*, https://doi.org/10.1046/j.1460-2695.2000.00247.x. The current code implements the scalar form recorded in Zhu (2018), not a full incremental implementation of Jiang (2000).
 - BP implementation equations and R=0 estimates: Böhme, Papuga & Lange (2026), https://doi.org/10.1111/ffe.70244. The user-supplied MATLAB file `damage_criteria_CAIM.m` applies specifically to CAIM.
 - FS maximum-damage extension: Chiocca (2024), *Closed-form solution for the Fatemi-Socie extended critical plane parameter in case of linear elasticity and proportional loading*, https://doi.org/10.1111/ffe.14153. The repository uses a numerical plane scan, not this closed-form solution.
+- Harmonic shear and deviatoric amplitudes (MCC, MCE; `models/utils/shear_amplitude.py`, `invariant_methods/stress_invariants.py`): Papuga, Cízová & Karolczuk (2021), Validating the methods to process the stress path in multiaxial high-cycle fatigue criteria, Materials 14, 206, https://doi.org/10.3390/ma14010206; Cízová (2021), master thesis, Czech Technical University in Prague. See [shear-amplitude.md](shear-amplitude.md).
 
 ## Master-curve (S-N) models
 

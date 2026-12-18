@@ -74,7 +74,7 @@ $\sigma_{1,\max}$ and $\sigma_{3,\min}$ are searched over the harmonic cycle.
 
 - *Repeated limits (maintainer decision).* No supplied workbook gives $f_0$ or $t_0$.
   - A missing `Sig0` is estimated from `Su` and $f_{-1}$ by Böhme et al. (2026) Eq. (1), as for
-    `PCR` and `MMMH`.
+    `MMMH`.
   - A missing `Tau0` follows from $4t_{-1}/t_0 - 2f_{-1}/f_0 = 1$ (Zenner), quoted by the paper as
     its Eq. (23).
 - *Signed amplitudes (maintainer decision).* With harmonics, each component amplitude is

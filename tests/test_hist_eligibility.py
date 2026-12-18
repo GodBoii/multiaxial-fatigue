@@ -60,6 +60,14 @@ def test_every_non_native_method_with_strain_is_eligible():
     for row in method_matrix():
         if row["native_life"]:
             continue
+        if row["requires_specimen_frame"]:  # d134: refused, checked below
+            (model,) = get_models([row["method"]])
+            with pytest.raises(IneligibleHistoryError, match="specimen frame"):
+                check_accumulation_eligibility(
+                    model, _curve(row["method"]), variant="", has_strain=True
+                )
+            assert row["accumulation"] == "refused" and "specimen" in row["reason"]
+            continue
         (model,) = get_models([row["method"]])
         check_accumulation_eligibility(model, _curve(row["method"]), variant="", has_strain=True)
         assert row["accumulation"] == "yes"

@@ -91,7 +91,7 @@ def test_phase_blind_and_signed_amplitudes():
 
 
 def test_missing_repeated_limits_are_estimated():
-    """Sig0 from Su (Boehme et al. 2026 Eq. 1) and Tau0 from Eq. (23), as for PCR and MMMH."""
+    """Sig0 from Su (Boehme et al. 2026 Eq. 1) and Tau0 from Eq. (23), as for MMMH."""
     S = np.diag([200.0, 0, 0])
     params = {"Sigm1": 244.7, "Taum1": 169.9, "Su": 560.0}
     f0 = 4 * 244.7 * 560.0 / (244.7 + 2 * 560.0)

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "4_30NCD16.xlsx",
  "base_sha256": "0deaa15c8d667ec409483c78e9e28cd85a4af767f977ae9b2412e40ff049595e",
- "expected_fingerprint": "6bfc38eb684ddc100dd9da3f8e16f45837732ff4e81a5ea756cfda0132f850aa",
+ "expected_fingerprint": "1305e90665a43a3d586a92dc39ff69d7059fa278a4b73154b9f5cf85d00b8431",
  "operations": [
   {
    "op": "set_summary",
@@ -43,6 +43,461 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "drop_case",
+   "row": 12,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 310,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 0,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 13,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 0,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 179,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 14,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 230,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 133,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 15,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 230,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 133,
+    "Phase TORSIONAL load (°)": 45
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 16,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 242,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 140,
+    "Phase TORSIONAL load (°)": 90
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Axial fatigue limit loading",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Axial fatigue limit loading",
+   "from": null,
+   "to": "bending",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 2,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 3,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 4,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 6,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 7,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 8,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 9,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 10,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_case",
+   "row": 11,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d122",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, p. 114 (bending-torsion machine: fixed specimen, bending and torsion moments from servohydraulic jacks) and p. 115 ('The state of multiaxial stress was obtained by combining bending and torsion loadings', S = Sm + Sa sin wt for the bending mode); the paper does not say whether the bending of these tests is plane or rotating, so the generic 'bending' is recorded"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Axial fatigue limit loading",
+   "from": null,
+   "to": "plane bending",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 29,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 30,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 31,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 32,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 33,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 34,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 35,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 36,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 37,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 38,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "set_case",
+   "row": 39,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "derived from (AXIAL/BENDING) load",
+   "from": "AXIAL",
+   "to": "BENDING",
+   "decision": "d123",
+   "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "drop_case",
+   "row": 20,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 0,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 395,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Dataset row 20 repeats row 7 exactly (S_m = 300, tau_a = 395 MPa, Lasserre & Froustey 1992 Table 3) and is printed in neither the 1989 paper nor its Table 1 (which gives 370 MPa for this condition, row 30): duplicate removed (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "drop_case",
+   "row": 29,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 630,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 0,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 36,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 480,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 277,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 37,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 480,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 277,
+    "Phase TORSIONAL load (°)": 45
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 38,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 470,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 271,
+    "Phase TORSIONAL load (°)": 60
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 39,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 473,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 273,
+    "Phase TORSIONAL load (°)": 90
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "O",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "O",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
   }
  ]
 }
