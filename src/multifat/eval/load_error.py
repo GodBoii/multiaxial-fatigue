@@ -35,6 +35,7 @@ from multifat.models.errors import LoadingScopeError
 from multifat.eval.endurance import load_factor, scaled_case, scaled_damage
 
 HOMOGENEITY_TOL = 1e-9
+LOAD_ERROR_METHODS = ("auto", "direct", "path")
 
 
 def homogeneity_degree(model, params: dict, case: dict, R_list, DP: float, *, variant: str = ""):

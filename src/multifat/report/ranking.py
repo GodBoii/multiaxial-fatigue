@@ -15,7 +15,7 @@ Implements the cross-material ranking KPI:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -52,6 +52,7 @@ class RankingResult:
     equivalence_classes: list[list[str]]
     lomo_stability: dict[str, dict[str, int]]
     paired_bootstrap: PairedBootstrap | None = None
+    loading_type_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
 def _get_model_family(method_name: str) -> str:
@@ -59,6 +60,28 @@ def _get_model_family(method_name: str) -> str:
     from multifat.models.taxonomy import approach_label
 
     return approach_label(method_name)
+
+
+def _life_view_stats(frame: pd.DataFrame) -> tuple[int, float]:
+    """Count failures predicted infinite and share within a factor of 3 in life (issue #37)."""
+    exp_col = next((c for c in ("Nf_exp", "N_exp") if c in frame.columns), None)
+    pred_col = next((c for c in ("Nf_expected", "Nf_native") if c in frame.columns), None)
+    if exp_col is None or pred_col is None or frame.empty:
+        return 0, float("nan")
+    nf_exp = pd.to_numeric(frame[exp_col], errors="coerce").to_numpy(dtype=float)
+    nf_pred = pd.to_numeric(frame[pred_col], errors="coerce").to_numpy(dtype=float)
+    valid = np.isfinite(nf_exp) & (nf_exp > 0.0) & (~np.isnan(nf_pred))
+    if not np.any(valid):
+        return 0, float("nan")
+    nf_exp = nf_exp[valid]
+    nf_pred = nf_pred[valid]
+    n_inf = int(np.sum(np.isposinf(nf_pred)))
+    finite = np.isfinite(nf_pred) & (nf_pred > 0.0)
+    within_3 = np.zeros(nf_exp.shape, dtype=bool)
+    if np.any(finite):
+        life_ratio = nf_pred[finite] / nf_exp[finite]
+        within_3[finite] = (life_ratio >= 1.0 / 3.0) & (life_ratio <= 3.0)
+    return n_inf, float(np.mean(within_3))
 
 
 def compute_cell_stats(
@@ -91,7 +114,8 @@ def compute_cell_stats(
 
     rows: list[dict[str, Any]] = []
     for (meth, material), g in valid.groupby(["Method", "Material"]):
-        a = g[g["Flag_num"] == 1]["e"].to_numpy(dtype=float)
+        a_frame = g[g["Flag_num"] == 1]
+        a = a_frame["e"].to_numpy(dtype=float)
         d = g[g["Flag_num"] == 0]["e"].to_numpy(dtype=float)
 
         if a.size < min_tests or nonfinite.get((meth, material), 0) > 0:
@@ -104,6 +128,7 @@ def compute_cell_stats(
         w20 = float(np.mean(np.abs(np.expm1(a)) <= 0.20))
         noncons = float(np.mean(a < -LN11))
         rms_design = float(math.sqrt(np.mean(d**2))) if d.size > 0 else np.nan
+        n_inf_pred, f3 = _life_view_stats(a_frame)
 
         rows.append(
             {
@@ -116,6 +141,8 @@ def compute_cell_stats(
                 "w10": w10,
                 "w20": w20,
                 "noncons": noncons,
+                "n_inf_pred": n_inf_pred,
+                "f3": f3,
                 "rms_design": rms_design,
                 "_errors": a,
             }
@@ -184,6 +211,10 @@ def compute_method_ranking(
         else:
             gap = np.nan
 
+        valid_f3 = g["f3"].dropna() if "f3" in g.columns else pd.Series(dtype=float)
+        f3_med = float(valid_f3.median()) if not valid_f3.empty else np.nan
+        n_inf_total = int(g["n_inf_pred"].sum()) if "n_inf_pred" in g.columns else 0
+
         se = boot_se.get(meth_str, np.nan)
         fam = _get_model_family(meth_str)
         comp = get_model_complexity(meth_str)
@@ -202,6 +233,8 @@ def compute_method_ranking(
                 "w10_med": w10_med,
                 "w20_med": w20_med,
                 "noncons_med": noncons_med,
+                "n_inf_total": n_inf_total,
+                "f3_med": f3_med,
                 "gap": gap,
                 "p_in": comp.p_in,
                 "p_fit": comp.p_fit,
@@ -417,6 +450,67 @@ def leave_one_material_out_stability(
     return picks_per_family
 
 
+def compute_loading_type_stats(
+    df: pd.DataFrame,
+    *,
+    min_tests: int = 1,
+    exclude_ext: bool = True,
+) -> pd.DataFrame:
+    """Per-(Method, Material, Loading_type) load-error and life-view breakdown (issue #37)."""
+    if "Error_load" not in df or "Flag" not in df or "Loading_type" not in df:
+        return pd.DataFrame()
+
+    valid = df.copy()
+    valid["Error_load_num"] = pd.to_numeric(valid["Error_load"], errors="coerce")
+    valid = valid[np.isfinite(valid["Error_load_num"])].copy()
+    valid["e"] = valid["Error_load_num"].astype(float)
+    valid["Flag_num"] = pd.to_numeric(valid["Flag"], errors="coerce")
+    valid = valid[valid["Flag_num"] == 1].copy()
+
+    if exclude_ext:
+        valid = valid[~valid["Method"].astype(str).str.endswith("_ext")].copy()
+    if valid.empty:
+        return pd.DataFrame()
+
+    total_sse = (
+        valid.assign(_e2=valid["e"] ** 2).groupby(["Method", "Material"])["_e2"].sum().to_dict()
+    )
+
+    rows: list[dict[str, Any]] = []
+    for (meth, material, ltype), g in valid.groupby(["Method", "Material", "Loading_type"]):
+        a = g["e"].to_numpy(dtype=float)
+        if a.size < min_tests:
+            continue
+        sse_group = float(np.sum(a**2))
+        sse_cell = float(total_sse.get((meth, material), 0.0))
+        n_inf_pred, f3 = _life_view_stats(g)
+        rows.append(
+            {
+                "Method": str(meth),
+                "Material": str(material),
+                "Loading_type": str(ltype),
+                "n": int(a.size),
+                "bias": float(np.mean(a)),
+                "sd": float(np.std(a, ddof=1)) if a.size > 1 else 0.0,
+                "rms": float(math.sqrt(sse_group / a.size)),
+                "w10": float(np.mean(np.abs(np.expm1(a)) <= 0.10)),
+                "w20": float(np.mean(np.abs(np.expm1(a)) <= 0.20)),
+                "noncons": float(np.mean(a < -LN11)),
+                "sq_err_share": sse_group / sse_cell if sse_cell > 0.0 else float("nan"),
+                "n_inf_pred": n_inf_pred,
+                "f3": f3,
+            }
+        )
+
+    if not rows:
+        return pd.DataFrame()
+    return (
+        pd.DataFrame(rows)
+        .sort_values(["Material", "Method", "Loading_type"])
+        .reset_index(drop=True)
+    )
+
+
 def evaluate_ranking(
     df: pd.DataFrame,
     *,
@@ -434,6 +528,7 @@ def evaluate_ranking(
         cell_stats, min_coverage=min_coverage, seed=seed, n_boot=min(n_boot, 500)
     )
     paired = paired_dataset_bootstrap(cell_stats, min_coverage=min_coverage, seed=seed)
+    loading_type_stats = compute_loading_type_stats(df)
 
     return RankingResult(
         cell_stats=cell_stats,
@@ -442,4 +537,5 @@ def evaluate_ranking(
         equivalence_classes=equivalence,
         lomo_stability=stability,
         paired_bootstrap=paired,
+        loading_type_stats=loading_type_stats,
     )

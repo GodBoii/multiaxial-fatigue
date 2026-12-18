@@ -378,8 +378,8 @@ listed as S11 (axial), S22 (tangential) and S12 (shear) amplitudes and means, wi
   compiled multiaxial fatigue limits), not through the 1984 paper as read by Papuga. HRZ04, HRZ06
   and HRZ18 are cited to the 1984 paper but are not in the validation set; Papuga et al. (2018)
   give no item-level reason. HRZ04 (120 deg) is equivalent by symmetry to HRZ02 (60 deg) for an
-  isotropic criterion. The rows stay in `5_34Cr4` (maintainer, 15 December 2026); their origin is
-  closed by Heidenreich, Richter & Zenner (1984), requested from the library.
+  isotropic criterion. The rows stay in `5_34Cr4` (maintainer, 15 December 2026). The 1984 paper,
+  received on 18 December 2026, settles all but HRZ15-17 (next section).
 - **Hei** (Heidenreich, FKM-Heft 105, 1983; 34Cr4) has 16 items. Hei01-Hei15 are the 15 workbook
   rows 28-42 (rows 29 and 30 are Hei02 and Hei03, pressure only, S22 = 253 / 308.7 and
   245 / 298.9 MPa, recorded in the workbook in the axial slot); Hei16 (S11 and S22 200 / 244 MPa,
@@ -393,6 +393,54 @@ listed as S11 (axial), S22 (tangential) and S12 (shear) amplitudes and means, wi
   FKM-Heft 105 states which surface its stresses refer to.
 - **Row 33** of `22_34Cr4_FKM105` is Hei06: S11 = S22 = 190 / 231.8 MPa at 180 deg. The hoop mean
   131.8 MPa of the workbook is a typo, corrected to 231.8 MPa by overlay (d141).
+
+
+### Heidenreich, Richter & Zenner 1984, Table 2 (d149, 18 December 2026)
+
+Table 2 of Konstruktion 36 (1984) 99-104 (p. 101) lists 42 series of 34Cr4. It is transcribed in
+`sources/HRZ1984/34cr4_table2.csv`, and `tests/test_hrz1984_34cr4.py` matches every workbook row to
+its series. The series come from three charges:
+
+- charge 1: solid bars, Rm 795 MPa, series 1-18;
+- charge 2: solid bars, Rm 858 MPa, series 19-25;
+- charge 3: hollow cylinders 34 x 32 mm, Rm 710 MPa, series 27-42.
+
+Limits are at P = 50 % by the staircase method (13 specimens, 1.5e6 cycles). A value in
+parentheses is a tentative test ("Stichversuch") on 5-6 specimens.
+
+- **`5_34Cr4`**:
+  - Its 20 rows are series 1, 2, 4-18 of charge 1 plus FatLim HRZ15-17 (rows 5-7: 218 / 218,
+    122 / 244 and 382 / 95 MPa in phase). No series of the paper has those loads, so HRZ15-17
+    remain known only through Weber. They may come from the earlier solid-bar report the paper
+    cites as [2] (Zenner, Heidenreich & Richter, Konstruktion 32 (1980) 143-152).
+  - HRZ04 (row 10, series 8) and HRZ06 (row 12, series 10) are tentative tests. This is a likely
+    reason for their absence from the validation set of Papuga et al. (2018).
+  - HRZ18 (row 20, series 4) is a full staircase.
+  - Series 3 (R = 0, 320 MPa) is not a workbook row; FatLim s_0 = 640 MPa is twice it.
+  - The workbook gives the specimens as hollow cylinders 32 / 34 mm, but charge 1 is solid bars.
+    This metadata enters no calculation and is left as supplied.
+- **`21_34Cr4_Zenner1983`**:
+  - Its six rows are series 19, 20, 23, 24, 25 and 21 of charge 2.
+  - Series 21 (sheet row 27, 263 MPa, tau_xya/sigma_xa = 0.5) has the frequency ratio
+    lambda_xy = 4. Section 4 of the paper cites it for the effect of the frequency ratio between
+    normal and shear stress. The workbook gave it equal frequencies.
+  - Overlay (d149): the torsion frequency is set to 80 Hz (4 x 20 Hz). The paper states the ratio,
+    not the frequencies. The single-harmonic importer then excludes the row, leaving five tests.
+  - The specimens are solid bars, not the hollow cylinders of the workbook (metadata only).
+  - The workbook cites Z. Werkstofftech. 14, 406-417 (1983). Crossref gives pages 391-406 for that
+    article (doi:10.1002/mawe.19830141206). Its non-synchronous companion (Z. Werkstofftech. 16
+    (1985) 101-112, doi:10.1002/mawe.19850160310) is the likely first report of series 21.
+- **`22_34Cr4_FKM105`**:
+  - Its 15 rows are series 27-41 of charge 3, so FKM-Heft 105 is no longer needed to check them.
+    Hei16 of FatLim is series 42 (lambda_y = 2), correctly left out.
+  - Series 28 and 30 (hoop stress only) sit in the axial slot. For an isotropic criterion this is
+    the same uniaxial stress state.
+  - The limits 343 / 204 MPa and sigma_Sch 265 MPa (as amplitude) are series 1-3 of charge 3,
+    as in the workbook and FatLim (s_0 = 530 MPa).
+- **Not imported:**
+  - series 22 (trapezoidal waveform, tentative; d142 and the periodic-path note);
+  - series 26 (GGG-60);
+  - series 42 (two frequencies).
 
 ## Cross-check with the WG4.3 dataset on Zenodo, 15 December 2026
 
@@ -752,6 +800,7 @@ Known issues:
 6. The Anes 2013 Summary row leaves Su and Sy empty, although Table 1 prints 1100 and 980 MPa.
 
 ## AISI316L.xlsx
+
 
 ### PSI stress amplitudes corrected from original records (29 October and 3 November 2026)
 

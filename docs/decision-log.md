@@ -904,3 +904,10 @@ ledgers.
 * **Rationale:** the models take the workbook's constants first, so a k_MGSE from the fitted curves described a different material law from the one the MGSE criteria then evaluated.
 * **Effect:** k_MGSE, read only by MGSE_ZHU, changes where Eq. (12) applies and the workbook gives Basquin constants: `23_Al2024_T3_Gates` (all four; 1.862 -> 1.587), `14_42CrMo4_Reis` (sigma_f, b_fat; 2.080 -> 1.784), `16_42CrMo4_FABEST` (sigma_f, b_fat; 1.056 -> 1.311). `19_42CrMo4_FABEST_bar` is unchanged because its k_MGSE comes from the scatter search. Regression snapshot: no other output changes. `IMPLEMENTATION_REVISION` 2026-12-16c.
 
+### d149
+* **Date:** 2026-12-18
+* **Topic:** 34Cr4 workbooks checked against Heidenreich, Richter & Zenner (1984), Table 2; series 21 is non-synchronous
+* **Status:** Active
+* **Decision (maintainer):** sheet row 27 of `21_34Cr4_Zenner1983` (263 MPa, tau_xya/sigma_xa = 0.5) is series 21 of Table 2, Konstruktion 36 (1984) 99-104, p. 101. That series has frequency ratio lambda_xy = 4, so an overlay sets the torsion frequency to 80 Hz (4 x the supplied 20 Hz). The single-harmonic importer then excludes the row, leaving 5 tests. The transcription `Experimental_Data/sources/HRZ1984/34cr4_table2.csv` and `tests/test_hrz1984_34cr4.py` tie every 34Cr4 workbook row to its series.
+* **Rationale:** series 21 is the only charge-2 series with these loads, and Section 4 of the paper cites it for the effect of the frequency ratio between normal and shear stress. Treating it as in-phase synchronous loading evaluates a load that was not tested. The paper gives the ratio, not the frequencies, and the overlay records this.
+* **Effect:** `21_34Cr4_Zenner1983` has 5 run-outs instead of 6. Every fatigue-index file loses that row and nothing else; the summary statistics change accordingly. Regression snapshot (main against the branch, this workbook): no other output changes. Life datasets are unaffected and dataset fingerprints are unchanged (they count life cases only). `5_34Cr4` and `22_34Cr4_FKM105` match the paper and are not changed. `IMPLEMENTATION_REVISION` 2026-12-18.

@@ -1,0 +1,55 @@
+# Heidenreich R, Richter I, Zenner H. Schubspannungsintensitaetshypothese - weitere experimentelle und theoretische Untersuchungen. Konstruktion 1984;36(3):99-104 (no DOI).
+# Table 2 (p. 101), "Versuchsprogramm; Ergebnisse und Vergleich mit Rechnung (Werkstoff: 34 Cr 4)". Transcribed 2026-12-18 (multifat) from the page image (NILDE copy, not committed).
+# Loads are ratios to sigma_xa (or to sigma_ya, tau_xya when sigma_xa = 0), as printed ("bezogen auf"); x = axial (Laengs), y = hoop (Umfang, internal pressure); "-" printed = empty here.
+# Column order as printed: delta_y (deg, phase of sigma_y), delta_xy (deg, phase of tau_xy), lambda_y and lambda_xy (frequency ratios).
+# limit_MPa: sigma_xaD (or sigma_yaD, tau_xyaD) at P_ue = 50 % by the staircase method (13 specimens per series, 1.5e6 cycles, 15 Hz for the hollow cylinders, Section 2);
+# tentative = yes for values in parentheses ("Stichversuche", 5-6 specimens).
+# charge: 1 solid bars Rm 795 / Rp0.2 657 MPa; 2 solid bars Rm 858 / 700 MPa; 3 hollow cylinders (34 x 32 mm) Rm 710 / 550 MPa (Table 1). Series 1-3 give one limit per charge.
+# sih1_ratio: sigma_xaD,exp / sigma_xaD,rechn by SIH 1; sv_ratio: max. Vergleichsspannung sigma_v,max / Rp0.2. Series 26 is GGG-60 (no value printed).
+series,charge,sxa,sxm,sya,sym,txya,txym,delta_y,delta_xy,lambda_y,lambda_xy,limit_MPa,tentative,sih1_ratio,sv_ratio,remark
+1,1,1,0,0,0,0,0,,,,,410,no,,0.62,sigma_W
+1,2,1,0,0,0,0,0,,,,,415,no,,,sigma_W
+1,3,1,0,0,0,0,0,,,,,343,no,,,sigma_W
+2,1,0,0,0,0,1,0,,,,,256,no,,0.67,tau_W
+2,3,0,0,0,0,1,0,,,,,204,no,,,tau_W
+3,1,1,1,0,0,0,0,,,,,320,no,,0.97,sigma_Sch (as amplitude)
+3,3,1,1,0,0,0,0,,,,,265,no,,,sigma_Sch (as amplitude)
+4,1,1,0,0,0,0,0.5,,,,,354,no,0.86,0.71,
+5,1,1,0,0,0,0.5,0,,0,,1,314,no,1.01,0.63,
+6,1,1,0,0,0,0.5,0,,60,,1,315,no,0.96,0.55,
+7,1,1,0,0,0,0.5,0,,90,,1,316,no,0.95,0.48,
+8,1,1,0,0,0,0.5,0,,120,,1,315,yes,0.96,0.55,
+9,1,1,0,0,0,1,0,,90,,1,224,no,1.02,0.59,
+10,1,1,0,0,0,0.25,0,,90,,1,380,yes,0.98,0.58,
+11,1,1,0,0,0,0.5,0.5,,0,,1,316,no,1.05,0.96,
+12,1,1,0,0,0,0.5,0.5,,60,,1,314,no,0.98,0.88,
+13,1,1,0,0,0,0.5,0.5,,90,,1,315,no,0.94,0.83,
+14,1,1,1,0,0,0.5,0,,0,,1,279,no,1.09,0.93,
+15,1,1,1,0,0,0.5,0,,90,,1,284,no,1.04,0.86,
+16,1,1,0,0,0,0.25,0.5,,0,,1,355,no,0.96,0.89,
+17,1,1,1,0,0,1,0,,90,,1,212,no,1.11,0.68,
+18,1,1,0,0,0,2,0,,90,,1,129,no,1.10,0.68,
+19,2,1,0,0,0,0.5,1,,0,,1,280,yes,0.94,1.11,
+20,2,1,0,0,0,0.5,1,,180,,1,309,no,0.92,1.23,
+21,2,1,0,0,0,0.5,0,,0,,4,263,no,0.96,0.48,
+22,2,1,0,0,0,0.5,0,,90,,1,240,yes,0.91,0.45,Trapez
+23,2,1,-0.5,0,0,0.5,0.5,,0,,1,320,yes,0.91,0.82,
+24,2,1,-0.5,0,0,0.5,0.5,,180,,1,350,no,0.86,1.15,
+25,2,1,-1,0,0,0.5,0.5,,0,,1,350,yes,1.00,1.00,
+26,,1,0,0,0,0.5,0,,0,,0.25,,,,0.48,Versuchsreihe mit GGG-60
+27,3,1,1.22,0,0,0,0,,,,,249,yes,0.97,1.01,
+28,3,0,0,1,1.22,0,0,,,,,253,yes,0.98,1.02,
+29,3,1,0,0,1.22,0,0,,,,,305,no,1.11,1.07,
+30,3,0,0,1,1.22,0,0,,,,,245,yes,0.96,0.99,Kunststoff-beschichtet
+31,3,0,0,0,0,1,1,,,,,175,no,0.88,1.10,tau_Sch
+32,3,1,1.22,1,1.22,0,0,0,,1,,225,yes,0.93,0.91,
+33,3,1,1.22,1,1.22,0,0,60,,1,,225,no,1.03,0.85,
+34,3,1,1.22,1,1.22,0,0,180,,1,,190,no,1.30,0.73,
+35,3,1,-1.22,1,1.22,0,0,0,,1,,240,no,0.75,1.02,
+36,3,1,1.22,1,1.22,0.47,0,0,0,1,1,205,no,1.06,0.88,
+37,3,1,1.22,1,1.22,0.47,0,180,0,1,1,175,no,1.29,0.72,
+38,3,1,1.22,1,1.22,0.47,0.47,0,0,1,1,181,no,0.96,0.91,
+39,3,1,1.22,1,1.22,0.47,0.47,0,90,1,1,195,no,0.93,0.86,
+40,3,1,1.22,1,1.22,0.47,0.47,180,90,1,1,180,no,1.28,0.76,
+41,3,1,1.22,1,1.22,0.47,0.47,60,90,1,1,192,no,1.04,0.88,
+42,3,1,1.22,1,1.22,0,0,0,,2,,200,no,1.24,0.77,

@@ -120,11 +120,17 @@ Why it is the metric to rank methods with:
 
 Homogeneous DPs use the closed form $e_L = \ln(DP/DP_{fit})/d$; others are solved by iteration on
 the load factor (`multifat.eval.load_error`). Run-outs give bounds only and have no `Error_load`.
-TVEIT2025 is not evaluated (each evaluation integrates many cycles). `multifat-compare` reports
-mean, standard deviation and the fractions of tests within $\pm10\,\%$ and $\pm20\,\%$ of the
-load (`Within_10pct`, `Within_20pct`) for every method. The complexity of a method (constants
-fitted on fatigue data, required inputs) is to be reported alongside, and is best penalised by
-held-out validation (#14).
+For native-life models (`MDC`, `MMCCM`, `MOREL`, `LIUMAHADEVAN`, `TVEIT2025`), `--load-error-method`
+selects between direct per-test bisection (`direct`, default for fast native models) and
+path-grouped S–N curve interpolation (`path`, default for `TVEIT2025` via
+`multifat.eval.path_load_error`), which groups tests by normalised stress/strain tensors, brackets
+sharp steps and endurance-limit jumps to `load_tol`, and interpolates smoothly in $\ln N$ on finite
+segments. `multifat-compare` reports mean, standard deviation and the fractions of tests within
+$\pm10\,\%$ and $\pm20\,\%$ of the load (`Within_10pct`, `Within_20pct`) for every method. The
+complexity of a method (constants fitted on fatigue data, required inputs) is reported alongside
+via `multifat-rank`, which also exports per-loading-type error shares and life-view diagnostics
+(`n_inf_pred`, `f3`: failures predicted infinite and share within a factor of 3 in life) in
+`ranking_loading_type_stats.csv`. Complexity is best penalised by held-out validation (#14).
 
 ## Cross-material ranking KPI and complexity axis (issue #57, decision d116)
 

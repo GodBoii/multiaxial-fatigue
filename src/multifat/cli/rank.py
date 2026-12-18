@@ -191,6 +191,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     res.cell_stats.drop(columns=["_errors"]).to_csv(cells_path, index=False)
     write_paired_bootstrap(res.paired_bootstrap, out_dir)
 
+    if not res.loading_type_stats.empty:
+        lt_path = out_dir / "ranking_loading_type_stats.csv"
+        res.loading_type_stats.to_csv(lt_path, index=False)
+
     # Print report
     print(format_ranking_summary(res))
     print(f"\n[INFO] Ranking tables saved to: {out_dir}")

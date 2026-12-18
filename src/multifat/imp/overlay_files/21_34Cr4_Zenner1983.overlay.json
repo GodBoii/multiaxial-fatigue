@@ -33,6 +33,17 @@
    "to": "steel",
    "decision": "d147",
    "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_case",
+   "row": 27,
+   "authors": "Zinner H",
+   "specimen": "SPECIMEN_2",
+   "field": "Freq TORSIONAL load [Hz]",
+   "from": 20,
+   "to": 80,
+   "decision": "d149",
+   "source": "Heidenreich, Richter & Zenner, Konstruktion 36 (1984) 99-104, Table 2 p. 101, series 21 (charge 2, sigma_xa = 263 MPa, tau_xya/sigma_xa = 0.5, delta_xy = 0, frequency ratio lambda_xy = 4; Section 4 cites it for the effect of the frequency ratio between normal and shear stress): the only charge-2 series with these loads. The torsion frequency is set to 4 x 20 Hz so that the case is reported as non-synchronous, which the single-harmonic importer excludes; the absolute frequencies are not given (maintainer, 18 December 2026)"
   }
  ]
 }

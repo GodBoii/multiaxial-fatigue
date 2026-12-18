@@ -13,6 +13,7 @@ from typing import Literal
 
 LifePrediction = Literal["master_curve", "native"]
 DPReference = Literal["master_curve", "model_law", "none"]
+LoadErrorMethod = Literal["direct", "path"]
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class ComparisonCapabilities:
     dp_comparison: bool = True
     dp_reference: DPReference = "master_curve"
     load_error: bool = True
+    load_error_method: LoadErrorMethod = "direct"
 
     def __post_init__(self):
         if self.life_prediction not in ("master_curve", "native"):
@@ -31,14 +33,17 @@ class ComparisonCapabilities:
             raise ValueError(f"Unknown DP reference: {self.dp_reference!r}")
         if self.dp_comparison == (self.dp_reference == "none"):
             raise ValueError("DP comparison and reference declarations disagree")
+        if self.load_error_method not in ("direct", "path"):
+            raise ValueError(f"Unknown load error method: {self.load_error_method!r}")
 
 
 DEFAULT_CAPABILITIES = ComparisonCapabilities()
 
 # Method-level capability overrides for models owned externally or declared without newer fields.
 _MODEL_CAPABILITY_OVERRIDES: dict[str, dict] = {
-    # TVEIT2025 integrates damage cycle-by-cycle, making iterative load scaling prohibitively slow.
-    "TVEIT2025": {"load_error": False},
+    # TVEIT2025 integrates damage cycle-by-cycle; per-path S-N interpolation (issue #37)
+    # evaluates Error_load in ~15-25 calls per path instead of ~40 per test.
+    "TVEIT2025": {"load_error": True, "load_error_method": "path"},
 }
 
 

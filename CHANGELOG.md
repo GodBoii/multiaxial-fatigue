@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### 34Cr4 checked against Heidenreich, Richter & Zenner 1984 (d149)
+
+- Table 2 of the 1984 paper is transcribed in `Experimental_Data/sources/HRZ1984/` and matched,
+  row by row, to `5_34Cr4`, `21_34Cr4_Zenner1983` and `22_34Cr4_FKM105`.
+- One error found: series 21 (263 MPa in `21_34Cr4_Zenner1983`) is non-synchronous, with torsion
+  at four times the axial frequency. An overlay records the ratio, and the importer now excludes
+  the test, leaving 5 run-outs.
+- Fatigue indices of the other tests are unchanged. `IMPLEMENTATION_REVISION` is 2026-12-18.
+
 ### k_MGSE from the constants the models use (d148, issue #177)
 
 - Zhu (2018) Eq. (12) now uses the workbook's Basquin constants where they are given and the
