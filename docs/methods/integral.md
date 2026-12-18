@@ -14,50 +14,40 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| Approach | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
-| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| Invariant | 16 | 0 | 14 | 0 | 0 | 30 |
+| Critical plane | 25 | 1 | 16 | 5 | 1 | 48 |
+| Integral | 6 | 0 | 1 | 0 | 0 | 7 |
+| Incremental | 0 | 0 | 4 | 0 | 0 | 4 |
+| Load path | 0 | 0 | 2 | 0 | 0 | 2 |
+| Unclassified / pending review | 0 | 0 | 28 | 0 | 0 | 28 |
 | **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
-¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
+¹Complete only for the explicitly declared scope. Each record belongs to one evaluation approach ([method taxonomy](../../docs/METHOD_TAXONOMY.md)); tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
 All 164 inherited records remain traceable. 45 bundles, overlap checks, related publications, unresolved leads and broad workstreams are excluded from progress totals. Absence from those totals is not a scientific rejection. The [51-publication coverage register](../../docs/research/Review_51_Coverage.csv) preserves every supplied review entry.
 
-Browse [contribution opportunities and status/loading/validation views](../../docs/METHOD_INDEX.md), or inspect the [complete count reconciliation and record dispositions](../../docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
+Browse [contribution opportunities and status/loading/validation views](../../docs/METHOD_INDEX.md), the [method taxonomy](../../docs/METHOD_TAXONOMY.md), or inspect the [complete count reconciliation and record dispositions](../../docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
 
-## Browse by family
+## Browse by approach
 
-- [Integral and hybrid](../../METHODS.md#family-integral-and-hybrid)
+- [Integral](../../METHODS.md#approach-integral)
 
-<a id="family-integral-and-hybrid"></a>
+<a id="approach-integral"></a>
 
-## Integral and hybrid
+## Integral
 
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_BP](../../METHODS.md#i_bp) | Böhme–Papuga | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CAIM](../../METHODS.md#i_caim) | Critical–integral approach (CAIM) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [N03](../../METHODS.md#n03) | Papadopoulos, specified 2001 formulation | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N15](../../METHODS.md#n15) | Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N50](../../METHODS.md#n50) | Grubisic–Simbürger formulation | Not implemented | not_tested | Low | Yes |
-| [N53](../../METHODS.md#n53) | Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [G02](../../METHODS.md#g02) | Papuga–Růžička integral criterion (PI; later PIN) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G41](../../METHODS.md#g41) | Robert–Fogue–Bahuaud integral life criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [L01](../../METHODS.md#l01) | Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996) | Not implemented | not_tested | Low | unresolved_lead |
-| [L02](../../METHODS.md#l02) | Fogue–Bahuaud early global criterion | Not implemented | not_tested | Low | unresolved_lead |
-| [L06](../../METHODS.md#l06) | Grubisic–Simbürger original | Not implemented | not_tested | Low | related_publication |
-| [N59](../../METHODS.md#n59) | Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter | Fully implemented | basic_numerical_tests | Medium | Yes |
-| [N60](../../METHODS.md#n60) | Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter | Fully implemented | basic_numerical_tests | Medium | implementation |
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [I_BP](../../METHODS.md#i_bp) | Böhme–Papuga | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [N15](../../METHODS.md#n15) | Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N34](../../METHODS.md#n34) | Probabilistic slip-site model, homogeneous prescribed-volume scope | stress | Not implemented | not_tested | Low | Yes |
+| [N53](../../METHODS.md#n53) | Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [G02](../../METHODS.md#g02) | Papuga–Růžička integral criterion (PI; later PIN) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G41](../../METHODS.md#g41) | Robert–Fogue–Bahuaud integral life criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N59](../../METHODS.md#n59) | Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter | energy | Fully implemented | basic_numerical_tests | Medium | Yes |
+| [N60](../../METHODS.md#n60) | Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter | strain | Fully implemented | basic_numerical_tests | Medium | implementation |
 
 ### I_BP
 
@@ -65,7 +55,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid; Stress based |
+| Taxonomy | approach=integral; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Stress based |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Advancements in stress‐based multiaxial fatigue prediction: A data‐driven approach and a new criterion, Fatigue & Fracture of Engineering Materials & Structures; implemented equations supplied by Böhme, Papuga & Lange (2026), https://doi.org/10.1111/ffe.70244 |
 | DOI | https://doi.org/10.1111/ffe.14281 |
@@ -92,79 +83,14 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_BP+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_BP%5D+B%C3%B6hme%E2%80%93Papuga) (no live Issue linked) |
 
-### I_CAIM
-
-**Critical–integral approach (CAIM)** — Stephan André Böhme, Jan Papuga, Hans Lange (2026)
-
-| Field | Evidence / task |
-| --- | --- |
-| Primary / secondary family | Integral and hybrid; Critical plane, Stress based |
-| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | Decoupling Amplitude and Mean Stress Effects in Multiaxial Fatigue: A Critical–Integral Approach, Fatigue & Fracture of Engineering Materials & Structures |
-| DOI | https://doi.org/10.1111/ffe.70244 |
-| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
-| Formulation evidence | Inherited repository audit, not repeated |
-| Principle | Critical-plane amplitude maximum plus sphere-average mean-stress term |
-| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
-| Inputs / material parameters | Sigm1, Taum1, Sig0 / Tau0, or documented estimates using Su |
-| Output | Dimensionless fatigue-limit utilization; optional empirical fitted life |
-| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_caim.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. Independent dense angular calculation of supplied MATLAB equations; not experimental validation. |
-| Python implementation | [src/multifat/models/integral_methods/caim.py](../../src/multifat/models/integral_methods/caim.py); CAIM |
-| Automated tests | [tests/test_caim.py](../../tests/test_caim.py) |
-| Limitations | Single harmonic; numerical multi-start maximum refinement; 24x48 quadrature; MATLAB grid not reproduced exactly; R=0 estimates documented. |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
-| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
-| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
-| Provenance / prior status | I_CAIM; Already implemented, active |
-| Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_CAIM+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_CAIM%5D+Critical%E2%80%93integral+approach+%28CAIM%29) (no live Issue linked) |
-
-### N03
-
-**Papadopoulos, specified 2001 formulation** — I Papadopoulos (2001)
-
-| Field | Evidence / task |
-| --- | --- |
-| Primary / secondary family | Integral and hybrid;  |
-| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | Long life fatigue under multiaxial loading, International Journal of Fatigue |
-| DOI | https://doi.org/10.1016/s0142-1123(01)00059-7 |
-| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
-| Formulation evidence | Checked against Papadopoulos (2001) Eqs. (10), (14)-(25), (39)-(58) and Papadopoulos (1999, CISM 392) Eqs. (4.11)-(4.13), (5.17)-(5.22), (5.46) on the PDFs (2026-10-17) |
-| Principle | Generalised shear stress amplitude T_a (RMS over the lines of a plane of the resolved shear amplitude), maximised over planes, plus maximum hydrostatic stress; multiaxial S-N curve through the iso-life planes of Eq. (39)-(41). |
-| Loading scope | Single-frequency harmonic CA, proportional and phase-shifted NP; T_a^2 = \|t_s\|^2 + \|t_c\|^2 exact for a single harmonic; sigma_H,m below gamma/alpha. |
-| Inputs / material parameters | Sigm1, Taum1. |
-| Output | Equivalent torsion amplitude gamma_N / t_-1 (Eq. 41); fitted life where valid |
-| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | reference_examples_reproduced; tests/methods/test_papadopoulos.py: 2001 closed forms Eqs. (14), (15), (20), (21), Eq. (10) by quadrature, Eq. (54)/(58) coefficients and the Eq. (55) bending S-N curve; the 1999 volumetric form against CISM Tables 1-4 (23 tests) and the Papadopoulos et al. (1997) Table 1 column (36/43 rows to print precision, 7 strict xfails). |
-| Python implementation | [src/multifat/models/integral_methods/papadopoulos.py](../../src/multifat/models/integral_methods/papadopoulos.py); Papadopoulos |
-| Automated tests | [tests/methods/test_papadopoulos.py](../../tests/methods/test_papadopoulos.py) |
-| Limitations | The 2001 paper prints no per-test values (figures only). Eq. (46) and CISM Eq. (5.19) carry misprints (see docs/method-audit.md). The 1999 volumetric form is provided as a tested function, not a registered model. |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | possible_or_related_source; [EXT07](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
-| Missing tasks | No known essential coding gap within the declared repository scope. |
-| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
-| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
-| Provenance / prior status | N03; Already implemented, active |
-| Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/N03.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N03+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN03%5D+Papadopoulos%2C+specified+2001+formulation) (no live Issue linked) |
-
 ### N15
 
 **Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion** — H Zenner (2000)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid;  |
+| Taxonomy | approach=integral; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | On the fatigue limit of ductile metals under complex multiaxial loading, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/s0142-1123(99)00107-3 |
@@ -191,38 +117,39 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N15+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN15%5D+Shear+stress+intensity+hypothesis+%28SIH%29%2C+Zenner-Heidenreich-Richter+%2F+Liu-Zenner+integral+criterion) (no live Issue linked) |
 
-### N50
+### N34
 
-**Grubisic–Simbürger formulation** — #10 Pallarés-Santasmartas (2018), discussion context
+**Probabilistic slip-site model, homogeneous prescribed-volume scope** — C. DOUDARD, F. HILD, S. CALLOCH (2007)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid;  |
+| Taxonomy | approach=integral; quantity=stress; NP=unclassified; tags=probabilistic |
+| Legacy primary / secondary family | Probabilistic;  |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas (2018), discussion context |
-| DOI | No verified original DOI available |
-| Reference evidence | Original publication/edition not yet verified; no comparator DOI substituted |
-| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
-| Principle | Stress-based orientation/equivalence approach referenced for mean-shear behavior; published CA scope. |
-| Loading scope | Stress-based orientation/equivalence approach referenced for mean-shear behavior; published CA scope. |
-| Inputs / material parameters | S; original formulation's fatigue/mean-stress data. |
-| Output | Stress-based orientation/equivalence approach referenced for mean-shear behavior; published CA scope. |
+| Reference | A probabilistic model for multiaxial high cycle fatigue, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/j.1460-2695.2006.01087.x |
+| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Doudard, Hild & Calloch (2007) Eqs. (13)-(22), (26)-(36) and Tables 1-2 on the PDF (2026-10-18); Eq. (14) prints cos(zeta) for sin(zeta), Eqs. (A4)-(A5) print 2/pi for 1/(2 pi) |
+| Principle | Orientation-integrated slip-site activation and weakest-link probability; CA P/NP, F distribution and calibrated L. |
+| Loading scope | Orientation-integrated slip-site activation and weakest-link probability; CA P/NP, F distribution and calibrated L. |
+| Inputs / material parameters | S; G, ν; Weibull/activation parameters, known specimen/effective volume; critical energy for L. |
+| Output | Orientation-integrated slip-site activation and weakest-link probability; CA P/NP, F distribution and calibrated L. |
 | Implementation / evidence | Not implemented; preliminary_literature_assessment |
 | Validation / evidence | not_tested; See prior feasibility assessment |
-| Python implementation | None;  |
-| Automated tests | None for this candidate |
-| Limitations | Historical comparison to newer integral models; limited priority because BP/CAIM already exist. |
+| Python implementation | [src/multifat/models/integral_methods/doudard.py](../../src/multifat/models/integral_methods/doudard.py); kappa, failure_probability, fatigue_limit, stromeyer_life |
+| Automated tests | [tests/methods/test_doudard.py](../../tests/methods/test_doudard.py) |
+| Limitations | Reliability/scatter capability rather than another deterministic DP. Full heterogeneous effective-volume calculation is C. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Retrieve exact original cited formulation, orientation weighting and calibration. |
-| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
-| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Retrieve exact original cited formulation, orientation weighting and calibration. |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
+| Missing tasks | Kernel in src/multifat/models/integral_methods/doudard.py (tests/methods/test_doudard.py): kappa(m) of Eq. (36) by quadrature for any single-harmonic stress (tension closed form exact), Eqs. (15), (19), (20), (22), (26). Printed kappa(16) 3.6 / 1.0 / 1.6 / 9.6 vs computed 3.357 / 0.9415 / 1.459 / 9.137 (unresolved, xfail); Table 1 tension mean within 1.4 %. Disposition (2026-10-18): stays an unregistered kernel; registration needs V/V0, S0 and A' per specimen, which the workbooks do not carry, and its output is a failure probability. The kappa(16) gap stays an open xfail; structural H~_m beyond homogeneous stress (Phase 4). |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | prioritized_addition; Bounded homogeneous-volume scope introduces probabilistic outputs and appropriate calibration. |
+| Roadmap rank | 2 |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Spatial/statistical data layers are currently absent. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Low |
-| Provenance / prior status | N50; Already reviewed, not implemented |
+| Provenance / prior status | N34; Already reviewed, not implemented |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N50+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN50%5D+Grubisic%E2%80%93Simb%C3%BCrger+formulation) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N34+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN34%5D+Probabilistic+slip-site+model%2C+homogeneous+prescribed-volume+scope) (no live Issue linked) |
 
 ### N53
 
@@ -230,7 +157,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid;  |
+| Taxonomy | approach=integral; quantity=stress; NP=explicit; tags=native_life |
+| Legacy primary / secondary family | Integral and hybrid;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A new method for fatigue life evaluation under out-of-phase variable amplitude loadings and its application to thin-walled magnesium welds, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2017.01.012 |
@@ -263,7 +191,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid; Integral |
+| Taxonomy | approach=integral; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Integral |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Two new multiaxial criteria for high cycle fatigue computation, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2007.02.015 |
@@ -296,7 +225,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid; Integral |
+| Taxonomy | approach=integral; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Integral |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Fatigue Life Prediction Under Periodical or Random Multiaxial Stress States, Automation in Fatigue and Fracture: Testing and Analysis |
 | DOI | https://doi.org/10.1520/stp13959s |
@@ -323,112 +253,14 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G41+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG41%5D+Robert%E2%80%93Fogue%E2%80%93Bahuaud+integral+life+criterion) (no live Issue linked) |
 
-### L01
-
-**Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996)** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Primary / secondary family | Integral and hybrid; Integral |
-| Record / counting | unresolved_lead; Historical identity/overlap lead; not an independently counted method. |
-| Reference | On a new multiaxial fatigue criterion based on a selective integration approach. Fatigue ’96, vol. II, 1013–1018 |
-| DOI | No verified original DOI available |
-| Reference evidence | Unresolved — no verified original DOI assigned to this lead |
-| Formulation evidence | Bibliographic/abstract verified; full formulation not checked |
-| Principle | Fatigue ’96, volume II, pp. 1013–1018 is traceable; no original-paper DOI located; formula/independence from Robert–Fogue–Bahuaud G41 requires proceedings |
-| Loading scope | CA applicability to verify |
-| Inputs / material parameters | Unknown |
-| Output | Unresolved |
-| Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Find worked original example |
-| Python implementation | None;  |
-| Automated tests | None for this candidate |
-| Limitations | Fatigue ’96, volume II, pp. 1013–1018 is traceable; no original-paper DOI located; formula/independence from Robert–Fogue–Bahuaud G41 requires proceedings |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | not_individually_searched; not integrated or independently validated |
-| Missing tasks | Identify primary formulation; deduplicate before classifying |
-| Reference retrieval action | Traceable citation or source lead is recorded without a verified original DOI. Obtain and confirm the original formulation; a missing DOI alone does not rule out implementation. |
-| Development disposition | identity_or_relationship_review; Historical identity/overlap lead; not an independently counted method. Identify primary formulation; deduplicate before classifying |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
-| Feasibility / effort / priority | D / Not estimated; scope/original paper needed / Low |
-| Provenance / prior status | L01; Unresolved lead; potential overlap |
-| Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=L01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BL01%5D+Kenmeugne%E2%80%93Vidal-Salle%E2%80%93Robert%E2%80%93Bahuaud+selective+integral+%28Fatigue+1996%29) (no live Issue linked) |
-
-### L02
-
-**Fogue–Bahuaud early global criterion** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Primary / secondary family | Integral and hybrid; Integral |
-| Record / counting | unresolved_lead; Historical identity/overlap lead; not an independently counted method. |
-| Reference | Original source unresolved |
-| DOI | No verified original DOI available |
-| Reference evidence | Unresolved — no verified original DOI assigned to this lead |
-| Formulation evidence | Bibliographic/abstract verified; full formulation not checked |
-| Principle | 1985 7th Congrès Français de Mécanique, pp. 30–31 cited by later work; original title/formula and relationship to G41 unresolved |
-| Loading scope | CA applicability to verify |
-| Inputs / material parameters | Unknown |
-| Output | Unresolved |
-| Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Find worked original example |
-| Python implementation | None;  |
-| Automated tests | None for this candidate |
-| Limitations | 1985 7th Congrès Français de Mécanique, pp. 30–31 cited by later work; original title/formula and relationship to G41 unresolved |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | not_individually_searched; not integrated or independently validated |
-| Missing tasks | Identify primary formulation; deduplicate before classifying |
-| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
-| Development disposition | identity_or_relationship_review; Historical identity/overlap lead; not an independently counted method. Identify primary formulation; deduplicate before classifying |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
-| Feasibility / effort / priority | D / Not estimated; scope/original paper needed / Low |
-| Provenance / prior status | L02; Unresolved lead; potential overlap |
-| Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=L02+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BL02%5D+Fogue%E2%80%93Bahuaud+early+global+criterion) (no live Issue linked) |
-
-### L06
-
-**Grubisic–Simbürger original** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Primary / secondary family | Integral and hybrid; Integral |
-| Record / counting | related_publication; Additional source/scope for N50; no additional method count. |
-| Reference | Original source unresolved |
-| DOI | No verified original DOI available |
-| Reference evidence | Unresolved — no verified original DOI assigned to this lead |
-| Formulation evidence | Bibliographic/abstract verified; full formulation not checked |
-| Principle | Identify source and independent formula beyond reviewed name |
-| Loading scope | CA applicability to verify |
-| Inputs / material parameters | Unknown |
-| Output | Unresolved |
-| Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Find worked original example |
-| Python implementation | None;  |
-| Automated tests | None for this candidate |
-| Limitations | Identify source and independent formula beyond reviewed name |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | not_individually_searched; not integrated or independently validated |
-| Missing tasks | Identify primary formulation; deduplicate before classifying |
-| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
-| Development disposition | identity_or_relationship_review; Additional source/scope for N50; no additional method count. Identify primary formulation; deduplicate before classifying |
-| Roadmap rank | — |
-| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
-| Feasibility / effort / priority | D / Not estimated; scope/original paper needed / Low |
-| Provenance / prior status | L06; Unresolved lead; potential overlap |
-| Related catalogue ID | [N50](../../METHODS.md#n50) |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=L06+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BL06%5D+Grubisic%E2%80%93Simb%C3%BCrger+original) (no live Issue linked) |
-
 ### N59
 
 **Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter** — Jafar Albinmousa, Mohammed Al Hussain (2021)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid; Critical plane |
+| Taxonomy | approach=integral; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics |
 | DOI | https://doi.org/10.1016/j.finmec.2021.100025 |
@@ -461,7 +293,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Integral and hybrid; Critical plane |
+| Taxonomy | approach=integral; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Critical plane |
 | Record / counting | implementation; Second damage parameter of the N59 polar damage sum concept; counted once. |
 | Reference | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics |
 | DOI | https://doi.org/10.1016/j.finmec.2021.100025 |

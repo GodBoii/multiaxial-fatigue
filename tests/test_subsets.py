@@ -79,9 +79,10 @@ def test_csv_appends_identity_columns(tmp_path):
         out_dir=str(tmp_path / "b"), observation_ids=ids, observation_ids_runout=run, **kw
     )
     ra, rb = (list(csv.reader(open(p, newline="", encoding="utf-8"))) for p in (a, b))
-    assert rb[0][-len(IDENTITY_COLUMNS) :] == IDENTITY_COLUMNS
-    assert [r[: len(ra[0])] for r in rb] == ra
-    assert rb[-1][-5:] == ["runout", "R", "r", "or", "f"]
+    assert rb[0][-2:] == ["Method_quantity", "Method_approach"]
+    assert rb[0][-len(IDENTITY_COLUMNS) - 2 : -2] == IDENTITY_COLUMNS
+    assert [r[: len(ra[0]) - 2] + r[-2:] for r in rb] == ra
+    assert rb[-1][-7:-2] == ["runout", "R", "r", "or", "f"]
 
 
 def test_fingerprint_ignores_runouts_and_row_order(tmp_path):
@@ -166,7 +167,14 @@ def test_pipeline_csv_has_identities(tmp_path):
     columns = list(df.columns)
     start = columns.index(IDENTITY_COLUMNS[0])  # later columns are appended after them
     assert columns[start : start + len(IDENTITY_COLUMNS)] == IDENTITY_COLUMNS
-    assert columns[-4:] == ["Survival_probability", "Error_load", "SN_model", "Validation_level"]
+    assert columns[-6:] == [
+        "Survival_probability",
+        "Error_load",
+        "SN_model",
+        "Validation_level",
+        "Method_quantity",
+        "Method_approach",
+    ]
     assert df.Observation_id.is_unique and df.Dataset_fingerprint.nunique() == 1
     assert set(df.loc[df.Flag == 2, "Test_status"]) == {"runout"}
     assert set(df.loc[df.Flag != 2, "Test_status"]) == {"failure"}

@@ -47,3 +47,38 @@ def test_reduction_rule_cases():
     assert taxonomy("BOLCHOUN").np_sensitivity == "explicit"
     assert approach_label("FIN_ext") == "Critical plane"
     assert approach_label("NOT_A_MODEL") == "Unknown"
+
+
+def test_export_csv_uses_taxonomy_for_family_and_appends_quantity_approach(tmp_path):
+    """Issue #61: CSV Method_family comes from taxonomy; Method_quantity & Method_approach append last."""
+    import pandas as pd
+
+    from multifat.report.export_csv import (
+        infer_method_family,
+        infer_method_taxonomy,
+        save_fatigue_csv,
+    )
+
+    assert infer_method_family("DANGVAN") == "Critical plane"
+    assert infer_method_family("MOREL") == "Critical plane"
+    assert infer_method_family("BP") == "Integral"
+    assert infer_method_family("CROSSLAND.j2_mce") == "Invariant"
+    assert infer_method_family("TVEIT2025") == "Incremental"
+    assert infer_method_family("FIN_ext") == "Critical plane"
+    assert infer_method_taxonomy("SWT_ext") == ("energy", "critical_plane")
+    assert infer_method_taxonomy("UNKNOWN_STUB") == ("", "")
+
+    csv_path = save_fatigue_csv(
+        out_dir=str(tmp_path),
+        method_name="DANGVAN",
+        material_name="Demo",
+        N_exp=[1e5, 2e5],
+        CP=[1.1, 0.9],
+        N_pred=[1.2e5, 1.8e5],
+        loading_type=["Tensile", "Torsion"],
+    )
+    df = pd.read_csv(csv_path)
+    assert list(df.columns[-2:]) == ["Method_quantity", "Method_approach"]
+    assert (df["Method_family"] == "Critical plane").all()
+    assert (df["Method_quantity"] == "stress").all()
+    assert (df["Method_approach"] == "critical_plane").all()
