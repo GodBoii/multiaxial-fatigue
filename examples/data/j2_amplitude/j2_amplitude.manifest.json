@@ -1,9 +1,9 @@
 {
  "csv": "j2_amplitude.csv",
- "csv_sha256": "90a9ecbd28daae8dc666652164a82f2b98988ed17265bf41b8bfee409396cae5",
- "created_utc": "2026-12-16T18:32:45+00:00",
- "git_commit": "e9571515f0ba67b8a69ed027fe536e065d6a5c9a",
- "implementation_revision": "2026-12-16c",
+ "csv_sha256": "83056e14f0ab3fd31c264844fe28e679e97b3d9e3e789e21faae8502762e285a",
+ "created_utc": "2026-12-18T10:37:34+00:00",
+ "git_commit": "650b950027550502f752635a61f5e1a8b23b05ee",
+ "implementation_revision": "2026-12-18",
  "registered_models": [
   "BOLCHOUN",
   "BP",
@@ -87,7 +87,7 @@
   "30NCD16": "f7976a1c0825cd8f9ac43fcad0e874ea9ea69046f9c14e266c9cc09216ef3a33",
   "34Cr4": "984511dbd38519303415e1fc9354ed0f4b6174c08a421de94c33a0944dee29f7",
   "34Cr4_FKM105": "0aaee1513cec2be427bb5b48e296fdb4ce60b640ecd4ee0a1fd3829bec9f9e9d",
-  "34Cr4_Zenner1983": "731285673cfbc629629081fdf7417728fa6c3fac1cdc73177afd40501cafbb56",
+  "34Cr4_Zenner1983": "226d908845a1cb8e59537a99b0bbb0c543ca2a56a2315e4179c6dcb130760ef1",
   "34CrNiMo6_Pallares": "ebd1d0646c1c9e4e4ddf155462a99fa089974ae0b14fcbc56f5c65a08375e55c",
   "42CrMo4_FABEST": "4492b0b2320aeca55bb67776803154e0001b45eaa860699b25bdf0a8363f8b77",
   "42CrMo4_FABEST_bar": "e9c982f4c73638e82c785971d94c755a2cc2fa84a834830532153ea29fb53704",
