@@ -1,0 +1,53 @@
+== Table 1 (Eq.18): tau_a, |tau_m|
+ sampling: i/n, i=0..n-1
+  n=  30 computed tau_a=  124.7376 |tau_m|=  18.0571 centre=(-0.0000,+18.0571) | table   124.737  18.0570 | d_tau_a=+0.0006 d_tau_m=+0.0001
+  n=  60 computed tau_a=  124.8786 |tau_m|=  17.8393 centre=(-0.0000,+17.8393) | table   124.879  17.8393 | d_tau_a=-0.0004 d_tau_m=+0.0000
+  n= 120 computed tau_a=  124.9834 |tau_m|=  17.6777 centre=(-0.0000,+17.6777) | table   124.983  17.6776 | d_tau_a=+0.0004 d_tau_m=+0.0001
+  n= 240 computed tau_a=  124.9834 |tau_m|=  17.6777 centre=(-0.0000,+17.6777) | table   124.983  17.6776 | d_tau_a=+0.0004 d_tau_m=+0.0001
+ sampling: linspace(0,T,n)
+  n=  30 computed tau_a=  124.5982 |tau_m|=  17.4740 centre=(+0.4787,+17.4675) | table   124.737  18.0570 | d_tau_a=-0.1388 d_tau_m=-0.5830
+  n=  60 computed tau_a=  124.8849 |tau_m|=  17.6238 centre=(+0.1720,+17.6229) | table   124.879  17.8393 | d_tau_a=+0.0059 d_tau_m=-0.2155
+  n= 120 computed tau_a=  124.9764 |tau_m|=  17.6315 centre=(+0.0701,+17.6314) | table   124.983  17.6776 | d_tau_a=-0.0066 d_tau_m=-0.0461
+  n= 240 computed tau_a=  124.9938 |tau_m|=  17.6764 centre=(+0.0040,+17.6764) | table   124.983  17.6776 | d_tau_a=+0.0108 d_tau_m=-0.0012
+ sampling: linspace(0,T,n+1)
+  n=  30 computed tau_a=  124.7376 |tau_m|=  18.0571 centre=(-0.0000,+18.0571) | table   124.737  18.0570 | d_tau_a=+0.0006 d_tau_m=+0.0001
+  n=  60 computed tau_a=  124.8786 |tau_m|=  17.8393 centre=(-0.0000,+17.8393) | table   124.879  17.8393 | d_tau_a=-0.0004 d_tau_m=+0.0000
+  n= 120 computed tau_a=  124.9834 |tau_m|=  17.6777 centre=(-0.0000,+17.6777) | table   124.983  17.6776 | d_tau_a=+0.0004 d_tau_m=+0.0001
+  n= 240 computed tau_a=  124.9834 |tau_m|=  17.6777 centre=(-0.0000,+17.6777) | table   124.983  17.6776 | d_tau_a=+0.0004 d_tau_m=+0.0001
+ continuous limit (2e6 samples): tau_a=125.0000, |tau_m|=17.6777, centre=[-0.         17.67766953]
+ closed-form guess 125 / 12.5*sqrt2: 125.0000 17.6777
+
+== Table 4 (Eq.19): tau_a, tau_u,m, tau_v,m
+ sampling: i/n, i=0..n-1
+  n=  30 computed   139.3702   39.3432   23.8853 | table   139.370  39.3432  23.8853
+  n=  60 computed   139.8476   39.2287   23.4603 | table   139.847  39.2287  23.4603
+  n= 120 computed   140.0582   39.3420   23.6898 | table   140.058  39.3420  23.6898
+  n= 240 computed   140.0744   39.3240   23.6808 | table   140.074  39.3240  23.6808
+ sampling: linspace(0,T,n)
+  n=  30 computed   139.4003   39.6869   24.2307 | table   139.370  39.3432  23.8853
+  n=  60 computed   139.9998   39.2386   23.5976 | table   139.847  39.2287  23.4603
+  n= 120 computed   140.0510   39.3531   23.6739 | table   140.058  39.3420  23.6898
+  n= 240 computed   140.0741   39.3143   23.6831 | table   140.074  39.3240  23.6808
+ sampling: linspace(0,T,n+1)
+  n=  30 computed   139.3702   39.3432   23.8853 | table   139.370  39.3432  23.8853
+  n=  60 computed   139.8476   39.2287   23.4603 | table   139.847  39.2287  23.4603
+  n= 120 computed   140.0582   39.3420   23.6898 | table   140.058  39.3420  23.6898
+  n= 240 computed   140.0744   39.3240   23.6808 | table   140.074  39.3240  23.6808
+ continuous limit: tau_a=140.0812, centre=(39.3201,23.6755)
+
+== Table 2/3 (Weber et al. 10-point path), n = 10
+ exact (pairs+triples): tau_a=10.000000 centre=(12.000000,11.000000) | table 10.0000 12.0000 11.0000
+ distances from (12,11): [ 4.4721  9.3039 10.      8.0623  7.8102 10.      9.3039  3.6056  9.0554
+ 10.    ]
+ spline parameter = uniform
+  n=  20 computed   10.3454  12.4503  10.8670 | table  10.3454  12.4503  10.8670
+  n=  40 computed   10.3565  12.4402  10.8827 | table  10.3565  12.4402  10.8827
+  n=  80 computed   10.3827  12.5021  10.8830 | table  10.3827  12.5021  10.8830
+  n= 160 computed   10.3850  12.4996  10.8800 | table  10.3851  12.4996  10.8800
+  continuous spline limit: 10.3852 (12.4994,10.8802)
+ spline parameter = chord
+  n=  20 computed   10.0593  12.0631  10.9490 | table  10.3454  12.4503  10.8670
+  n=  40 computed   10.0694  12.0524  10.9664 | table  10.3565  12.4402  10.8827
+  n=  80 computed   10.0894  12.0328  10.9551 | table  10.3827  12.5021  10.8830
+  n= 160 computed   10.0981  12.0538  10.9553 | table  10.3851  12.4996  10.8800
+  continuous spline limit: 10.0994 (12.0525,10.9555)

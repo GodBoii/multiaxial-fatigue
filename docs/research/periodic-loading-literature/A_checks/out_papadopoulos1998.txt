@@ -1,0 +1,38 @@
+Eq20 coeffs: tl= -0.24999999999999994 0.24999999999999994  tr= -0.21650635094610965 -0.2165063509461096
+
+== Ex1/Table1
+ A: computed (-0.375000,-0.974279)  table (-0.375000,-0.974279)  OK
+ B: computed (-0.625000,-1.623798)  table (-0.625000,-1.623798)  OK
+ C: computed (-0.375000,-0.974279)  table (-0.375000,-0.974279)  OK
+ D: computed (-0.125000,-0.324760)  table (-0.125000,-0.324760)  OK
+ MCC (pairs+triples): centre [-0.375      -0.97427858], |tau_m|=1.043956, tau_a=0.695971; Welzl r=0.695971
+ longest chord: tau_a=0.695971, distinct |tau_m| over tied chords = [1.043955818031]
+ longest projection: tau_a=0.695971, |tau_m| = [1.043955818031]
+ MRH (Araujo 2011): 0.695971
+
+== Ex2/Table2
+ A: computed (+0.000000,-0.433013)  table (+0.000000,-0.433013)  OK
+ B: computed (-0.500000,-0.433013)  table (+0.500000,-0.433013)  MISMATCH
+ C: computed (+0.000000,-0.433013)  table (+0.000000,-0.433013)  OK
+ D: computed (+0.500000,-0.433013)  table (-0.500000,-0.433013)  MISMATCH
+ MCC (pairs+triples): centre [ 0.        -0.4330127], |tau_m|=0.433013, tau_a=0.500000; Welzl r=0.500000
+ longest chord: tau_a=0.500000, distinct |tau_m| over tied chords = [0.433012701892]
+ longest projection: tau_a=0.500000, |tau_m| = [0.0]
+ MRH (Araujo 2011): 0.500000
+
+== Ex3/Table3
+ A: computed (+0.000000,+0.000000)  table (+0.000000,+0.000000)  OK
+ B: computed (-0.333333,-0.577350)  table (-0.333333,-0.577350)  OK
+ C: computed (-0.000000,-0.577350)  table (+0.000000,-0.577350)  OK
+ D: computed (+0.333333,-0.577350)  table (+0.333333,-0.577350)  OK
+ MCC (pairs+triples): centre [ 0.         -0.38490018], |tau_m|=0.384900, tau_a=0.384900; Welzl r=0.384900
+ longest chord: tau_a=0.333333, distinct |tau_m| over tied chords = [0.333333333333, 0.57735026919]
+ longest projection: tau_a=0.333333, |tau_m| = [0.0, 0.333333333333]
+ MRH (Araujo 2011): 0.455342
+
+Paper values:
+ Eq21 tau_a = sqrt(31)/8 a = 0.6959705453537527 ; Eq22 tau_m = 3 sqrt(31)/16 a = 1.043955818030629
+ Eq23 tau_m = sqrt3/4 a = 0.4330127018922193 , tau_a = a/2
+ Eq24/25 tau_m = (0,-2a/(3 sqrt3)) -> -0.3849001794597505  tau_a = tau_m = 2a/(3 sqrt3) = 0.3849001794597505
+ p.283 longest chord means: a/3 = 0.3333333333333333 , a/sqrt3 = 0.5773502691896258
+ p.280 text 'tau_r = -sqrt3 a / sqrt4' literal value: -0.8660254037844386  vs Table 2 -sqrt3 a/4: -0.4330127018922193

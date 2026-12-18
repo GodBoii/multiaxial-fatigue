@@ -81,6 +81,12 @@ Both datasets meet this condition:
   segments, a degenerate convex polygon.
 - The Gates triangle is convex.
 
+This exemption is a repository choice, not a result of the literature: the path-dependent
+counting of Dong et al. 2010 splits a convex triangle into three half cycles, and Wang & Brown
+count any closed path as two reversals from the point of maximum equivalent strain. It holds only
+for criteria whose source reads each scalar through its extrema over the period (see the findings
+below).
+
 Paths that fail the condition raise `LoadingScopeError` ("non-convex or multi-loop periodic path"),
 as different frequencies are refused today. Examples are the two-frequency series of HRZ 1984 and
 any path with sub-cycles. Their multiaxial counting is the follow-up already listed in
@@ -185,8 +191,10 @@ measured lives.
 
 ## Literature for multiaxial cycle counting and general-path amplitudes
 
-The DOIs were checked on Crossref on 18 December 2026. Items marked "held" are already cited in
-the repository. All the others are to be requested. The F codes are the follow-up tasks of
+The DOIs were checked on Crossref on 18 December 2026. Every F-coded paper was received and read
+the same day; the findings are in the next section and the per-paper dossiers in
+[periodic-loading-literature/](periodic-loading-literature/README.md). The two Zenner data rows
+are still to be requested. The F codes are the follow-up tasks of
 [load-histories.md](../load-histories.md).
 
 | Code | Reference | DOI | Needed for |
@@ -196,7 +204,7 @@ the repository. All the others are to be requested. The F codes are the follow-u
 | F1 | Meggiolaro M.A., Castro J.T.P. (2012) An improved multiaxial rainflow algorithm for non-proportional stress or strain histories, Part I: Enclosing surface methods. Int J Fatigue 42:217-226 | 10.1016/j.ijfatigue.2011.10.014 | path ranges by enclosing surfaces |
 | F1 | Meggiolaro M.A., Castro J.T.P. (2012) Part II: The Modified Wang-Brown method. Int J Fatigue 42:194-206 | 10.1016/j.ijfatigue.2011.10.012 | counting algorithm with worked examples |
 | F2 | Bibbo N.D., Larsen A., Baumgartner J., Arora V. (2022) An improved rainflow counting method for multiaxial stress states using the minimum circumscribed circle. Int J Fatigue 163:106997 | 10.1016/j.ijfatigue.2022.106997 | MCC-based counting, consistent with the polygon MCC |
-| F2 | Anes V., Reis L., Li B., Fonte M., de Freitas M. (2014) New approach for analysis of complex multiaxial loading paths. Int J Fatigue 62:21-33 | 10.1016/j.ijfatigue.2013.05.004 | path classification and counting |
+| F2 | Anes V., Reis L., Li B., Fonte M., de Freitas M. (2014) New approach for analysis of complex multiaxial loading paths. Int J Fatigue 62:21-33 | 10.1016/j.ijfatigue.2013.05.004 | read: a stress scale factor fitted on 42CrMo4 (equivalent shear $\max_t(\tau + \mathrm{ssf}\,\sigma)$), not a counting method; background only |
 | F3 | Papadopoulos I.V. (1998) Critical plane approaches in high-cycle fatigue: on the definition of the amplitude and mean value of the shear stress acting on the critical plane. Fatigue Fract Eng Mater Struct 21:269-285 | 10.1046/j.1460-2695.1998.00459.x | shear amplitude of a general path (MCC, and the shortcomings of the longest chord) |
 | F3 | Bernasconi A., Papadopoulos I.V. (2005) Efficiency of algorithms for shear stress amplitude calculation in critical plane class fatigue criteria. Comput Mater Sci 34:355-368 | 10.1016/j.commatsci.2005.01.005 | exact MCC algorithms and their cost |
 | F3 | Mamiya E.N., Araújo J.A. (2002) Fatigue limit under multiaxial loadings: on the definition of the equivalent shear stress. Mech Res Commun 29:141-151 | 10.1016/S0093-6413(02)00239-2 | prismatic hull for general periodic paths |
@@ -211,3 +219,41 @@ the repository. All the others are to be requested. The F codes are the follow-u
 The F1-F2 rows define the counting. F3 fixes the amplitude of one counted cycle. The
 two data rows give fatigue-limit tests under non-synchronous loading, where a counting rule can be
 checked against experiments without any life law.
+
+## Findings from the literature (18 December 2026)
+
+Extracted from the originals, every statement tagged with page and equation in the dossiers; the
+worked examples were recomputed (scripts next to each dossier). Summary:
+
+- **Shear amplitude of one cycle (F3).** The minimum circumscribed circle (MCC) is defined directly
+  on a vertex polygon (Papadopoulos 1998, p. 276) and has exact algorithms (Bernasconi &
+  Papadopoulos 2005). The longest chord equals MCC on centrally symmetric paths only; on
+  Papadopoulos's triangle they differ by $2/\sqrt3$. The repository's `longest_chord` rule is
+  exact on harmonics (an ellipse is centrally symmetric) but must be split into a chord rule and an
+  MCC rule before polygons are accepted, so that each criterion follows its own source. The
+  maximum rectangular hull (Araújo et al. 2011) equals the repository's `rss` on one harmonic. The
+  prismatic hull of Mamiya & Araújo 2002 depends on the basis for general paths and is restricted
+  by its authors to near-ellipsoidal paths, which supports the Q3 skip for MCE.
+- **Enclosing surfaces and moment of inertia (F1).** Meggiolaro & Castro 2012 work in the 5-D
+  deviatoric space with the shear scaled by $\sqrt3$. The ball, ellipsoid and prism methods depend
+  only on the convex hull, so the vertices suffice; the moment-of-inertia range
+  $\Delta\sigma_\mathrm{Mises}/2 = \sqrt{3 I_{ZZ}}$ (Eq. 15) needs the ordered segments.
+- **Counting (F1, F2, F6).** Wang & Brown 1996 (relative equivalent strain, Eq. 5) reduce exactly
+  to rainflow with rearrangement on uniaxial histories, but their own Fig. 3 departs from Eq. 5,
+  and the details are deferred to Wang & Brown 1993 and 1994 (not held). The Modified Wang-Brown
+  algorithm (Meggiolaro & Castro 2012 Part II) is fully reproduced on its worked example, with
+  open choices for ties and for the points of a counted half cycle. Langlais et al. 2003 count one
+  scalar per candidate plane (their algorithms carry index misprints, confirmed by their own
+  examples); Dong et al. 2010 count in $(\sigma, \sqrt3\,\tau)$ and depend on where the period
+  starts; Bibbo et al. 2022 count the normal stress and need a time parametrisation of the path.
+- **Variance-based planes.** The MWCM under variable amplitude (Susmel & Tovo 2011) takes the
+  plane of maximum variance of the resolved shear stress. A variance is a time average, so it is
+  not defined by the vertices alone: a polygonal path would need vertex times.
+- **Which criteria have a source rule for non-harmonic loading** (Carpinteri et al. 2017, the
+  review's account, to be checked on each original): MWCM, MMCCM, PBP, CARSPA, MOREL, FS, RFB (to
+  confirm), OTT. For the others the review names only third-party extensions or nothing, so under
+  Q2/Q3 they are skipped on non-harmonic paths.
+
+The decisions these findings open are listed in each dossier (Q-A, Q-B, Q-C, Q-D, Q-E) and
+collected in [periodic-loading-literature/README.md](periodic-loading-literature/README.md).
+

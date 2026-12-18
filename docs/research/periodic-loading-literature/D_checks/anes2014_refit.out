@@ -1,0 +1,5 @@
+printed coefs, R^2 without the 5 pure-torsion rows: 0.975
+printed: case6 tau_eqv = 415.3 at theta=81.2 deg; ssf range on path [-0.03,0.80]
+   N_pred/N_exp Table 10: [0.82 0.95 1.45 1.75 2.79 2.66 2.95]
+refit: case6 tau_eqv = 425.1 at theta=81.5 deg; ssf range on path [0.37,0.88]
+   N_pred/N_exp Table 10: [0.66 0.74 1.07 1.27 1.99 1.87 2.01]

@@ -1,0 +1,3662 @@
+{
+ "Morel2000": [
+  {
+   "DOI": "10.1016/s0142-1123(99)00118-8",
+   "title": [
+    "A critical plane approach for life prediction of high cycle fatigue under multiaxial variable amplitude loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "22",
+   "page": "101-119",
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      2
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "F",
+     "family": "Morel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.11.015",
+   "title": [
+    "A critical distance/plane method to estimate finite life of notched components under variable amplitude uniaxial/multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "38",
+   "page": "7-24",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "David",
+     "family": "Taylor",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "WangSusmel2015": [
+  {
+   "DOI": "10.3221/igf-esis.33.38",
+   "title": [
+    "Critical plane approach to multiaxial variable amplitude fatigue loading"
+   ],
+   "container-title": [
+    "Frattura ed Integrit\u00e0 Strutturale"
+   ],
+   "volume": "9",
+   "page": "345-356",
+   "issued": {
+    "date-parts": [
+     [
+      2015,
+      6,
+      19
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.3221/igf-esis.37.32",
+   "title": [
+    "Estimation of fatigue lifetime for selected metallic materials under multiaxial variable amplitude loading"
+   ],
+   "container-title": [
+    "Frattura ed Integrit\u00e0 Strutturale"
+   ],
+   "volume": "10",
+   "page": "241-248",
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      6,
+      13
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "WangSusmel2016FIS": [
+  {
+   "DOI": "10.3221/igf-esis.37.32",
+   "title": [
+    "Estimation of fatigue lifetime for selected metallic materials under multiaxial variable amplitude loading"
+   ],
+   "container-title": [
+    "Frattura ed Integrit\u00e0 Strutturale"
+   ],
+   "volume": "10",
+   "page": "241-248",
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      6,
+      13
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.3221/igf-esis.33.38",
+   "title": [
+    "Critical plane approach to multiaxial variable amplitude fatigue loading"
+   ],
+   "container-title": [
+    "Frattura ed Integrit\u00e0 Strutturale"
+   ],
+   "volume": "9",
+   "page": "345-356",
+   "issued": {
+    "date-parts": [
+     [
+      2015,
+      6,
+      19
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "WangSusmel2016IJF": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2015.10.005",
+   "title": [
+    "The Modified Manson\u2013Coffin Curve Method to estimate fatigue lifetime under complex constant and variable amplitude multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "83",
+   "page": "135-149",
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      2
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1533/9781845695835.210",
+   "title": [
+    "The Modified Manson\u2013Coffin Curve Method in fatigue assessment"
+   ],
+   "container-title": [
+    "Multiaxial Notch Fatigue"
+   ],
+   "page": "210-239",
+   "issued": {
+    "date-parts": [
+     [
+      2009
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CSV2003": [
+  {
+   "DOI": "10.1046/j.1460-2695.2003.00620.x",
+   "title": [
+    "A multiaxial fatigue criterion for random loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "26",
+   "page": "515-522",
+   "issued": {
+    "date-parts": [
+     [
+      2003,
+      5,
+      13
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "ANDREA",
+     "family": "CARPINTERI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "ANDREA",
+     "family": "SPAGNOLI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "SABRINA",
+     "family": "VANTADORI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1111/ffe.12619",
+   "title": [
+    "A review of multiaxial fatigue criteria for random variable amplitude loads"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "40",
+   "page": "1007-1036",
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      5,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-8489-6005",
+     "authenticated-orcid": false,
+     "given": "A.",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-0592-7003",
+     "authenticated-orcid": false,
+     "given": "A.",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-1904-9301",
+     "authenticated-orcid": false,
+     "given": "S.",
+     "family": "Vantadori",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CSV2014": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2014.01.008",
+   "title": [
+    "Reformulation in the frequency domain of a critical plane-based multiaxial fatigue criterion"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "67",
+   "page": "55-61",
+   "issued": {
+    "date-parts": [
+     [
+      2014,
+      10
+     ]
+    ]
+   },
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-8489-6005",
+     "authenticated-orcid": false,
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sabrina",
+     "family": "Vantadori",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.01.004",
+   "title": [
+    "Multiaxial fatigue assessment using a simplified critical plane-based criterion"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "33",
+   "page": "969-976",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      8
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sabrina",
+     "family": "Vantadori",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CSV2011": [
+  {
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ],
+ "CSVB2013": [
+  {
+   "DOI": "10.1111/ffe.12037",
+   "title": [
+    "Structural integrity assessment of metallic components under multiaxial fatigue: the C\u2013S criterion and its evolution"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "36",
+   "page": "870-883",
+   "issued": {
+    "date-parts": [
+     [
+      2013,
+      5,
+      11
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Civil\u2010Environmental Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Civil\u2010Environmental Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sabrina",
+     "family": "Vantadori",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Civil\u2010Environmental Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Cristian",
+     "family": "Bagni",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Civil\u2010Environmental Engineering and Architecture University of Parma Parco Area delle Scienze 181/A 43124 Parma Italy"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1046/j.1460-2695.2003.00620.x",
+   "title": [
+    "A multiaxial fatigue criterion for random loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "26",
+   "page": "515-522",
+   "issued": {
+    "date-parts": [
+     [
+      2003,
+      5,
+      13
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "ANDREA",
+     "family": "CARPINTERI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "ANDREA",
+     "family": "SPAGNOLI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "SABRINA",
+     "family": "VANTADORI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "PRP2001": [
+  {
+   "DOI": "10.1046/j.1460-2695.2001.00394.x",
+   "title": [
+    "Spectral methods to estimate local multiaxial fatigue failure for structures undergoing random vibrations"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "24",
+   "page": "715-727",
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      11,
+      18
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "X.",
+     "family": "Pitoiset",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "I.",
+     "family": "Rychlik",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "Preumont",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/s0142-1123(00)00038-4",
+   "title": [
+    "Spectral methods for multiaxial random fatigue analysis of metallic structures"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "22",
+   "page": "541-550",
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      8
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "X.",
+     "family": "Pitoiset",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "Preumont",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "PP2000": [
+  {
+   "DOI": "10.1016/s0142-1123(00)00038-4",
+   "title": [
+    "Spectral methods for multiaxial random fatigue analysis of metallic structures"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "22",
+   "page": "541-550",
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      8
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "X.",
+     "family": "Pitoiset",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "Preumont",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1046/j.1460-2695.2001.00394.x",
+   "title": [
+    "Spectral methods to estimate local multiaxial fatigue failure for structures undergoing random vibrations"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "24",
+   "page": "715-727",
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      11,
+      18
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "X.",
+     "family": "Pitoiset",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "I.",
+     "family": "Rychlik",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "Preumont",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CBT2011": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.01.013",
+   "title": [
+    "A stress invariant based spectral method to estimate fatigue life under multiaxial random loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "33",
+   "page": "887-899",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      7
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A.",
+     "family": "Cristofori",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "D.",
+     "family": "Benasciutti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R.",
+     "family": "Tovo",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2007.11.006",
+   "title": [
+    "A stress invariant based criterion to estimate fatigue damage under multiaxial loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "30",
+   "page": "1646-1658",
+   "issued": {
+    "date-parts": [
+     [
+      2008,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A",
+     "family": "CRISTOFORI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "L",
+     "family": "SUSMEL",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R",
+     "family": "TOVO",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CST2008": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2007.11.006",
+   "title": [
+    "A stress invariant based criterion to estimate fatigue damage under multiaxial loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "30",
+   "page": "1646-1658",
+   "issued": {
+    "date-parts": [
+     [
+      2008,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A",
+     "family": "CRISTOFORI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "L",
+     "family": "SUSMEL",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R",
+     "family": "TOVO",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.01.013",
+   "title": [
+    "A stress invariant based spectral method to estimate fatigue life under multiaxial random loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "33",
+   "page": "887-899",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      7
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A.",
+     "family": "Cristofori",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "D.",
+     "family": "Benasciutti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R.",
+     "family": "Tovo",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Weber1999": [
+  {
+   "DOI": "10.1016/s1566-1369(99)80017-x",
+   "title": [
+    "A Stress-Based Approach for Fatigue Assessment Under Multiaxial Variable Amplitude Loading"
+   ],
+   "container-title": [
+    "European Structural Integrity Society",
+    "Multiaxial Fatigue and Fracture"
+   ],
+   "page": "218-231",
+   "issued": {
+    "date-parts": [
+     [
+      1999
+     ]
+    ]
+   }
+  },
+  {
+   "DOI": "10.1016/b978-008042268-8/50040-x",
+   "title": [
+    "Multiaxial Fatigue Under Variable Amplitude Loading"
+   ],
+   "container-title": [
+    "Fatigue '96"
+   ],
+   "page": "983-988",
+   "issued": {
+    "date-parts": [
+     [
+      1996
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Vidal-Sall\u00e9",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "B.",
+     "family": "Kenmeugne",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "J.L.",
+     "family": "Robert",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "J.",
+     "family": "Bahuaud",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "BS1992": [
+  {
+   "DOI": "10.1520/stp24163s",
+   "title": [
+    "A Multiaxial Fatigue Life Estimation Technique"
+   ],
+   "container-title": [
+    "Advances in Fatigue Lifetime Predictive Techniques"
+   ],
+   "page": "249-275",
+   "issued": {
+    "date-parts": [
+     [
+      1992,
+      1,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "JA",
+     "family": "Bannantine",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "University of Illinois at Urbana-Champaign 1 Department of Mechanical and Industrial Engineering, , Urbana, IL61801 ."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "DF",
+     "family": "Socie",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "University of Illinois at Urbana-Champaign 1 Department of Mechanical and Industrial Engineering, , Urbana, IL61801 ."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/0142-1123(93)90118-a",
+   "title": [
+    "A multiaxial fatigue life estimation techniqueBannantine, J.A. and Socie, D.F. Proc. Conf. Advances in Fatigue Lifetime Predictive Techniques, San Francisco, California, USA, 24 Apr. 1990 249\u2013275"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "15",
+   "page": "66-66",
+   "issued": {
+    "date-parts": [
+     [
+      1993,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "WB1996a": [
+  {
+   "DOI": "10.1115/1.2806821",
+   "title": [
+    "Life Prediction Techniques for Variable Amplitude Multiaxial Fatigue\u2014Part 1: Theories"
+   ],
+   "container-title": [
+    "Journal of Engineering Materials and Technology"
+   ],
+   "volume": "118",
+   "page": "367-370",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      7,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C. H.",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Engineering and Technology, Deakin University, Geelong, Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "M. W.",
+     "family": "Brown",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Mechanical and Process Engineering, University of Sheffield, Sheffield, S1 3JD U.K."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1115/1.2806822",
+   "title": [
+    "Life Prediction Techniques for Variable Amplitude Multiaxial Fatigue\u2014Part 2: Comparison With Experimental Results"
+   ],
+   "container-title": [
+    "Journal of Engineering Materials and Technology"
+   ],
+   "volume": "118",
+   "page": "371-374",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      7,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C. H.",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Engineering and Technology, Deakin University, Geelong, Vic 3217 Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "M. W.",
+     "family": "Brown",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept. of Mechanical and Process Engineering, University of Sheffield, Sheffield, S1 3JD U.K."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "WB1996b": [
+  {
+   "DOI": "10.1115/1.2806822",
+   "title": [
+    "Life Prediction Techniques for Variable Amplitude Multiaxial Fatigue\u2014Part 2: Comparison With Experimental Results"
+   ],
+   "container-title": [
+    "Journal of Engineering Materials and Technology"
+   ],
+   "volume": "118",
+   "page": "371-374",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      7,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C. H.",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Engineering and Technology, Deakin University, Geelong, Vic 3217 Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "M. W.",
+     "family": "Brown",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept. of Mechanical and Process Engineering, University of Sheffield, Sheffield, S1 3JD U.K."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1115/1.2806821",
+   "title": [
+    "Life Prediction Techniques for Variable Amplitude Multiaxial Fatigue\u2014Part 1: Theories"
+   ],
+   "container-title": [
+    "Journal of Engineering Materials and Technology"
+   ],
+   "volume": "118",
+   "page": "367-370",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      7,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C. H.",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Engineering and Technology, Deakin University, Geelong, Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "M. W.",
+     "family": "Brown",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Mechanical and Process Engineering, University of Sheffield, Sheffield, S1 3JD U.K."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "MdC2012a": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.10.014",
+   "title": [
+    "An improved multiaxial rainflow algorithm for non-proportional stress or strain histories \u2013 Part I: Enclosing surface methods"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "42",
+   "page": "217-226",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho",
+     "family": "de Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.10.012",
+   "title": [
+    "An improved multiaxial rainflow algorithm for non-proportional stress or strain histories \u2013 Part II: The Modified Wang\u2013Brown method"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "42",
+   "page": "194-206",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho",
+     "family": "de Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "MdC2012b": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.10.012",
+   "title": [
+    "An improved multiaxial rainflow algorithm for non-proportional stress or strain histories \u2013 Part II: The Modified Wang\u2013Brown method"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "42",
+   "page": "194-206",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho",
+     "family": "de Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.10.014",
+   "title": [
+    "An improved multiaxial rainflow algorithm for non-proportional stress or strain histories \u2013 Part I: Enclosing surface methods"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "42",
+   "page": "217-226",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      9
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho",
+     "family": "de Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Lambert2010": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2009.09.007",
+   "title": [
+    "A probabilistic model for the fatigue reliability of structures under random loadings with phase shift effects"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "32",
+   "page": "463-474",
+   "issued": {
+    "date-parts": [
+     [
+      2010,
+      2
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "S.",
+     "family": "Lambert",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "Pagnacco",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "L.",
+     "family": "Khalij",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2012.04.001",
+   "title": [
+    "Design optimisation of linear structures subjected to dynamic random loads with respect to fatigue life"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "43",
+   "page": "168-177",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      10
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Pagnacco",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "S.",
+     "family": "Lambert",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "L.",
+     "family": "Khalij",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "D.A.",
+     "family": "Rade",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Ottosen2008": [
+  {
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ],
+ "LMN2005": [
+  {
+   "DOI": "10.1111/j.1460-2695.2005.00877.x",
+   "title": [
+    "Fatigue life calculation by means of the cycle counting and spectral methods under multiaxial random loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "28",
+   "page": "409-420",
+   "issued": {
+    "date-parts": [
+     [
+      2005,
+      2,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "T.",
+     "family": "\u0141AGODA",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "MACHA",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "NIES\u0141ONY",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1111/j.1460-2695.2011.01572.x",
+   "title": [
+    "Multiaxial fatigue life prediction method based on path-dependent cycle counting under tension/torsion random loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "34",
+   "page": "782-791",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      4,
+      28
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "H.",
+     "family": "CHEN",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "D.-G.",
+     "family": "SHANG",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "E.-T.",
+     "family": "LIU",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "MN2012": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.03.001",
+   "title": [
+    "Critical plane fatigue life models of materials and structures under multiaxial stationary random loading: The state-of-the-art in Opole Research Centre CESTI and directions of future activities"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "39",
+   "page": "95-102",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      6
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Ewald",
+     "family": "Macha",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Adam",
+     "family": "Nies\u0142ony",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1007/bf02539171",
+   "title": [
+    "Spectral method of fatigue life calculation under random multiaxial loading"
+   ],
+   "container-title": [
+    "Materials Science"
+   ],
+   "volume": "32",
+   "page": "339-349",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Papa1998": [
+  {
+   "DOI": "10.1046/j.1460-2695.1998.00459.x",
+   "title": [
+    "CRITICAL PLANE APPROACHES IN HIGH\u2010CYCLE FATIGUE: ON THE DEFINITION OF THE AMPLITUDE AND MEAN VALUE OF THE SHEAR STRESS ACTING ON THE CRITICAL PLANE"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "21",
+   "page": "269-285",
+   "issued": {
+    "date-parts": [
+     [
+      1998,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "IV",
+     "family": "Papadopoulos",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.commatsci.2005.01.005",
+   "title": [
+    "Efficiency of algorithms for shear stress amplitude calculation in critical plane class fatigue criteria"
+   ],
+   "container-title": [
+    "Computational Materials Science"
+   ],
+   "volume": "34",
+   "page": "355-368",
+   "issued": {
+    "date-parts": [
+     [
+      2005,
+      12
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A.",
+     "family": "Bernasconi",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "I.V.",
+     "family": "Papadopoulos",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Stephanov1993": [
+  {
+   "DOI": "10.1016/0142-1123(93)90258-r",
+   "title": [
+    "A curvilinear integral method for multiaxial fatigue life computing under non-proportional, arbitrary or random stressing"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "15",
+   "page": "467-472",
+   "issued": {
+    "date-parts": [
+     [
+      1993,
+      11
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "S.",
+     "family": "Stephanov",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/0142-1123(95)00064-x",
+   "title": [
+    "The curvilinear integral method: Testing 2 (under non-proportional pulsating axial force and internal pressure)"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "18",
+   "page": "41-48",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "S",
+     "family": "Stefanov",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "NBS2011": [
+  {
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ],
+ "Susmel2010": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2010.05.004",
+   "title": [
+    "A simple and efficient numerical algorithm to determine the orientation of the critical plane in multiaxial fatigue problems"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "32",
+   "page": "1875-1883",
+   "issued": {
+    "date-parts": [
+     [
+      2010,
+      11
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1533/9781845695835.1",
+   "title": [
+    "Useful stress quantities used in fatigue problems"
+   ],
+   "container-title": [
+    "Multiaxial Notch Fatigue"
+   ],
+   "page": "1-32",
+   "issued": {
+    "date-parts": [
+     [
+      2009
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "STB2009": [
+  {
+   "DOI": "10.1111/j.1460-2695.2009.01349.x",
+   "title": [
+    "A novel engineering method based on the critical plane concept to estimate the lifetime of weldments subjected to variable amplitude multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "32",
+   "page": "441-459",
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      4,
+      6
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "L.",
+     "family": "SUSMEL",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R.",
+     "family": "TOVO",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "D.",
+     "family": "BENASCIUTTI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1111/j.1460-2695.2011.01594.x",
+   "title": [
+    "Estimating fatigue damage under variable amplitude multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "34",
+   "page": "1053-1077",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      6,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "L.",
+     "family": "SUSMEL",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "R.",
+     "family": "TOVO",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Braccesi2015": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2015.01.003",
+   "title": [
+    "Random multiaxial fatigue: A comparative analysis among selected frequency and time domain fatigue evaluation methods"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "74",
+   "page": "107-118",
+   "issued": {
+    "date-parts": [
+     [
+      2015,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C.",
+     "family": "Braccesi",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "F.",
+     "family": "Cianetti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "G.",
+     "family": "Lori",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "D.",
+     "family": "Pioli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2013.11.017",
+   "title": [
+    "Evaluation of mechanical component fatigue behavior under random loads: Indirect frequency domain method"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "61",
+   "page": "141-150",
+   "issued": {
+    "date-parts": [
+     [
+      2014,
+      4
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C.",
+     "family": "Braccesi",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "F.",
+     "family": "Cianetti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "G.",
+     "family": "Lori",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "D.",
+     "family": "Pioli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "BCV2012": [
+  {
+   "DOI": "10.1111/j.1460-2695.2011.01600.x",
+   "title": [
+    "Fatigue life assessment under a complex multiaxial load history: an approach based on damage mechanics"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "35",
+   "page": "141-153",
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      6,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "R.",
+     "family": "BRIGHENTI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "CARPINTERI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "S.",
+     "family": "VANTADORI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2011.02.003",
+   "title": [
+    "A notch multiaxial-fatigue approach based on damage mechanics"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "39",
+   "page": "122-133",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      6
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Roberto",
+     "family": "Brighenti",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Susmel2014": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2013.12.001",
+   "title": [
+    "Four stress analysis strategies to use the Modified W\u00f6hler Curve Method to perform the fatigue assessment of weldments subjected to constant and variable amplitude multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "67",
+   "page": "38-54",
+   "issued": {
+    "date-parts": [
+     [
+      2014,
+      10
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2015.10.005",
+   "title": [
+    "The Modified Manson\u2013Coffin Curve Method to estimate fatigue lifetime under complex constant and variable amplitude multiaxial fatigue loading"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "83",
+   "page": "135-149",
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      2
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Yingyu",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Luca",
+     "family": "Susmel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Macha1989": [
+  {
+   "DOI": "10.1002/mawe.19890200509",
+   "title": [
+    "Simulation investigations of the position of Fatigue Fracture Plane in materials with biaxial loads"
+   ],
+   "container-title": [
+    "Materialwissenschaft und Werkstofftechnik"
+   ],
+   "volume": "20",
+   "page": "153-163",
+   "issued": {
+    "date-parts": [
+     [
+      1989,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1002/mawe.19890200405",
+   "title": [
+    "Simulation investigations of the position of Fatigue Fracture Plane in materials with biaxial loads"
+   ],
+   "container-title": [
+    "Materialwissenschaft und Werkstofftechnik"
+   ],
+   "volume": "20",
+   "page": "132-136",
+   "issued": {
+    "date-parts": [
+     [
+      1989,
+      4
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "GLM1991": [
+  {
+   "DOI": "10.1002/mawe.19910220304",
+   "title": [
+    "Spectral analysis of the criteria for multiaxial Random Fatigue"
+   ],
+   "container-title": [
+    "Materialwissenschaft und Werkstofftechnik"
+   ],
+   "volume": "22",
+   "page": "85-98",
+   "issued": {
+    "date-parts": [
+     [
+      1991,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "J.",
+     "family": "Grzelak",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "T.",
+     "family": "Lagoda",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1002/mawe.19900211207",
+   "title": [
+    "Reduction of parameters in failure criteria for multiaxial Random Fatigue"
+   ],
+   "container-title": [
+    "Materialwissenschaft und Werkstofftechnik"
+   ],
+   "volume": "21",
+   "page": "450-458",
+   "issued": {
+    "date-parts": [
+     [
+      1990,
+      12
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "C. T.",
+     "family": "Lachowicz",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Macha1996": [
+  {
+   "DOI": "10.1007/bf02539171",
+   "title": [
+    "Spectral method of fatigue life calculation under random multiaxial loading"
+   ],
+   "container-title": [
+    "Materials Science"
+   ],
+   "volume": "32",
+   "page": "339-349",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      5
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1111/j.1460-2695.2005.00877.x",
+   "title": [
+    "Fatigue life calculation by means of the cycle counting and spectral methods under multiaxial random loading"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "28",
+   "page": "409-420",
+   "issued": {
+    "date-parts": [
+     [
+      2005,
+      2,
+      3
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "T.",
+     "family": "\u0141AGODA",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "MACHA",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "NIES\u0141ONY",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "MW2016": [
+  {
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ],
+ "MCW2015": [
+  {
+   "DOI": "10.1016/j.proeng.2015.02.010",
+   "title": [
+    "Invariant-based and Critical-plane Rainflow Approaches for Fatigue Life Prediction Under Multiaxial Variable Amplitude Loading"
+   ],
+   "container-title": [
+    "Procedia Engineering"
+   ],
+   "volume": "101",
+   "page": "69-76",
+   "issued": {
+    "date-parts": [
+     [
+      2015
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho de",
+     "family": "Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Hao",
+     "family": "Wu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.proeng.2015.02.032",
+   "title": [
+    "Computationally-efficient Non-linear kinematic Models to Predict Multiaxial Stress-strain Behavior under Variable Amplitude Loading"
+   ],
+   "container-title": [
+    "Procedia Engineering"
+   ],
+   "volume": "101",
+   "page": "285-292",
+   "issued": {
+    "date-parts": [
+     [
+      2015
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Marco Antonio",
+     "family": "Meggiolaro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Jaime Tupiass\u00fa Pinho de",
+     "family": "Castro",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Hao",
+     "family": "Wu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "BSW1996": [
+  {
+   "DOI": "10.1111/j.1460-2695.1996.tb00970.x",
+   "title": [
+    "AN ANALYSIS OF MEAN STRESS IN MULTIAXIAL RANDOM FATIGUE"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "19",
+   "page": "323-333",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      2
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "M. W.",
+     "family": "Brown",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "D. K.",
+     "family": "Surer",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "C. H.",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1111/j.1460-2695.1995.tb00901.x",
+   "title": [
+    "MEAN STRESS EFFECTS IN MULTIAXIAL FATIGUE"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "18",
+   "page": "755-764",
+   "issued": {
+    "date-parts": [
+     [
+      1995,
+      7
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "G.",
+     "family": "Glinka",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "G.",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "A.",
+     "family": "Plumtree",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "CBMS1999": [
+  {
+   "DOI": "10.1016/s0142-1123(98)00046-2",
+   "title": [
+    "Expected principal stress directions under multiaxial random loading. Part I: theoretical aspects of the weight function method"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "21",
+   "page": "83-88",
+   "issued": {
+    "date-parts": [
+     [
+      1999,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Ewald",
+     "family": "Macha",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Roberto",
+     "family": "Brighenti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/s0142-1123(98)00047-4",
+   "title": [
+    "Expected principal stress directions under multiaxial random loading. Part II: numerical simulation and experimental assessment through the weight function method"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "21",
+   "page": "89-96",
+   "issued": {
+    "date-parts": [
+     [
+      1999,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Andrea",
+     "family": "Carpinteri",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Roberto",
+     "family": "Brighenti",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Ewald",
+     "family": "Macha",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Andrea",
+     "family": "Spagnoli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "MorelRanganathan2004": [
+  {
+   "DOI": "10.1520/jai19047",
+   "title": [
+    "High Cycle Fatigue Testing and Analysis Using Car Standard Sequence"
+   ],
+   "container-title": [
+    "Journal of ASTM International"
+   ],
+   "volume": "1",
+   "page": "1-13",
+   "issued": {
+    "date-parts": [
+     [
+      2004,
+      10,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "F",
+     "family": "Morel",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Laboratoire de M\u00e9canique et de Physique des Mat\u00e9riaux (LMPM), Ecole Nationale de M\u00e9canique et d'A\u00e9rotechnique (ENSMA) 1 Associate Professor , , BP 109, 86960Futuroscope Cedex, France ."
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "N",
+     "family": "Ranganathan",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Laboratoire de M\u00e9canique et de Rh\u00e9ologie (LMR), Universit\u00e9 de Tours 2 Professor , , BP 0407, 37204Tours Cedex 3, France ."
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1520/stp11318s",
+   "title": [
+    "High Cycle Fatigue Testing and Analysis Using Car Standard Sequence"
+   ],
+   "container-title": [
+    "Fatigue Testing and Analysis Under Variable Amplitude Loading Conditions"
+   ],
+   "page": "395-407",
+   "issued": {
+    "date-parts": [
+     [
+      2005,
+      1,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "F",
+     "family": "Morel",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Ecole Nationale de M\u00e9canique et d'A\u00e9rotechnique (ENSMA) 1 Associate Professor , Laboratoire de M\u00e9canique et de Physique des Mat\u00e9riaux (LMPM), , BP 109, 86960Futuroscope Cedex, France ."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "N",
+     "family": "Ranganathan",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "University Fran\u00e7ois Rabelais de Tours 2 Professor , Laboratoire de M\u00e9canique et de Rh\u00e9ologie, , 7 avenue Marcel Dassault, 37200Tours, France ."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Bernasconi2008": [
+  {
+   "DOI": "10.1016/j.ijfatigue.2007.10.003",
+   "title": [
+    "A study on combined torsion and axial load fatigue limit tests with stresses of different frequencies"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "30",
+   "page": "1430-1440",
+   "issued": {
+    "date-parts": [
+     [
+      2008,
+      8
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "A",
+     "family": "BERNASCONI",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "S",
+     "family": "FOLETTI",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "I",
+     "family": "PAPADOPOULOS",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/j.ijfatigue.2019.105287",
+   "title": [
+    "Novel specimen geometries for fatigue testing of additive manufactured metals under axial, torsion, and combined axial-torsion loadings"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "130",
+   "page": "105287",
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      1
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "Ali",
+     "family": "Fatemi",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-4560-939X",
+     "authenticated-orcid": false,
+     "given": "Reza",
+     "family": "Molaei",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Kowalewski": [
+  {
+   "DOI": "10.1111/j.1460-2695.1994.tb00218.x",
+   "title": [
+    "ESTIMATED AND EXPERIMENTAL FATIGUE LIVES OF 30CrNiMo8 STEEL UNDER IN\u2010AND OUT\u2010OF\u2010PHASE COMBINED BENDING AND TORSION WITH VARIABLE AMPLITUDES"
+   ],
+   "container-title": [
+    "Fatigue &amp; Fracture of Engineering Materials &amp; Structures"
+   ],
+   "volume": "17",
+   "page": "1307-1318",
+   "issued": {
+    "date-parts": [
+     [
+      1994,
+      11
+     ]
+    ]
+   },
+   "author": [
+    {
+     "given": "T.",
+     "family": "\u0141Agoda",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "E.",
+     "family": "Macha",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "DOI": "10.1016/0142-1123(96)82813-1",
+   "title": [
+    "Estimated and experimental fatigue lives of 30CrNiMo8 steel under in- and out-of-phase combined bending and torsion with variable amplitudes Lagoda, T. and Macha, E. Fatigue Fract. Eng. Mater. Struct. (11 Nov. 1994) 17 (11), 1307\u20131318"
+   ],
+   "container-title": [
+    "International Journal of Fatigue"
+   ],
+   "volume": "18",
+   "page": "64",
+   "issued": {
+    "date-parts": [
+     [
+      1996,
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}
