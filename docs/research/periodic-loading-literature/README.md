@@ -64,6 +64,20 @@ in A, B*n* is Q*n* in B, C*n* is Q-C*n*, D*n* is Q-D*n*, E*n* is item *n* of Sec
 6. **Reproduction tests.** Which of the reproduced examples become `tests/methods/` cases, and the
    strict `xfail`s for the confirmed inconsistencies (A6, E3, B1).
 
+### Decided on 18 December 2026
+
+- **Chord or circle (A1):** split `longest_chord` into a chord rule and an MCC rule. Each criterion
+  takes the rule its own source uses, checked on the original. Under the MCC rule the mean shear is
+  the MCC centre (A2). On harmonics both rules give the same numbers; the regression snapshot must
+  confirm it.
+- **Counting (D1, C1):** phase 1 accepts only convex single-loop polygons, without counting, as a
+  declared repository choice; this covers Kim 2004 and Gates & Fatemi 2017. Phase 2 implements the
+  Modified Wang-Brown algorithm of Meggiolaro & Castro in the deviatoric stress space. The
+  remaining choices (C2-C10, D7) are taken when phase 2 starts.
+- **Vertex times (E1):** an optional time column in `Paths`. Without it, the criteria that need time
+  (variance-based planes, Bibbo windows) raise `LoadingScopeError`.
+- **`rss` criteria (A3):** skipped on non-harmonic paths (`LoadingScopeError`), consistent with Q2.
+
 ## Papers still needed
 
 - Wang & Brown 1993 and 1994 (cited by Wang & Brown 1996 for the details of the counting).

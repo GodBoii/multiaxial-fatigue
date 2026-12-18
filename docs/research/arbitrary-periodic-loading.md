@@ -10,6 +10,12 @@ maintainer on 18 December 2026:
 
 **Q5** (order) is still open.
 
+Decisions on the literature findings (A1, A2, A3, C1, D1, E1), 18 December 2026: see
+[periodic-loading-literature/README.md](periodic-loading-literature/README.md#decided-on-18-december-2026).
+In short: split `longest_chord` into chord and MCC rules by source; phase 1 is convex single loops
+without counting, phase 2 the Modified Wang-Brown algorithm; optional vertex times; `rss` criteria
+skipped on non-harmonic paths.
+
 ## Why
 
 Decision d142 keeps tests whose load is not one harmonic out of the workbooks: they are
