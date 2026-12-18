@@ -24,6 +24,7 @@ from multifat.imp.schema import (
 from multifat.planes.sampling import build_R_list
 from multifat.eval.calibration import collect_uniaxial_series_and_fit
 from multifat.eval.fitting import stdnum_for_survival
+from multifat.eval.load_error import LOAD_ERROR_METHODS
 from multifat.eval.sn_curves import SN_MODELS, curve_dp, curve_life
 from multifat.report.export_csv import RowGroup, save_fatigue_csv
 from multifat.report.subsets import observation_index
@@ -64,6 +65,9 @@ STDNUM = 0
 SURVIVAL_PROBABILITY = 0.5
 # Master-curve (S-N) model, see multifat.eval.sn_curves (issue #38); basquin is the default
 SN_MODEL = "basquin"
+# Native-life load-error solver (issue #37): "auto" uses the model's declared default ("direct"
+# for fast native models, "path" for cycle-by-cycle models such as TVEIT2025)
+LOAD_ERROR_METHOD = "auto"
 MAKE_PLOTS = True
 # Largest stress-equivalent inverse slope k_sigma = dp_degree * k of a master curve that still
 # gives lives (d136): a DP of degree d in the stress amplitude has k = k_sigma / d.
@@ -327,6 +331,8 @@ class Evaluation:
     survival_probability: float = 0.5
     # Master-curve model (multifat.eval.sn_curves)
     sn_model: str = "basquin"
+    # Native-life load-error solver ("auto", "direct", "path"; issue #37)
+    load_error_method: str = "auto"
     # Imported data of the material, for re-evaluating cases at scaled loads (load error)
     data: Any = None
     # Fitted constants of the native life law, set by native_lives
@@ -478,6 +484,7 @@ def evaluate_model(
     shear_amplitude_algorithm: str = "method_default",
     design_data: dict | None = None,
     j2_amplitude: str = "method_default",
+    load_error_method: str | None = None,
 ) -> Evaluation:
     """Calibrate on the uniaxial R = -1 design points, then score every remaining case once.
 
@@ -499,6 +506,11 @@ def evaluate_model(
     sn_model = SN_MODEL if sn_model is None else sn_model
     if sn_model not in SN_MODELS:
         raise ValueError(f"unknown S-N model {sn_model!r}; choose one of {SN_MODELS}")
+    load_error_method = LOAD_ERROR_METHOD if load_error_method is None else load_error_method
+    if load_error_method not in LOAD_ERROR_METHODS:
+        raise ValueError(
+            f"unknown load-error method {load_error_method!r}; choose one of {LOAD_ERROR_METHODS}"
+        )
     if R_list is None:
         R_list = build_R_list(n1=DCMESH_N1, n2=DCMESH_N2)
     amplitude = shear_amplitude_for(base_name, shear_amplitude_algorithm)
@@ -577,6 +589,7 @@ def evaluate_model(
         stdnum=float(stdnum),
         survival_probability=float(NormalDist().cdf(stdnum)),
         sn_model=sn_model,
+        load_error_method=load_error_method,
     )
     result.design_loading = design_loading
     result.validation_level = "within_batch" if design_data is None else "cross_batch"
@@ -768,14 +781,21 @@ def write_native_variant(
     obs = ev.observations
     ids_design = design_identities(ev, variant_key, len(design_cycles)) if obs else None
     os.makedirs(results_dir, exist_ok=True)
-    load_error_d = load_errors(
-        ev,
-        variant_key,
-        design_case_ids(ev, len(design_cycles)),
-        design_cycles,
-        native=True,
-    )
-    load_error = load_errors(ev, variant_key, ev.case_ids, ev.Nexp, native=True)
+    d_ids = design_case_ids(ev, len(design_cycles))
+    resolved_le = caps.load_error_method if ev.load_error_method == "auto" else ev.load_error_method
+    if resolved_le == "path" and d_ids is not None:
+        all_le = load_errors(
+            ev,
+            variant_key,
+            list(d_ids) + list(ev.case_ids),
+            list(design_cycles) + list(ev.Nexp),
+            native=True,
+        )
+        load_error_d = all_le[: len(d_ids)]
+        load_error = all_le[len(d_ids) :]
+    else:
+        load_error_d = load_errors(ev, variant_key, d_ids, design_cycles, native=True)
+        load_error = load_errors(ev, variant_key, ev.case_ids, ev.Nexp, native=True)
     return save_fatigue_csv(
         out_dir=str(results_dir),
         survival_probability=ev.survival_probability,
@@ -874,18 +894,32 @@ def load_errors(ev: Evaluation, variant_key: str, case_ids, lives, *, native: bo
     """Load-equivalent error e_L = ln(1/s*) of each failed case (issue #37); NaN when undefined."""
     from multifat.eval.endurance import damage
     from multifat.eval.load_error import master_curve_load_error, native_life_load_error
+    from multifat.eval.path_load_error import native_life_load_errors_by_path
 
-    if ev.data is None or case_ids is None or not capabilities_for_model(ev.model).load_error:
+    caps = capabilities_for_model(ev.model)
+    if ev.data is None or case_ids is None or not caps.load_error:
         return [float("nan")] * len(lives)
     model = _load_error_model(ev)
+    if native:
+        if ev.life_curve is None and hasattr(ev.model, "life_fit"):
+            return [float("nan")] * len(lives)
+        method = caps.load_error_method if ev.load_error_method == "auto" else ev.load_error_method
+        if method == "path":
+            cases = [_case_tensors(ev, cid) for cid in case_ids]
+            return native_life_load_errors_by_path(
+                model,
+                ev.params,
+                cases,
+                ev.R_list,
+                ev.life_curve,
+                [float(n) for n in lives],
+                variant=variant_key,
+            )
     errors = []
     curve = None if native else ev.fit(variant_key)
     for case_id, Nf in zip(case_ids, lives):
         case = _case_tensors(ev, case_id)
         if native:
-            if ev.life_curve is None and hasattr(ev.model, "life_fit"):
-                errors.append(float("nan"))
-                continue
             errors.append(
                 native_life_load_error(
                     model, ev.params, case, ev.R_list, ev.life_curve, float(Nf),
@@ -1237,6 +1271,7 @@ def main():
         require_variant=variant_key,
         shear_amplitude_algorithm=SHEAR_AMPLITUDE_ALGORITHM,
         j2_amplitude=J2_AMPLITUDE,
+        load_error_method=LOAD_ERROR_METHOD,
     )
     csv_path = write_variant(ev, variant_key, RESULTS_DIR, make_plots=MAKE_PLOTS, verbose=True)
     print("Saved:", csv_path)
@@ -1247,7 +1282,7 @@ def cli(argv=None) -> None:
     import argparse
 
     global MODEL_NAME, MATERIAL_NAME, RESULTS_DIR, MAKE_PLOTS, SHEAR_AMPLITUDE_ALGORITHM
-    global SURVIVAL_PROBABILITY, SN_MODEL, J2_AMPLITUDE
+    global SURVIVAL_PROBABILITY, SN_MODEL, J2_AMPLITUDE, LOAD_ERROR_METHOD
     arg_parser = argparse.ArgumentParser()
     arg_parser.add_argument("--model", default=MODEL_NAME)
     arg_parser.add_argument("--material", default=MATERIAL_NAME)
@@ -1289,6 +1324,14 @@ def cli(argv=None) -> None:
         "sqrt(a^2 + b^2) (Papuga et al. 2021, Eq. 57); method_default keeps each model's rule "
         "(mcc). Both rules coincide on the proportional calibration tests",
     )
+    arg_parser.add_argument(
+        "--load-error-method",
+        default=LOAD_ERROR_METHOD,
+        choices=LOAD_ERROR_METHODS,
+        help="native-life load-error solver (issue #37): auto uses each model's default "
+        "(direct bisection, or per-path S-N interpolation for TVEIT2025); path groups tests "
+        "by normalised stress tensors for any native-life model",
+    )
     opts = arg_parser.parse_args(argv)
     exp.OVERLAYS_ENABLED = not opts.no_overlay
     SHEAR_AMPLITUDE_ALGORITHM = opts.shear_amplitude_algorithm
@@ -1296,6 +1339,7 @@ def cli(argv=None) -> None:
     stdnum_for_survival(opts.survival_probability)  # reject invalid values before any work
     SURVIVAL_PROBABILITY = opts.survival_probability
     SN_MODEL = opts.sn_model
+    LOAD_ERROR_METHOD = opts.load_error_method
     MODEL_NAME, MATERIAL_NAME, RESULTS_DIR = opts.model, opts.material, opts.results_dir
     MAKE_PLOTS = not opts.no_plots
     main()

@@ -228,6 +228,56 @@ def test_evaluate_ranking_full(tmp_path):
     assert (comp_out / "family_selection.csv").exists()
 
 
+def test_loading_type_breakdown_and_life_view_metrics():
+    """Verify per-loading-type error share and life-view stats (n_inf_pred, f3) for issue #37."""
+    from multifat.report.ranking import compute_cell_stats, compute_loading_type_stats
+
+    df = pd.DataFrame(
+        [
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Tensile",
+                "Error_load": 0.05,
+                "Nf_exp": 1e5,
+                "Nf_expected": 1.2e5,  # within factor of 3
+            },
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Tensile",
+                "Error_load": -0.05,
+                "Nf_exp": 1e5,
+                "Nf_expected": 5e5,  # outside factor of 3
+            },
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Multiaxial non-proportional",
+                "Error_load": -0.30,
+                "Nf_exp": 1e5,
+                "Nf_expected": float("inf"),  # infinite prediction
+            },
+        ]
+    )
+
+    cells = compute_cell_stats(df, min_tests=3)
+    assert len(cells) == 1
+    assert cells.iloc[0]["n_inf_pred"] == 1
+    assert cells.iloc[0]["f3"] == pytest.approx(1.0 / 3.0)
+
+    lt = compute_loading_type_stats(df)
+    assert len(lt) == 2
+    assert lt["sq_err_share"].sum() == pytest.approx(1.0)
+    nonprop = lt[lt["Loading_type"] == "Multiaxial non-proportional"].iloc[0]
+    assert nonprop["n_inf_pred"] == 1
+    assert nonprop["f3"] == pytest.approx(0.0)
+    assert nonprop["sq_err_share"] > 0.90
+
+
 def _synthetic_cells(seed=1):
     rng = np.random.default_rng(seed)
     rows = []

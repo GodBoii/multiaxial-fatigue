@@ -78,3 +78,5 @@ lhs1
 limit_sources
 # Material family declared in the Summary (issue #176): gates family-specific empirical estimates.
 material_class
+# Path-grouped native-life load-error solver controls and batch inputs (issue #37).
+lives load_tol max_log_life_gap n_grid path_tol relative_scale relative_scales target_lives

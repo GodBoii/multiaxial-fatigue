@@ -101,6 +101,8 @@ class Job:
     sn_model: str = "basquin"
     # sqrt(J2,a) rule (--j2-amplitude, multifat.eval.j2_amplitude_option); an attribute only
     j2_amplitude: str = "method_default"
+    # Native-life load-error solver (--load-error-method; issue #37)
+    load_error_method: str = "auto"
 
     def __getitem__(self, index: int | slice) -> Any:
         return self._as_tuple()[index]
@@ -215,6 +217,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
     survival_probability = job.survival_probability
     design_workbook = job.design_workbook
     sn_model = job.sn_model
+    load_error_method = job.load_error_method
     start = time.perf_counter()
     adopted: list[str] = []
     try:
@@ -262,6 +265,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
             sn_model=sn_model,
             design_data=design_data,
             j2_amplitude=job.j2_amplitude,
+            load_error_method=load_error_method,
         )
     except MissingParamsError as exc:
         explanations = sorted({why[key] for key in exc.missing if key in why})
@@ -653,6 +657,7 @@ def run_workbook(
     design_workbook: Path | None = None,
     j2_amplitude: str = "method_default",
     calibration_mode: str = "scatter",
+    load_error_method: str = "auto",
 ) -> list[Outcome]:
     """Run the selected models on one workbook.
 
@@ -850,6 +855,7 @@ def run_workbook(
             design_workbook=None if design_workbook is None else str(design_workbook),
             sn_model=sn_model,
             j2_amplitude=j2_amplitude,
+            load_error_method=load_error_method,
         )
         for base_name, suffixes in suffixes_by_base.items()
     ]
@@ -1328,6 +1334,14 @@ def main(cli_args=None) -> None:
         "--results-dir: the comparison of a folder assumes one rule per model",
     )
     parser.add_argument(
+        "--load-error-method",
+        default="auto",
+        choices=runmod.LOAD_ERROR_METHODS,
+        help="native-life load-error solver (issue #37): auto uses each model's default "
+        "(direct bisection, or per-path S-N interpolation for TVEIT2025); path groups tests "
+        "by normalised stress tensors for any native-life model",
+    )
+    parser.add_argument(
         "--calibration-archive",
         type=Path,
         default=None,
@@ -1444,6 +1458,7 @@ def main(cli_args=None) -> None:
                 design_workbook=design_workbook,
                 j2_amplitude=args.j2_amplitude,
                 calibration_mode=args.calibration_mode,
+                load_error_method=args.load_error_method,
             )
         except WorkbookError as exc:
             print(f"   workbook rejected: {exc}")
