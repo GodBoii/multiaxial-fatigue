@@ -113,9 +113,40 @@ read as the axial stress. Excluded rows are listed in the validation report.
 | amp_p | amplit + pressure | no |
 | specimen | specimen | no |
 | observation_type | observation + type | no |
+| path | path | no |
 
 Every model is calibrated on the uniaxial tension R = -1 tests (design set), so a
 workbook needs at least two of them with distinct lives.
+
+## Paths sheet (optional, decision d151)
+
+A test whose load is piecewise linear in time (triangular or trapezoidal waves, a path with
+holds) names its path in the Dataset column `Path`. The optional `Paths` sheet gives one
+row per vertex of one period, in the order the load visits them; the segment from the last
+vertex back to the first closes the period. The Dataset row keeps its mean and amplitude
+columns, which must equal the mid-range and half range of each component over the vertices
+(a mismatch stops the import); its phase and frequency columns are not used.
+
+| Column | Header tokens | Required |
+|---|---|---|
+| path | path | yes |
+| vertex | vertex | yes |
+| radial | radial | yes |
+| axial | axial | yes |
+| shear | shear | yes |
+| time | time | no |
+
+Stresses are in MPa in the Dataset slots: radial `sigma_xx`, axial `sigma_yy`, shear
+`tau_xy`. `Time` is optional; when given, it must increase and the last row must repeat the
+first vertex, its time being the period. The importer then sorts the path:
+
+- a proportional path (all vertices on one line, one maximum and one minimum) is stored as
+  the sinusoid between the same end points: same extrema and segment, so every model
+  evaluates it and it can enter the design set;
+- a convex planar single loop is stored as a polygon. A model without a polygon reduction
+  skips that test only: it is written with `Flag = 3` and no value;
+- any other path (non-planar, non-convex, several loops or reversals) needs multiaxial cycle
+  counting and is excluded, like loads at different frequencies.
 
 ## Overlays
 

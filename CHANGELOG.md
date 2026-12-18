@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Closed polygonal load paths: the `Paths` sheet (d151)
+
+- A Dataset row can name a closed polygonal path in an optional `Paths` sheet (vertices of one
+  period, optional times). Proportional paths are stored as the equivalent sinusoid; convex
+  planar single loops as polygons; other paths are excluded at import (they need counting).
+- A model without a polygon reduction skips only the polygon tests, written with `Flag = 3`
+  and no value, outside every fit and statistic. No model has a polygon reduction yet.
+- No workbook uses the sheet yet, so no output changes.
+
 ### Plane shear rule `mcc` beside `longest_chord` (d150)
 
 - New `np_shear_rule = "mcc"`, the minimum circumscribed circle of the shear path. MWCM, MATAKE
