@@ -1,5 +1,14 @@
 # Development continuation checkpoint
 
+## Issue #61 completion: Taxonomy-driven CSV outputs and approach-grouped catalogue docs (18 December 2026)
+
+- Branch `feat/issue-61-taxonomy-wrapup` from `main` (`d218584`).
+- Completed the remaining Issue #61 deliverables (following PR #125):
+  - Updated `src/multifat/report/export_csv.py`: `infer_method_family()` now resolves registered methods (including `_ext` and `.variant` labels) from `multifat.models.taxonomy` (`approach_label`) instead of code directories, falling back to module paths only for unregistered custom stubs. Added `infer_method_taxonomy()` and appended `Method_quantity` and `Method_approach` at the end of every exported CSV (preserving backward compatibility of all existing columns and zero numerical change). `multifat-compare` plot colouring by `Method_family` automatically follows the taxonomy.
+  - Updated `tools/generate_method_docs.py`: grouped the `METHODS.md` progress overview, catalogue sections, and `docs/methods/<approach>.md` detail pages by evaluation approach (`Invariant`, `Critical plane`, `Integral`, `Incremental`, `Load path`, `Unclassified / pending review`), displaying the controlled taxonomy alongside the legacy `primary_family` field, and removing stale legacy family pages under `docs/methods/`.
+  - Added tests in `tests/test_taxonomy.py` verifying `infer_method_family`, `infer_method_taxonomy`, and CSV column layout.
+- Next action: verify all checks, then commit / open PR closing Issue #61 upon user instruction.
+
 ## Material class (d147) and k_MGSE (d148) (16 December 2026)
 
 - Merged: #179 (checkpoint), #180 (d147, closes #176: Summary column `Material class`; the

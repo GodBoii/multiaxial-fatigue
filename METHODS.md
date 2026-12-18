@@ -14,72 +14,580 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| Approach | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
-| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| Invariant | 16 | 0 | 14 | 0 | 0 | 30 |
+| Critical plane | 25 | 1 | 16 | 5 | 1 | 48 |
+| Integral | 6 | 0 | 1 | 0 | 0 | 7 |
+| Incremental | 0 | 0 | 4 | 0 | 0 | 4 |
+| Load path | 0 | 0 | 2 | 0 | 0 | 2 |
+| Unclassified / pending review | 0 | 0 | 28 | 0 | 0 | 28 |
 | **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
-¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
+¹Complete only for the explicitly declared scope. Each record belongs to one evaluation approach ([method taxonomy](docs/METHOD_TAXONOMY.md)); tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
 All 164 inherited records remain traceable. 45 bundles, overlap checks, related publications, unresolved leads and broad workstreams are excluded from progress totals. Absence from those totals is not a scientific rejection. The [51-publication coverage register](docs/research/Review_51_Coverage.csv) preserves every supplied review entry.
 
-Browse [contribution opportunities and status/loading/validation views](docs/METHOD_INDEX.md), or inspect the [complete count reconciliation and record dispositions](docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
+Browse [contribution opportunities and status/loading/validation views](docs/METHOD_INDEX.md), the [method taxonomy](docs/METHOD_TAXONOMY.md), or inspect the [complete count reconciliation and record dispositions](docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
 
-## Browse by family
+## Browse by approach
 
-- [Critical plane](#family-critical-plane)
-- [Energy based](#family-energy-based)
-- [Integral and hybrid](#family-integral-and-hybrid)
-- [Invariant based](#family-invariant-based)
-- [Mesoscopic and damage](#family-mesoscopic-and-damage)
-- [Nonlocal and gradient](#family-nonlocal-and-gradient)
-- [Probabilistic](#family-probabilistic)
-- [Specialized](#family-specialized)
-- [Spectral / frequency domain](#family-spectral-frequency-domain)
-- [Strain based](#family-strain-based)
-- [Stress based](#family-stress-based)
-- [Tensor and path based](#family-tensor-and-path-based)
+- [Invariant](#approach-invariant)
+- [Critical plane](#approach-critical-plane)
+- [Integral](#approach-integral)
+- [Incremental](#approach-incremental)
+- [Load path](#approach-load-path)
+- [Unclassified / pending review](#approach-unclassified)
 
-<a id="family-critical-plane"></a>
+<a id="approach-invariant"></a>
+
+## Invariant
+
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [I_OTT](#i_ott) | Ottosen/Tveit proportional reduction (archived scope) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [I_SWTD](#i_swtd) | Deviatoric SWT | energy | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N01](#n01) | Crossland | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N02](#n02) | Sines | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N08](#n08) | Gonçalves–Araújo–Mamiya prismatic-hull criterion for hard metals | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N09](#n09) | Unified equivalent shear stress | stress | Fully implemented | basic_numerical_tests | High | Yes |
+| [N10](#n10) | Modified Marin-type mean-shear criterion | stress | Not implemented | not_tested | Medium | Yes |
+| [N13](#n13) | Golos–Dębski–Dębski modified Gough limit curve | stress | Fully implemented | basic_numerical_tests | Medium | Yes |
+| [N14](#n14) | Gough–Pollard and Nishihara–Kawamoto baselines | stress | Not implemented | not_tested | Medium | bundle |
+| [N18](#n18) | Piecewise ruled S–N surface | stress | Not implemented | not_tested | Medium | Yes |
+| [N19](#n19) | Improved Gough / Nishihara–Kawamoto criterion | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N20](#n20) | Stress-invariant endurance criterion | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N22](#n22) | Moment of Load Path (MLP), closed CA stress-path branch | stress | Not implemented | not_tested | Medium | Yes |
+| [N24](#n24) | Stress Scale Factor (SSF) equivalent shear stress | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N32](#n32) | Multiaxial Fatigue Space (MFS) | stress | Not implemented | not_tested | Low | Yes |
+| [N33](#n33) | Published proportional Hershey–Hosford–Sines reduction | stress | Not implemented | not_tested | Low | related_scope |
+| [N37](#n37) | Projection-by-Projection (PbP), harmonic CA scope | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N38](#n38) | von Mises equivalent-amplitude baseline | stress | Not implemented | not_tested | Medium | Yes |
+| [N39](#n39) | Tresca equivalent-amplitude baseline | stress | Not implemented | not_tested | Low | Yes |
+| [N40](#n40) | Maximum principal stress / Rankine baseline | stress | Not implemented | not_tested | Low | Yes |
+| [N41](#n41) | Elastic strain-energy equivalent-stress baseline | energy | Not implemented | not_tested | Low | Yes |
+| [N47](#n47) | Original Marin mean-stress criterion | stress | Not implemented | not_tested | Low | Yes |
+| [N49](#n49) | Deperrois/Freitas path-amplitude formulations | stress | Not implemented | not_tested | Low | bundle |
+| [R03](#r03) | Deviatoric SWT | energy | Not implemented | not_tested | High | related_publication |
+| [G04](#g04) | Kakuno–Kawada | stress | Fully implemented | basic_numerical_tests | Medium | Yes |
+| [G05](#g05) | Manson–McKnight–Papuga (MMP) | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [G07](#g07) | Modified Mohr–Mises hypothesis (MMMH) | stress | Fully implemented | basic_numerical_tests | High | Yes |
+| [G08](#g08) | Complex-invariant linear wave interference (COIN LiWI) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G09](#g09) | Moment-adapted COIN LiWI (MA-COIN LiWI) | stress | Not implemented | not_tested | Medium | Yes |
+| [G12](#g12) | Twin-shear unified-yield fatigue model | stress | Not implemented | not_tested | Medium | Yes |
+| [G16](#g16) | Ellyin–Kujawski multiaxial energy criterion | energy | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G29](#g29) | Papadopoulos–Panoskaltsis invariant-gradient criterion | stress | Not implemented | not_tested | High | Yes |
+| [G44](#g44) | Feng et al. elevated-temperature octahedral-stress model | stress | Not implemented | not_tested | Low | Yes |
+| [G49](#g49) | Leis total octahedral-energy parameter | energy | Not implemented | not_tested | Medium | Yes |
+| [L05](#l05) | Original Marin mean-stress criterion | stress | Not implemented | not_tested | Low | related_publication |
+| [L13](#l13) | Classic Fogue/Deperrois/Freitas path measures | stress | Not implemented | not_tested | Low | unresolved_lead |
+
+### I_OTT
+
+**Ottosen/Tveit proportional reduction (archived scope)** — Sigbjørn Tveit, Aase Reyes, Emrah Erduran (2024)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A continuum approach to multiaxial high-cycle fatigue modeling for ductile metallic materials, Results in Engineering; https://doi.org/10.1016/j.rineng.2024.102171 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#i_ott) |
+
+### I_SWTD
+
+**Deviatoric SWT** — Daniel Kujawski (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A deviatoric version of the SWT parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.12.002 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#i_swtd) |
+
+### N01
+
+**Crossland** — #24 Ghazavizadeh 2019; #26 Zhang–Yao 2010; #40 Sahadi 2017; #48 Nguyen 2025
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | B. Crossland (1956), Effect of large hydrostatic pressures on the torsional fatigue strength of an alloy steel, Proceedings of the International Conference on Fatigue of Metals; Original DOI unverified |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | confirmed_source_available; [EXT03](docs/EXTERNAL_IMPLEMENTATIONS.md#ext03), [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n01) |
+
+### N02
+
+**Sines** — #24 Ghazavizadeh 2019; #26 Zhang–Yao 2010; #48 Nguyen 2025
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | G. Sines (1959), Behavior of metals under complex static and alternating stresses, in Metal Fatigue, McGraw-Hill; Original DOI unverified |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | confirmed_source_available; [EXT03](docs/EXTERNAL_IMPLEMENTATIONS.md#ext03); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n02) |
+
+### N08
+
+**Gonçalves–Araújo–Mamiya prismatic-hull criterion for hard metals** — Camilla A. Gonçalves, José A. Araújo, Edgar N. Mamiya (2005)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue: a stress based criterion for hard metals, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2004.05.006 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n08) |
+
+### N09
+
+**Unified equivalent shear stress** — Go Matsubara, Atsushi Hayashida, Daichi Kano (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Predicting the multiaxial fatigue limit and the multiaxial high-cycle fatigue life based on the unified equivalent shear stress from axial strength characteristics with various waveforms, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.12.001 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n09) |
+
+### N10
+
+**Modified Marin-type mean-shear criterion** — Luis Pallarés-Santasmartas, Joseba Albizuri, Alexander Avilés, Nicolas Saintier, Jonathan Merzeau (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Influence of mean shear stress on the torsional fatigue behaviour of 34CrNiMo6 steel, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.04.008 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n10) |
+
+### N13
+
+**Golos–Dębski–Dębski modified Gough limit curve** — Krzysztof M. Golos, Daniel K. Debski, Marek A. Debski (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A stress-based fatigue criterion to assess high-cycle fatigue under in-phase multiaxial loading conditions, Theoretical and Applied Fracture Mechanics; https://doi.org/10.1016/j.tafmec.2014.07.005 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n13) |
+
+### N14
+
+**Gough–Pollard and Nishihara–Kawamoto baselines** — #14 Khalij 2017; #15 Li 2015; #19 Golos 2014
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #14 Khalij 2017; #15 Li 2015; #19 Golos 2014; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n14) |
+
+### N18
+
+**Piecewise ruled S–N surface** — E.N. Mamiya, F.C. Castro, R.D. Algarte, J.A. Araújo (2011)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue life estimation based on a piecewise ruled S–N surface, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.10.007 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n18) |
+
+### N19
+
+**Improved Gough / Nishihara–Kawamoto criterion** — Leila Khalij, Emmanuel Pagnacco, Renata Troian (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Fatigue criterion improvement of Gough and Nishihara & Kawamoto to predict the fatigue damage of a wide range of metallic materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.02.016 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n19) |
+
+### N20
+
+**Stress-invariant endurance criterion** — Q.H. Vu, D. Halm, Y. Nadot (2010)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue criterion for complex loading based on stress invariants, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2009.11.006 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n20) |
+
+### N22
+
+**Moment of Load Path (MLP), closed CA stress-path branch** — Jifa Mei, Pingsha Dong (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A new path-dependent fatigue damage model for non-proportional multi-axial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2016.05.010 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n22) |
+
+### N24
+
+**Stress Scale Factor (SSF) equivalent shear stress** — V. Anes, L. Reis, B. Li, M. Fonte, M. de Freitas (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | New approach for analysis of complex multiaxial loading paths, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.05.004 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n24) |
+
+### N32
+
+**Multiaxial Fatigue Space (MFS)** — C. Lu, J.M. Martínez-Esnaola (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue space: A three-dimensional space constituted of fatigue basic units, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2020.105995 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n32) |
+
+### N33
+
+**Published proportional Hershey–Hosford–Sines reduction** — Sigbjørn Tveit, Aase Reyes, Emrah Erduran (2024)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A continuum approach to multiaxial high-cycle fatigue modeling for ductile metallic materials, Results in Engineering; https://doi.org/10.1016/j.rineng.2024.102171 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n33) |
+
+### N37
+
+**Projection-by-Projection (PbP), harmonic CA scope** — A CRISTOFORI, L SUSMEL, R TOVO (2008)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A stress invariant based criterion to estimate fatigue damage under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.11.006 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n37) |
+
+### N38
+
+**von Mises equivalent-amplitude baseline** — #1 Garcia 2020; #15 Li 2015; #40 Sahadi 2017
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia 2020; #15 Li 2015; #40 Sahadi 2017; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n38) |
+
+### N39
+
+**Tresca equivalent-amplitude baseline** — #35 Doudard (2007), Tresca-equivalence context
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #35 Doudard (2007), Tresca-equivalence context; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n39) |
+
+### N40
+
+**Maximum principal stress / Rankine baseline** — #1 Garcia 2020; #40 Sahadi 2017
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia 2020; #40 Sahadi 2017; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n40) |
+
+### N41
+
+**Elastic strain-energy equivalent-stress baseline** — #40 Sahadi (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #40 Sahadi (2017); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n41) |
+
+### N47
+
+**Original Marin mean-stress criterion** — #10 Pallarés-Santasmartas et al. (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas et al. (2018); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n47) |
+
+### N49
+
+**Deperrois/Freitas path-amplitude formulations** — #23 Gonçalves et al. (2005), comparison context
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #23 Gonçalves et al. (2005), comparison context; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#n49) |
+
+### R03
+
+**Deviatoric SWT** — Daniel Kujawski (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A deviatoric version of the SWT parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.12.002 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#r03) |
+
+### G04
+
+**Kakuno–Kawada** — H. KAKUNO, Y. KAWADA (1979)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A NEW CRITERION OF FATIGUE STRENGTH OF A ROUND BAR SUBJECTED TO COMBINED STATIC AND REPEATED BENDING AND TORSION, Fatigue & Fracture of Engineering Materials and Structures; https://doi.org/10.1111/j.1460-2695.1979.tb01358.x |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g04) |
+
+### G05
+
+**Manson–McKnight–Papuga (MMP)** — Jan Papuga, František Fojtík (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue strength of common structural steel and the response of some estimation methods, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.07.001 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g05) |
+
+### G07
+
+**Modified Mohr–Mises hypothesis (MMMH)** — H. Mertens, R. Liebich (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A time dependent equivalent stress function for proportional and non-proportional transient loaded and notched metallic components, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.06.003 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g07) |
+
+### G08
+
+**Complex-invariant linear wave interference (COIN LiWI)** — Alexander T. Schmidt, Jan Kraft (2023)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A new equivalent stress approach based on complex invariants: The COIN LiWI method, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2022.107474 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | confirmed_source_available; [EXT05](docs/EXTERNAL_IMPLEMENTATIONS.md#ext05); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g08) |
+
+### G09
+
+**Moment-adapted COIN LiWI (MA-COIN LiWI)** — Alexander T. Schmidt, Stipica Novoselac (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Moment-adapted complex invariants Linear Wave Interference (MA-COIN LiWI): An approach for refining damage accumulation through moment-weighted scaling of S-N parameters, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2026.109813 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g09) |
+
+### G12
+
+**Twin-shear unified-yield fatigue model** — Haoran Li, Jiadong Wang, Juncheng Wang, Ming Hu, Yan Peng (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Lifetime Assessment for Multiaxial High-Cycle Fatigue Using Twin-Shear Unified Yield Criteria, Metals; https://doi.org/10.3390/met11081178 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g12) |
+
+### G16
+
+**Ellyin–Kujawski multiaxial energy criterion** — F Ellyin, D Kujawski (1993)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A Multiaxial Fatigue Criterion Including Mean-Stress Effect, Advances in Multiaxial Fatigue; https://doi.org/10.1520/stp24795s |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g16) |
+
+### G29
+
+**Papadopoulos–Panoskaltsis invariant-gradient criterion** — Ioannis V. Papadopoulos, Vassilis P. Panoskaltsis (1996)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Invariant formulation of a gradient dependent multiaxial high-cycle fatigue criterion, Engineering Fracture Mechanics; https://doi.org/10.1016/s0013-7944(96)00047-1 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g29) |
+
+### G44
+
+**Feng et al. elevated-temperature octahedral-stress model** — Junqi Feng, Dasheng Wei, Xiang Liu, Xiyuan Zhang, Shun Yang (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Experimental and Numerical Study on the Multiaxial Fatigue Properties of the Udimet 720Li Under Elevated Thermal Conditions, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70183 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g44) |
+
+### G49
+
+**Leis total octahedral-energy parameter** — B. N. Leis (1977)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | An Energy-Based Fatigue and Creep-Fatigue Damage Parameter, Journal of Pressure Vessel Technology; https://doi.org/10.1115/1.3454571 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#g49) |
+
+### L05
+
+**Original Marin mean-stress criterion** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#l05) |
+
+### L13
+
+**Classic Fogue/Deperrois/Freitas path measures** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant.md#l13) |
+
+<a id="approach-critical-plane"></a>
 
 ## Critical plane
 
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_FIN](#i_fin) | Findley | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MATAKE](#i_matake) | Matake (tension-only repository adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MCD](#i_mcd) | McDiarmid (surface-crack repository scope) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CARSPA](#i_carspa) | Carpinteri–Spagnoli | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N04](#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N05](#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N06](#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N07](#n07) | Sectional critical-plane criterion | Not implemented | not_tested | High | Yes |
-| [N11](#n11) | Ninić Damage Function (quadratic damage-plane criterion) | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N12](#n12) | Revised multiaxial fatigue damage function | Not implemented | not_tested | Medium | Yes |
-| [N16](#n16) | Liu–Mahadevan critical-plane criterion and life model | Fully implemented | basic_numerical_tests | High | Yes |
-| [N17](#n17) | Mean-shear-sensitive weighted-plane criterion, CA branch | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N25](#n25) | A90(T) deviatoric tensile critical-plane model | Not implemented | not_tested | Medium | Yes |
-| [R01](#r01) | Original Carpinteri–Spagnoli | Not implemented | not_tested | High | related_publication |
-| [R02](#r02) | Dang Van elastic-shakedown CA formulation | Not implemented | not_tested | High | related_publication |
-| [R04](#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | Not implemented | not_tested | High | related_scope |
-| [G01](#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | not_tested | High | Yes |
-| [G03](#g03) | Papuga QCP mean-stress development | Not implemented | not_tested | Medium | Yes |
-| [G06](#g06) | Margetin–Ďurka–Chmelko (MDC) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G10](#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | Not implemented | not_tested | Medium | Yes |
-| [G33](#g33) | Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model | Not implemented | not_tested | Medium | Yes |
-| [G43](#g43) | Xu et al. mean-stress/biaxiality modification | Not implemented | not_tested | Low | Yes |
-| [G50](#g50) | Wang–Shang–Wang ductile/brittle HCF criterion | Not implemented | not_tested | Medium | overlap_review |
-| [N58](#n58) | Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [I_FS](#i_fs) | Fatemi–Socie (repository elastic/harmonic scope) | strain | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_FIN](#i_fin) | Findley | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_SWT](#i_swt) | Smith–Watson–Topper (repository plane extension) | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MATAKE](#i_matake) | Matake (tension-only repository adaptation) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MCD](#i_mcd) | McDiarmid (surface-crack repository scope) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_ZHU](#i_mgse_zhu) | Zhu weighted generalized strain energy | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_MSWT](#i_mswt) | Scalar modified SWT reported by Zhu (2018) | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_MKBM](#i_mkbm) | Li modified Kandil–Brown–Miller | strain | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_LIU2021](#i_liu2021) | Liu et al. (2021) modified shear amplitude | strain | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_LI](#i_li) | Li et al. (2021) improved strain energy density | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_GSE](#i_gse) | Ince–Glinka generalized strain energy | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_GSA](#i_gsa) | Ince–Glinka generalized strain amplitude | strain | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_CAIM](#i_caim) | Critical–integral approach (CAIM) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_CARSPA](#i_carspa) | Carpinteri–Spagnoli | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [I_DANGVAN](#i_dangvan) | Dang Van | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [I_ZHU_EDP](#i_zhu_edp) | Zhu equivalent damage parameter | energy | Partially implemented | basic_numerical_tests | High | Yes |
+| [N03](#n03) | Papadopoulos, specified 2001 formulation | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N04](#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N05](#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N06](#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N07](#n07) | Sectional critical-plane criterion | — | Not implemented | not_tested | High | Yes |
+| [N11](#n11) | Ninić Damage Function (quadratic damage-plane criterion) | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N12](#n12) | Revised multiaxial fatigue damage function | stress | Not implemented | not_tested | Medium | Yes |
+| [N16](#n16) | Liu–Mahadevan critical-plane criterion and life model | stress | Fully implemented | basic_numerical_tests | High | Yes |
+| [N17](#n17) | Mean-shear-sensitive weighted-plane criterion, CA branch | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N25](#n25) | A90(T) deviatoric tensile critical-plane model | — | Not implemented | not_tested | Medium | Yes |
+| [N26](#n26) | Kujawski negative-mean-stress modified SWT (mSWT) | energy | Fully implemented | basic_numerical_tests | Low | Yes |
+| [N27](#n27) | Wu–Hu–Song (WHS) | strain | Not implemented | not_tested | Medium | Yes |
+| [N28](#n28) | Modified Wu–Hu–Song (MWHS) | strain | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N29](#n29) | Original Kandil–Brown–Miller (KBM) | strain | Not implemented | not_tested | Low | Yes |
+| [N30](#n30) | Normalized energy critical-plane parameter | energy | Not implemented | not_tested | Medium | Yes |
+| [N31](#n31) | Load-path-sensitive modified fatigue parameter | strain | Not implemented | not_tested | Medium | Yes |
+| [N45](#n45) | Linear normal/shear critical-plane equivalent-stress variants | stress | Not implemented | not_tested | Low | bundle |
+| [N46](#n46) | Wang–Brown strain-based assessment, selected original version | strain | Not implemented | not_tested | Low | Yes |
+| [R01](#r01) | Original Carpinteri–Spagnoli | stress | Not implemented | not_tested | High | related_publication |
+| [R02](#r02) | Dang Van elastic-shakedown CA formulation | stress | Not implemented | not_tested | High | related_publication |
+| [R04](#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | stress | Not implemented | not_tested | High | related_scope |
+| [G01](#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | stress | Withdrawn | not_tested | High | Yes |
+| [G03](#g03) | Papuga QCP mean-stress development | stress | Not implemented | not_tested | Medium | Yes |
+| [G06](#g06) | Margetin–Ďurka–Chmelko (MDC) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G14](#g14) | Glinka–Shen–Plumtree energy criterion | energy | Not implemented | not_tested | High | overlap_review |
+| [G15](#g15) | Liu virtual strain energy (VSE modes I/II) | energy | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G18](#g18) | Łagoda–Macha–Będkowski critical-plane energy | energy | Not implemented | not_tested | Medium | Yes |
+| [G19](#g19) | Li–Qiu–Tong–Gao virtual-SED criterion | energy | Not implemented | not_tested | Medium | overlap_review |
+| [G21](#g21) | Lu–Melendez–Martínez-Esnaola energy/plane family | energy | Not implemented | not_tested | Medium | Yes |
+| [G22](#g22) | Modified Manson–Coffin Curve Method (MMCCM) | strain | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G23](#g23) | Morel mesoscopic constant-amplitude life model | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G40](#g40) | Shang–Wang critical-plane damage model | strain | Not implemented | not_tested | Medium | Yes |
+| [G46](#g46) | Probabilistic FS/Chaboche material-variability framework | strain | Not implemented | not_tested | Low | Yes |
+| [G47](#g47) | Gates–Fatemi revised FS normalization | strain | Not implemented | not_tested | Medium | Yes |
+| [G48](#g48) | Sharifimehr–Fatemi normal/shear interaction extension | strain | Not implemented | not_tested | Medium | Yes |
+| [G50](#g50) | Wang–Shang–Wang ductile/brittle HCF criterion | stress | Not implemented | not_tested | Medium | overlap_review |
+| [G52](#g52) | Wei–Liu critical-plane energy model | energy | Not implemented | not_tested | Medium | Yes |
+| [L10](#l10) | QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86 | stress | Not implemented | not_tested | Low | related_publication |
+| [N58](#n58) | Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+
+### I_FS
+
+**Fatemi–Socie (repository elastic/harmonic scope)** — Ali Fatemi, Darrell F. Socie (1988)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A CRITICAL PLANE APPROACH TO MULTIAXIAL FATIGUE DAMAGE INCLUDING OUT‐OF‐PHASE LOADING, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.1988.tb01169.x |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | confirmed_source_available; [EXT01](docs/EXTERNAL_IMPLEMENTATIONS.md#ext01), [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_fs) |
 
 ### I_FIN
 
@@ -92,6 +600,18 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | confirmed_source_available; [EXT02](docs/EXTERNAL_IMPLEMENTATIONS.md#ext02), [EXT15](docs/EXTERNAL_IMPLEMENTATIONS.md#ext15); not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_fin) |
+
+### I_SWT
+
+**Smith–Watson–Topper (repository plane extension)** — Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778; Original DOI unverified |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT09](docs/EXTERNAL_IMPLEMENTATIONS.md#ext09); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_swt) |
 
 ### I_MATAKE
 
@@ -117,6 +637,114 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_mcd) |
 
+### I_MGSE_YU
+
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial Fatigue Damage Parameter and Life Prediction without Any Additional Material Constants, Materials; https://doi.org/10.3390/ma10080923 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_mgse_yu) |
+
+### I_MGSE_ZHU
+
+**Zhu weighted generalized strain energy** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
+| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_mgse_zhu) |
+
+### I_MSWT
+
+**Scalar modified SWT reported by Zhu (2018)** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
+| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_mswt) |
+
+### I_MKBM
+
+**Li modified Kandil–Brown–Miller** — Jing Li, Zhong-ping Zhang, Qiang Sun, Chun-wang Li (2011)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue life prediction for various metallic materials based on the critical plane approach, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.07.003 |
+| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_mkbm) |
+
+### I_LIU2021
+
+**Liu et al. (2021) modified shear amplitude** — Jianhui Liu, Yong Ran, Yaobing Wei, Zhen Zhang (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A critical plane-based multiaxial fatigue life prediction method considering the material sensitivity and the shear stress, International Journal of Pressure Vessels and Piping; https://doi.org/10.1016/j.ijpvp.2021.104532 |
+| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_liu2021) |
+
+### I_LI
+
+**Li et al. (2021) improved strain energy density** — Jing Li, Xin Wang, Ruo-tian Li, Yuan-ying Qiu (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue life prediction for metals by means of an improved strain energy density-based critical plane criterion, European Journal of Mechanics - A/Solids; https://doi.org/10.1016/j.euromechsol.2021.104353 |
+| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_li) |
+
+### I_GSE
+
+**Ince–Glinka generalized strain energy** — Ayhan Ince, Grzegorz Glinka (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_gse) |
+
+### I_GSA
+
+**Ince–Glinka generalized strain amplitude** — Ayhan Ince, Grzegorz Glinka (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_gsa) |
+
+### I_CAIM
+
+**Critical–integral approach (CAIM)** — Stephan André Böhme, Jan Papuga, Hans Lange (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Decoupling Amplitude and Mean Stress Effects in Multiaxial Fatigue: A Critical–Integral Approach, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70244 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_caim) |
+
 ### I_CARSPA
 
 **Carpinteri–Spagnoli** — A CARPINTERI, A SPAGNOLI (2001)
@@ -128,6 +756,42 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | possible_or_related_source; [EXT06](docs/EXTERNAL_IMPLEMENTATIONS.md#ext06); not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_carspa) |
+
+### I_DANGVAN
+
+**Dang Van** — Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722; Original DOI unverified |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_dangvan) |
+
+### I_ZHU_EDP
+
+**Zhu equivalent damage parameter** — Haipeng Zhu, Hao Wu, Yingya Lu, Zheng Zhong (2019)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A novel energy-based equivalent damage parameter for multiaxial fatigue life prediction, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.11.025 |
+| WG4.3 completeness / validation | Partially implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#i_zhu_edp) |
+
+### N03
+
+**Papadopoulos, specified 2001 formulation** — I Papadopoulos (2001)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Long life fatigue under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(01)00059-7 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n03) |
 
 ### N04
 
@@ -237,6 +901,102 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n25) |
 
+### N26
+
+**Kujawski negative-mean-stress modified SWT (mSWT)** — Daniel Kujawski (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | An interpretation and modification of the SWT function, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13488 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n26) |
+
+### N27
+
+**Wu–Hu–Song (WHS)** — #28 Wu et al. (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n27) |
+
+### N28
+
+**Modified Wu–Hu–Song (MWHS)** — ZR Wu, X Li, L Fang, YD Song (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Evaluation of multiaxial fatigue life prediction criteria for Ni-based superalloy GH4169, Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science; https://doi.org/10.1177/0954406217708214 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n28) |
+
+### N29
+
+**Original Kandil–Brown–Miller (KBM)** — #28 Wu et al. (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n29) |
+
+### N30
+
+**Normalized energy critical-plane parameter** — A Varvani-Farahani (2000)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A new energy-critical plane parameter for fatigue life assessment of various metallic materials subjected to in-phase and out-of-phase multiaxial fatigue loading conditions, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(00)00002-5 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n30) |
+
+### N31
+
+**Load-path-sensitive modified fatigue parameter** — Qing-Yun Deng, Shun-Peng Zhu, Xiaopeng Niu, Grzegorz Lesiuk, Wojciech Macek, Qingyuan Wang (2023)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Load path sensitivity and multiaxial fatigue life prediction of metals under non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2022.107281 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n31) |
+
+### N45
+
+**Linear normal/shear critical-plane equivalent-stress variants** — Aleksander Karolczuk, Marta Kurek, Tadeusz Łagoda (2015)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | FATIGUE LIFE OF ALUMINIUM ALLOY 6082 T6 UNDER CONSTANT AND VARIABLE AMPLITUDE BENDING WITH TORSION, Journal of Theoretical and Applied Mechanics; https://doi.org/10.15632/jtam-pl.53.2.421 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n45) |
+
+### N46
+
+**Wang–Brown strain-based assessment, selected original version** — Unnumbered Ghuge et al. (2023)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Ghuge et al. (2023); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | possible_or_related_source; [EXT10](docs/EXTERNAL_IMPLEMENTATIONS.md#ext10); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n46) |
+
 ### R01
 
 **Original Carpinteri–Spagnoli** — A CARPINTERI, A SPAGNOLI (2001)
@@ -309,41 +1069,137 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g06) |
 
-### G10
+### G14
 
-**Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion** — Mikel Abasolo, Luis Pallares-Santasmartas, Martin Eizmendi (2024)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A New Critical Plane Multiaxial Fatigue Criterion with an Exponent to Account for High Mean Stress Effect, Metals; https://doi.org/10.3390/met14090964 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g10) |
-
-### G33
-
-**Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model** — Donglin Zhai, Zongyuan Zou, Jianliang Hu, Lei Chen, Miao Jin (2026)
+**Glinka–Shen–Plumtree energy criterion** — G. Glinka, G. Shen, A. Plumtree (1995)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | A Shakedown‐Constrained Critical‐Plane Model for Multiaxial Fatigue‐Life Prediction Under Tension–Torsion Loading With Independent Walker Factors, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70380 |
+| Reference / DOI | A MULTIAXIAL FATIGUE STRAIN ENERGY DENSITY PARAMETER RELATED TO THE CRITICAL FRACTURE PLANE, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.1995.tb00140.x |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g33) |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g14) |
 
-### G43
+### G15
 
-**Xu et al. mean-stress/biaxiality modification** — Zikuan Xu, Yankun Zhu, Bin Wang, Peng Zhang, Bin Fang, Ye Yuan, Ziheng Shao, Xuezhong Gu, Hanzhong Liu, Zhefeng Zhang (2026)
+**Liu virtual strain energy (VSE modes I/II)** — KC Liu (1993)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | A Modified Multiaxial Fatigue Damage Criterion Incorporating Mean Stress and Stress Biaxiality Effects in High‐Cycle Fatigue, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70379 |
+| Reference / DOI | A Method Based on Virtual Strain-Energy Parameters for Multiaxial Fatigue Life Prediction, Advances in Multiaxial Fatigue; https://doi.org/10.1520/stp24796s |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g15) |
+
+### G18
+
+**Łagoda–Macha–Będkowski critical-plane energy** — Tadeusz Łagoda, Ewald Macha, Włodzimierz Będkowski (1999)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A critical plane approach based on energy concepts: application to biaxial random tension-compression high-cycle fatigue regime, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(99)00003-1 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g43) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g18) |
+
+### G19
+
+**Li–Qiu–Tong–Gao virtual-SED criterion** — Jing Li, Yuan-ying Qiu, Xiao-long Tong, Lei Gao (2020)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A Virtual-Strain-Energy-Density-Based Critical-Plane Criterion to Multiaxial Fatigue Life Prediction, Journal of Materials Engineering and Performance; https://doi.org/10.1007/s11665-020-04919-2 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g19) |
+
+### G21
+
+**Lu–Melendez–Martínez-Esnaola energy/plane family** — C. Lu, J. Melendez, J.M. Martínez-Esnaola (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Fatigue damage prediction in multiaxial loading using a new energy-based parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.07.018 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g21) |
+
+### G22
+
+**Modified Manson–Coffin Curve Method (MMCCM)** — Yingyu Wang, Luca Susmel (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | The Modified Manson–Coffin Curve Method to estimate fatigue lifetime under complex constant and variable amplitude multiaxial fatigue loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2015.10.005 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g22) |
+
+### G23
+
+**Morel mesoscopic constant-amplitude life model** — F Morel (1998)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A FATIGUE LIFE PREDICTION METHOD BASED ON A MESOSCOPIC APPROACH IN CONSTANT AMPLITUDE MULTIAXIAL LOADING, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1046/j.1460-2695.1998.00452.x |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g23) |
+
+### G40
+
+**Shang–Wang critical-plane damage model** — D.-G. Shang, D.-J. Wang (citing records; Crossref incomplete) (1998)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A new multiaxial fatigue damage model based on the critical plane approach, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(97)00123-0 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g40) |
+
+### G46
+
+**Probabilistic FS/Chaboche material-variability framework** — S.P. Zhu, S. Foletti, S. Beretta (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Probabilistic framework for multiaxial LCF assessment under material variability, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.06.019 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g46) |
+
+### G47
+
+**Gates–Fatemi revised FS normalization** — Nicholas R. Gates, Ali Fatemi (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Interaction of shear and normal stresses in multiaxial fatigue damage analysis, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.37.22 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g47) |
+
+### G48
+
+**Sharifimehr–Fatemi normal/shear interaction extension** — Shahriar Sharifimehr, Ali Fatemi (2019)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | On the interaction of normal and shear stresses in multiaxial fatigue damage, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13070 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g48) |
 
 ### G50
 
@@ -357,6 +1213,30 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | External sources | not_individually_searched; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g50) |
 
+### G52
+
+**Wei–Liu critical-plane energy model** — H. Wei, Y. Liu (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A critical plane‐energy model for multiaxial fatigue life prediction, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.12614 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#g52) |
+
+### L10
+
+**QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#l10) |
+
 ### N58
 
 **Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane** — Xiao-Yong Liu, Jiamiao Xie, Wenqian Hao (2025)
@@ -369,448 +1249,20 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | External sources | no_accessible_source_identified; not integrated or independently validated |
 | Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/critical-plane.md#n58) |
 
-<a id="family-energy-based"></a>
-
-## Energy based
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_SWT](#i_swt) | Smith–Watson–Topper (repository plane extension) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_YU](#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_ZHU](#i_mgse_zhu) | Zhu weighted generalized strain energy | Requires review | basic_numerical_tests | Existing | Yes |
-| [I_MSWT](#i_mswt) | Scalar modified SWT reported by Zhu (2018) | Requires review | basic_numerical_tests | Existing | Yes |
-| [I_LI](#i_li) | Li et al. (2021) improved strain energy density | Requires review | basic_numerical_tests | Existing | Yes |
-| [I_GSE](#i_gse) | Ince–Glinka generalized strain energy | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_SWTD](#i_swtd) | Deviatoric SWT | Fully implemented | reference_examples_reproduced | High | Yes |
-| [I_ZHU_EDP](#i_zhu_edp) | Zhu equivalent damage parameter | Partially implemented | basic_numerical_tests | High | Yes |
-| [N21](#n21) | Equivalent Second Moment of Load Path (ESMLP) | Not implemented | not_tested | Medium | Yes |
-| [N22](#n22) | Moment of Load Path (MLP), closed CA stress-path branch | Not implemented | not_tested | Medium | Yes |
-| [N26](#n26) | Kujawski negative-mean-stress modified SWT (mSWT) | Fully implemented | basic_numerical_tests | Low | Yes |
-| [N30](#n30) | Normalized energy critical-plane parameter | Not implemented | not_tested | Medium | Yes |
-| [N41](#n41) | Elastic strain-energy equivalent-stress baseline | Not implemented | not_tested | Low | Yes |
-| [N48](#n48) | Froustey–Lasserre energetic criterion | Not implemented | not_tested | Low | Yes |
-| [N56](#n56) | Chu-modified SWT, exact referenced variant | Not implemented | not_tested | Low | unresolved_lead |
-| [R03](#r03) | Deviatoric SWT | Not implemented | not_tested | High | related_publication |
-| [G14](#g14) | Glinka–Shen–Plumtree energy criterion | Not implemented | not_tested | High | overlap_review |
-| [G15](#g15) | Liu virtual strain energy (VSE modes I/II) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G16](#g16) | Ellyin–Kujawski multiaxial energy criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G17](#g17) | Garud plastic-work approach | Not implemented | not_tested | Low | Yes |
-| [G18](#g18) | Łagoda–Macha–Będkowski critical-plane energy | Not implemented | not_tested | Medium | Yes |
-| [G19](#g19) | Li–Qiu–Tong–Gao virtual-SED criterion | Not implemented | not_tested | Medium | overlap_review |
-| [G20](#g20) | Lu–Wu–Zhong constant-amplitude energy model | Not implemented | not_tested | Medium | Yes |
-| [G21](#g21) | Lu–Melendez–Martínez-Esnaola energy/plane family | Not implemented | not_tested | Medium | Yes |
-| [G35](#g35) | Tien–Wei–Chen–Liu energy time-derivative damage | Not implemented | not_tested | Medium | Yes |
-| [G49](#g49) | Leis total octahedral-energy parameter | Not implemented | not_tested | Medium | Yes |
-| [G51](#g51) | Benabes–Saintier–Palin-Luc incremental energy method | Not implemented | not_tested | Low | related_publication |
-| [G52](#g52) | Wei–Liu critical-plane energy model | Not implemented | not_tested | Medium | Yes |
-| [L03](#l03) | Chu-modified SWT used by Benedetti 2022 | Not implemented | not_tested | Low | related_publication |
-| [L04](#l04) | Chen–Xu–Huang (CXH) energy parameter | Not implemented | not_tested | Low | unresolved_lead |
-| [L07](#l07) | Palin-Luc–Lasserre 1998 volumetric-energy precursor | Not implemented | not_tested | Low | related_publication |
-| [L11](#l11) | 1998 Ellyin/energy ancestry and 1974 multiaxial stress-energy criterion | Not implemented | not_tested | Low | unresolved_lead |
-
-### I_SWT
-
-**Smith–Watson–Topper (repository plane extension)** — Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778; Original DOI unverified |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT09](docs/EXTERNAL_IMPLEMENTATIONS.md#ext09); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_swt) |
-
-### I_MGSE_YU
-
-**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial Fatigue Damage Parameter and Life Prediction without Any Additional Material Constants, Materials; https://doi.org/10.3390/ma10080923 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_mgse_yu) |
-
-### I_MGSE_ZHU
-
-**Zhu weighted generalized strain energy** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
-| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_mgse_zhu) |
-
-### I_MSWT
-
-**Scalar modified SWT reported by Zhu (2018)** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
-| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_mswt) |
-
-### I_LI
-
-**Li et al. (2021) improved strain energy density** — Jing Li, Xin Wang, Ruo-tian Li, Yuan-ying Qiu (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue life prediction for metals by means of an improved strain energy density-based critical plane criterion, European Journal of Mechanics - A/Solids; https://doi.org/10.1016/j.euromechsol.2021.104353 |
-| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_li) |
-
-### I_GSE
-
-**Ince–Glinka generalized strain energy** — Ayhan Ince, Grzegorz Glinka (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_gse) |
-
-### I_SWTD
-
-**Deviatoric SWT** — Daniel Kujawski (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A deviatoric version of the SWT parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.12.002 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_swtd) |
-
-### I_ZHU_EDP
-
-**Zhu equivalent damage parameter** — Haipeng Zhu, Hao Wu, Yingya Lu, Zheng Zhong (2019)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A novel energy-based equivalent damage parameter for multiaxial fatigue life prediction, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.11.025 |
-| WG4.3 completeness / validation | Partially implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#i_zhu_edp) |
-
-### N21
-
-**Equivalent Second Moment of Load Path (ESMLP)** — Zhigang Wei, Pingsha Dong, Jifa Mei, Xianjun Pei, Sandipp Krishnan Ravi (2023)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A moment of load path-based parameter for modeling multiaxial fatigue damage of welded structures, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2023.107575 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n21) |
-
-### N22
-
-**Moment of Load Path (MLP), closed CA stress-path branch** — Jifa Mei, Pingsha Dong (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new path-dependent fatigue damage model for non-proportional multi-axial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2016.05.010 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n22) |
-
-### N26
-
-**Kujawski negative-mean-stress modified SWT (mSWT)** — Daniel Kujawski (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | An interpretation and modification of the SWT function, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13488 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n26) |
-
-### N30
-
-**Normalized energy critical-plane parameter** — A Varvani-Farahani (2000)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new energy-critical plane parameter for fatigue life assessment of various metallic materials subjected to in-phase and out-of-phase multiaxial fatigue loading conditions, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(00)00002-5 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n30) |
-
-### N41
-
-**Elastic strain-energy equivalent-stress baseline** — #40 Sahadi (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #40 Sahadi (2017); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n41) |
-
-### N48
-
-**Froustey–Lasserre energetic criterion** — #10 Pallarés-Santasmartas et al. (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas et al. (2018); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n48) |
-
-### N56
-
-**Chu-modified SWT, exact referenced variant** — Unnumbered Benedetti et al. (2022)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Benedetti et al. (2022); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#n56) |
-
-### R03
-
-**Deviatoric SWT** — Daniel Kujawski (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A deviatoric version of the SWT parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.12.002 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#r03) |
-
-### G14
-
-**Glinka–Shen–Plumtree energy criterion** — G. Glinka, G. Shen, A. Plumtree (1995)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A MULTIAXIAL FATIGUE STRAIN ENERGY DENSITY PARAMETER RELATED TO THE CRITICAL FRACTURE PLANE, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.1995.tb00140.x |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g14) |
-
-### G15
-
-**Liu virtual strain energy (VSE modes I/II)** — KC Liu (1993)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A Method Based on Virtual Strain-Energy Parameters for Multiaxial Fatigue Life Prediction, Advances in Multiaxial Fatigue; https://doi.org/10.1520/stp24796s |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g15) |
-
-### G16
-
-**Ellyin–Kujawski multiaxial energy criterion** — F Ellyin, D Kujawski (1993)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A Multiaxial Fatigue Criterion Including Mean-Stress Effect, Advances in Multiaxial Fatigue; https://doi.org/10.1520/stp24795s |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g16) |
-
-### G17
-
-**Garud plastic-work approach** — Y. S. Garud (1981)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A New Approach to the Evaluation of Fatigue Under Multiaxial Loadings, Journal of Engineering Materials and Technology; https://doi.org/10.1115/1.3224982 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g17) |
-
-### G18
-
-**Łagoda–Macha–Będkowski critical-plane energy** — Tadeusz Łagoda, Ewald Macha, Włodzimierz Będkowski (1999)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A critical plane approach based on energy concepts: application to biaxial random tension-compression high-cycle fatigue regime, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(99)00003-1 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g18) |
-
-### G19
-
-**Li–Qiu–Tong–Gao virtual-SED criterion** — Jing Li, Yuan-ying Qiu, Xiao-long Tong, Lei Gao (2020)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A Virtual-Strain-Energy-Density-Based Critical-Plane Criterion to Multiaxial Fatigue Life Prediction, Journal of Materials Engineering and Performance; https://doi.org/10.1007/s11665-020-04919-2 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g19) |
-
-### G20
-
-**Lu–Wu–Zhong constant-amplitude energy model** — Y. Lu, H. Wu, Z. Zhong (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A simple energy‐based model for nonproportional low‐cycle multiaxial fatigue life prediction under constant‐amplitude loading, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.12785 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g20) |
-
-### G21
-
-**Lu–Melendez–Martínez-Esnaola energy/plane family** — C. Lu, J. Melendez, J.M. Martínez-Esnaola (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Fatigue damage prediction in multiaxial loading using a new energy-based parameter, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.07.018 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g21) |
-
-### G35
-
-**Tien–Wei–Chen–Liu energy time-derivative damage** — Shih‐Chuan Tien, Haoyang Wei, Jie Chen, Yongming Liu (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Energy‐based time derivative damage accumulation model under uniaxial and multiaxial random loadings, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13591 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | confirmed_source_available; [EXT04](docs/EXTERNAL_IMPLEMENTATIONS.md#ext04); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g35) |
-
-### G49
-
-**Leis total octahedral-energy parameter** — B. N. Leis (1977)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | An Energy-Based Fatigue and Creep-Fatigue Damage Parameter, Journal of Pressure Vessel Technology; https://doi.org/10.1115/1.3454571 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g49) |
-
-### G51
-
-**Benabes–Saintier–Palin-Luc incremental energy method** — Jérôme Benabes, Nicolas Saintier, Thierry Palin‐Luc (2007)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | An Incremental Energy‐based Fatigue Life Calculation Method for Metallic Structures under Multiaxial Loadings, Particle and Continuum Aspects of Mesomechanics; https://doi.org/10.1002/9780470610794.ch7 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g51) |
-
-### G52
-
-**Wei–Liu critical-plane energy model** — H. Wei, Y. Liu (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A critical plane‐energy model for multiaxial fatigue life prediction, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.12614 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#g52) |
-
-### L03
-
-**Chu-modified SWT used by Benedetti 2022** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#l03) |
-
-### L04
-
-**Chen–Xu–Huang (CXH) energy parameter** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#l04) |
-
-### L07
-
-**Palin-Luc–Lasserre 1998 volumetric-energy precursor** — Palin-Luc and Lasserre (1998)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | An energy based criterion for high cycle multiaxial fatigue. European Journal of Mechanics - A/Solids 17(2), 237–251 (1998); https://doi.org/10.1016/S0997-7538(98)80084-3 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#l07) |
-
-### L11
-
-**1998 Ellyin/energy ancestry and 1974 multiaxial stress-energy criterion** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/energy-based.md#l11) |
-
-<a id="family-integral-and-hybrid"></a>
-
-## Integral and hybrid
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_BP](#i_bp) | Böhme–Papuga | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CAIM](#i_caim) | Critical–integral approach (CAIM) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [N03](#n03) | Papadopoulos, specified 2001 formulation | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N15](#n15) | Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N50](#n50) | Grubisic–Simbürger formulation | Not implemented | not_tested | Low | Yes |
-| [N53](#n53) | Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [G02](#g02) | Papuga–Růžička integral criterion (PI; later PIN) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G41](#g41) | Robert–Fogue–Bahuaud integral life criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [L01](#l01) | Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996) | Not implemented | not_tested | Low | unresolved_lead |
-| [L02](#l02) | Fogue–Bahuaud early global criterion | Not implemented | not_tested | Low | unresolved_lead |
-| [L06](#l06) | Grubisic–Simbürger original | Not implemented | not_tested | Low | related_publication |
-| [N59](#n59) | Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter | Fully implemented | basic_numerical_tests | Medium | Yes |
-| [N60](#n60) | Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter | Fully implemented | basic_numerical_tests | Medium | implementation |
+<a id="approach-integral"></a>
+
+## Integral
+
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [I_BP](#i_bp) | Böhme–Papuga | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [N15](#n15) | Shear stress intensity hypothesis (SIH), Zenner-Heidenreich-Richter / Liu-Zenner integral criterion | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N34](#n34) | Probabilistic slip-site model, homogeneous prescribed-volume scope | stress | Not implemented | not_tested | Low | Yes |
+| [N53](#n53) | Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [G02](#g02) | Papuga–Růžička integral criterion (PI; later PIN) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G41](#g41) | Robert–Fogue–Bahuaud integral life criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N59](#n59) | Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter | energy | Fully implemented | basic_numerical_tests | Medium | Yes |
+| [N60](#n60) | Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter | strain | Fully implemented | basic_numerical_tests | Medium | implementation |
 
 ### I_BP
 
@@ -822,31 +1274,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#i_bp) |
-
-### I_CAIM
-
-**Critical–integral approach (CAIM)** — Stephan André Böhme, Jan Papuga, Hans Lange (2026)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Decoupling Amplitude and Mean Stress Effects in Multiaxial Fatigue: A Critical–Integral Approach, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70244 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#i_caim) |
-
-### N03
-
-**Papadopoulos, specified 2001 formulation** — I Papadopoulos (2001)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Long life fatigue under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(01)00059-7 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n03) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#i_bp) |
 
 ### N15
 
@@ -858,604 +1286,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n15) |
-
-### N50
-
-**Grubisic–Simbürger formulation** — #10 Pallarés-Santasmartas (2018), discussion context
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas (2018), discussion context; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n50) |
-
-### N53
-
-**Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch** — Alexandre Bolchoun, Jörg Baumgartner, Heinz Kaufmann (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new method for fatigue life evaluation under out-of-phase variable amplitude loadings and its application to thin-walled magnesium welds, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.01.012 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n53) |
-
-### G02
-
-**Papuga–Růžička integral criterion (PI; later PIN)** — J PAPUGA, M RUZICKA (2008)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Two new multiaxial criteria for high cycle fatigue computation, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.02.015 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#g02) |
-
-### G41
-
-**Robert–Fogue–Bahuaud integral life criterion** — J-L Robert, M Fogue, J Bahuaud (1994)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Fatigue Life Prediction Under Periodical or Random Multiaxial Stress States, Automation in Fatigue and Fracture: Testing and Analysis; https://doi.org/10.1520/stp13959s |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#g41) |
-
-### L01
-
-**Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996)** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | On a new multiaxial fatigue criterion based on a selective integration approach. Fatigue ’96, vol. II, 1013–1018; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#l01) |
-
-### L02
-
-**Fogue–Bahuaud early global criterion** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#l02) |
-
-### L06
-
-**Grubisic–Simbürger original** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#l06) |
-
-### N59
-
-**Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter** — Jafar Albinmousa, Mohammed Al Hussain (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics; https://doi.org/10.1016/j.finmec.2021.100025 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n59) |
-
-### N60
-
-**Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter** — Jafar Albinmousa, Mohammed Al Hussain (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics; https://doi.org/10.1016/j.finmec.2021.100025 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral-and-hybrid.md#n60) |
-
-<a id="family-invariant-based"></a>
-
-## Invariant based
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_OTT](#i_ott) | Ottosen/Tveit proportional reduction (archived scope) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N01](#n01) | Crossland | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N02](#n02) | Sines | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N08](#n08) | Gonçalves–Araújo–Mamiya prismatic-hull criterion for hard metals | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N09](#n09) | Unified equivalent shear stress | Fully implemented | basic_numerical_tests | High | Yes |
-| [N10](#n10) | Modified Marin-type mean-shear criterion | Not implemented | not_tested | Medium | Yes |
-| [N18](#n18) | Piecewise ruled S–N surface | Not implemented | not_tested | Medium | Yes |
-| [N19](#n19) | Improved Gough / Nishihara–Kawamoto criterion | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N20](#n20) | Stress-invariant endurance criterion | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N33](#n33) | Published proportional Hershey–Hosford–Sines reduction | Not implemented | not_tested | Low | related_scope |
-| [N47](#n47) | Original Marin mean-stress criterion | Not implemented | not_tested | Low | Yes |
-| [G08](#g08) | Complex-invariant linear wave interference (COIN LiWI) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G11](#g11) | Yankin–Mugatarov–Wildemann loading-path criterion | Not implemented | not_tested | Low | Yes |
-| [G12](#g12) | Twin-shear unified-yield fatigue model | Not implemented | not_tested | Medium | Yes |
-
-### I_OTT
-
-**Ottosen/Tveit proportional reduction (archived scope)** — Sigbjørn Tveit, Aase Reyes, Emrah Erduran (2024)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A continuum approach to multiaxial high-cycle fatigue modeling for ductile metallic materials, Results in Engineering; https://doi.org/10.1016/j.rineng.2024.102171 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#i_ott) |
-
-### N01
-
-**Crossland** — #24 Ghazavizadeh 2019; #26 Zhang–Yao 2010; #40 Sahadi 2017; #48 Nguyen 2025
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | B. Crossland (1956), Effect of large hydrostatic pressures on the torsional fatigue strength of an alloy steel, Proceedings of the International Conference on Fatigue of Metals; Original DOI unverified |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | confirmed_source_available; [EXT03](docs/EXTERNAL_IMPLEMENTATIONS.md#ext03), [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n01) |
-
-### N02
-
-**Sines** — #24 Ghazavizadeh 2019; #26 Zhang–Yao 2010; #48 Nguyen 2025
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | G. Sines (1959), Behavior of metals under complex static and alternating stresses, in Metal Fatigue, McGraw-Hill; Original DOI unverified |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | confirmed_source_available; [EXT03](docs/EXTERNAL_IMPLEMENTATIONS.md#ext03); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n02) |
-
-### N08
-
-**Gonçalves–Araújo–Mamiya prismatic-hull criterion for hard metals** — Camilla A. Gonçalves, José A. Araújo, Edgar N. Mamiya (2005)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue: a stress based criterion for hard metals, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2004.05.006 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n08) |
-
-### N09
-
-**Unified equivalent shear stress** — Go Matsubara, Atsushi Hayashida, Daichi Kano (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Predicting the multiaxial fatigue limit and the multiaxial high-cycle fatigue life based on the unified equivalent shear stress from axial strength characteristics with various waveforms, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.12.001 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n09) |
-
-### N10
-
-**Modified Marin-type mean-shear criterion** — Luis Pallarés-Santasmartas, Joseba Albizuri, Alexander Avilés, Nicolas Saintier, Jonathan Merzeau (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Influence of mean shear stress on the torsional fatigue behaviour of 34CrNiMo6 steel, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2018.04.008 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n10) |
-
-### N18
-
-**Piecewise ruled S–N surface** — E.N. Mamiya, F.C. Castro, R.D. Algarte, J.A. Araújo (2011)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue life estimation based on a piecewise ruled S–N surface, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.10.007 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n18) |
-
-### N19
-
-**Improved Gough / Nishihara–Kawamoto criterion** — Leila Khalij, Emmanuel Pagnacco, Renata Troian (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Fatigue criterion improvement of Gough and Nishihara & Kawamoto to predict the fatigue damage of a wide range of metallic materials, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.02.016 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n19) |
-
-### N20
-
-**Stress-invariant endurance criterion** — Q.H. Vu, D. Halm, Y. Nadot (2010)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue criterion for complex loading based on stress invariants, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2009.11.006 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n20) |
-
-### N33
-
-**Published proportional Hershey–Hosford–Sines reduction** — Sigbjørn Tveit, Aase Reyes, Emrah Erduran (2024)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A continuum approach to multiaxial high-cycle fatigue modeling for ductile metallic materials, Results in Engineering; https://doi.org/10.1016/j.rineng.2024.102171 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n33) |
-
-### N47
-
-**Original Marin mean-stress criterion** — #10 Pallarés-Santasmartas et al. (2018)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas et al. (2018); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#n47) |
-
-### G08
-
-**Complex-invariant linear wave interference (COIN LiWI)** — Alexander T. Schmidt, Jan Kraft (2023)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new equivalent stress approach based on complex invariants: The COIN LiWI method, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2022.107474 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | confirmed_source_available; [EXT05](docs/EXTERNAL_IMPLEMENTATIONS.md#ext05); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#g08) |
-
-### G11
-
-**Yankin–Mugatarov–Wildemann loading-path criterion** — Andrey Yankin, A.I. Mugatarov, V.E. Wildemann (2020)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Influence of different loading paths on the multiaxial fatigue behavior of 2024 aluminum alloy under the same amplitude values of the second invariant of the stress deviator tensor, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.55.25 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#g11) |
-
-### G12
-
-**Twin-shear unified-yield fatigue model** — Haoran Li, Jiadong Wang, Juncheng Wang, Ming Hu, Yan Peng (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Lifetime Assessment for Multiaxial High-Cycle Fatigue Using Twin-Shear Unified Yield Criteria, Metals; https://doi.org/10.3390/met11081178 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/invariant-based.md#g12) |
-
-<a id="family-mesoscopic-and-damage"></a>
-
-## Mesoscopic and damage
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_DANGVAN](#i_dangvan) | Dang Van | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N35](#n35) | (V)HCF-DAM, prescribed proportional blocks | Not implemented | not_tested | Low | Yes |
-| [N36](#n36) | Tanaka–Mura–Wu HCF crack-nucleation model | Not implemented | not_tested | Low | Yes |
-| [G23](#g23) | Morel mesoscopic constant-amplitude life model | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G36](#g36) | Chaudonneret multiaxial continuum damage | Not implemented | not_tested | Medium | Yes |
-| [G37](#g37) | Lemaitre–Sermage–Desmorat two-scale damage | Not implemented | not_tested | Medium | Yes |
-| [G38](#g38) | Monchiet–Charkaluk–Kondo PSB damage criterion | Not implemented | not_tested | Medium | Yes |
-| [G42](#g42) | Malnati mesoplastic cycle-indicator method | Not implemented | not_tested | Low | Yes |
-
-### I_DANGVAN
-
-**Dang Van** — Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722; Original DOI unverified |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#i_dangvan) |
-
-### N35
-
-**(V)HCF-DAM, prescribed proportional blocks** — Akbar Ghazavizadeh, Fodil Meraghni, Laurent Peltier, Nadine Bourgeois (2019)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A General Damage Accumulation Model for Multiaxial, Proportional High Cycle Fatigue Loadings With Sines, Crossland and Dang Van Criteria, Journal of Applied Mechanics; https://doi.org/10.1115/1.4044455 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#n35) |
-
-### N36
-
-**Tanaka–Mura–Wu HCF crack-nucleation model** — Xijia Wu (2025)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue life prediction using the Tanaka-Mura-Wu model, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2025.108962 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#n36) |
-
-### G23
-
-**Morel mesoscopic constant-amplitude life model** — F Morel (1998)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A FATIGUE LIFE PREDICTION METHOD BASED ON A MESOSCOPIC APPROACH IN CONSTANT AMPLITUDE MULTIAXIAL LOADING, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1046/j.1460-2695.1998.00452.x |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#g23) |
-
-### G36
-
-**Chaudonneret multiaxial continuum damage** — Madeleine Chaudonneret (1993)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A Simple and Efficient Multiaxial Fatigue Damage Model for Engineering Applications of Macro-Crack Initiation, Journal of Engineering Materials and Technology; https://doi.org/10.1115/1.2904232 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#g36) |
-
-### G37
-
-**Lemaitre–Sermage–Desmorat two-scale damage** — J. Lemaitre, J.P. Sermage, R. Desmorat (1999)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A two scale damage concept applied to fatigue, International Journal of Fracture; https://doi.org/10.1023/a:1018641414428 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#g37) |
-
-### G38
-
-**Monchiet–Charkaluk–Kondo PSB damage criterion** — Vincent Monchiet, Eric Charkaluk, Djimedo Kondo (2006)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Plasticity-damage based micromechanical modelling in high cycle fatigue, Comptes Rendus. Mécanique; https://doi.org/10.1016/j.crme.2005.12.002 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#g38) |
-
-### G42
-
-**Malnati mesoplastic cycle-indicator method** — M. Malnati (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A method for calculation of finite fatigue life under multiaxial loading in high-cycle domain, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.28.02 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/mesoscopic-and-damage.md#g42) |
-
-<a id="family-nonlocal-and-gradient"></a>
-
-## Nonlocal and gradient
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [N55](#n55) | Gradient-corrected local evaluator with externally supplied gradients | Not implemented | not_tested | Low | Yes |
-| [C03](#c03) | Saintier nonlocal energy workstream | Not implemented | not_tested | Low | workstream |
-| [C04](#c04) | Chiocca–Frendo ECP workstream | Not implemented | not_tested | Low | workstream |
-| [C05](#c05) | Benedetti critical-distance / defect workstream | Not implemented | not_tested | Low | workstream |
-| [C06](#c06) | Mérot defect-size and shape workstream | Not implemented | not_tested | Low | workstream |
-| [C10](#c10) | Bufalari effective-notch/total-stress welded-joint workflow | Not implemented | not_tested | Low | workstream |
-| [C14](#c14) | Garcia generalized local weld CSEM thesis | Not implemented | not_tested | Low | workstream |
-| [G26](#g26) | Palin-Luc–Lasserre / Banvillet volumetric energy | Not implemented | not_tested | High | Yes |
-| [G27](#g27) | Morel–Palin-Luc nonlocal HCF theory | Not implemented | not_tested | Medium | Yes |
-| [G28](#g28) | Delahay–Palin-Luc probabilistic gradient-energy model | Not implemented | not_tested | Medium | Yes |
-| [G29](#g29) | Papadopoulos–Panoskaltsis invariant-gradient criterion | Not implemented | not_tested | High | Yes |
-| [G30](#g30) | Berto–Lazzarin averaged strain energy density (SED) | Not implemented | not_tested | High | Yes |
-| [G31](#g31) | Wormsen–Härkegård weakest-link / extremes model | Not implemented | not_tested | Medium | Yes |
-
-### N55
-
-**Gradient-corrected local evaluator with externally supplied gradients** — D.H. Luu, M.H. Maitournam, Q.S. Nguyen (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Formulation of gradient multiaxial fatigue criteria, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.11.014 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#n55) |
-
-### C03
-
-**Saintier nonlocal energy workstream** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #10; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c03) |
-
-### C04
-
-**Chiocca–Frendo ECP workstream** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #14; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | confirmed_source_available; [EXT12](docs/EXTERNAL_IMPLEMENTATIONS.md#ext12); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c04) |
-
-### C05
-
-**Benedetti critical-distance / defect workstream** — Matteo Benedetti, Ciro Santus, Sunil Raghavendra, Danilo Lusuardi, Filippo Zanini, Simone Carmignato (2022)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial plain and notch fatigue strength of thick-walled ductile cast iron EN-GJS-600-3: Combining multiaxial fatigue criteria, theory of critical distances, and defect sensitivity, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2021.106703 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c05) |
-
-### C06
-
-**Mérot defect-size and shape workstream** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #41; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c06) |
-
-### C10
-
-**Bufalari effective-notch/total-stress welded-joint workflow** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #31; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c10) |
-
-### C14
-
-**Garcia generalized local weld CSEM thesis** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #1; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#c14) |
-
-### G26
-
-**Palin-Luc–Lasserre / Banvillet volumetric energy** — Alexis Banvillet, Thierry Palin-Luc, Serge Lasserre (author repository; Crossref incomplete) (2003)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A volumetric energy based high cycle multiaxial fatigue citerion, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(03)00048-3 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g26) |
-
-### G27
-
-**Morel–Palin-Luc nonlocal HCF theory** — F. Morel, T. Palin‐Luc (2002)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A non‐local theory applied to high cycle multiaxial fatigue, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1046/j.1460-2695.2002.00527.x |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g27) |
-
-### G28
-
-**Delahay–Palin-Luc probabilistic gradient-energy model** — T DELAHAY, T PALINLUC (2006)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Estimation of the fatigue strength distribution in high-cycle multiaxial fatigue taking into account the stress–strain gradient effect, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2005.06.048 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g28) |
-
-### G29
-
-**Papadopoulos–Panoskaltsis invariant-gradient criterion** — Ioannis V. Papadopoulos, Vassilis P. Panoskaltsis (1996)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Invariant formulation of a gradient dependent multiaxial high-cycle fatigue criterion, Engineering Fracture Mechanics; https://doi.org/10.1016/s0013-7944(96)00047-1 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g29) |
-
-### G30
-
-**Berto–Lazzarin averaged strain energy density (SED)** — F. Berto, P. Lazzarin (2011)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Fatigue strength of structural components under multi-axial loading in terms of local energy density averaged on a control volume, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.11.019 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g30) |
-
-### G31
-
-**Wormsen–Härkegård weakest-link / extremes model** — A. WORMSEN, B. SJÖDIN, G. HÄRKEGÅRD, A. FJELDSTAD (2007)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Non‐local stress approach for fatigue assessment based on weakest‐link theory and statistics of extremes, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.2007.01190.x |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/nonlocal-and-gradient.md#g31) |
-
-<a id="family-probabilistic"></a>
-
-## Probabilistic
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [N34](#n34) | Probabilistic slip-site model, homogeneous prescribed-volume scope | Not implemented | not_tested | Low | Yes |
-| [C07](#c07) | Tomaszewski multiple-defect scatter | Not implemented | not_tested | Low | workstream |
-| [G24](#g24) | Flacelière–Morel probabilistic fatigue family | Not implemented | not_tested | Medium | Yes |
-| [G25](#g25) | Morel–Huyen heterogeneous shakedown model | Not implemented | not_tested | Medium | Yes |
-| [G39](#g39) | Pessard–Morel–Morel–Bellett competing-mechanism model | Not implemented | not_tested | Low | Yes |
-| [G46](#g46) | Probabilistic FS/Chaboche material-variability framework | Not implemented | not_tested | Low | Yes |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#n15) |
 
 ### N34
 
@@ -1467,139 +1298,81 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#n34) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#n34) |
 
-### C07
+### N53
 
-**Tomaszewski multiple-defect scatter** — Tomasz Tomaszewski (2025)
+**Substitute-amplitude/out-of-phase damage method (Bolchoun-Baumgartner-Kaufmann), CA branch** — Alexandre Bolchoun, Jörg Baumgartner, Heinz Kaufmann (2017)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Multiple Defect Simulation for Predicting Fatigue Strength Scatter of Selective Laser Melted 316L Stainless Steel, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70144 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
+| Reference / DOI | A new method for fatigue life evaluation under out-of-phase variable amplitude loadings and its application to thin-walled magnesium welds, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.01.012 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#n53) |
+
+### G02
+
+**Papuga–Růžička integral criterion (PI; later PIN)** — J PAPUGA, M RUZICKA (2008)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Two new multiaxial criteria for high cycle fatigue computation, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.02.015 |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#g02) |
+
+### G41
+
+**Robert–Fogue–Bahuaud integral life criterion** — J-L Robert, M Fogue, J Bahuaud (1994)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Fatigue Life Prediction Under Periodical or Random Multiaxial Stress States, Automation in Fatigue and Fracture: Testing and Analysis; https://doi.org/10.1520/stp13959s |
+| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#g41) |
+
+### N59
+
+**Albinmousa–Al Hussain polar damage sum, Smith–Watson–Topper parameter** — Jafar Albinmousa, Mohammed Al Hussain (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics; https://doi.org/10.1016/j.finmec.2021.100025 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#n59) |
+
+### N60
+
+**Albinmousa–Al Hussain polar damage sum, Fatemi–Socie parameter** — Jafar Albinmousa, Mohammed Al Hussain (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Forces in Mechanics; https://doi.org/10.1016/j.finmec.2021.100025 |
+| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#c07) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/integral.md#n60) |
 
-### G24
+<a id="approach-incremental"></a>
 
-**Flacelière–Morel probabilistic fatigue family** — L. FLACELIERE, F. MOREL (2004)
+## Incremental
 
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Probabilistic approach in high‐cycle multiaxial fatigue: volume and surface effects, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.2004.00823.x |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Full spatial surface/volume framework is future work; a homogeneous plain-volume restriction requires original-source review. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#g24) |
-
-### G25
-
-**Morel–Huyen heterogeneous shakedown model** — F. Morel, N. Huyen (2008)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Plasticity and damage heterogeneity in fatigue, Theoretical and Applied Fracture Mechanics; https://doi.org/10.1016/j.tafmec.2007.10.006 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#g25) |
-
-### G39
-
-**Pessard–Morel–Morel–Bellett competing-mechanism model** — E. Pessard, F. Morel, A. Morel, D. Bellett (2011)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Modelling the role of non-metallic inclusions on the anisotropic fatigue behaviour of forged steel, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.10.012 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#g39) |
-
-### G46
-
-**Probabilistic FS/Chaboche material-variability framework** — S.P. Zhu, S. Foletti, S. Beretta (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Probabilistic framework for multiaxial LCF assessment under material variability, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.06.019 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/probabilistic.md#g46) |
-
-<a id="family-specialized"></a>
-
-## Specialized
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [N42](#n42) | IIW normal/shear interaction assessment | Not implemented | not_tested | Low | Yes |
-| [N43](#n43) | Eurocode 3 normal/shear fatigue interaction | Not implemented | not_tested | Low | Yes |
-| [N44](#n44) | Effective Equivalent Stress Hypothesis (EESH) | Not implemented | not_tested | Low | Yes |
-| [N45](#n45) | Linear normal/shear critical-plane equivalent-stress variants | Not implemented | not_tested | Low | bundle |
-| [C01](#c01) | Tveit–Reyes–Erduran full continuum endurance/damage model | Not implemented | not_tested | Low | workstream |
-| [C02](#c02) | Tveit et al. (2025) continuum endurance/damage model (TVEIT2025) | Partially implemented | reference_examples_reproduced | High | implementation |
-| [C08](#c08) | Tao modified Wang–Brown variable-amplitude workflow | Not implemented | not_tested | Low | workstream |
-| [C11](#c11) | Zhang SFRP multiscale interface workstream | Not implemented | not_tested | Low | workstream |
-| [C12](#c12) | Sheen non-proportional crack path/growth | Not implemented | not_tested | Low | workstream |
-| [C13](#c13) | Nguyen manufacturing-process fatigue comparison | Not implemented | not_tested | Low | workstream |
-| [L05](#l05) | Original Marin mean-stress criterion | Not implemented | not_tested | Low | related_publication |
-| [L08](#l08) | Stulen–Cummings 1954 multiaxial failure criterion | Not implemented | not_tested | Low | unresolved_lead |
-| [L09](#l09) | Gonçalves 2004 versus reviewed 2005 | Not implemented | not_tested | Low | related_publication |
-| [L10](#l10) | QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86 | Not implemented | not_tested | Low | related_publication |
-| [L12](#l12) | Vittori energy distribution and older local-volume formulations | Not implemented | not_tested | Low | unresolved_lead |
-| [L13](#l13) | Classic Fogue/Deperrois/Freitas path measures | Not implemented | not_tested | Low | unresolved_lead |
-| [L14](#l14) | 2025/2026 lower-evidence CP/energy variants | Not implemented | not_tested | Low | unresolved_lead |
-
-### N42
-
-**IIW normal/shear interaction assessment** — #1 Garcia (2020); unnumbered Pedersen (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia (2020); unnumbered Pedersen (2016); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#n42) |
-
-### N43
-
-**Eurocode 3 normal/shear fatigue interaction** — #1 Garcia (2020); unnumbered Pedersen (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia (2020); unnumbered Pedersen (2016); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#n43) |
-
-### N44
-
-**Effective Equivalent Stress Hypothesis (EESH)** — Unnumbered Pedersen (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Pedersen (2016); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#n44) |
-
-### N45
-
-**Linear normal/shear critical-plane equivalent-stress variants** — Aleksander Karolczuk, Marta Kurek, Tadeusz Łagoda (2015)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | FATIGUE LIFE OF ALUMINIUM ALLOY 6082 T6 UNDER CONSTANT AND VARIABLE AMPLITUDE BENDING WITH TORSION, Journal of Theoretical and Applied Mechanics; https://doi.org/10.15632/jtam-pl.53.2.421 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#n45) |
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [C01](#c01) | Tveit–Reyes–Erduran full continuum endurance/damage model | stress | Not implemented | not_tested | Low | workstream |
+| [C02](#c02) | Tveit et al. (2025) continuum endurance/damage model (TVEIT2025) | stress | Partially implemented | reference_examples_reproduced | High | implementation |
+| [G35](#g35) | Tien–Wei–Chen–Liu energy time-derivative damage | energy | Not implemented | not_tested | Medium | Yes |
+| [G36](#g36) | Chaudonneret multiaxial continuum damage | — | Not implemented | not_tested | Medium | Yes |
+| [G37](#g37) | Lemaitre–Sermage–Desmorat two-scale damage | — | Not implemented | not_tested | Medium | Yes |
+| [G42](#g42) | Malnati mesoplastic cycle-indicator method | — | Not implemented | not_tested | Low | Yes |
+| [G51](#g51) | Benabes–Saintier–Palin-Luc incremental energy method | energy | Not implemented | not_tested | Low | related_publication |
 
 ### C01
 
@@ -1611,7 +1384,7 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c01) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#c01) |
 
 ### C02
 
@@ -1623,636 +1396,88 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Partially implemented; reference_examples_reproduced |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c02) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#c02) |
 
-### C08
+### G35
 
-**Tao modified Wang–Brown variable-amplitude workflow** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #45; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c08) |
-
-### C11
-
-**Zhang SFRP multiscale interface workstream** — See supplied review
+**Tien–Wei–Chen–Liu energy time-derivative damage** — Shih‐Chuan Tien, Haoyang Wei, Jie Chen, Yongming Liu (2021)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #32; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c11) |
-
-### C12
-
-**Sheen non-proportional crack path/growth** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #43; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c12) |
-
-### C13
-
-**Nguyen manufacturing-process fatigue comparison** — Vo‐Huu‐Thuc Nguyen, Etienne Pessard, Daniel Bellett, Viet‐Duc Le, Sébastien Guillaume, Simon Thibault, Franck Morel (2025)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Effects of Shot‐Blasting and Induction Hardening on the Fatigue Strength of Hot‐Forged Wheel Bearing Hubs, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.14648 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#c13) |
-
-### L05
-
-**Original Marin mean-stress criterion** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
+| Reference / DOI | Energy‐based time derivative damage accumulation model under uniaxial and multiaxial random loadings, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13591 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l05) |
+| External sources | confirmed_source_available; [EXT04](docs/EXTERNAL_IMPLEMENTATIONS.md#ext04); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#g35) |
 
-### L08
+### G36
 
-**Stulen–Cummings 1954 multiaxial failure criterion** — Unresolved
+**Chaudonneret multiaxial continuum damage** — Madeleine Chaudonneret (1993)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
+| Reference / DOI | A Simple and Efficient Multiaxial Fatigue Damage Model for Engineering Applications of Macro-Crack Initiation, Journal of Engineering Materials and Technology; https://doi.org/10.1115/1.2904232 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#g36) |
+
+### G37
+
+**Lemaitre–Sermage–Desmorat two-scale damage** — J. Lemaitre, J.P. Sermage, R. Desmorat (1999)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A two scale damage concept applied to fatigue, International Journal of Fracture; https://doi.org/10.1023/a:1018641414428 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#g37) |
+
+### G42
+
+**Malnati mesoplastic cycle-indicator method** — M. Malnati (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A method for calculation of finite fatigue life under multiaxial loading in high-cycle domain, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.28.02 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#g42) |
+
+### G51
+
+**Benabes–Saintier–Palin-Luc incremental energy method** — Jérôme Benabes, Nicolas Saintier, Thierry Palin‐Luc (2007)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | An Incremental Energy‐based Fatigue Life Calculation Method for Metallic Structures under Multiaxial Loadings, Particle and Continuum Aspects of Mesomechanics; https://doi.org/10.1002/9780470610794.ch7 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l08) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/incremental.md#g51) |
 
-### L09
+<a id="approach-load-path"></a>
 
-**Gonçalves 2004 versus reviewed 2005** — Unresolved
+## Load path
 
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l09) |
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [N21](#n21) | Equivalent Second Moment of Load Path (ESMLP) | stress | Not implemented | not_tested | Medium | Yes |
+| [G32](#g32) | Stefanov curvilinear integral / IDD family | — | Not implemented | not_tested | Medium | Yes |
 
-### L10
+### N21
 
-**QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86** — Unresolved
+**Equivalent Second Moment of Load Path (ESMLP)** — Zhigang Wei, Pingsha Dong, Jifa Mei, Xianjun Pei, Sandipp Krishnan Ravi (2023)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l10) |
-
-### L12
-
-**Vittori energy distribution and older local-volume formulations** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l12) |
-
-### L13
-
-**Classic Fogue/Deperrois/Freitas path measures** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l13) |
-
-### L14
-
-**2025/2026 lower-evidence CP/energy variants** — Unresolved
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original source unresolved; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/specialized.md#l14) |
-
-<a id="family-spectral-frequency-domain"></a>
-
-## Spectral / frequency domain
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [C09](#c09) | Wei random-spectrum extension | Not implemented | not_tested | Low | workstream |
-
-### C09
-
-**Wei random-spectrum extension** — See supplied review
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Review-FABER-WG43.md #51; primary reference requires verification; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
-| External sources | confirmed_source_available; [EXT13](docs/EXTERNAL_IMPLEMENTATIONS.md#ext13); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/spectral-frequency-domain.md#c09) |
-
-<a id="family-strain-based"></a>
-
-## Strain based
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_FS](#i_fs) | Fatemi–Socie (repository elastic/harmonic scope) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MKBM](#i_mkbm) | Li modified Kandil–Brown–Miller | Requires review | basic_numerical_tests | Existing | Yes |
-| [I_LIU2021](#i_liu2021) | Liu et al. (2021) modified shear amplitude | Requires review | basic_numerical_tests | Existing | Yes |
-| [I_GSA](#i_gsa) | Ince–Glinka generalized strain amplitude | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [N27](#n27) | Wu–Hu–Song (WHS) | Not implemented | not_tested | Medium | Yes |
-| [N28](#n28) | Modified Wu–Hu–Song (MWHS) | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N29](#n29) | Original Kandil–Brown–Miller (KBM) | Not implemented | not_tested | Low | Yes |
-| [N31](#n31) | Load-path-sensitive modified fatigue parameter | Not implemented | not_tested | Medium | Yes |
-| [N46](#n46) | Wang–Brown strain-based assessment, selected original version | Not implemented | not_tested | Low | Yes |
-| [N51](#n51) | Chen strain-based criterion, exact cited version | Not implemented | not_tested | Low | unresolved_lead |
-| [N52](#n52) | Itoh NP strain correction / criterion | Not implemented | not_tested | Low | Yes |
-| [N54](#n54) | Equivalent-strain and maximum-shear-strain baselines | Not implemented | not_tested | Low | bundle |
-| [N57](#n57) | Combined deviatoric strain amplitudes | Not implemented | not_tested | Low | Yes |
-| [G22](#g22) | Modified Manson–Coffin Curve Method (MMCCM) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G40](#g40) | Shang–Wang critical-plane damage model | Not implemented | not_tested | Medium | Yes |
-| [G47](#g47) | Gates–Fatemi revised FS normalization | Not implemented | not_tested | Medium | Yes |
-| [G48](#g48) | Sharifimehr–Fatemi normal/shear interaction extension | Not implemented | not_tested | Medium | Yes |
-
-### I_FS
-
-**Fatemi–Socie (repository elastic/harmonic scope)** — Ali Fatemi, Darrell F. Socie (1988)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A CRITICAL PLANE APPROACH TO MULTIAXIAL FATIGUE DAMAGE INCLUDING OUT‐OF‐PHASE LOADING, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.1988.tb01169.x |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | confirmed_source_available; [EXT01](docs/EXTERNAL_IMPLEMENTATIONS.md#ext01), [EXT07](docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#i_fs) |
-
-### I_MKBM
-
-**Li modified Kandil–Brown–Miller** — Jing Li, Zhong-ping Zhang, Qiang Sun, Chun-wang Li (2011)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue life prediction for various metallic materials based on the critical plane approach, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.07.003 |
-| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#i_mkbm) |
-
-### I_LIU2021
-
-**Liu et al. (2021) modified shear amplitude** — Jianhui Liu, Yong Ran, Yaobing Wei, Zhen Zhang (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A critical plane-based multiaxial fatigue life prediction method considering the material sensitivity and the shear stress, International Journal of Pressure Vessels and Piping; https://doi.org/10.1016/j.ijpvp.2021.104532 |
-| WG4.3 completeness / validation | Requires review; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#i_liu2021) |
-
-### I_GSA
-
-**Ince–Glinka generalized strain amplitude** — Ayhan Ince, Grzegorz Glinka (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#i_gsa) |
-
-### N27
-
-**Wu–Hu–Song (WHS)** — #28 Wu et al. (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
+| Reference / DOI | A moment of load path-based parameter for modeling multiaxial fatigue damage of welded structures, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2023.107575 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n27) |
-
-### N28
-
-**Modified Wu–Hu–Song (MWHS)** — ZR Wu, X Li, L Fang, YD Song (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Evaluation of multiaxial fatigue life prediction criteria for Ni-based superalloy GH4169, Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science; https://doi.org/10.1177/0954406217708214 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n28) |
-
-### N29
-
-**Original Kandil–Brown–Miller (KBM)** — #28 Wu et al. (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n29) |
-
-### N31
-
-**Load-path-sensitive modified fatigue parameter** — Qing-Yun Deng, Shun-Peng Zhu, Xiaopeng Niu, Grzegorz Lesiuk, Wojciech Macek, Qingyuan Wang (2023)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Load path sensitivity and multiaxial fatigue life prediction of metals under non-proportional loadings, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2022.107281 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n31) |
-
-### N46
-
-**Wang–Brown strain-based assessment, selected original version** — Unnumbered Ghuge et al. (2023)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Ghuge et al. (2023); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT10](docs/EXTERNAL_IMPLEMENTATIONS.md#ext10); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n46) |
-
-### N51
-
-**Chen strain-based criterion, exact cited version** — #31 Deng (2023), comparator context
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #31 Deng (2023), comparator context; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n51) |
-
-### N52
-
-**Itoh NP strain correction / criterion** — Itoh, Sakane, Ohnami & Socie (1995)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Itoh, Sakane, Ohnami & Socie (1995), Nonproportional low cycle fatigue criterion for type 304 stainless steel, Journal of Engineering Materials and Technology 117:285-292; https://doi.org/10.1115/1.2804541 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n52) |
-
-### N54
-
-**Equivalent-strain and maximum-shear-strain baselines** — #28 Wu et al. (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n54) |
-
-### N57
-
-**Combined deviatoric strain amplitudes** — E.N. Mamiya, F.C. Castro, L. Malcher, J.A. Araújo (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue life estimation based on combined deviatoric strain amplitudes, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.11.002 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#n57) |
-
-### G22
-
-**Modified Manson–Coffin Curve Method (MMCCM)** — Yingyu Wang, Luca Susmel (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | The Modified Manson–Coffin Curve Method to estimate fatigue lifetime under complex constant and variable amplitude multiaxial fatigue loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2015.10.005 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#g22) |
-
-### G40
-
-**Shang–Wang critical-plane damage model** — D.-G. Shang, D.-J. Wang (citing records; Crossref incomplete) (1998)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new multiaxial fatigue damage model based on the critical plane approach, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(97)00123-0 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#g40) |
-
-### G47
-
-**Gates–Fatemi revised FS normalization** — Nicholas R. Gates, Ali Fatemi (2016)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Interaction of shear and normal stresses in multiaxial fatigue damage analysis, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.37.22 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#g47) |
-
-### G48
-
-**Sharifimehr–Fatemi normal/shear interaction extension** — Shahriar Sharifimehr, Ali Fatemi (2019)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | On the interaction of normal and shear stresses in multiaxial fatigue damage, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13070 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/strain-based.md#g48) |
-
-<a id="family-stress-based"></a>
-
-## Stress based
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [N13](#n13) | Golos–Dębski–Dębski modified Gough limit curve | Fully implemented | basic_numerical_tests | Medium | Yes |
-| [N14](#n14) | Gough–Pollard and Nishihara–Kawamoto baselines | Not implemented | not_tested | Medium | bundle |
-| [N23](#n23) | Equal-life surface with path correction | Not implemented | not_tested | Medium | Yes |
-| [N24](#n24) | Stress Scale Factor (SSF) equivalent shear stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N38](#n38) | von Mises equivalent-amplitude baseline | Not implemented | not_tested | Medium | Yes |
-| [N39](#n39) | Tresca equivalent-amplitude baseline | Not implemented | not_tested | Low | Yes |
-| [N40](#n40) | Maximum principal stress / Rankine baseline | Not implemented | not_tested | Low | Yes |
-| [G04](#g04) | Kakuno–Kawada | Fully implemented | basic_numerical_tests | Medium | Yes |
-| [G05](#g05) | Manson–McKnight–Papuga (MMP) | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [G07](#g07) | Modified Mohr–Mises hypothesis (MMMH) | Fully implemented | basic_numerical_tests | High | Yes |
-| [G09](#g09) | Moment-adapted COIN LiWI (MA-COIN LiWI) | Not implemented | not_tested | Medium | Yes |
-| [G13](#g13) | Braccesi–Cianetti–Lori–Pioli equivalent uniaxial process | Not implemented | not_tested | Medium | Yes |
-| [G34](#g34) | Böhme–Vinogradov–Papuga–Berto gear model (BO) | Not implemented | not_tested | Low | overlap_review |
-| [G44](#g44) | Feng et al. elevated-temperature octahedral-stress model | Not implemented | not_tested | Low | Yes |
-| [G45](#g45) | Shao et al. compression–torsion bearing-steel model | Not implemented | not_tested | Low | Yes |
-
-### N13
-
-**Golos–Dębski–Dębski modified Gough limit curve** — Krzysztof M. Golos, Daniel K. Debski, Marek A. Debski (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A stress-based fatigue criterion to assess high-cycle fatigue under in-phase multiaxial loading conditions, Theoretical and Applied Fracture Mechanics; https://doi.org/10.1016/j.tafmec.2014.07.005 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n13) |
-
-### N14
-
-**Gough–Pollard and Nishihara–Kawamoto baselines** — #14 Khalij 2017; #15 Li 2015; #19 Golos 2014
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #14 Khalij 2017; #15 Li 2015; #19 Golos 2014; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n14) |
-
-### N23
-
-**Equal-life surface with path correction** — B.C. Li, C. Jiang, X. Han, Y. Li (2015)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A new approach of fatigue life prediction for metallic materials under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2015.02.022 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n23) |
-
-### N24
-
-**Stress Scale Factor (SSF) equivalent shear stress** — V. Anes, L. Reis, B. Li, M. Fonte, M. de Freitas (2014)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | New approach for analysis of complex multiaxial loading paths, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.05.004 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n24) |
-
-### N38
-
-**von Mises equivalent-amplitude baseline** — #1 Garcia 2020; #15 Li 2015; #40 Sahadi 2017
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia 2020; #15 Li 2015; #40 Sahadi 2017; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n38) |
-
-### N39
-
-**Tresca equivalent-amplitude baseline** — #35 Doudard (2007), Tresca-equivalence context
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #35 Doudard (2007), Tresca-equivalence context; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n39) |
-
-### N40
-
-**Maximum principal stress / Rankine baseline** — #1 Garcia 2020; #40 Sahadi 2017
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia 2020; #40 Sahadi 2017; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | possible_or_related_source; [EXT08](docs/EXTERNAL_IMPLEMENTATIONS.md#ext08); not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#n40) |
-
-### G04
-
-**Kakuno–Kawada** — H. KAKUNO, Y. KAWADA (1979)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A NEW CRITERION OF FATIGUE STRENGTH OF A ROUND BAR SUBJECTED TO COMBINED STATIC AND REPEATED BENDING AND TORSION, Fatigue & Fracture of Engineering Materials and Structures; https://doi.org/10.1111/j.1460-2695.1979.tb01358.x |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g04) |
-
-### G05
-
-**Manson–McKnight–Papuga (MMP)** — Jan Papuga, František Fojtík (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue strength of common structural steel and the response of some estimation methods, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.07.001 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g05) |
-
-### G07
-
-**Modified Mohr–Mises hypothesis (MMMH)** — H. Mertens, R. Liebich (2017)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A time dependent equivalent stress function for proportional and non-proportional transient loaded and notched metallic components, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2017.06.003 |
-| WG4.3 completeness / validation | Fully implemented; basic_numerical_tests |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g07) |
-
-### G09
-
-**Moment-adapted COIN LiWI (MA-COIN LiWI)** — Alexander T. Schmidt, Stipica Novoselac (2026)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Moment-adapted complex invariants Linear Wave Interference (MA-COIN LiWI): An approach for refining damage accumulation through moment-weighted scaling of S-N parameters, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2026.109813 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g09) |
-
-### G13
-
-**Braccesi–Cianetti–Lori–Pioli equivalent uniaxial process** — C BRACCESI, F CIANETTI, G LORI, D PIOLI (2008)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | An equivalent uniaxial stress process for fatigue life estimation of mechanical components under multiaxial stress conditions, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.09.011 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g13) |
-
-### G34
-
-**Böhme–Vinogradov–Papuga–Berto gear model (BO)** — Stephan André Böhme, Alexei Vinogradov, Jan Papuga, Filippo Berto (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A novel predictive model for multiaxial fatigue in carburized bevel gears, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13475 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g34) |
-
-### G44
-
-**Feng et al. elevated-temperature octahedral-stress model** — Junqi Feng, Dasheng Wei, Xiang Liu, Xiyuan Zhang, Shun Yang (2026)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Experimental and Numerical Study on the Multiaxial Fatigue Properties of the Udimet 720Li Under Elevated Thermal Conditions, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70183 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g44) |
-
-### G45
-
-**Shao et al. compression–torsion bearing-steel model** — Ziheng Shao, Yankun Zhu, Zikuan Xu, Bin Wang, Xuezhong Gu, Hanzhong Liu, Xuegang Wang, Peng Zhang, Zhefeng Zhang (2026)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Rolling Contact Fatigue Damage Mechanisms Under Non‐Proportional Cyclic Compression–Torsion Loading: A Modified Multiaxial Fatigue Model for Bearing Steel, Advanced Engineering Materials; https://doi.org/10.1002/adem.202502873 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/stress-based.md#g45) |
-
-<a id="family-tensor-and-path-based"></a>
-
-## Tensor and path based
-
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [N32](#n32) | Multiaxial Fatigue Space (MFS) | Not implemented | not_tested | Low | Yes |
-| [N37](#n37) | Projection-by-Projection (PbP), harmonic CA scope | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N49](#n49) | Deperrois/Freitas path-amplitude formulations | Not implemented | not_tested | Low | bundle |
-| [G32](#g32) | Stefanov curvilinear integral / IDD family | Not implemented | not_tested | Medium | Yes |
-
-### N32
-
-**Multiaxial Fatigue Space (MFS)** — C. Lu, J.M. Martínez-Esnaola (2021)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Multiaxial fatigue space: A three-dimensional space constituted of fatigue basic units, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2020.105995 |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/tensor-and-path-based.md#n32) |
-
-### N37
-
-**Projection-by-Projection (PbP), harmonic CA scope** — A CRISTOFORI, L SUSMEL, R TOVO (2008)
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | A stress invariant based criterion to estimate fatigue damage under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.11.006 |
-| WG4.3 completeness / validation | Fully implemented; reference_examples_reproduced |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/tensor-and-path-based.md#n37) |
-
-### N49
-
-**Deperrois/Freitas path-amplitude formulations** — #23 Gonçalves et al. (2005), comparison context
-
-| Field | Evidence / task |
-| --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #23 Gonçalves et al. (2005), comparison context; Original DOI unverified |
-| WG4.3 completeness / validation | Not implemented; not_tested |
-| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External sources | not_individually_searched; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/tensor-and-path-based.md#n49) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/load-path.md#n21) |
 
 ### G32
 
@@ -2264,4 +1489,726 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
-| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/tensor-and-path-based.md#g32) |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/load-path.md#g32) |
+
+<a id="approach-unclassified"></a>
+
+## Unclassified / pending review
+
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [N23](#n23) | Equal-life surface with path correction | stress | Not implemented | not_tested | Medium | Yes |
+| [N35](#n35) | (V)HCF-DAM, prescribed proportional blocks | stress | Not implemented | not_tested | Low | Yes |
+| [N36](#n36) | Tanaka–Mura–Wu HCF crack-nucleation model | — | Not implemented | not_tested | Low | Yes |
+| [N42](#n42) | IIW normal/shear interaction assessment | stress | Not implemented | not_tested | Low | Yes |
+| [N43](#n43) | Eurocode 3 normal/shear fatigue interaction | stress | Not implemented | not_tested | Low | Yes |
+| [N44](#n44) | Effective Equivalent Stress Hypothesis (EESH) | stress | Not implemented | not_tested | Low | Yes |
+| [N48](#n48) | Froustey–Lasserre energetic criterion | energy | Not implemented | not_tested | Low | Yes |
+| [N50](#n50) | Grubisic–Simbürger formulation | stress | Not implemented | not_tested | Low | Yes |
+| [N51](#n51) | Chen strain-based criterion, exact cited version | strain | Not implemented | not_tested | Low | unresolved_lead |
+| [N52](#n52) | Itoh NP strain correction / criterion | strain | Not implemented | not_tested | Low | Yes |
+| [N54](#n54) | Equivalent-strain and maximum-shear-strain baselines | strain | Not implemented | not_tested | Low | bundle |
+| [N55](#n55) | Gradient-corrected local evaluator with externally supplied gradients | — | Not implemented | not_tested | Low | Yes |
+| [N56](#n56) | Chu-modified SWT, exact referenced variant | energy | Not implemented | not_tested | Low | unresolved_lead |
+| [N57](#n57) | Combined deviatoric strain amplitudes | strain | Not implemented | not_tested | Low | Yes |
+| [C03](#c03) | Saintier nonlocal energy workstream | — | Not implemented | not_tested | Low | workstream |
+| [C04](#c04) | Chiocca–Frendo ECP workstream | — | Not implemented | not_tested | Low | workstream |
+| [C05](#c05) | Benedetti critical-distance / defect workstream | — | Not implemented | not_tested | Low | workstream |
+| [C06](#c06) | Mérot defect-size and shape workstream | — | Not implemented | not_tested | Low | workstream |
+| [C07](#c07) | Tomaszewski multiple-defect scatter | — | Not implemented | not_tested | Low | workstream |
+| [C08](#c08) | Tao modified Wang–Brown variable-amplitude workflow | — | Not implemented | not_tested | Low | workstream |
+| [C09](#c09) | Wei random-spectrum extension | — | Not implemented | not_tested | Low | workstream |
+| [C10](#c10) | Bufalari effective-notch/total-stress welded-joint workflow | — | Not implemented | not_tested | Low | workstream |
+| [C11](#c11) | Zhang SFRP multiscale interface workstream | — | Not implemented | not_tested | Low | workstream |
+| [C12](#c12) | Sheen non-proportional crack path/growth | — | Not implemented | not_tested | Low | workstream |
+| [C13](#c13) | Nguyen manufacturing-process fatigue comparison | — | Not implemented | not_tested | Low | workstream |
+| [C14](#c14) | Garcia generalized local weld CSEM thesis | — | Not implemented | not_tested | Low | workstream |
+| [G10](#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | stress | Not implemented | not_tested | Medium | Yes |
+| [G11](#g11) | Yankin–Mugatarov–Wildemann loading-path criterion | stress | Not implemented | not_tested | Low | Yes |
+| [G13](#g13) | Braccesi–Cianetti–Lori–Pioli equivalent uniaxial process | stress | Not implemented | not_tested | Medium | Yes |
+| [G17](#g17) | Garud plastic-work approach | energy | Not implemented | not_tested | Low | Yes |
+| [G20](#g20) | Lu–Wu–Zhong constant-amplitude energy model | energy | Not implemented | not_tested | Medium | Yes |
+| [G24](#g24) | Flacelière–Morel probabilistic fatigue family | stress | Not implemented | not_tested | Medium | Yes |
+| [G25](#g25) | Morel–Huyen heterogeneous shakedown model | stress | Not implemented | not_tested | Medium | Yes |
+| [G26](#g26) | Palin-Luc–Lasserre / Banvillet volumetric energy | energy | Not implemented | not_tested | High | Yes |
+| [G27](#g27) | Morel–Palin-Luc nonlocal HCF theory | stress | Not implemented | not_tested | Medium | Yes |
+| [G28](#g28) | Delahay–Palin-Luc probabilistic gradient-energy model | energy | Not implemented | not_tested | Medium | Yes |
+| [G30](#g30) | Berto–Lazzarin averaged strain energy density (SED) | energy | Not implemented | not_tested | High | Yes |
+| [G31](#g31) | Wormsen–Härkegård weakest-link / extremes model | stress | Not implemented | not_tested | Medium | Yes |
+| [G33](#g33) | Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model | stress | Not implemented | not_tested | Medium | Yes |
+| [G34](#g34) | Böhme–Vinogradov–Papuga–Berto gear model (BO) | stress | Not implemented | not_tested | Low | overlap_review |
+| [G38](#g38) | Monchiet–Charkaluk–Kondo PSB damage criterion | — | Not implemented | not_tested | Medium | Yes |
+| [G39](#g39) | Pessard–Morel–Morel–Bellett competing-mechanism model | stress | Not implemented | not_tested | Low | Yes |
+| [G43](#g43) | Xu et al. mean-stress/biaxiality modification | stress | Not implemented | not_tested | Low | Yes |
+| [G45](#g45) | Shao et al. compression–torsion bearing-steel model | stress | Not implemented | not_tested | Low | Yes |
+| [L01](#l01) | Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996) | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L02](#l02) | Fogue–Bahuaud early global criterion | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L03](#l03) | Chu-modified SWT used by Benedetti 2022 | energy | Not implemented | not_tested | Low | related_publication |
+| [L04](#l04) | Chen–Xu–Huang (CXH) energy parameter | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L06](#l06) | Grubisic–Simbürger original | — | Not implemented | not_tested | Low | related_publication |
+| [L07](#l07) | Palin-Luc–Lasserre 1998 volumetric-energy precursor | energy | Not implemented | not_tested | Low | related_publication |
+| [L08](#l08) | Stulen–Cummings 1954 multiaxial failure criterion | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L09](#l09) | Gonçalves 2004 versus reviewed 2005 | — | Not implemented | not_tested | Low | related_publication |
+| [L11](#l11) | 1998 Ellyin/energy ancestry and 1974 multiaxial stress-energy criterion | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L12](#l12) | Vittori energy distribution and older local-volume formulations | — | Not implemented | not_tested | Low | unresolved_lead |
+| [L14](#l14) | 2025/2026 lower-evidence CP/energy variants | — | Not implemented | not_tested | Low | unresolved_lead |
+
+### N23
+
+**Equal-life surface with path correction** — B.C. Li, C. Jiang, X. Han, Y. Li (2015)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A new approach of fatigue life prediction for metallic materials under multiaxial loading, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2015.02.022 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n23) |
+
+### N35
+
+**(V)HCF-DAM, prescribed proportional blocks** — Akbar Ghazavizadeh, Fodil Meraghni, Laurent Peltier, Nadine Bourgeois (2019)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A General Damage Accumulation Model for Multiaxial, Proportional High Cycle Fatigue Loadings With Sines, Crossland and Dang Van Criteria, Journal of Applied Mechanics; https://doi.org/10.1115/1.4044455 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n35) |
+
+### N36
+
+**Tanaka–Mura–Wu HCF crack-nucleation model** — Xijia Wu (2025)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue life prediction using the Tanaka-Mura-Wu model, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2025.108962 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n36) |
+
+### N42
+
+**IIW normal/shear interaction assessment** — #1 Garcia (2020); unnumbered Pedersen (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia (2020); unnumbered Pedersen (2016); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n42) |
+
+### N43
+
+**Eurocode 3 normal/shear fatigue interaction** — #1 Garcia (2020); unnumbered Pedersen (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #1 Garcia (2020); unnumbered Pedersen (2016); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n43) |
+
+### N44
+
+**Effective Equivalent Stress Hypothesis (EESH)** — Unnumbered Pedersen (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Pedersen (2016); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n44) |
+
+### N48
+
+**Froustey–Lasserre energetic criterion** — #10 Pallarés-Santasmartas et al. (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas et al. (2018); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n48) |
+
+### N50
+
+**Grubisic–Simbürger formulation** — #10 Pallarés-Santasmartas (2018), discussion context
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #10 Pallarés-Santasmartas (2018), discussion context; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n50) |
+
+### N51
+
+**Chen strain-based criterion, exact cited version** — #31 Deng (2023), comparator context
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #31 Deng (2023), comparator context; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n51) |
+
+### N52
+
+**Itoh NP strain correction / criterion** — Itoh, Sakane, Ohnami & Socie (1995)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Itoh, Sakane, Ohnami & Socie (1995), Nonproportional low cycle fatigue criterion for type 304 stainless steel, Journal of Engineering Materials and Technology 117:285-292; https://doi.org/10.1115/1.2804541 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n52) |
+
+### N54
+
+**Equivalent-strain and maximum-shear-strain baselines** — #28 Wu et al. (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: #28 Wu et al. (2017); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n54) |
+
+### N55
+
+**Gradient-corrected local evaluator with externally supplied gradients** — D.H. Luu, M.H. Maitournam, Q.S. Nguyen (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Formulation of gradient multiaxial fatigue criteria, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.11.014 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n55) |
+
+### N56
+
+**Chu-modified SWT, exact referenced variant** — Unnumbered Benedetti et al. (2022)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original not individually verified; review/comparator citation: Unnumbered Benedetti et al. (2022); Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n56) |
+
+### N57
+
+**Combined deviatoric strain amplitudes** — E.N. Mamiya, F.C. Castro, L. Malcher, J.A. Araújo (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial fatigue life estimation based on combined deviatoric strain amplitudes, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2013.11.002 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#n57) |
+
+### C03
+
+**Saintier nonlocal energy workstream** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #10; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c03) |
+
+### C04
+
+**Chiocca–Frendo ECP workstream** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #14; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | confirmed_source_available; [EXT12](docs/EXTERNAL_IMPLEMENTATIONS.md#ext12); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c04) |
+
+### C05
+
+**Benedetti critical-distance / defect workstream** — Matteo Benedetti, Ciro Santus, Sunil Raghavendra, Danilo Lusuardi, Filippo Zanini, Simone Carmignato (2022)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiaxial plain and notch fatigue strength of thick-walled ductile cast iron EN-GJS-600-3: Combining multiaxial fatigue criteria, theory of critical distances, and defect sensitivity, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2021.106703 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c05) |
+
+### C06
+
+**Mérot defect-size and shape workstream** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #41; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c06) |
+
+### C07
+
+**Tomaszewski multiple-defect scatter** — Tomasz Tomaszewski (2025)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Multiple Defect Simulation for Predicting Fatigue Strength Scatter of Selective Laser Melted 316L Stainless Steel, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70144 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c07) |
+
+### C08
+
+**Tao modified Wang–Brown variable-amplitude workflow** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #45; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c08) |
+
+### C09
+
+**Wei random-spectrum extension** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #51; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Full VA/random/block workflow is beyond present CA scope; any faithful repeating-cycle subcase needs separate specification. |
+| External sources | confirmed_source_available; [EXT13](docs/EXTERNAL_IMPLEMENTATIONS.md#ext13); not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c09) |
+
+### C10
+
+**Bufalari effective-notch/total-stress welded-joint workflow** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #31; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c10) |
+
+### C11
+
+**Zhang SFRP multiscale interface workstream** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #32; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c11) |
+
+### C12
+
+**Sheen non-proportional crack path/growth** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #43; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c12) |
+
+### C13
+
+**Nguyen manufacturing-process fatigue comparison** — Vo‐Huu‐Thuc Nguyen, Etienne Pessard, Daniel Bellett, Viet‐Duc Le, Sébastien Guillaume, Simon Thibault, Franck Morel (2025)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Effects of Shot‐Blasting and Induction Hardening on the Fatigue Strength of Hot‐Forged Wheel Bearing Hubs, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.14648 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c13) |
+
+### C14
+
+**Garcia generalized local weld CSEM thesis** — See supplied review
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Review-FABER-WG43.md #1; primary reference requires verification; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#c14) |
+
+### G10
+
+**Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion** — Mikel Abasolo, Luis Pallares-Santasmartas, Martin Eizmendi (2024)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A New Critical Plane Multiaxial Fatigue Criterion with an Exponent to Account for High Mean Stress Effect, Metals; https://doi.org/10.3390/met14090964 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g10) |
+
+### G11
+
+**Yankin–Mugatarov–Wildemann loading-path criterion** — Andrey Yankin, A.I. Mugatarov, V.E. Wildemann (2020)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Influence of different loading paths on the multiaxial fatigue behavior of 2024 aluminum alloy under the same amplitude values of the second invariant of the stress deviator tensor, Frattura ed Integrità Strutturale; https://doi.org/10.3221/igf-esis.55.25 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g11) |
+
+### G13
+
+**Braccesi–Cianetti–Lori–Pioli equivalent uniaxial process** — C BRACCESI, F CIANETTI, G LORI, D PIOLI (2008)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | An equivalent uniaxial stress process for fatigue life estimation of mechanical components under multiaxial stress conditions, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2007.09.011 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g13) |
+
+### G17
+
+**Garud plastic-work approach** — Y. S. Garud (1981)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A New Approach to the Evaluation of Fatigue Under Multiaxial Loadings, Journal of Engineering Materials and Technology; https://doi.org/10.1115/1.3224982 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g17) |
+
+### G20
+
+**Lu–Wu–Zhong constant-amplitude energy model** — Y. Lu, H. Wu, Z. Zhong (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A simple energy‐based model for nonproportional low‐cycle multiaxial fatigue life prediction under constant‐amplitude loading, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.12785 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g20) |
+
+### G24
+
+**Flacelière–Morel probabilistic fatigue family** — L. FLACELIERE, F. MOREL (2004)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Probabilistic approach in high‐cycle multiaxial fatigue: volume and surface effects, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.2004.00823.x |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Full spatial surface/volume framework is future work; a homogeneous plain-volume restriction requires original-source review. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g24) |
+
+### G25
+
+**Morel–Huyen heterogeneous shakedown model** — F. Morel, N. Huyen (2008)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Plasticity and damage heterogeneity in fatigue, Theoretical and Applied Fracture Mechanics; https://doi.org/10.1016/j.tafmec.2007.10.006 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g25) |
+
+### G26
+
+**Palin-Luc–Lasserre / Banvillet volumetric energy** — Alexis Banvillet, Thierry Palin-Luc, Serge Lasserre (author repository; Crossref incomplete) (2003)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A volumetric energy based high cycle multiaxial fatigue citerion, International Journal of Fatigue; https://doi.org/10.1016/s0142-1123(03)00048-3 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g26) |
+
+### G27
+
+**Morel–Palin-Luc nonlocal HCF theory** — F. Morel, T. Palin‐Luc (2002)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A non‐local theory applied to high cycle multiaxial fatigue, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1046/j.1460-2695.2002.00527.x |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g27) |
+
+### G28
+
+**Delahay–Palin-Luc probabilistic gradient-energy model** — T DELAHAY, T PALINLUC (2006)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Estimation of the fatigue strength distribution in high-cycle multiaxial fatigue taking into account the stress–strain gradient effect, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2005.06.048 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g28) |
+
+### G30
+
+**Berto–Lazzarin averaged strain energy density (SED)** — F. Berto, P. Lazzarin (2011)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Fatigue strength of structural components under multi-axial loading in terms of local energy density averaged on a control volume, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.11.019 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g30) |
+
+### G31
+
+**Wormsen–Härkegård weakest-link / extremes model** — A. WORMSEN, B. SJÖDIN, G. HÄRKEGÅRD, A. FJELDSTAD (2007)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Non‐local stress approach for fatigue assessment based on weakest‐link theory and statistics of extremes, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/j.1460-2695.2007.01190.x |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Future geometry/gradient/structural extension; not part of the present plain/smooth, no-gradient phase. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g31) |
+
+### G33
+
+**Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model** — Donglin Zhai, Zongyuan Zou, Jianliang Hu, Lei Chen, Miao Jin (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A Shakedown‐Constrained Critical‐Plane Model for Multiaxial Fatigue‐Life Prediction Under Tension–Torsion Loading With Independent Walker Factors, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70380 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g33) |
+
+### G34
+
+**Böhme–Vinogradov–Papuga–Berto gear model (BO)** — Stephan André Böhme, Alexei Vinogradov, Jan Papuga, Filippo Berto (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A novel predictive model for multiaxial fatigue in carburized bevel gears, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.13475 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g34) |
+
+### G38
+
+**Monchiet–Charkaluk–Kondo PSB damage criterion** — Vincent Monchiet, Eric Charkaluk, Djimedo Kondo (2006)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Plasticity-damage based micromechanical modelling in high cycle fatigue, Comptes Rendus. Mécanique; https://doi.org/10.1016/j.crme.2005.12.002 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g38) |
+
+### G39
+
+**Pessard–Morel–Morel–Bellett competing-mechanism model** — E. Pessard, F. Morel, A. Morel, D. Bellett (2011)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Modelling the role of non-metallic inclusions on the anisotropic fatigue behaviour of forged steel, International Journal of Fatigue; https://doi.org/10.1016/j.ijfatigue.2010.10.012 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g39) |
+
+### G43
+
+**Xu et al. mean-stress/biaxiality modification** — Zikuan Xu, Yankun Zhu, Bin Wang, Peng Zhang, Bin Fang, Ye Yuan, Ziheng Shao, Xuezhong Gu, Hanzhong Liu, Zhefeng Zhang (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | A Modified Multiaxial Fatigue Damage Criterion Incorporating Mean Stress and Stress Biaxiality Effects in High‐Cycle Fatigue, Fatigue & Fracture of Engineering Materials & Structures; https://doi.org/10.1111/ffe.70379 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g43) |
+
+### G45
+
+**Shao et al. compression–torsion bearing-steel model** — Ziheng Shao, Yankun Zhu, Zikuan Xu, Bin Wang, Xuezhong Gu, Hanzhong Liu, Xuegang Wang, Peng Zhang, Zhefeng Zhang (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Rolling Contact Fatigue Damage Mechanisms Under Non‐Proportional Cyclic Compression–Torsion Loading: A Modified Multiaxial Fatigue Model for Bearing Steel, Advanced Engineering Materials; https://doi.org/10.1002/adem.202502873 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | no_accessible_source_identified; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#g45) |
+
+### L01
+
+**Kenmeugne–Vidal-Salle–Robert–Bahuaud selective integral (Fatigue 1996)** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | On a new multiaxial fatigue criterion based on a selective integration approach. Fatigue ’96, vol. II, 1013–1018; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l01) |
+
+### L02
+
+**Fogue–Bahuaud early global criterion** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l02) |
+
+### L03
+
+**Chu-modified SWT used by Benedetti 2022** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l03) |
+
+### L04
+
+**Chen–Xu–Huang (CXH) energy parameter** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l04) |
+
+### L06
+
+**Grubisic–Simbürger original** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l06) |
+
+### L07
+
+**Palin-Luc–Lasserre 1998 volumetric-energy precursor** — Palin-Luc and Lasserre (1998)
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | An energy based criterion for high cycle multiaxial fatigue. European Journal of Mechanics - A/Solids 17(2), 237–251 (1998); https://doi.org/10.1016/S0997-7538(98)80084-3 |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l07) |
+
+### L08
+
+**Stulen–Cummings 1954 multiaxial failure criterion** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l08) |
+
+### L09
+
+**Gonçalves 2004 versus reviewed 2005** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l09) |
+
+### L11
+
+**1998 Ellyin/energy ancestry and 1974 multiaxial stress-energy criterion** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l11) |
+
+### L12
+
+**Vittori energy distribution and older local-volume formulations** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l12) |
+
+### L14
+
+**2025/2026 lower-evidence CP/energy variants** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Reference / DOI | Original source unresolved; Original DOI unverified |
+| WG4.3 completeness / validation | Not implemented; not_tested |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External sources | not_individually_searched; not integrated or independently validated |
+| Complete scientific and implementation record | [Inputs, formulation, scope, code, tests, validation, missing work and Issues](docs/methods/unclassified.md#l14) |

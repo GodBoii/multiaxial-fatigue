@@ -14,61 +14,122 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| Approach | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
-| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| Invariant | 16 | 0 | 14 | 0 | 0 | 30 |
+| Critical plane | 25 | 1 | 16 | 5 | 1 | 48 |
+| Integral | 6 | 0 | 1 | 0 | 0 | 7 |
+| Incremental | 0 | 0 | 4 | 0 | 0 | 4 |
+| Load path | 0 | 0 | 2 | 0 | 0 | 2 |
+| Unclassified / pending review | 0 | 0 | 28 | 0 | 0 | 28 |
 | **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
-¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
+¹Complete only for the explicitly declared scope. Each record belongs to one evaluation approach ([method taxonomy](../../docs/METHOD_TAXONOMY.md)); tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
 All 164 inherited records remain traceable. 45 bundles, overlap checks, related publications, unresolved leads and broad workstreams are excluded from progress totals. Absence from those totals is not a scientific rejection. The [51-publication coverage register](../../docs/research/Review_51_Coverage.csv) preserves every supplied review entry.
 
-Browse [contribution opportunities and status/loading/validation views](../../docs/METHOD_INDEX.md), or inspect the [complete count reconciliation and record dispositions](../../docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
+Browse [contribution opportunities and status/loading/validation views](../../docs/METHOD_INDEX.md), the [method taxonomy](../../docs/METHOD_TAXONOMY.md), or inspect the [complete count reconciliation and record dispositions](../../docs/COUNT_RECONCILIATION.md). Roadmap selection never removes an entry here.
 
-## Browse by family
+## Browse by approach
 
-- [Critical plane](../../METHODS.md#family-critical-plane)
+- [Critical plane](../../METHODS.md#approach-critical-plane)
 
-<a id="family-critical-plane"></a>
+<a id="approach-critical-plane"></a>
 
 ## Critical plane
 
-| ID | Method / scope | Implementation | Validation | Priority | Counted |
-| --- | --- | --- | --- | --- | --- |
-| [I_FIN](../../METHODS.md#i_fin) | Findley | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MATAKE](../../METHODS.md#i_matake) | Matake (tension-only repository adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MCD](../../METHODS.md#i_mcd) | McDiarmid (surface-crack repository scope) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_CARSPA](../../METHODS.md#i_carspa) | Carpinteri–Spagnoli | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N04](../../METHODS.md#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N05](../../METHODS.md#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N06](../../METHODS.md#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N07](../../METHODS.md#n07) | Sectional critical-plane criterion | Not implemented | not_tested | High | Yes |
-| [N11](../../METHODS.md#n11) | Ninić Damage Function (quadratic damage-plane criterion) | Fully implemented | reference_examples_reproduced | Medium | Yes |
-| [N12](../../METHODS.md#n12) | Revised multiaxial fatigue damage function | Not implemented | not_tested | Medium | Yes |
-| [N16](../../METHODS.md#n16) | Liu–Mahadevan critical-plane criterion and life model | Fully implemented | basic_numerical_tests | High | Yes |
-| [N17](../../METHODS.md#n17) | Mean-shear-sensitive weighted-plane criterion, CA branch | Fully implemented | reference_examples_reproduced | High | Yes |
-| [N25](../../METHODS.md#n25) | A90(T) deviatoric tensile critical-plane model | Not implemented | not_tested | Medium | Yes |
-| [R01](../../METHODS.md#r01) | Original Carpinteri–Spagnoli | Not implemented | not_tested | High | related_publication |
-| [R02](../../METHODS.md#r02) | Dang Van elastic-shakedown CA formulation | Not implemented | not_tested | High | related_publication |
-| [R04](../../METHODS.md#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | Not implemented | not_tested | High | related_scope |
-| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | not_tested | High | Yes |
-| [G03](../../METHODS.md#g03) | Papuga QCP mean-stress development | Not implemented | not_tested | Medium | Yes |
-| [G06](../../METHODS.md#g06) | Margetin–Ďurka–Chmelko (MDC) | Fully implemented | reference_examples_reproduced | High | Yes |
-| [G10](../../METHODS.md#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | Not implemented | not_tested | Medium | Yes |
-| [G33](../../METHODS.md#g33) | Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model | Not implemented | not_tested | Medium | Yes |
-| [G43](../../METHODS.md#g43) | Xu et al. mean-stress/biaxiality modification | Not implemented | not_tested | Low | Yes |
-| [G50](../../METHODS.md#g50) | Wang–Shang–Wang ductile/brittle HCF criterion | Not implemented | not_tested | Medium | overlap_review |
-| [N58](../../METHODS.md#n58) | Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| ID | Method / scope | Quantity | Implementation | Validation | Priority | Counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| [I_FS](../../METHODS.md#i_fs) | Fatemi–Socie (repository elastic/harmonic scope) | strain | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_FIN](../../METHODS.md#i_fin) | Findley | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_SWT](../../METHODS.md#i_swt) | Smith–Watson–Topper (repository plane extension) | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MATAKE](../../METHODS.md#i_matake) | Matake (tension-only repository adaptation) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MCD](../../METHODS.md#i_mcd) | McDiarmid (surface-crack repository scope) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](../../METHODS.md#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_ZHU](../../METHODS.md#i_mgse_zhu) | Zhu weighted generalized strain energy | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_MSWT](../../METHODS.md#i_mswt) | Scalar modified SWT reported by Zhu (2018) | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_MKBM](../../METHODS.md#i_mkbm) | Li modified Kandil–Brown–Miller | strain | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_LIU2021](../../METHODS.md#i_liu2021) | Liu et al. (2021) modified shear amplitude | strain | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_LI](../../METHODS.md#i_li) | Li et al. (2021) improved strain energy density | energy | Requires review | basic_numerical_tests | Existing | Yes |
+| [I_GSE](../../METHODS.md#i_gse) | Ince–Glinka generalized strain energy | energy | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_GSA](../../METHODS.md#i_gsa) | Ince–Glinka generalized strain amplitude | strain | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_CAIM](../../METHODS.md#i_caim) | Critical–integral approach (CAIM) | stress | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_CARSPA](../../METHODS.md#i_carspa) | Carpinteri–Spagnoli | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [I_DANGVAN](../../METHODS.md#i_dangvan) | Dang Van | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [I_ZHU_EDP](../../METHODS.md#i_zhu_edp) | Zhu equivalent damage parameter | energy | Partially implemented | basic_numerical_tests | High | Yes |
+| [N03](../../METHODS.md#n03) | Papadopoulos, specified 2001 formulation | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N04](../../METHODS.md#n04) | Modified Wöhler Curve Method / Susmel–Lazzarin | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N05](../../METHODS.md#n05) | Wang–Sun–Liu–Liu–Shang maximum-shear-plane HCF criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N06](../../METHODS.md#n06) | Zhang–Yao nonlinear critical-plane HCF criterion | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N07](../../METHODS.md#n07) | Sectional critical-plane criterion | — | Not implemented | not_tested | High | Yes |
+| [N11](../../METHODS.md#n11) | Ninić Damage Function (quadratic damage-plane criterion) | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N12](../../METHODS.md#n12) | Revised multiaxial fatigue damage function | stress | Not implemented | not_tested | Medium | Yes |
+| [N16](../../METHODS.md#n16) | Liu–Mahadevan critical-plane criterion and life model | stress | Fully implemented | basic_numerical_tests | High | Yes |
+| [N17](../../METHODS.md#n17) | Mean-shear-sensitive weighted-plane criterion, CA branch | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [N25](../../METHODS.md#n25) | A90(T) deviatoric tensile critical-plane model | — | Not implemented | not_tested | Medium | Yes |
+| [N26](../../METHODS.md#n26) | Kujawski negative-mean-stress modified SWT (mSWT) | energy | Fully implemented | basic_numerical_tests | Low | Yes |
+| [N27](../../METHODS.md#n27) | Wu–Hu–Song (WHS) | strain | Not implemented | not_tested | Medium | Yes |
+| [N28](../../METHODS.md#n28) | Modified Wu–Hu–Song (MWHS) | strain | Fully implemented | reference_examples_reproduced | Medium | Yes |
+| [N29](../../METHODS.md#n29) | Original Kandil–Brown–Miller (KBM) | strain | Not implemented | not_tested | Low | Yes |
+| [N30](../../METHODS.md#n30) | Normalized energy critical-plane parameter | energy | Not implemented | not_tested | Medium | Yes |
+| [N31](../../METHODS.md#n31) | Load-path-sensitive modified fatigue parameter | strain | Not implemented | not_tested | Medium | Yes |
+| [N45](../../METHODS.md#n45) | Linear normal/shear critical-plane equivalent-stress variants | stress | Not implemented | not_tested | Low | bundle |
+| [N46](../../METHODS.md#n46) | Wang–Brown strain-based assessment, selected original version | strain | Not implemented | not_tested | Low | Yes |
+| [R01](../../METHODS.md#r01) | Original Carpinteri–Spagnoli | stress | Not implemented | not_tested | High | related_publication |
+| [R02](../../METHODS.md#r02) | Dang Van elastic-shakedown CA formulation | stress | Not implemented | not_tested | High | related_publication |
+| [R04](../../METHODS.md#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | stress | Not implemented | not_tested | High | related_scope |
+| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | stress | Withdrawn | not_tested | High | Yes |
+| [G03](../../METHODS.md#g03) | Papuga QCP mean-stress development | stress | Not implemented | not_tested | Medium | Yes |
+| [G06](../../METHODS.md#g06) | Margetin–Ďurka–Chmelko (MDC) | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G14](../../METHODS.md#g14) | Glinka–Shen–Plumtree energy criterion | energy | Not implemented | not_tested | High | overlap_review |
+| [G15](../../METHODS.md#g15) | Liu virtual strain energy (VSE modes I/II) | energy | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G18](../../METHODS.md#g18) | Łagoda–Macha–Będkowski critical-plane energy | energy | Not implemented | not_tested | Medium | Yes |
+| [G19](../../METHODS.md#g19) | Li–Qiu–Tong–Gao virtual-SED criterion | energy | Not implemented | not_tested | Medium | overlap_review |
+| [G21](../../METHODS.md#g21) | Lu–Melendez–Martínez-Esnaola energy/plane family | energy | Not implemented | not_tested | Medium | Yes |
+| [G22](../../METHODS.md#g22) | Modified Manson–Coffin Curve Method (MMCCM) | strain | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G23](../../METHODS.md#g23) | Morel mesoscopic constant-amplitude life model | stress | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G40](../../METHODS.md#g40) | Shang–Wang critical-plane damage model | strain | Not implemented | not_tested | Medium | Yes |
+| [G46](../../METHODS.md#g46) | Probabilistic FS/Chaboche material-variability framework | strain | Not implemented | not_tested | Low | Yes |
+| [G47](../../METHODS.md#g47) | Gates–Fatemi revised FS normalization | strain | Not implemented | not_tested | Medium | Yes |
+| [G48](../../METHODS.md#g48) | Sharifimehr–Fatemi normal/shear interaction extension | strain | Not implemented | not_tested | Medium | Yes |
+| [G50](../../METHODS.md#g50) | Wang–Shang–Wang ductile/brittle HCF criterion | stress | Not implemented | not_tested | Medium | overlap_review |
+| [G52](../../METHODS.md#g52) | Wei–Liu critical-plane energy model | energy | Not implemented | not_tested | Medium | Yes |
+| [L10](../../METHODS.md#l10) | QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86 | stress | Not implemented | not_tested | Low | related_publication |
+| [N58](../../METHODS.md#n58) | Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane | stress | Fully implemented | reference_examples_reproduced | Medium | Yes |
+
+### I_FS
+
+**Fatemi–Socie (repository elastic/harmonic scope)** — Ali Fatemi, Darrell F. Socie (1988)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Strain based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A CRITICAL PLANE APPROACH TO MULTIAXIAL FATIGUE DAMAGE INCLUDING OUT‐OF‐PHASE LOADING, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/j.1460-2695.1988.tb01169.x |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | gamma_a*(1+k_FS*sigma_max/Sy), maximum shear-strain plane |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | Sy, k_FS |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Python implementation | [src/multifat/models/cp_methods/fs.py](../../src/multifat/models/cp_methods/fs.py); FatemiSocie |
+| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Uses monotonic Sy as cyclic-yield approximation; elastic importer; tension-only normal term; RSS ellipse shear convention. Native general elastoplastic FS life framework is outside the declared scope. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | confirmed_source_available; [EXT01](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext01), [EXT07](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_FS; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_FS+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_FS%5D+Fatemi%E2%80%93Socie+%28repository+elastic%2Fharmonic+scope%29) (no live Issue linked) |
 
 ### I_FIN
 
@@ -76,7 +137,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A Theory for the Effect of Mean Stress on Fatigue of Metals Under Combined Torsion and Axial Load or Bending, Journal of Engineering for Industry |
 | DOI | https://doi.org/10.1115/1.4008327 |
@@ -103,13 +165,48 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_FIN+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_FIN%5D+Findley) (no live Issue linked) |
 
+### I_SWT
+
+**Smith–Watson–Topper (repository plane extension)** — Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Smith, Watson & Topper (1970), A stress-strain function for the fatigue of metals, Journal of Materials 5(4), 767–778 |
+| DOI | No verified original DOI available |
+| Reference evidence | Original source has no verified DOI in registry |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | sigma_max*epsilon_a, maximum normal-strain plane; _ext maximizes product |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | No additional material constants; physical stress/strain tensors |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Python implementation | [src/multifat/models/cp_methods/swt.py](../../src/multifat/models/cp_methods/swt.py); SWT |
+| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Repository multiaxial extension of the uniaxial parameter; negative normal maxima clipped; no independently verified general NP SWT formulation. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | possible_or_related_source; [EXT09](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext09); not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | Traceable citation or source lead is recorded without a verified original DOI. Obtain and confirm the original formulation; a missing DOI alone does not rule out implementation. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_SWT; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_SWT+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_SWT%5D+Smith%E2%80%93Watson%E2%80%93Topper+%28repository+plane+extension%29) (no live Issue linked) |
+
 ### I_MATAKE
 
 **Matake (tension-only repository adaptation)** — Tomokazu MATAKE (1977)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | An Explanation on Fatigue Limit under Combined Stress, Bulletin of JSME |
 | DOI | https://doi.org/10.1299/jsme1958.20.257 |
@@ -142,7 +239,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A GENERAL CRITERION FOR HIGH CYCLE MULTIAXIAL FATIGUE FAILURE, Fatigue & Fracture of Engineering Materials & Structures |
 | DOI | https://doi.org/10.1111/j.1460-2695.1991.tb00673.x |
@@ -169,13 +267,320 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MCD+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MCD%5D+McDiarmid+%28surface-crack+repository+scope%29) (no live Issue linked) |
 
+### I_MGSE_YU
+
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Multiaxial Fatigue Damage Parameter and Life Prediction without Any Additional Material Constants, Materials |
+| DOI | https://doi.org/10.3390/ma10080923 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | tau_max*gamma_a+sigma_max*epsilon_a, maximum damage plane |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | No additional material constants; physical stress/strain tensors |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures. |
+| Python implementation | [src/multifat/models/cp_methods/mgse_yu.py](../../src/multifat/models/cp_methods/mgse_yu.py); MGSE_Yu |
+| Automated tests | [tests/methods/test_mgse_yu.py](../../tests/methods/test_mgse_yu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Maximum shear strain plane (d132), ties to the larger MGSE; _ext keeps the maximum-damage plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11). |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_MGSE_YU; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_YU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_YU%5D+Yu+generalized+strain+energy+%28maximum+shear+strain+plane%29) (no live Issue linked) |
+
+### I_MGSE_ZHU
+
+**Zhu weighted generalized strain energy** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Zhu, Yu, Correia, De Jesus & Berto (2018) Eqs. (7)-(12) and Tables 1 and 3 on the publisher PDF supplied by the maintainer (2026-12-10) |
+| Principle | tau_max*gamma_a+k_MGSE*sigma_n,max*epsilon_n,a on the maximum shear strain plane |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | k_MGSE optional (default 1) |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Requires review; source_completeness_unestablished |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_zhu.py: zhu_k_mgse equals the elastic part of Eq. (12) with the Table 1 constants; critical plane (maximum shear strain) under tension and torsion; Table 3 k_MGSE is not the mean of Eq. (12) over 5e3-5e4 cycles (strict xfail, the paper chose the values by trial and error). tests/test_method_audit.py: closed-form plane value. |
+| Python implementation | [src/multifat/models/cp_methods/mgse_zhu.py](../../src/multifat/models/cp_methods/mgse_zhu.py); MGSE_Zhu |
+| Automated tests | [tests/methods/test_mgse_zhu.py](../../tests/methods/test_mgse_zhu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Eq. (12) assumes the normal strain amplitude on the maximum shear strain plane equals the axial one (Eq. 8); the model evaluates the real plane strain, so under fully reversed tension MGSE is 0.8-0.9 of its torsional value at the same life (kept as printed, d131). k_MGSE from the elastic part of Eq. (12) over 1e4-2e6 cycles (repository convention). |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Life benchmarks of Figs. 5-9 (strain-life curves, not the elastic master curve) are not reproduced. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | source_review; Original source checked (d131); remaining gap: life benchmarks of the paper. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_MGSE_ZHU; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_MGSE_ZHU.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_ZHU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_ZHU%5D+Zhu+weighted+generalized+strain+energy) (no live Issue linked) |
+
+### I_MSWT
+
+**Scalar modified SWT reported by Zhu (2018)** — Shun-Peng Zhu, Zheng-Yong Yu, José Correia, Abílio De Jesus, Filippo Berto (2018)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | a_MSWT*sigma_max*epsilon_a+(1-a_MSWT)*tau_a*gamma_a |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | a_MSWT optional (default 0.5) |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Requires review; source_completeness_unestablished |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures). |
+| Python implementation | [src/multifat/models/cp_methods/mswt.py](../../src/multifat/models/cp_methods/mswt.py); MSWT |
+| Automated tests | [tests/methods/test_mswt.py](../../tests/methods/test_mswt.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15). |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_MSWT; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_MSWT.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MSWT+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MSWT%5D+Scalar+modified+SWT+reported+by+Zhu+%282018%29) (no live Issue linked) |
+
+### I_MKBM
+
+**Li modified Kandil–Brown–Miller** — Jing Li, Zhong-ping Zhang, Qiang Sun, Chun-wang Li (2011)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Strain based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Multiaxial fatigue life prediction for various metallic materials based on the critical plane approach, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2010.07.003 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | gamma_a+(1+sigma_max/Sy)*epsilon_a |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | Sy |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Requires review; source_completeness_unestablished |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures. |
+| Python implementation | [src/multifat/models/cp_methods/mkbm.py](../../src/multifat/models/cp_methods/mkbm.py); MKBM |
+| Automated tests | [tests/methods/test_mkbm.py](../../tests/methods/test_mkbm.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. Add an independently calculated original-paper case before declaring complete. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Source reproduction and plane rule not fully established; no cyclic plasticity input from importer. Add an independently calculated original-paper case before declaring complete. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_MKBM; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_MKBM.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MKBM+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MKBM%5D+Li+modified+Kandil%E2%80%93Brown%E2%80%93Miller) (no live Issue linked) |
+
+### I_LIU2021
+
+**Liu et al. (2021) modified shear amplitude** — Jianhui Liu, Yong Ran, Yaobing Wei, Zhen Zhang (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Strain based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A critical plane-based multiaxial fatigue life prediction method considering the material sensitivity and the shear stress, International Journal of Pressure Vessels and Piping |
+| DOI | https://doi.org/10.1016/j.ijpvp.2021.104532 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | Modified shear-amplitude damage parameter, maximum-shear plane |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | E, Su, nu, tau_f optional; estimate requires Su |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Requires review; source_completeness_unestablished |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Python implementation | [src/multifat/models/cp_methods/liu2021.py](../../src/multifat/models/cp_methods/liu2021.py); Liu2021 |
+| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Original Eq. (27), normal strain/range interpretation and plane rule require full-source review. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Original Eq. (27), normal strain/range interpretation and plane rule require full-source review. Add an independently calculated original-paper case before declaring complete. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Original Eq. (27), normal strain/range interpretation and plane rule require full-source review. Add an independently calculated original-paper case before declaring complete. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_LIU2021; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_LIU2021.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_LIU2021+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_LIU2021%5D+Liu+et+al.+%282021%29+modified+shear+amplitude) (no live Issue linked) |
+
+### I_LI
+
+**Li et al. (2021) improved strain energy density** — Jing Li, Xin Wang, Ruo-tian Li, Yuan-ying Qiu (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Multiaxial fatigue life prediction for metals by means of an improved strain energy density-based critical plane criterion, European Journal of Mechanics - A/Solids |
+| DOI | https://doi.org/10.1016/j.euromechsol.2021.104353 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | (tau_a+norm(mean shear))*gamma_a+L_LI*sigma_max*epsilon_a |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | L_LI optional (default 1) |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Requires review; source_completeness_unestablished |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear. |
+| Python implementation | [src/multifat/models/cp_methods/li.py](../../src/multifat/models/cp_methods/li.py); LI |
+| Automated tests | [tests/methods/test_li.py](../../tests/methods/test_li.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25). |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_LI; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_LI.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_LI+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_LI%5D+Li+et+al.+%282021%29+improved+strain+energy+density) (no live Issue linked) |
+
+### I_GSE
+
+**Ince–Glinka generalized strain energy** — Ayhan Ince, Grzegorz Glinka (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | Elastic/plastic shear and normal energy sum, maximum damage plane |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | E, nu |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Python implementation | [src/multifat/models/cp_methods/gse.py](../../src/multifat/models/cp_methods/gse.py); GSE |
+| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Scalar form checked through Yu Eq. (3); imported elastic histories give zero plastic contribution. General stabilized loops not imported. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_GSE; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_GSE+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_GSE%5D+Ince%E2%80%93Glinka+generalized+strain+energy) (no live Issue linked) |
+
+### I_GSA
+
+**Ince–Glinka generalized strain amplitude** — Ayhan Ince, Grzegorz Glinka (2014)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Strain based; Critical plane |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2013.10.007 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | Stress-normalized elastic amplitudes plus plastic amplitudes |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | E, nu, sigma_f, tau_f optional; empirical fallback if missing |
+| Output | Damage parameter; empirical fitted life only where curve inversion is valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Python implementation | [src/multifat/models/cp_methods/gsa.py](../../src/multifat/models/cp_methods/gsa.py); GSA |
+| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Scalar form checked through Yu Eq. (4); measured strength coefficients optional; empirical steel/von-Mises fallbacks are not measured properties. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_GSA; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_GSA+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_GSA%5D+Ince%E2%80%93Glinka+generalized+strain+amplitude) (no live Issue linked) |
+
+### I_CAIM
+
+**Critical–integral approach (CAIM)** — Stephan André Böhme, Jan Papuga, Hans Lange (2026)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Integral and hybrid; Critical plane, Stress based |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Decoupling Amplitude and Mean Stress Effects in Multiaxial Fatigue: A Critical–Integral Approach, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/ffe.70244 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | Critical-plane amplitude maximum plus sphere-average mean-stress term |
+| Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
+| Inputs / material parameters | Sigm1, Taum1, Sig0 / Tau0, or documented estimates using Su |
+| Output | Dimensionless fatigue-limit utilization; optional empirical fitted life |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_caim.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. Independent dense angular calculation of supplied MATLAB equations; not experimental validation. |
+| Python implementation | [src/multifat/models/integral_methods/caim.py](../../src/multifat/models/integral_methods/caim.py); CAIM |
+| Automated tests | [tests/test_caim.py](../../tests/test_caim.py) |
+| Limitations | Single harmonic; numerical multi-start maximum refinement; 24x48 quadrature; MATLAB grid not reproduced exactly; R=0 estimates documented. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
+| Provenance / prior status | I_CAIM; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_CAIM+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_CAIM%5D+Critical%E2%80%93integral+approach+%28CAIM%29) (no live Issue linked) |
+
 ### I_CARSPA
 
 **Carpinteri–Spagnoli** — A CARPINTERI, A SPAGNOLI (2001)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial high-cycle fatigue criterion for hard metals, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/s0142-1123(00)00075-x |
@@ -202,13 +607,116 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_CARSPA.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_CARSPA+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_CARSPA%5D+Carpinteri%E2%80%93Spagnoli) (no live Issue linked) |
 
+### I_DANGVAN
+
+**Dang Van** — Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent; tags=mesoscopic |
+| Legacy primary / secondary family | Mesoscopic and damage;  |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722 |
+| DOI | No verified original DOI available |
+| Reference evidence | Original source has no verified DOI in registry |
+| Formulation evidence | Checked against the source PDF in Phase 2 (2026-10-17); see docs/method-audit.md |
+| Principle | Dang Van criterion in the form restated by Böhme, Papuga & Lange (2026) Eq. (3): kappa max tau_a + (3 - 1.5 kappa) sigma_H,max, kappa = s_-1/t_-1 |
+| Loading scope | Single-frequency harmonic CA, proportional and phase-shifted NP; MCC shear amplitude per plane. |
+| Inputs / material parameters | Sigm1, Taum1. |
+| Output | Damage parameter; fitted life where valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_dangvan.py: Böhme et al. (2026) Eq. (16) closed forms and Table 4 DV statistics over 18 cases (Max and SD within 0.07 of print). |
+| Python implementation | [src/multifat/models/cp_methods/dangvan.py](../../src/multifat/models/cp_methods/dangvan.py); DangVan |
+| Automated tests | [tests/methods/test_dangvan.py](../../tests/methods/test_dangvan.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Documented variant: Dang Van (1993, 1999) defines the criterion through mesoscopic shakedown without closed-form a, b; this is the Papuga-Halama / Böhme 2026 calibration. 24x48 sphere grid with pattern refinement. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | possible_or_related_source; [EXT07](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Reference retrieval action | Traceable citation or source lead is recorded without a verified original DOI. Obtain and confirm the original formulation; a missing DOI alone does not rule out implementation. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | I_DANGVAN; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_DANGVAN.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_DANGVAN+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_DANGVAN%5D+Dang+Van) (no live Issue linked) |
+
+### I_ZHU_EDP
+
+**Zhu equivalent damage parameter** — Haipeng Zhu, Hao Wu, Yingya Lu, Zheng Zhong (2019)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; disabled; source retained |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A novel energy-based equivalent damage parameter for multiaxial fatigue life prediction, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2018.11.025 |
+| Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Inherited repository audit, not repeated |
+| Principle | Zhu et al. (2019), A novel energy-based equivalent damage parameter for multiaxial fatigue life prediction |
+| Loading scope | No currently supported executable scope; archived proxy must not be used. |
+| Inputs / material parameters | Physical stabilized stress/strain cycle; actual elastoplastic work W0, published NP path factor and material calibration |
+| Output | Damage parameter; fitted life where valid |
+| Implementation / evidence | Partially implemented; known_essential_gaps |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_zhu_edp.py: kernel special cases stated on p.14 (uniaxial, pure shear, 45-degree path misprint) and a circular path. |
+| Python implementation | [src/multifat/models/energy_based_methods/zhu_edp.py](../../src/multifat/models/energy_based_methods/zhu_edp.py); ZhuEDP |
+| Automated tests | [tests/methods/test_zhu_edp.py](../../tests/methods/test_zhu_edp.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Eq. (23) needs the measured non-proportional factor F_NP (Eq. 22, stabilised stress amplitudes) and the uniaxial elastoplastic work dW_0 (cyclic-curve constants H_c, h_c); the workbook has elastic tensors only. The Eq. (19)-(23) kernel is implemented with explicit inputs. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Provide stabilised stress responses and cyclic-curve constants per material, then wire the kernel into the case-level model. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | repair; Kernel implemented; the case-level model stays disabled until stabilised stresses and cyclic-curve constants are available. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | I_ZHU_EDP; Previously attempted, disabled |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/I_ZHU_EDP.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_ZHU_EDP+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_ZHU_EDP%5D+Zhu+equivalent+damage+parameter) (no live Issue linked) |
+
+### N03
+
+**Papadopoulos, specified 2001 formulation** — I Papadopoulos (2001)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent; tags=mesoscopic |
+| Legacy primary / secondary family | Integral and hybrid;  |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Long life fatigue under multiaxial loading, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/s0142-1123(01)00059-7 |
+| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Papadopoulos (2001) Eqs. (10), (14)-(25), (39)-(58) and Papadopoulos (1999, CISM 392) Eqs. (4.11)-(4.13), (5.17)-(5.22), (5.46) on the PDFs (2026-10-17) |
+| Principle | Generalised shear stress amplitude T_a (RMS over the lines of a plane of the resolved shear amplitude), maximised over planes, plus maximum hydrostatic stress; multiaxial S-N curve through the iso-life planes of Eq. (39)-(41). |
+| Loading scope | Single-frequency harmonic CA, proportional and phase-shifted NP; T_a^2 = \|t_s\|^2 + \|t_c\|^2 exact for a single harmonic; sigma_H,m below gamma/alpha. |
+| Inputs / material parameters | Sigm1, Taum1. |
+| Output | Equivalent torsion amplitude gamma_N / t_-1 (Eq. 41); fitted life where valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_papadopoulos.py: 2001 closed forms Eqs. (14), (15), (20), (21), Eq. (10) by quadrature, Eq. (54)/(58) coefficients and the Eq. (55) bending S-N curve; the 1999 volumetric form against CISM Tables 1-4 (23 tests) and the Papadopoulos et al. (1997) Table 1 column (36/43 rows to print precision, 7 strict xfails). |
+| Python implementation | [src/multifat/models/integral_methods/papadopoulos.py](../../src/multifat/models/integral_methods/papadopoulos.py); Papadopoulos |
+| Automated tests | [tests/methods/test_papadopoulos.py](../../tests/methods/test_papadopoulos.py) |
+| Limitations | The 2001 paper prints no per-test values (figures only). Eq. (46) and CISM Eq. (5.19) carry misprints (see docs/method-audit.md). The 1999 volumetric form is provided as a tested function, not a registered model. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | possible_or_related_source; [EXT07](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext07); not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. BP sphere quadrature and projection helpers; preserve source-specific weights. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | N03; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/N03.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N03+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN03%5D+Papadopoulos%2C+specified+2001+formulation) (no live Issue linked) |
+
 ### N04
 
 **Modified Wöhler Curve Method / Susmel–Lazzarin** — L. Susmel, P. Lazzarin (2002)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A bi‐parametric Wöhler curve for high cycle multiaxial fatigue assessment, Fatigue & Fracture of Engineering Materials & Structures |
 | DOI | https://doi.org/10.1046/j.1460-2695.2002.00462.x |
@@ -241,7 +749,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial high-cycle fatigue failure and life prediction based on critical plane method, International Journal of Damage Mechanics |
 | DOI | https://doi.org/10.1177/10567895221091308 |
@@ -274,7 +783,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | An improved multiaxial high-cycle fatigue criterion based on critical plane approach, Fatigue & Fracture of Engineering Materials & Structures |
 | DOI | https://doi.org/10.1111/j.1460-2695.2010.01523.x |
@@ -307,7 +817,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=unclassified; NP=unclassified |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A sectional critical plane model for multiaxial high‐cycle fatigue life prediction, Fatigue & Fracture of Engineering Materials & Structures |
 | DOI | https://doi.org/10.1111/ffe.13386 |
@@ -340,7 +851,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A stress-based multiaxial high-cycle fatigue damage criterion, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2005.04.014 |
@@ -373,7 +885,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A multiaxial fatigue damage function, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2006.04.003 |
@@ -406,7 +919,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent; tags=native_life |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial high-cycle fatigue criterion and life prediction for metals, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2005.01.003 |
@@ -439,7 +953,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial high-cycle fatigue life prediction model considering mean shear stress effect under constant and variable amplitude loading, Theoretical and Applied Fracture Mechanics |
 | DOI | https://doi.org/10.1016/j.tafmec.2017.10.007 |
@@ -472,7 +987,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane;  |
+| Taxonomy | approach=critical_plane; quantity=unclassified; NP=unclassified |
+| Legacy primary / secondary family | Critical plane;  |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A deviatoric tensile-based critical plane model to predict peak/mean normal stress effects in multiaxial fatigue, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2021.106615 |
@@ -499,13 +1015,286 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N25+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN25%5D+A90%28T%29+deviatoric+tensile+critical-plane+model) (no live Issue linked) |
 
+### N26
+
+**Kujawski negative-mean-stress modified SWT (mSWT)** — Daniel Kujawski (2021)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based;  |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | An interpretation and modification of the SWT function, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/ffe.13488 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Kujawski (2021) Eqs. (9)-(13b) and Figs. 5-11 on the PDF (2026-11-06) |
+| Principle | W_D = (sigma_max + \|sigma_m\|/3) eps_a for sigma_m < 0, SWT sigma_max eps_a for sigma_m >= 0; repository critical-plane extension as SWT (plane of maximum normal strain range). |
+| Loading scope | Paper: uniaxial CA. Repository (maintainer decision): SWT critical-plane extension, CA P/NP, any mean stress; identical to SWT without a compressive normal mean. |
+| Inputs / material parameters | E, nu (elastic strains); no criterion constant. |
+| Output | Damaging energy density W_D (MPa); life via the shared master curve |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_kujawski2021.py: closed forms of Eqs. (11a)-(13b), SWT identity without compressive mean; the paper prints figures only (no table to reproduce). |
+| Python implementation | [src/multifat/models/cp_methods/kujawski2021.py](../../src/multifat/models/cp_methods/kujawski2021.py); Kujawski2021 |
+| Automated tests | [tests/methods/test_kujawski2021.py](../../tests/methods/test_kujawski2021.py) |
+| Limitations | Uniaxial in the source; the multiaxial plane rule is a repository choice. Applied mean stress used instead of a stabilised one; elastic strains. Bracket clipped at zero. Figures not reproduced. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Independent validation on compressive-mean multiaxial data. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Low |
+| Provenance / prior status | N26; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N26+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN26%5D+Kujawski+negative-mean-stress+modified+SWT+%28mSWT%29) (no live Issue linked) |
+
+### N27
+
+**Wu–Hu–Song (WHS)** — #28 Wu et al. (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based;  |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Original not individually verified; review/comparator citation: #28 Wu et al. (2017) |
+| DOI | No verified original DOI available |
+| Reference evidence | Original publication/edition not yet verified; no comparator DOI substituted |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | Coupled shear and tensile damage on maximum-shear plane; CA, DP/L. |
+| Loading scope | Coupled shear and tensile damage on maximum-shear plane; CA, DP/L. |
+| Inputs / material parameters | S/Eps; calibrated WHS coefficient and appropriate strain-life data. |
+| Output | Coupled shear and tensile damage on maximum-shear plane; CA, DP/L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Explicit shear/tensile coupling; do not reuse k_FS without proof of equivalence. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | New coefficient calibration; prescribed cyclic strains if inelastic; native life law. |
+| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. New coefficient calibration; prescribed cyclic strains if inelastic; native life law. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | N27; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N27+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN27%5D+Wu%E2%80%93Hu%E2%80%93Song+%28WHS%29) (no live Issue linked) |
+
+### N28
+
+**Modified Wu–Hu–Song (MWHS)** — ZR Wu, X Li, L Fang, YD Song (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent |
+| Legacy primary / secondary family | Strain based;  |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Evaluation of multiaxial fatigue life prediction criteria for Ni-based superalloy GH4169, Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science |
+| DOI | https://doi.org/10.1177/0954406217708214 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Wu, Li, Fang & Song (2017) Eqs. (13)-(19) and Fig. 14 on the PDF (2026-11-05) |
+| Principle | gamma_a + 1/2 (1 + sigma_n,max/sigma_y) sqrt(sigma_n,max d_eps_n / E) on the maximum shear strain plane (Eq. 19). |
+| Loading scope | CA, proportional and phase-shifted; longest-chord shear range; workbook elastic strains (source: measured LCF strains). |
+| Inputs / material parameters | Sy, E, nu. |
+| Output | Strain damage parameter; fitted life via the shared master curve where valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_mwhs.py: Fig. 14(a) at seven phase angles within 2 %, Fig. 14(b) 0-75 deg within 5 % (90 deg strict xfail); elastic closed forms. Life results are figures only. tests/test_pipeline.py: torsion design set (design_loading = 'torsion'). |
+| Python implementation | [src/multifat/models/cp_methods/mwhs.py](../../src/multifat/models/cp_methods/mwhs.py); MWHS |
+| Automated tests | [tests/methods/test_mwhs.py](../../tests/methods/test_mwhs.py) |
+| Limitations | Proposed for LCF with measured elastic-plastic strains; workbook strains are elastic. Master curve fitted on the pure torsion R = -1 failures, as the source's torsional strain-life curve (single power law, no plastic term). Fig. 14b at 90 deg not reproduced. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Medium |
+| Provenance / prior status | N28; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N28+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN28%5D+Modified+Wu%E2%80%93Hu%E2%80%93Song+%28MWHS%29) (no live Issue linked) |
+
+### N29
+
+**Original Kandil–Brown–Miller (KBM)** — #28 Wu et al. (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based;  |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Original not individually verified; review/comparator citation: #28 Wu et al. (2017) |
+| DOI | No verified original DOI available |
+| Reference evidence | Original publication/edition not yet verified; no comparator DOI substituted |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | Shear/normal strain combination with its own plane rule and calibration; CA, DP/L. |
+| Loading scope | Shear/normal strain combination with its own plane rule and calibration; CA, DP/L. |
+| Inputs / material parameters | Eps; KBM material coefficient and strain-life data. |
+| Output | Shear/normal strain combination with its own plane rule and calibration; CA, DP/L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Useful original benchmark; MKBM in the repository is not identical. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Original parameter/plane definition and life solver; genuine total strains for elastoplastic use. |
+| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Original parameter/plane definition and life solver; genuine total strains for elastoplastic use. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Low |
+| Provenance / prior status | N29; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N29+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN29%5D+Original+Kandil%E2%80%93Brown%E2%80%93Miller+%28KBM%29) (no live Issue linked) |
+
+### N30
+
+**Normalized energy critical-plane parameter** — A Varvani-Farahani (2000)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based;  |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A new energy-critical plane parameter for fatigue life assessment of various metallic materials subjected to in-phase and out-of-phase multiaxial fatigue loading conditions, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/s0142-1123(00)00002-5 |
+| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | Tensile/shear energy contributions normalized by fatigue properties; CA P/NP, L. |
+| Loading scope | Tensile/shear energy contributions normalized by fatigue properties; CA P/NP, L. |
+| Inputs / material parameters | S/Eps; axial/shear strength and ductility coefficients; mean normal stress. |
+| Output | Tensile/shear energy contributions normalized by fatigue properties; CA P/NP, L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Different normalization and physical plane choice from GSE/GSA. Plastic response must be supplied, not synthesized. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Published Mohr-circle/plane construction, coefficient fields already partly supported, native life relation. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Published Mohr-circle/plane construction, coefficient fields already partly supported, native life relation. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | N30; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N30+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN30%5D+Normalized+energy+critical-plane+parameter) (no live Issue linked) |
+
+### N31
+
+**Load-path-sensitive modified fatigue parameter** — Qing-Yun Deng, Shun-Peng Zhu, Xiaopeng Niu, Grzegorz Lesiuk, Wojciech Macek, Qingyuan Wang (2023)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=explicit |
+| Legacy primary / secondary family | Strain based;  |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Load path sensitivity and multiaxial fatigue life prediction of metals under non-proportional loadings, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2022.107281 |
+| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | NP sensitivity correction coupled to a CP strain damage parameter; CA with prescribed stabilized response, DP/L. |
+| Loading scope | NP sensitivity correction coupled to a CP strain damage parameter; CA with prescribed stabilized response, DP/L. |
+| Inputs / material parameters | S/Eps; fatigue strength/yield properties, NP sensitivity and strain-life calibration. |
+| Output | NP sensitivity correction coupled to a CP strain damage parameter; CA with prescribed stabilized response, DP/L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Adds an explicit NP sensitivity measure. No claim that elastic strain alone reproduces plastic-hardening tests. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Validate review's claimed correlation-based factor against original; path integration and native life mapping. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Validate review's claimed correlation-based factor against original; path integration and native life mapping. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | N31; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N31+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN31%5D+Load-path-sensitive+modified+fatigue+parameter) (no live Issue linked) |
+
+### N45
+
+**Linear normal/shear critical-plane equivalent-stress variants** — Aleksander Karolczuk, Marta Kurek, Tadeusz Łagoda (2015)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Specialized;  |
+| Record / counting | bundle; Unresolved comparator variants; check equivalence with existing plane criteria. |
+| Reference | FATIGUE LIFE OF ALUMINIUM ALLOY 6082 T6 UNDER CONSTANT AND VARIABLE AMPLITUDE BENDING WITH TORSION, Journal of Theoretical and Applied Mechanics |
+| DOI | https://doi.org/10.15632/jtam-pl.53.2.421 |
+| Reference evidence | Exact-title Crossref metadata checked; inherited prior-review method attribution; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | Published maximum-normal, maximum-shear and Carpinteri-related linear combinations; proportional zero-mean CA first, L. |
+| Loading scope | Published maximum-normal, maximum-shear and Carpinteri-related linear combinations; proportional zero-mean CA first, L. |
+| Inputs / material parameters | S; bending/torsion curves and B/K calibration. |
+| Output | Published maximum-normal, maximum-shear and Carpinteri-related linear combinations; proportional zero-mean CA first, L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Reproduces the study's comparison cases. Its VA counting branch is C for the present application. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | not_individually_searched; not integrated or independently validated |
+| Missing tasks | Exact plane/variant selection and material constants; compare analytically with Matake before retaining an equivalent duplicate. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | identity_or_relationship_review; Unresolved comparator variants; check equivalence with existing plane criteria. Exact plane/variant selection and material constants; compare analytically with Matake before retaining an equivalent duplicate. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Low |
+| Provenance / prior status | N45; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N45+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN45%5D+Linear+normal%2Fshear+critical-plane+equivalent-stress+variants) (no live Issue linked) |
+
+### N46
+
+**Wang–Brown strain-based assessment, selected original version** — Unnumbered Ghuge et al. (2023)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based;  |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Original not individually verified; review/comparator citation: Unnumbered Ghuge et al. (2023) |
+| DOI | No verified original DOI available |
+| Reference evidence | Original publication/edition not yet verified; no comparator DOI substituted |
+| Formulation evidence | Prior-review preliminary; obtain original paper before coding |
+| Principle | Critical-plane strain assessment for a prescribed stabilized CA cycle, L. |
+| Loading scope | Critical-plane strain assessment for a prescribed stabilized CA cycle, L. |
+| Inputs / material parameters | S/Eps; relevant Wang–Brown parameters and strain-life data. |
+| Output | Critical-plane strain assessment for a prescribed stabilized CA cycle, L. |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; See prior feasibility assessment |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Broader strain-based benchmark. Not the Wang–Brown cycle-counting algorithm used by Tao. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | possible_or_related_source; [EXT10](../../docs/EXTERNAL_IMPLEMENTATIONS.md#ext10); not integrated or independently validated |
+| Missing tasks | Identify cited original version; input stabilized strains and implement its normal-range/mean correction and life relation. |
+| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Identify cited original version; input stabilized strains and implement its normal-range/mean correction and life relation. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Low |
+| Provenance / prior status | N46; Already reviewed, not implemented |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=N46+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BN46%5D+Wang%E2%80%93Brown+strain-based+assessment%2C+selected+original+version) (no live Issue linked) |
+
 ### R01
 
 **Original Carpinteri–Spagnoli** — A CARPINTERI, A SPAGNOLI (2001)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Restoration / stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Critical plane; Restoration / stress critical plane |
 | Record / counting | related_publication; Additional source/scope for I_CARSPA; no additional method count. |
 | Reference | Multiaxial high-cycle fatigue criterion for hard metals, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/s0142-1123(00)00075-x |
@@ -538,7 +1327,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Restoration / stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified; tags=mesoscopic |
+| Legacy primary / secondary family | Critical plane; Restoration / stress critical plane |
 | Record / counting | related_publication; Additional source/scope for I_DANGVAN; no additional method count. |
 | Reference | Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l’Armement 47, 647–722 |
 | DOI | No verified original DOI available |
@@ -571,7 +1361,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Restoration / stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Critical plane; Restoration / stress critical plane |
 | Record / counting | related_scope; Restoration/variant note, not a separate confirmed implementation. |
 | Reference | On the Influence of Mean Shear Stress on Multiaxial High Cycle Fatigue of Metallic Materials, Materials Research |
 | DOI | https://doi.org/10.1590/1980-5373-mr-2020-0319 |
@@ -604,7 +1395,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Stress critical plane |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Two new multiaxial criteria for high cycle fatigue computation, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2007.02.015 |
@@ -637,7 +1429,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Critical plane; Stress critical plane |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Mean stress effect in multiaxial fatigue limit criteria, Archive of Applied Mechanics |
 | DOI | https://doi.org/10.1007/s00419-018-1421-7 |
@@ -670,7 +1463,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane / native life |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent; tags=native_life |
+| Legacy primary / secondary family | Critical plane; Stress critical plane / native life |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | Multiaxial fatigue criterion based on parameters from torsion and axial S-N curve, Frattura ed Integrità Strutturale |
 | DOI | https://doi.org/10.3221/igf-esis.37.20 |
@@ -697,104 +1491,379 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G06+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG06%5D+Margetin%E2%80%93%C4%8Eurka%E2%80%93Chmelko+%28MDC%29) (no live Issue linked) |
 
-### G10
+### G14
 
-**Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion** — Mikel Abasolo, Luis Pallares-Santasmartas, Martin Eizmendi (2024)
+**Glinka–Shen–Plumtree energy criterion** — G. Glinka, G. Shen, A. Plumtree (1995)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane |
-| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | A New Critical Plane Multiaxial Fatigue Criterion with an Exponent to Account for High Mean Stress Effect, Metals |
-| DOI | https://doi.org/10.3390/met14090964 |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based; Energy critical plane |
+| Record / counting | overlap_review; Equation-level overlap with GSE/GSA unresolved; do not count as distinct yet. |
+| Reference | A MULTIAXIAL FATIGUE STRAIN ENERGY DENSITY PARAMETER RELATED TO THE CRITICAL FRACTURE PLANE, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/j.1460-2695.1995.tb00140.x |
 | Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Preliminary; full equation-level verification pending |
-| Principle | Material-dependent exponent adjusts the high-mean-stress response. |
-| Loading scope | CA with high means; NP scope to confirm from full paper |
-| Inputs / material parameters | Stress cycle; strength data and exponent calibration |
-| Output | Fatigue strength / damage index |
+| Principle | Strain-energy-density parameter associated with a fracture plane. |
+| Loading scope | CA P/NP with supplied cyclic response |
+| Inputs / material parameters | Synchronized stress and stabilized total strain; strain-life properties |
+| Output | Energy damage parameter / native life calibration |
 | Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Original article examples; high positive mean limits |
+| Validation / evidence | not_tested; Original proportional and out-of-phase examples |
 | Python implementation | None;  |
 | Automated tests | None for this candidate |
-| Limitations | 2024 criterion; not identical to reviewed 2018 modified Marin formulation |
+| Limitations | Distinct source from implemented Ince–Glinka GSE/GSA; equation equivalence check before coding Compare equations with active GSE/GSA |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | not_individually_searched; not integrated or independently validated |
+| Missing tasks | Total-strain input and exact energy/plane definitions |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | identity_or_relationship_review; Previously selected in the 23-entry research shortlist; held outside the published 22-entry sequence because equation-level overlap with GSE/GSA is unresolved. It remains a source-review opportunity, not an asserted duplicate. Total-strain input and exact energy/plane definitions |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | G14; New candidate; equation-level overlap unresolved |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G14+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG14%5D+Glinka%E2%80%93Shen%E2%80%93Plumtree+energy+criterion) (no live Issue linked) |
+
+### G15
+
+**Liu virtual strain energy (VSE modes I/II)** — KC Liu (1993)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=emergent |
+| Legacy primary / secondary family | Energy based; Energy / fracture mode |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A Method Based on Virtual Strain-Energy Parameters for Multiaxial Fatigue Life Prediction, Advances in Multiaxial Fatigue |
+| DOI | https://doi.org/10.1520/stp24796s |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Liu (1993) Eqs. (4)-(11) on the PDF (2026-10-18) |
+| Principle | Virtual strain energy Delta sigma_n Delta eps_n + Delta tau Delta(gamma/2) on the plane maximising its tensile (mode I, Eq. 8) or shear (mode II, Eq. 9) part. |
+| Loading scope | CA, workbook elastic strains (plastic term of Eq. 6 absent); out-of-phase via the longest-chord shear rule (paper's rules verbal). |
+| Inputs / material parameters | Stress and strain cycle (E, nu for the workbook strains). |
+| Output | Energy damage parameter (MPa); fitted life where valid |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_liu_vse.py: Eq. (11) uniaxial, mode II = half of mode I in uniaxial elastic loading, equal modes in torsion, Eq. (7) >= Eq. (8). Results in the paper are figures only. |
+| Python implementation | [src/multifat/models/cp_methods/liu_vse.py](../../src/multifat/models/cp_methods/liu_vse.py); LiuVSE |
+| Automated tests | [tests/methods/test_liu_vse.py](../../tests/methods/test_liu_vse.py) |
+| Limitations | One registry name VSE: mode I by default, mode II (Type A) with vse_mode = 2; no rule for the mode in the paper. _ext = Eq. (7) read literally. Elastic strains only. Fig. 9 printed coefficients inconsistent with the plot. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | New fitted exponent and published domain checks |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. New fitted exponent and published domain checks |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | G15; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G15+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG15%5D+Liu+virtual+strain+energy+%28VSE+modes+I%2FII%29) (no live Issue linked) |
+
+### G18
+
+**Łagoda–Macha–Będkowski critical-plane energy** — Tadeusz Łagoda, Ewald Macha, Włodzimierz Będkowski (1999)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based; Signed energy / critical plane |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A critical plane approach based on energy concepts: application to biaxial random tension-compression high-cycle fatigue regime, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/s0142-1123(99)00003-1 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Energy-based plane evaluation retains loading sign in fatigue processing. |
+| Loading scope | CA can be evaluated; original random biaxial HCF validation |
+| Inputs / material parameters | Stress/strain cycles; matching energy-life calibration |
+| Output | Energy history / fatigue life |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; Original biaxial experiments plus CA limits |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Not all Macha-family variants are independently counted |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Published sign and normal/shear combination; cycle mapping |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Published sign and normal/shear combination; cycle mapping |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
-| Provenance / prior status | G10; New distinct formulation candidate |
+| Provenance / prior status | G18; New distinct formulation candidate |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G10+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG10%5D+Abasolo%E2%80%93Pallares-Santasmartas%E2%80%93Eizmendi+exponent+criterion) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G18+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG18%5D+%C5%81agoda%E2%80%93Macha%E2%80%93B%C4%99dkowski+critical-plane+energy) (no live Issue linked) |
 
-### G33
+### G19
 
-**Zhai–Zou–Hu–Chen–Jin shakedown-constrained Walker model** — Donglin Zhai, Zongyuan Zou, Jianliang Hu, Lei Chen, Miao Jin (2026)
+**Li–Qiu–Tong–Gao virtual-SED criterion** — Jing Li, Yuan-ying Qiu, Xiao-long Tong, Lei Gao (2020)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane / shakedown |
-| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | A Shakedown‐Constrained Critical‐Plane Model for Multiaxial Fatigue‐Life Prediction Under Tension–Torsion Loading With Independent Walker Factors, Fatigue & Fracture of Engineering Materials & Structures |
-| DOI | https://doi.org/10.1111/ffe.70380 |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based; Energy critical plane |
+| Record / counting | overlap_review; Overlap with Liu VSE and active LI/GSE unresolved. |
+| Reference | A Virtual-Strain-Energy-Density-Based Critical-Plane Criterion to Multiaxial Fatigue Life Prediction, Journal of Materials Engineering and Performance |
+| DOI | https://doi.org/10.1007/s11665-020-04919-2 |
 | Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Preliminary; full equation-level verification pending |
-| Principle | Separate normal/shear Walker factors within an elastic-shakedown admissibility boundary. |
-| Loading scope | Smooth cylindrical tension–torsion CA P/NP with means |
-| Inputs / material parameters | Stress cycle; shakedown properties; normal/shear mean-stress calibration |
-| Output | Fatigue limit and finite life |
+| Principle | Critical-plane virtual-strain-energy-density life parameter. |
+| Loading scope | CA multiaxial; precise NP/mean domain requires full text |
+| Inputs / material parameters | Stress/strain cycles; fatigue coefficients specified by article |
+| Output | Fatigue life |
 | Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Published 20 material conditions; hold-out calibration tests |
+| Validation / evidence | not_tested; Article numerical examples; independent equivalence check |
 | Python implementation | None;  |
 | Automated tests | None for this candidate |
-| Limitations | 2026 research model; no general geometry/material claim |
+| Limitations | Not repository LI 2021; retain provisionally distinct pending algebraic comparison Compare equations with Liu VSE and active GSE/LI |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
-| External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Admissibility check and separately identifiable Walker coefficients |
+| External source discovery | not_individually_searched; not integrated or independently validated |
+| Missing tasks | Exact virtual energy, plane search and life calibration |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Admissibility check and separately identifiable Walker coefficients |
+| Development disposition | identity_or_relationship_review; Overlap with Liu VSE and active LI/GSE unresolved. Exact virtual energy, plane search and life calibration |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
-| Provenance / prior status | G33; New significant extension / related family |
+| Provenance / prior status | G19; New candidate; equation-level overlap unresolved |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G33+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG33%5D+Zhai%E2%80%93Zou%E2%80%93Hu%E2%80%93Chen%E2%80%93Jin+shakedown-constrained+Walker+model) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G19+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG19%5D+Li%E2%80%93Qiu%E2%80%93Tong%E2%80%93Gao+virtual-SED+criterion) (no live Issue linked) |
 
-### G43
+### G21
 
-**Xu et al. mean-stress/biaxiality modification** — Zikuan Xu, Yankun Zhu, Bin Wang, Peng Zhang, Bin Fang, Ye Yuan, Ziheng Shao, Xuezhong Gu, Hanzhong Liu, Zhefeng Zhang (2026)
+**Lu–Melendez–Martínez-Esnaola energy/plane family** — C. Lu, J. Melendez, J.M. Martínez-Esnaola (2017)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based; Energy critical plane |
 | Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
-| Reference | A Modified Multiaxial Fatigue Damage Criterion Incorporating Mean Stress and Stress Biaxiality Effects in High‐Cycle Fatigue, Fatigue & Fracture of Engineering Materials & Structures |
-| DOI | https://doi.org/10.1111/ffe.70379 |
+| Reference | Fatigue damage prediction in multiaxial loading using a new energy-based parameter, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2017.07.018 |
 | Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Preliminary; full equation-level verification pending |
-| Principle | Modified fatigue criterion including mean stress and biaxiality. |
-| Loading scope | CA HCF; specific NP coverage provisional |
-| Inputs / material parameters | Stress cycles; original material/calibration parameters |
+| Principle | Energy parameter and subsequent plane-definition developments. |
+| Loading scope | CA P/NP stress/strain cycles |
+| Inputs / material parameters | Synchronized stress/strain cycles; life calibration |
+| Output | Damage parameter / fatigue life |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; 2017 paper reports 10 materials and 33 paths |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | 2017/2018 related developments grouped; not automatically the reviewed 2021 MFS formulation |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Original shear-energy equivalent and plane rule |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Original shear-energy equivalent and plane rule |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | G21; New significant extension / related family |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G21+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG21%5D+Lu%E2%80%93Melendez%E2%80%93Mart%C3%ADnez-Esnaola+energy%2Fplane+family) (no live Issue linked) |
+
+### G22
+
+**Modified Manson–Coffin Curve Method (MMCCM)** — Yingyu Wang, Luca Susmel (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=emergent; tags=native_life |
+| Legacy primary / secondary family | Strain based; Strain critical plane / native life |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | The Modified Manson–Coffin Curve Method to estimate fatigue lifetime under complex constant and variable amplitude multiaxial fatigue loading, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2015.10.005 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Wang & Susmel (2016) Eqs. (1)-(8) on the PDF (2026-10-18) |
+| Principle | Manson-Coffin curve with constants interpolated in rho = sigma_n,max/tau_a on the maximum shear strain amplitude plane (largest rho among ties). |
+| Loading scope | CA, single-harmonic NP via the longest-chord shear rule; workbook elastic strains. |
+| Inputs / material parameters | E, nu, sigma_f, epsilon_f, b_fat, c_fat, tau_f, gamma_f, b0, c0 (no estimation fallback); optional nu_p (default 0.5). |
+| Output | Native life N_f (Eq. 2, bisection); damage parameter 1/N_f |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_mmccm.py: Eq. (2) reduces to Eqs. (3), (4) at rho = 1, 0; Eqs. (7)-(8) interpolation; life inversion; plane search and largest-rho tie rule; Table 1 Eq. (25) estimate (450.3 vs printed 451). Predictions are figures only. |
+| Python implementation | [src/multifat/models/cp_methods/mmccm.py](../../src/multifat/models/cp_methods/mmccm.py); MMCCM |
+| Automated tests | [tests/methods/test_mmccm.py](../../tests/methods/test_mmccm.py) |
+| Limitations | Strain-life constants absent from the current workbooks (runs stop with an explicit error; Phase 3). No rho cut-off in the paper; past a pole of Eqs. (7)-(8) the damage is infinite; no _ext variant. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | G22; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G22+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG22%5D+Modified+Manson%E2%80%93Coffin+Curve+Method+%28MMCCM%29) (no live Issue linked) |
+
+### G23
+
+**Morel mesoscopic constant-amplitude life model** — F Morel (1998)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent; tags=mesoscopic, native_life |
+| Legacy primary / secondary family | Mesoscopic and damage; Mesoscopic |
+| Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A FATIGUE LIFE PREDICTION METHOD BASED ON A MESOSCOPIC APPROACH IN CONSTANT AMPLITUDE MULTIAXIAL LOADING, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1046/j.1460-2695.1998.00452.x |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Checked against Morel (1998) Eqs. (9)-(11), (27)-(38) and the worked example on the PDF (2026-10-17) |
+| Principle | Endurance T_S + a P_max <= b (Eqs. 9-11), limit loading T_Slim (Eq. 33), phase coefficient H = T_S/C_A (Eq. 35) and native life N = p ln(C_A/(C_A - tau_lim)) + q tau_lim/(C_A - tau_lim) - r/C_A (Eq. 38). |
+| Loading scope | Single-frequency harmonic CA; mean stress through P_max; p, q, r fitted on the uniaxial R = -1 design tests above the Morel limit |
+| Inputs / material parameters | Sigm1, Taum1; p, q, r fitted by the run (least squares on relative life error). |
+| Output | Damage T_S/T_Slim (= Papadopoulos 2001 index) with the universal fit; native life Eq. (38) in Nf_native |
+| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
+| Validation / evidence | reference_examples_reproduced; tests/methods/test_morel.py: worked example p.252-253 (T_S, a, T_Slim; b = 775 misprint; C_A 285.0 vs printed 282 strict xfail), T_S/T_Slim = Papadopoulos 2001 Eq. (41), Eq. (38) and its least-squares fit. p, q, r are not printed, so no published life is reproduced. |
+| Python implementation | [src/multifat/models/integral_methods/morel.py](../../src/multifat/models/integral_methods/morel.py); Morel |
+| Automated tests | [tests/methods/test_morel.py](../../tests/methods/test_morel.py) |
+| Limitations | p, q, r are not printed in the paper; the repo fits them on the design tests (objective not stated in the source). Tests below the Morel limit have infinite native life. Damage parameter duplicates PAPADOPOULOS. |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
+| Provenance / prior status | G23; Already implemented, active |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G23+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG23%5D+Morel+mesoscopic+constant-amplitude+life+model) (no live Issue linked) |
+
+### G40
+
+**Shang–Wang critical-plane damage model** — D.-G. Shang, D.-J. Wang (citing records; Crossref incomplete) (1998)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based; Strain / critical plane |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A new multiaxial fatigue damage model based on the critical plane approach, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/s0142-1123(97)00123-0 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Critical-plane multiaxial fatigue damage parameter. |
+| Loading scope | CA P/NP supplied response; mean treatment to verify |
+| Inputs / material parameters | Cyclic stress/strain and article-specific fatigue coefficients |
 | Output | Damage parameter / life |
 | Implementation / evidence | Not implemented; preliminary_literature_assessment |
-| Validation / evidence | not_tested; Original 2026 examples |
+| Validation / evidence | not_tested; Original 1998 examples |
 | Python implementation | None;  |
 | Automated tests | None for this candidate |
-| Limitations | New bibliographic candidate; independence remains provisional |
+| Limitations | Keep separate from Wang–Brown and Wang 2018/2022; compare algebra before implementation Crossref author truncated; cited as D.-G. Shang and D.-J. Wang in primary references |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Full-text reconstruction and comparison with existing formulas |
+| Missing tasks | Exact parameter and plane rule; native life mapping |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Full-text reconstruction and comparison with existing formulas |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Exact parameter and plane rule; native life mapping |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
-| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Low |
-| Provenance / prior status | G43; New distinct formulation candidate |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | G40; New distinct formulation candidate |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G43+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG43%5D+Xu+et+al.+mean-stress%2Fbiaxiality+modification) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G40+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG40%5D+Shang%E2%80%93Wang+critical-plane+damage+model) (no live Issue linked) |
+
+### G46
+
+**Probabilistic FS/Chaboche material-variability framework** — S.P. Zhu, S. Foletti, S. Beretta (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified; tags=probabilistic |
+| Legacy primary / secondary family | Probabilistic; Probabilistic / elastoplastic |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Probabilistic framework for multiaxial LCF assessment under material variability, International Journal of Fatigue |
+| DOI | https://doi.org/10.1016/j.ijfatigue.2017.06.019 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Propagates cyclic-response and fatigue-property variability through FS. |
+| Loading scope | CA P/NP notched LCF with stochastic material response |
+| Inputs / material parameters | Material distributions; cyclic plasticity; local stress/strain |
+| Output | Life distribution / reliability |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; Original material-variability case studies |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Distinct probabilistic workflow; active FS is reusable but not the full method |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Probabilistic constitutive pipeline and uncertainty propagation |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | deferred_major_extension; Scientifically relevant but requires major new infrastructure/data; not rejected. Probabilistic constitutive pipeline and uncertainty propagation |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Spatial/statistical data layers are currently absent. |
+| Feasibility / effort / priority | C / High (new data/model infrastructure) / Low |
+| Provenance / prior status | G46; New distinct formulation candidate |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G46+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG46%5D+Probabilistic+FS%2FChaboche+material-variability+framework) (no live Issue linked) |
+
+### G47
+
+**Gates–Fatemi revised FS normalization** — Nicholas R. Gates, Ali Fatemi (2016)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based; Strain critical plane / meaningful extension |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | Interaction of shear and normal stresses in multiaxial fatigue damage analysis, Frattura ed Integrità Strutturale |
+| DOI | https://doi.org/10.3221/igf-esis.37.22 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Normal-stress normalization uses shear stress range rather than yield strength in specified FS development. |
+| Loading scope | CA NP and high tensile means; supplied cyclic response |
+| Inputs / material parameters | Stress/strain cycle; FS-family fatigue calibration |
+| Output | Damage parameter / life |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; 2024-T3 and 7075-T651 examples in original |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Not a second independent FS base criterion; keep source-specific variant |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Exact normalization, near-zero shear guards, life mapping |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Exact normalization, near-zero shear guards, life mapping |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | G47; New significant extension / related family |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G47+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG47%5D+Gates%E2%80%93Fatemi+revised+FS+normalization) (no live Issue linked) |
+
+### G48
+
+**Sharifimehr–Fatemi normal/shear interaction extension** — Shahriar Sharifimehr, Ali Fatemi (2019)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=strain; NP=unclassified |
+| Legacy primary / secondary family | Strain based; Strain critical plane / meaningful extension |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | On the interaction of normal and shear stresses in multiaxial fatigue damage, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/ffe.13070 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Separates normal-stress contributions associated with closure and fluctuating-normal effects. |
+| Loading scope | CA designed interaction paths; broader VA scope |
+| Inputs / material parameters | Stress/strain cycles; shear fatigue and interaction calibration |
+| Output | Damage parameter / life |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; Published CA paths before VA examples |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Extension usable with shear-based CP models, not an interchangeable coefficient tweak |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Paired interaction terms and correct phase-sensitive evaluation |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Paired interaction terms and correct phase-sensitive evaluation |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | G48; New significant extension / related family |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G48+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG48%5D+Sharifimehr%E2%80%93Fatemi+normal%2Fshear+interaction+extension) (no live Issue linked) |
 
 ### G50
 
@@ -802,7 +1871,8 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress critical plane |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Critical plane; Stress critical plane |
 | Record / counting | overlap_review; Independence from existing HCF criteria unresolved. |
 | Reference | A New Multiaxial High-Cycle Fatigue Criterion Based on the Critical Plane for Ductile and Brittle Materials, Journal of Materials Engineering and Performance |
 | DOI | https://doi.org/10.1007/s11665-014-1335-7 |
@@ -829,13 +1899,82 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Related catalogue ID | None recorded |
 | GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G50+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG50%5D+Wang%E2%80%93Shang%E2%80%93Wang+ductile%2Fbrittle+HCF+criterion) (no live Issue linked) |
 
+### G52
+
+**Wei–Liu critical-plane energy model** — H. Wei, Y. Liu (2017)
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=energy; NP=unclassified |
+| Legacy primary / secondary family | Energy based; Energy critical plane |
+| Record / counting | method_candidate; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
+| Reference | A critical plane‐energy model for multiaxial fatigue life prediction, Fatigue & Fracture of Engineering Materials & Structures |
+| DOI | https://doi.org/10.1111/ffe.12614 |
+| Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
+| Formulation evidence | Preliminary; full equation-level verification pending |
+| Principle | Combined critical-plane and energy fatigue-life parameter. |
+| Loading scope | CA multiaxial prescribed stress/strain response |
+| Inputs / material parameters | Stress/strain cycles; article-specific energy/life calibration |
+| Output | Fatigue life |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; Original metallic-material cases |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | Not Wei 2020 random-spectrum Liu–Mahadevan extension or Wei 2023 ESMLP |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | no_accessible_source_identified; not integrated or independently validated |
+| Missing tasks | Source-defined plane and energy calculation |
+| Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
+| Development disposition | available_not_scheduled; Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Source-defined plane and energy calculation |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
+| Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / Medium |
+| Provenance / prior status | G52; New distinct formulation candidate |
+| Related catalogue ID | None recorded |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G52+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG52%5D+Wei%E2%80%93Liu+critical-plane+energy+model) (no live Issue linked) |
+
+### L10
+
+**QCP original 2009 Bulletin of Applied Mechanics 5(20):80–86** — Unresolved
+
+| Field | Evidence / task |
+| --- | --- |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=unclassified |
+| Legacy primary / secondary family | Specialized; Critical plane |
+| Record / counting | related_publication; Additional source/scope for G03; no additional method count. |
+| Reference | Original source unresolved |
+| DOI | No verified original DOI available |
+| Reference evidence | Unresolved — no verified original DOI assigned to this lead |
+| Formulation evidence | Bibliographic/abstract verified; full formulation not checked |
+| Principle | No original-paper DOI verified; later source G03 has verified DOI |
+| Loading scope | CA applicability to verify |
+| Inputs / material parameters | Unknown |
+| Output | Unresolved |
+| Implementation / evidence | Not implemented; preliminary_literature_assessment |
+| Validation / evidence | not_tested; Find worked original example |
+| Python implementation | None;  |
+| Automated tests | None for this candidate |
+| Limitations | No original-paper DOI verified; later source G03 has verified DOI |
+| Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
+| External source discovery | not_individually_searched; not integrated or independently validated |
+| Missing tasks | Identify primary formulation; deduplicate before classifying |
+| Reference retrieval action | Original publication/variant identity remains unresolved; current comparator/review citation is a lead. Resolve it before numerical implementation; do not guess a DOI. |
+| Development disposition | identity_or_relationship_review; Additional source/scope for G03; no additional method count. Identify primary formulation; deduplicate before classifying |
+| Roadmap rank | — |
+| Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. |
+| Feasibility / effort / priority | D / Not estimated; scope/original paper needed / Low |
+| Provenance / prior status | L10; Unresolved lead; potential overlap |
+| Related catalogue ID | [G03](../../METHODS.md#g03) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=L10+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BL10%5D+QCP+original+2009+Bulletin+of+Applied+Mechanics+5%2820%29%3A80%E2%80%9386) (no live Issue linked) |
+
 ### N58
 
 **Liu–Xie–Hao equivalent stress on the maximum shear stress amplitude plane** — Xiao-Yong Liu, Jiamiao Xie, Wenqian Hao (2025)
 
 | Field | Evidence / task |
 | --- | --- |
-| Primary / secondary family | Critical plane; Stress based |
+| Taxonomy | approach=critical_plane; quantity=stress; NP=emergent |
+| Legacy primary / secondary family | Critical plane; Stress based |
 | Record / counting | implementation; One identifiable method or scoped formulation; not a claim of independent theoretical novelty. |
 | Reference | A Multiaxial High-Cycle Fatigue Life Evaluation Model Based on the Critical Plane Method, Journal of Materials Engineering and Performance |
 | DOI | https://doi.org/10.1007/s11665-025-11163-z |

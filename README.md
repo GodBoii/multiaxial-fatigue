@@ -188,19 +188,14 @@ the calibration, and a worked example whose numbers are checked by the test suit
 
 <!-- METHOD_PROGRESS_START -->
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| Approach | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
-| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| Invariant | 16 | 0 | 14 | 0 | 0 | 30 |
+| Critical plane | 25 | 1 | 16 | 5 | 1 | 48 |
+| Integral | 6 | 0 | 1 | 0 | 0 | 7 |
+| Incremental | 0 | 0 | 4 | 0 | 0 | 4 |
+| Load path | 0 | 0 | 2 | 0 | 0 | 2 |
+| Unclassified / pending review | 0 | 0 | 28 | 0 | 0 | 28 |
 | **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 <!-- METHOD_PROGRESS_END -->
