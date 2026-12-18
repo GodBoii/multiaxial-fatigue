@@ -42,7 +42,7 @@ which equals $t_{-1}$ on McDiarmid's limit.
 - `MCD`: DP on the plane of largest $\tau_a$; ties resolved towards the larger DP.
 - `MCD_ext`: largest DP over all planes (repository variant).
 - Out-of-phase shear amplitude: half the longest chord of the shear path, the circumscribed-circle
-  radius for one harmonic (`longest_chord`) (maintainer decision, 17 November 2026; RSS before).
+  radius (`mcc`, d150; half the longest chord for one harmonic) (maintainer decision, 17 November 2026; RSS before).
 
 **Repository choices**
 

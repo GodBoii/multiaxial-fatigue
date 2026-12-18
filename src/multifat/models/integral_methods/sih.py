@@ -83,7 +83,7 @@ def plane_amplitudes(S_mean, S_sin, S_cos, normals, shear_rule: str = "longest_c
     sigma_s, tau_s = _plane_components(np.asarray(S_sin, float), normals)
     sigma_c, tau_c = _plane_components(np.asarray(S_cos, float), normals)
     ss, cc = np.sum(tau_s * tau_s, axis=1), np.sum(tau_c * tau_c, axis=1)
-    if shear_rule == "longest_chord":
+    if shear_rule in ("longest_chord", "mcc"):  # identical for one harmonic (d150)
         sc = np.sum(tau_s * tau_c, axis=1)
         tau_a2 = np.maximum(0.0, 0.5 * (ss + cc + np.hypot(ss - cc, 2.0 * sc)))
     elif shear_rule == "rss":

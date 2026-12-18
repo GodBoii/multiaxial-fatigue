@@ -5,8 +5,9 @@ A model exposes its plane shear amplitude through ``np_shear_rule``: every criti
 the attribute (e.g. SIH). The selection replaces the method's own rule for one run:
 
 - ``method_default``: the rule of the method's source (or the repository choice it documents);
-- ``longest_chord`` and ``mcc_harmonic``: half the longest chord of the shear path, which for a
-  single-harmonic ellipse equals the minimum circumscribed circle (MCC) radius, its major semiaxis;
+- ``longest_chord``: half the longest chord of the shear path;
+- ``mcc_harmonic``: the minimum circumscribed circle (MCC) radius of the shear path. For a
+  single-harmonic ellipse both equal its major semiaxis (they differ on general paths, d150);
 - ``mce_harmonic`` and ``rss``: the minimum circumscribed ellipse (MCE) amplitude, the quadratic
   combination sqrt(a^2 + b^2) of the two semiaxes.
 
@@ -21,7 +22,7 @@ from __future__ import annotations
 SELECTIONS = ("method_default", "longest_chord", "mcc_harmonic", "mce_harmonic", "rss")
 _PLANE_RULE = {
     "longest_chord": "longest_chord",
-    "mcc_harmonic": "longest_chord",
+    "mcc_harmonic": "mcc",
     "mce_harmonic": "rss",
     "rss": "rss",
 }
@@ -61,4 +62,4 @@ def resolved_algorithm(model) -> str | None:
     if target is None:
         return None
     rule = getattr(target, "np_shear_rule", "rss")  # the plane preparation's default
-    return "mcc_harmonic" if rule == "longest_chord" else "mce_harmonic"
+    return "mcc_harmonic" if rule in ("longest_chord", "mcc") else "mce_harmonic"

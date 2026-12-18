@@ -43,7 +43,7 @@ On every candidate plane:
 ```
 
 (dimensionless, $E + 1$ of Eq. 13), evaluated on the plane of largest $\tau_a$ with the
-minimum-circumscribed-circle amplitude (`np_shear_rule = "longest_chord"`). $\sigma_{n,\max}$ keeps
+minimum-circumscribed-circle amplitude (`np_shear_rule = "mcc"`; for one harmonic it equals half the longest chord, d150). $\sigma_{n,\max}$ keeps
 its sign, so a compressive mean gives $\rho < 0$. DP is $+\infty$ when
 $\tau_{A,\mathrm{Ref}}(\rho) \le 0$, i.e. for $\rho \ge t_{-1}/(t_{-1} - f_{-1}/2)$ (the paper
 imposes no cut-off for $\rho > 1$), and 0 when $\tau_a = 0$ with no tension.

@@ -264,7 +264,16 @@ SHEAR_RULES = {
     # Eq. (19), and the max-minus-min plane ranges of FS (1988), Li et al. (2021), Liu et
     # al. (2021), whose maximum over in-plane directions is the path diameter.
     "longest_chord": "2 a",
+    # Twice the radius of the minimum circumscribed circle (MCC) of the shear path, the amplitude
+    # definition of Papadopoulos (1998). For one harmonic the path is an ellipse, a centrally
+    # symmetric path, so MCC and the longest chord coincide (2 a) and the two rules give identical
+    # numbers; they differ on general paths (by up to 2/sqrt(3) on a triangle), which is why each
+    # method declares the rule of its own source (decision d150).
+    "mcc": "2 a",
 }
+
+#: Rules whose single-harmonic range is the major axis 2a of the shear ellipse.
+MAJOR_AXIS_RULES = frozenset({"longest_chord", "mcc"})
 
 
 def shear_rule_of(method) -> str:
@@ -282,7 +291,7 @@ def _apply_harmonic_overrides(
     T0r, T1r = T0r.copy(), T1r.copy()
     sin_vec = np.stack([T_sin_r[:, 0, 2], T_sin_r[:, 1, 2]], axis=1)
     cos_vec = np.stack([T_cos_r[:, 0, 2], T_cos_r[:, 1, 2]], axis=1)
-    if shear_rule == "longest_chord":
+    if shear_rule in MAJOR_AXIS_RULES:
         aa, bb, ab = (
             _rowwise_dot(sin_vec, sin_vec),
             _rowwise_dot(cos_vec, cos_vec),

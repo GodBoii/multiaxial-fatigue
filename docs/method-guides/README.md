@@ -108,10 +108,13 @@ plane describes an ellipse with semi-axes $a \ge b$; the amplitude used is
 
 | `np_shear_rule` | Shear amplitude | Used by |
 | --- | --- | --- |
-| `rss` (default) | $\sqrt{a^2 + b^2}$ | methods whose source gives no rule (e.g. FIN, MATAKE, MCD) |
-| `longest_chord` | $a$ (half the longest chord, radius of the minimum circumscribed circle) | FS, MWCM, MKBM, LI, LIU2021, VSE, MMCCM |
+| `rss` (default) | $\sqrt{a^2 + b^2}$ | methods whose source gives no rule (e.g. FIN, MDC, MGSE_YU) |
+| `longest_chord` | $a$ (half the longest chord) | FS, MKBM, LI, LIU2021, VSE, MMCCM, MWHS, LIU2025, ZHANGYAO, WANG2022 |
+| `mcc` | $a$ (radius of the minimum circumscribed circle) | MWCM, MATAKE, MCD |
 
-For proportional loading $b = 0$ and the two rules coincide. See
+For proportional loading $b = 0$ and the three rules coincide. For one harmonic `longest_chord`
+and `mcc` give the same $a$; they differ only on general paths, so each method declares the rule
+of its source (d150). See
 [shear-amplitude.md](../shear-amplitude.md).
 
 Each critical-plane method returns two values:

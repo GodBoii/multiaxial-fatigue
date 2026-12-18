@@ -1,0 +1,22 @@
+Wang & Susmel 2016, Table 2 (p.244): bold values vs the p.243 estimates
+  tau'_f = sigma'_f/sqrt3, gamma'_f = sqrt3 eps'_f, b0 = b, c0 = c
+  S45C (not bold)  sigma'_f/sqrt3 =   532.9 (table 685), sqrt3 eps'_f =  0.622 (table 0.198), b0=b False, c0=c False
+  1050 QT (bold)   sigma'_f/sqrt3 =   777.1 (table 777), sqrt3 eps'_f =  3.481 (table 3.48), b0=b True, c0=c True
+  304L (bold)      sigma'_f/sqrt3 =   743.0 (table 743), sqrt3 eps'_f =  0.211 (table 0.211), b0=b True, c0=c True
+
+Bannantine & Socie 1992, Table 2 (p.272): N_pred/N_exp
+  PB2: 770/544 = 1.415 (printed 1.4)
+  PB4: 770/678 = 1.136 (printed 1.1)
+  PL2: 109/221 = 0.493 (printed 0.5)
+  PL3: 109/185 = 0.589 (printed 0.6)
+  NP4: 12453/3715 = 3.352 (printed 3.6)
+  NP6: 7048/1675 = 4.208 (printed 4.2)
+  NP5: 3309/983 = 3.366 (printed 3.4)
+  NP3: 3309/1003 = 3.299 (printed 3.3)
+  NP4 with the text value 13 453 (p.268): 3.621
+  text p.261: bending shear-model prediction 773 blocks (tables: 770)
+
+Text cross-checks
+  p.261 uniaxial SWT 4912 vs multiaxial tensile 2714: ratio 1.81 ('almost twice')
+  p.261 4912 vs shear 773: ratio 6.35 ('over six times')
+  p.272 best uniaxial NP4 52 650 / 3715 = 14.2 ('factor of 14'); Table 3 prints 52 654

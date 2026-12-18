@@ -1,0 +1,11 @@
+A. closed form vs dense sampling (2e5 pts): max rel diff = 1.2e-09
+B. polygon paths (sigma_xx, tau_xy), sigma_a = 100:
+   triangle tau_a/sigma_a=0.5, equal thirds   sqrt(2Var_max) =  47.140   max half chord =  55.902   max MCC =  56.704   MV n = [-0.707  0.269  0.654], q = [-0.707 -0.269 -0.654]
+   triangle tau_a/sigma_a=1.0, equal thirds   sqrt(2Var_max) =  81.650   max half chord = 100.000   max MCC = 100.000   MV n = [0. 1. 0.], q = [ 1. -0.  0.]
+   triangle tau_a/sigma_a=2.0, equal thirds   sqrt(2Var_max) = 163.299   max half chord = 200.000   max MCC = 200.000   MV n = [0. 1. 0.], q = [ 1. -0.  0.]
+   tri waves, 90 deg (diamond), tau_a=100     sqrt(2Var_max) =  81.650   max half chord = 100.000   max MCC = 100.000   MV n = [0. 1. 0.], q = [ 1. -0.  0.]
+   tri waves, 0 deg (segment), tau_a=100      sqrt(2Var_max) =  91.287   max half chord = 111.803   max MCC = 111.803   MV n = [-0.973  0.23   0.   ], q = [-0.23  -0.973 -0.   ]
+C. same Gates triangle (k=1), vertex times changed:
+   times [0, 1, 2, 3]                         sqrt(2Var_max) =  81.650   max half chord = 100.000   max MCC = 100.000   MV n = [0. 1. 0.], q = [ 1. -0.  0.]
+   times [0, 2, 2.5, 3]                       sqrt(2Var_max) =  73.946   max half chord = 100.000   max MCC = 100.000   MV n = [ 0.998 -0.061 -0.   ], q = [-0.061 -0.998  0.   ]
+   times [0, 0.5, 2.5, 3]                     sqrt(2Var_max) =  81.650   max half chord = 100.000   max MCC = 100.000   MV n = [0. 1. 0.], q = [ 1. -0.  0.]
