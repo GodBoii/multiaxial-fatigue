@@ -1,0 +1,7 @@
+# Gates NR, Fatemi A (2017) On the consideration of normal and shear stress interaction in multiaxial fatigue damage analysis. Int J Fatigue 100:322-336. doi:10.1016/j.ijfatigue.2017.03.042
+# Fig. 6, p. 328: "FS Prediction" (red) reversals to failure 2Nf for the triangular paths (Tri, Fig. 5) and torsion with static tension (STSA, lambda = 0.93); k = 1 and the uniaxial fatigue properties of Table 1 (Section 5, p. 332).
+# Digitised 2026-12-19 from the 300 dpi page image: 100,000 gridline at y = 1810 px, 10,000 axis at y = 2158 px (348 px per decade, logarithmic); bar tops at y = 1842, 1838, 1841 px; one pixel is 0.66 % in 2Nf.
+path,sigma_a_MPa,sigma_m_MPa,tau_a_MPa,fs_2Nf_fig6
+Tri_k0.5,214,0,107,80900
+Tri_k2,79,0,159,83100
+STSA_0.93,0,150,140,81400
