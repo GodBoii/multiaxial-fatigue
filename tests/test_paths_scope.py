@@ -128,3 +128,27 @@ def test_harmonic_only_method_refuses_a_path():
     path = {"S": np.stack([z, z + np.eye(3)]), "E": np.stack([z, z])}
     with pytest.raises(LoadingScopeError):
         model.evaluate_case(S0=z, E0=z, S1=z, E1=z, params={}, R_list=np.eye(3)[None], path=path)
+
+
+def test_polygon_limit_is_never_a_reference_and_its_index_is_computed():
+    """Fatigue-index path (d152): a polygon run-out is not an R = -1 reference, and a
+    polygon-capable method computes its DP through ``endurance.evaluate``."""
+    from multifat.eval.endurance import _pure_reversed, case_from_block, damage
+    from multifat.models.registry import get_models
+
+    case = {"path": {"S": np.zeros((3, 3, 3)), "E": np.zeros((3, 3, 3))}, "meta": {}}
+    assert not _pure_reversed(case, (1, 1), 1e-9)
+    verts = np.stack([np.diag([0.0, -200.0, 0.0]), np.zeros((3, 3)), np.zeros((3, 3))])
+    verts[1, 1, 1] = verts[2, 1, 1] = 200.0
+    verts[1, 0, 1] = verts[1, 1, 0] = 100.0
+    verts[2, 0, 1] = verts[2, 1, 0] = -100.0
+    block = {"path": {"S": verts, "E": verts / 2e5}, "meta": {"Nf_cycles": 1e6}}
+    R_list = runmod.build_R_list(n1=runmod.DCMESH_N1, n2=runmod.DCMESH_N2)
+    params = {"Sigm1": 300.0, "Taum1": 200.0}
+    model = get_models(["MATAKE"])[0]
+    critical = damage(model, params, case_from_block(block), R_list)
+    largest = damage(model, params, case_from_block(block), R_list, variant="_ext")
+    # axial plane: tau_a = 100 (shear points 0, +-100) and sigma_max = 200, so the plane of
+    # largest tau_a has tau_a >= 100 and the largest DP over planes is at least the axial DP
+    assert critical >= 100.0 - 1e-9
+    assert largest >= 100.0 + (2 * 200.0 / 300.0 - 1) * 200.0 - 1e-9 and largest >= critical

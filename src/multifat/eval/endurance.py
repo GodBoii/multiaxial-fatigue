@@ -297,6 +297,8 @@ def fatigue_index_summary(df, material: str):
 
 
 def _pure_reversed(case: dict, slot: tuple[int, int], tol: float) -> bool:
+    if "path" in case:  # a non-proportional polygon is never a pure reversed test (d151)
+        return False
     h = case["harmonics"]
     amplitude = np.hypot(np.asarray(h["S_sin"], float), np.asarray(h["S_cos"], float))
     others = amplitude.copy()
