@@ -286,12 +286,16 @@ Wang et al. 2018 (doi:10.1016/j.tafmec.2017.10.007), and the life set `19_42CrMo
 The fatigue-limit set `20_34CrNiMo6_Pallares` (axial and torsional strengths with mean stresses at
 2e6 cycles) is built from Pallares-Santasmartas et al. 2018 (doi:10.3390/met8040213 and
 doi:10.1016/j.ijfatigue.2018.04.008).
-The life set `23_Al2024_T3_Gates` (48 fully reversed tension-torsion tests on 2024-T3 tubes) is
+The life set `23_Al2024_T3_Gates` (52 fully reversed tension-torsion tests on 2024-T3 tubes) is
 built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
 The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
 built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
 The life set `25_Al7075_T651_Karolczuk` (82 bending-torsion tests on 7075-T651, in phase) is
 built from Karolczuk, Kluger & Palin-Luc 2021 (doi:10.1016/j.ijfatigue.2021.106174).
+The life set `26_Cr5_WorkRoll_Kim` (42 tension-torsion tests on a 5 % Cr work roll steel, all with
+triangular waveforms, given as closed polygonal paths in a `Paths` sheet) is built from Kim et al.
+2004 (doi:10.1016/j.ijfatigue.2003.11.005); `23_Al2024_T3_Gates` also holds the 4 triangular-path
+tests of Fig. 5 since d153.
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

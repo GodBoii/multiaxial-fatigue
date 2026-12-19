@@ -179,6 +179,26 @@ def common_scope(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df.loc[~marked].copy(), df.loc[marked & (flag != OUT_OF_SCOPE_FLAG).to_numpy()].copy()
 
 
+def out_of_scope_observations(csv_paths) -> dict[str, set]:
+    """Observation ids written with ``Flag = 3`` by any result file, per material (d152).
+
+    For scripts that read one result file per method: dropping these observations from every
+    method's assessed rows applies the common-test rule of ``common_scope`` across files.
+    """
+    from multifat.report.export_csv import OUT_OF_SCOPE_FLAG
+
+    skipped: dict[str, set] = {}
+    for path in csv_paths:
+        frame = pd.read_csv(path)
+        if not {"Flag", "Material", "Observation_id"} <= set(frame):
+            continue
+        flag = pd.to_numeric(frame["Flag"], errors="coerce")
+        rows = frame.loc[flag == OUT_OF_SCOPE_FLAG]
+        for material, obs in zip(rows["Material"], rows["Observation_id"]):
+            skipped.setdefault(str(material), set()).add(obs)
+    return skipped
+
+
 def eligible_failures(df: pd.DataFrame, metric: str = "life") -> pd.DataFrame:
     values = pd.to_numeric(df[METRICS[metric]], errors="coerce")
     nf = pd.to_numeric(df["Nf_exp"], errors="coerce")

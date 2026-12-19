@@ -110,9 +110,17 @@ def tests(results_dir: Path) -> pd.DataFrame:
             blocks[material], measures[material] = by_obs, limits
         return blocks[material], measures[material]
 
-    for path in sorted(results_dir.rglob("*.csv")):
-        if path.parent.name == "FatigueLimit" or path.name.startswith(("_", "comparison")):
-            continue
+    from multifat.report.subsets import out_of_scope_observations
+
+    life_csvs = [
+        p
+        for p in sorted(results_dir.rglob("*.csv"))
+        if p.parent.name != "FatigueLimit"
+        and "Comparison" not in p.parts
+        and not p.name.startswith(("_", "comparison"))
+    ]
+    skipped = out_of_scope_observations(life_csvs)
+    for path in life_csvs:
         frame = pd.read_csv(path)
         if not {"Error_load", "Flag", "Observation_id", "Method", "Material"} <= set(frame):
             continue
@@ -124,6 +132,8 @@ def tests(results_dir: Path) -> pd.DataFrame:
             continue
         by_obs, _ = described(material)
         assessed = frame[frame["Flag"] == 1]
+        # polygonal-path tests some method cannot evaluate leave every method (d152)
+        assessed = assessed[~assessed["Observation_id"].isin(skipped.get(material, ()))]
         for obs, err in zip(assessed["Observation_id"], assessed["Error_load"]):
             if np.isfinite(err) and obs in by_obs:
                 f_np, F = by_obs[obs]
