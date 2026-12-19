@@ -48,7 +48,8 @@ number, e.g. `AISI316L` for `8_AISI316L.xlsx`) or `--all`. For each material it
    FILE` reads them from a `Calibrations/` record or an earlier sidecar instead;
 3. runs every registered model and its `_ext` variant, one CSV per model. Run-outs stay censored
    observations (`Flag = 2`), outside every fit and statistic; a polygonal-path test that a model
-   cannot evaluate is written with `Flag = 3` and no value (d151); every row keeps its specimen
+   cannot evaluate is written with no value, as `Flag = 3` in the life CSVs and
+   `Validation_level = out_of_scope` in the fatigue-index CSVs (d151); every row keeps its specimen
    and observation identity;
 4. compares the results (statistics, plots and LaTeX tables) and, across workbooks, writes the
    method-by-material eligibility matrix.
