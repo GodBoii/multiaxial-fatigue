@@ -21,7 +21,13 @@
   - running when this was written (scratchpad, may be lost): snapshot main vs branch on Santus
     and Gates (`snap153_*`), then derived-data regeneration (`regen153.sh`, results `rank153`,
     `j2m153`, `j2e153`, `batch153`).
-  - **next action:** rerun if lost: regression snapshot (Santus, Gates; expect only the Gates Tri
+  - run result (19 December 2026): regeneration stopped in `examples/np_errors.py`
+    (`path_measures`/`_history`, line ~63) on the polygon cases of Gates and Kim, which refuse
+    harmonic access: compute f_NP from the vertices or skip polygon cases there (and check the
+    other derived scripts for the same access). The partial outputs were discarded. Snapshot
+    Santus+Gates: 219/1162 outputs differ (Gates Tri rows, `polygon_path_results.csv`); still
+    to be checked file by file (Santus must be unchanged).
+  - **next action:** fix np_errors first, then rerun if lost: regression snapshot (Santus, Gates; expect only the Gates Tri
     rows and `polygon_path_results.csv` to change), regenerate derived data (ranking, NP errors,
     J2, batch, gallery) on this branch, check that Kim runs end to end and that existing
     materials' ranking rows are unchanged, full pytest, open the PR.
