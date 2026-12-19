@@ -33,15 +33,21 @@ def polygon_data(tmp_path_factory):
     return runmod.load_material("23_Al2024_T3_Gates", data_folder=folder), plain
 
 
-@pytest.mark.parametrize("model", ["CROSSLAND", "MWCM"])
-def test_polygon_case_is_out_of_scope_and_the_rest_unchanged(polygon_data, tmp_path, model):
+@pytest.mark.parametrize("model,capable", [("CROSSLAND", False), ("MWCM", True)])
+def test_polygon_case_scope_and_the_rest_unchanged(polygon_data, tmp_path, model, capable):
+    """CROSSLAND has no polygon reduction (the Tri test is Flag 3); MWCM has one (d152)."""
     (data, material), plain = polygon_data
     params = runmod.build_params(runmod.exp.get_material_properties(data, material=material))
     R_list = runmod.build_R_list(n1=runmod.DCMESH_N1, n2=runmod.DCMESH_N2)
     ev = runmod.evaluate_model(data, material, model, params, R_list)
     tri = [c for c, b in data[material]["cases"].items() if b["meta"]["specimen_id"] == "PATH_TRI"]
-    assert ev.out_of_scope == [{"kind": "case", "id": tri[0], "Nexp": 20000.0}]
-    assert tri[0] not in ev.case_ids
+    if capable:
+        assert ev.out_of_scope == [] and tri[0] in ev.case_ids
+        value = ev.values[ev.case_ids.index(tri[0])][""]
+        assert np.isfinite(value) and value > 0
+    else:
+        assert ev.out_of_scope == [{"kind": "case", "id": tri[0], "Nexp": 20000.0}]
+        assert tri[0] not in ev.case_ids
     # the proportional path is an ordinary (converted) test
     prop = [
         c for c, b in data[material]["cases"].items() if b["meta"]["specimen_id"] == "PATH_PROP"
@@ -56,12 +62,69 @@ def test_polygon_case_is_out_of_scope_and_the_rest_unchanged(polygon_data, tmp_p
     path = runmod.write_variant(ev, "", tmp_path)
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     (row,) = [r for r in rows if r["Specimen_id"] == "PATH_TRI"]
-    assert int(row["Flag"]) == OUT_OF_SCOPE_FLAG
-    assert row["Validation_level"] == "out_of_scope"
-    assert np.isnan(float(row["CP_value"])) and np.isnan(float(row["Error_ln"]))
-    assert rows[-1]["Specimen_id"] == "PATH_TRI"  # appended after the run-outs
+    if capable:
+        assert int(row["Flag"]) == 1 and float(row["CP_value"]) == pytest.approx(value)
+        assert row["Loading_type"] == "Multiaxial non-proportional"
+    else:
+        assert int(row["Flag"]) == OUT_OF_SCOPE_FLAG
+        assert row["Validation_level"] == "out_of_scope"
+        assert np.isnan(float(row["CP_value"])) and np.isnan(float(row["Error_ln"]))
+        assert rows[-1]["Specimen_id"] == "PATH_TRI"  # appended after the run-outs
 
 
 def test_loading_type_of_a_polygon_case():
     label = runmod.classify_loading_type(H=HarmonicsUnavailable(), meta={})
     assert label == "Multiaxial non-proportional"
+
+
+def test_common_scope_compares_methods_on_the_same_tests():
+    """d152: a polygon test out of one method's scope leaves every method's statistics."""
+    import pandas as pd
+
+    from multifat.report.subsets import common_scope
+
+    rows = [
+        ("M", "A", "o1", 1), ("M", "A", "o2", 1), ("M", "A", "o3", 3),
+        ("M", "B", "o1", 1), ("M", "B", "o2", 1), ("M", "B", "o3", 1),
+        ("N", "A", "o3", 1),  # same id in another material: kept
+    ]  # fmt: skip
+    df = pd.DataFrame(rows, columns=["Material", "Method", "Observation_id", "Flag"])
+    main, polygon = common_scope(df)
+    assert set(map(tuple, main[["Material", "Method", "Observation_id"]].values)) == {
+        ("M", "A", "o1"), ("M", "A", "o2"), ("M", "B", "o1"), ("M", "B", "o2"), ("N", "A", "o3"),
+    }  # fmt: skip
+    assert list(map(tuple, polygon[["Method", "Observation_id"]].values)) == [("B", "o3")]
+    plain = df[df["Flag"] != 3]
+    assert common_scope(plain)[0] is plain and common_scope(plain)[1].empty
+
+
+def test_fatigue_index_summary_drops_out_of_scope_limits_for_every_method():
+    import pandas as pd
+
+    from multifat.eval.endurance import fatigue_index_summary
+
+    nan = float("nan")
+    df = pd.DataFrame(
+        [
+            ("FS", "S1", 1e6, 0.1, 0.1, 0.0, "within_batch"),
+            ("FS", "S2", 1e6, 0.3, 0.3, 0.1, "within_batch"),
+            ("CROSSLAND", "S1", 1e6, 0.2, 0.2, 0.0, "within_batch"),
+            ("CROSSLAND", "S2", 1e6, nan, nan, nan, "out_of_scope"),
+        ],
+        columns=["Method", "Specimen_id", "N_ref", "FI_axial", "FI_torsion", "FI_load",
+                 "Validation_level"],
+    )  # fmt: skip
+    summary = fatigue_index_summary(df, "X").set_index("Method")
+    assert summary.loc["FS", "n"] == 1 and summary.loc["FS", "FI_axial_mean"] == pytest.approx(0.1)
+    assert summary.loc["CROSSLAND", "n"] == 1 and summary.loc["CROSSLAND", "n_nonfinite"] == 0
+
+
+def test_harmonic_only_method_refuses_a_path():
+    from multifat.models.errors import LoadingScopeError
+    from multifat.models.registry import get_models
+
+    model = get_models(["FIN"])[0]
+    z = np.zeros((3, 3))
+    path = {"S": np.stack([z, z + np.eye(3)]), "E": np.stack([z, z])}
+    with pytest.raises(LoadingScopeError):
+        model.evaluate_case(S0=z, E0=z, S1=z, E1=z, params={}, R_list=np.eye(3)[None], path=path)

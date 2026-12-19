@@ -16,7 +16,10 @@ Repository choices:
     radius of the shear path (``mcc``, the circumscribed circle of Papadopoulos et al. 1997, half
     the longest chord for one harmonic, d150; Papadopoulos et al. 1997 Table 1
     it reproduces; maintainer decision, 17 Nov 2026; rss before);
-  - life from the shared master curve DP = A N^b.
+  - life from the shared master curve DP = A N^b;
+  - closed polygonal paths (d151, d152): the same circumscribed circle on the vertices of the
+    shear polygon (Papadopoulos 1998 defines it for any closed path) and the vertex maximum of
+    sigma_n.
 
 User guide: docs/method-guides/MCD.md.
 """
@@ -98,6 +101,8 @@ class McDiarmid:
 
     name = "MCD"
     np_shear_rule = "mcc"
+    # closed polygonal paths (d151): the shear rule above and the vertex extrema of sigma_n
+    path_support = "polygon"
 
     def required_params(self) -> set[str]:
         return {"Su", "Taum1"}

@@ -155,6 +155,30 @@ def observation_index(block: dict) -> dict[tuple[str, int], dict]:
     return out
 
 
+def common_scope(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split results into the tests every method evaluates and the rest (decision d152).
+
+    A polygonal-path test that some method cannot evaluate (``Flag = 3``) is removed, for every
+    method, from the rows returned first, so that methods are compared on the same tests
+    (d125); the second frame holds the assessed rows of those tests, reported separately.
+    Without such tests the first frame is ``df`` itself and the second is empty.
+    """
+    from multifat.report.export_csv import OUT_OF_SCOPE_FLAG
+
+    if "Flag" not in df:
+        return df, df.iloc[:0]
+    flag = pd.to_numeric(df["Flag"], errors="coerce")
+    if not (flag == OUT_OF_SCOPE_FLAG).any():
+        return df, df.iloc[:0]
+    if "Observation_id" in df:
+        key = ["Material", "Observation_id"]
+    else:
+        key = ["Material", "Specimen_id", "Nf_exp"]
+    skipped = df.loc[flag == OUT_OF_SCOPE_FLAG, key].drop_duplicates().assign(_skipped=True)
+    marked = df[key].merge(skipped, on=key, how="left")["_skipped"].notna().to_numpy()
+    return df.loc[~marked].copy(), df.loc[marked & (flag != OUT_OF_SCOPE_FLAG).to_numpy()].copy()
+
+
 def eligible_failures(df: pd.DataFrame, metric: str = "life") -> pd.DataFrame:
     values = pd.to_numeric(df[METRICS[metric]], errors="coerce")
     nf = pd.to_numeric(df["Nf_exp"], errors="coerce")

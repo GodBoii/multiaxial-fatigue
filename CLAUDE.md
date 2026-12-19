@@ -177,9 +177,13 @@ the generators after touching the catalogue or a model's declared parameters.
   - normal: mean ± harmonic amplitude.
 
   So `(S0r + S1r)/2` is the plane mean, and half their difference is the amplitude.
+- With a closed polygonal path (`S_path`, d151) the same two steps come from the vertices
+  (`eval/polygon_planes.py`): normal at its vertex extrema, shear by the `longest_chord` or `mcc`
+  rule on the shear polygon, in-plane components NaN. Only methods with
+  `path_support = "polygon"` receive such cases; the others write them with `Flag = 3`.
 - The adapter forwards only these attributes from the plane method: `native_life`,
-  `life_fit`, `expected_dp_at_life`, `design_loading`, `fitted_constants`, `input_classes` and
-  `dp_degree`. Add new ones to its list in `cp_adapter.py`. The plane search reads
+  `life_fit`, `expected_dp_at_life`, `design_loading`, `fitted_constants`, `input_classes`,
+  `dp_degree` and `path_support` (polygonal paths, d151). Add new ones to its list in `cp_adapter.py`. The plane search reads
   `tie_key_on_planes` (a method's own tie rule, d135) from the plane method directly.
 
 ### Direct models (`invariant_methods/`, `integral_methods/`, `energy_based_methods/`)

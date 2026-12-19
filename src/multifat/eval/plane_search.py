@@ -98,12 +98,36 @@ def _mohr_circle_normals(tensor: np.ndarray) -> np.ndarray:
     return cos_w * evecs[:, 2] + sin_w * evecs[:, 0]
 
 
-def seed_normals(*, S0, E0, S1, E1, S_sin=None, S_cos=None, E_sin=None, E_cos=None) -> np.ndarray:
-    """Analytical candidate plane normals for one load case (see the module docstring)."""
-    s0, s1, e0, e1 = (np.asarray(x, dtype=float) for x in (S0, S1, E0, E1))
+def seed_normals(
+    *,
+    S0,
+    E0,
+    S1,
+    E1,
+    S_sin=None,
+    S_cos=None,
+    E_sin=None,
+    E_cos=None,
+    S_path=None,
+    E_path=None,
+) -> np.ndarray:
+    """Analytical candidate plane normals for one load case (see the module docstring).
+
+    For a closed polygonal path (d151) the seeds are the principal and Mohr-circle planes of
+    every vertex and every vertex-to-vertex difference, of stress and strain.
+    """
     candidates = []
-    # Undefined strains (no E or nu) yield no seeds.
-    valid = [t for t in (s0 - s1, e0 - e1, s0, s1) if np.isfinite(t).all()]
+    if S_path is not None:
+        from multifat.eval.polygon_planes import polygon_seed_tensors
+
+        valid = polygon_seed_tensors(S_path)
+        if E_path is not None and np.isfinite(E_path).all():
+            valid += polygon_seed_tensors(E_path)
+        S_sin = S_cos = E_sin = E_cos = None
+    else:
+        s0, s1, e0, e1 = (np.asarray(x, dtype=float) for x in (S0, S1, E0, E1))
+        # Undefined strains (no E or nu) yield no seeds.
+        valid = [t for t in (s0 - s1, e0 - e1, s0, s1) if np.isfinite(t).all()]
     for t in valid:
         candidates += _principal_and_conjugate_normals(t)
     for t in valid:
@@ -263,7 +287,7 @@ def tie_cache_key(name: str, params: Mapping[str, float], case: Mapping) -> tupl
     tie set is done once per scale-free case (``explore_tie_key``). The key holds the method,
     its parameters, the shear rule and the stress tensors divided by their largest entry.
     """
-    arrays = [case.get(k) for k in ("S0", "S1", "S_sin", "S_cos")]
+    arrays = [case.get(k) for k in ("S0", "S1", "S_sin", "S_cos", "S_path")]
     stress = np.concatenate([np.asarray(a, dtype=float).ravel() for a in arrays if a is not None])
     scale = float(np.max(np.abs(stress))) if stress.size else 0.0
     if not np.isfinite(scale) or scale == 0.0:
@@ -465,6 +489,8 @@ def refined_best(
         nu=params.get("nu"),
     )
     tensors = {k: case[k] for k in ("S0", "E0", "S1", "E1", "S_sin", "S_cos", "E_sin", "E_cos")}
+    if case.get("S_path") is not None:  # closed polygonal path (d151)
+        tensors.update(S_path=case["S_path"], E_path=case.get("E_path"))
 
     def evaluate_normals(normals):
         planes = prepare(R_list=frames_from_normals(normals), **tensors, **options)

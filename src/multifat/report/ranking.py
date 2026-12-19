@@ -519,7 +519,14 @@ def evaluate_ranking(
     seed: int = 0,
     n_boot: int = 1000,
 ) -> RankingResult:
-    """Run full ranking pipeline on a results DataFrame."""
+    """Run full ranking pipeline on a results DataFrame.
+
+    Polygonal-path tests that some method cannot evaluate are left out for every method, so
+    that all methods are ranked on the same tests (decision d152, ``subsets.common_scope``).
+    """
+    from multifat.report.subsets import common_scope
+
+    df = common_scope(df)[0]
     cell_stats = compute_cell_stats(df, min_tests=min_tests)
     method_ranking = compute_method_ranking(cell_stats, seed=seed, n_boot=n_boot)
     family_selection = select_family_candidates(method_ranking, min_coverage=min_coverage)

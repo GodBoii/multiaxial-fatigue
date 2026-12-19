@@ -12,6 +12,7 @@ from matplotlib import colors as mcolors
 from multifat.eval.metrics import log10_dp_ratio
 from multifat.models.references import DISABLED_METHODS, IMPLEMENTATION_REVISION
 from multifat.models.comparison import DEFAULT_CAPABILITIES, capabilities_for_name
+from multifat.report.subsets import common_scope
 import numpy as np
 import pandas as pd
 
@@ -2143,6 +2144,17 @@ def main(argv=None) -> None:
             f"[WARN] Dropping {int(disabled.sum())} rows from disabled methods; see docs/method-audit.md"
         )
     frame = frame.loc[~disabled].copy()
+    # Methods are compared on the tests every one of them evaluates (d152): polygonal-path tests
+    # that some method cannot evaluate are reported separately.
+    frame, polygon_rows = common_scope(frame)
+    if not polygon_rows.empty:
+        output_root.mkdir(parents=True, exist_ok=True)
+        polygon_rows.to_csv(output_root / "polygon_path_results.csv", index=False)
+        print(
+            f"[INFO] {polygon_rows['Observation_id'].nunique() if 'Observation_id' in polygon_rows else len(polygon_rows)} "
+            "polygonal-path test(s) outside some method's scope: left out of every comparison, "
+            "listed in polygon_path_results.csv (d152)"
+        )
     revision = frame.get("Implementation_revision", pd.Series("legacy", index=frame.index))
     legacy = revision != IMPLEMENTATION_REVISION
     if legacy.any():

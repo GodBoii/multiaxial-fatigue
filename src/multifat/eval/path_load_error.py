@@ -29,7 +29,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from multifat.eval.endurance import scaled_case
+from multifat.eval.endurance import evaluate, scaled_case
 from multifat.eval.load_error import LOG_S_MAX, native_life_load_error
 from multifat.models.errors import LoadingScopeError
 
@@ -160,15 +160,7 @@ def _eval_native_life(
     """Evaluate native life at ``scale * case``; returns >0, +inf, or NaN if undefined."""
     try:
         scaled = scaled_case(case, scale)
-        result = model.evaluate_case(
-            S0=scaled["S0"],
-            E0=scaled["E0"],
-            S1=scaled["S1"],
-            E1=scaled["E1"],
-            params=params,
-            R_list=R_list,
-            harmonics=scaled["H"],
-        )
+        result = evaluate(model, params, scaled, R_list)
         aux = {"dp": float(result.values.get(variant, np.nan)), **result.aux}
         nf = float(np.asarray(model.native_life(aux, params, fit), dtype=float))
     except LoadingScopeError:

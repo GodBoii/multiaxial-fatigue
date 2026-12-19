@@ -16,7 +16,11 @@ the two Wöhler slopes and is not implemented.
 Repository choices:
   - planes tying in tau_a resolve to the larger damage (the paper does not specify a rule);
   - no ``_ext`` variant, since rho diverges where tau_a vanishes;
-  - high-cycle form only; life from the shared master curve DP = A N^b.
+  - high-cycle form only; life from the shared master curve DP = A N^b;
+  - closed polygonal paths (d151, d152): tau_a is the radius of the smallest circle enclosing the
+    shear polygon on the plane (the definition of p.66 applied to its vertices) and sigma_n,max
+    the vertex maximum. The variable-amplitude form (maximum variance plane, Susmel & Tovo 2011)
+    is not implemented.
 
 User guide: docs/method-guides/MWCM.md.
 """
@@ -57,6 +61,8 @@ class MWCM:
 
     name = "MWCM"
     np_shear_rule = "mcc"
+    # closed polygonal paths (d151): the shear rule above and the vertex extrema of sigma_n
+    path_support = "polygon"
     ext_variant = False  # rho = sigma_n,max/tau_a blows up as tau_a -> 0 (hence no _ext)
 
     def required_params(self) -> set[str]:
