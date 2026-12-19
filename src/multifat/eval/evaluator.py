@@ -62,6 +62,8 @@ def best_cp_for_case(
     E_sin: np.ndarray | None = None,
     E_cos: np.ndarray | None = None,
     refine: bool = True,
+    S_path: np.ndarray | None = None,
+    E_path: np.ndarray | None = None,
 ) -> BestCP:
     """Critical-plane values for a single load case.
 
@@ -89,6 +91,8 @@ def best_cp_for_case(
         shear_rule=rule,
         E=params.get("E"),
         nu=params.get("nu"),
+        S_path=S_path,
+        E_path=E_path,
     )
     if not refine:
         damage, metric = evaluate_planes(method, plane_data, params)
@@ -116,6 +120,8 @@ def best_cp_for_case(
         E_cos=E_cos,
         shear_rule=rule,
     )
+    if S_path is not None:
+        case_data.update(S_path=S_path, E_path=E_path)
     return refined_best(method, params, case_data, plane_data, R_list)
 
 
@@ -205,6 +211,8 @@ def prepare_planes(
     nu: float | None = None,
     shear_rule: str = "rss",
     atol: float = 1e-8,
+    S_path: np.ndarray | None = None,
+    E_path: np.ndarray | None = None,
 ) -> PlaneSet:
     """Rotate a case onto every candidate plane and apply the harmonic overrides.
 
@@ -224,6 +232,10 @@ def prepare_planes(
     if not np.all(np.abs(rots_t @ rots - ident) <= atol + 1e-5 * ident):
         raise ValueError("R is not orthonormal within tolerance (R.T @ R != I).")
 
+    if S_path is not None:
+        return _prepare_polygon_planes(
+            S_path, E_path, rots, rots_t, shear_rule, tau_max=tau_max, strain_ranges=strain_ranges
+        )
     S0r, S1r = _rotate_each(S0, rots, rots_t), _rotate_each(S1, rots, rots_t)
     E0r, E1r = _rotate_each(E0, rots, rots_t), _rotate_each(E1, rots, rots_t)
 
@@ -254,6 +266,21 @@ def prepare_planes(
             S_sin_rot, S_cos_rot, E_sin_rot, E_cos_rot, float(E), float(nu)
         )
     return PlaneSet(S0r, E0r, S1r, E1r, shear_peak, strain_span)
+
+
+def _prepare_polygon_planes(S_path, E_path, rots, rots_t, shear_rule, *, tau_max, strain_ranges):
+    """Plane load steps of a closed polygonal path (d151): see ``eval.polygon_planes``."""
+    from multifat.eval.polygon_planes import polygon_plane_steps, rotate_path
+    from multifat.models.errors import LoadingScopeError
+
+    if tau_max or strain_ranges:  # full-path shear peaks and strain spans are not defined here
+        raise LoadingScopeError("path peak or strain-span data on a polygonal path (d151)")
+    S0r, S1r = polygon_plane_steps(rotate_path(S_path, rots, rots_t), shear_rule)
+    if E_path is not None and np.isfinite(E_path).all():
+        E0r, E1r = polygon_plane_steps(rotate_path(E_path, rots, rots_t), shear_rule)
+    else:  # strains undefined (no E or nu): NaN, as for harmonic cases
+        E0r, E1r = np.full_like(S0r, np.nan), np.full_like(S1r, np.nan)
+    return PlaneSet(S0r, E0r, S1r, E1r, None, None)
 
 
 SHEAR_RULES = {

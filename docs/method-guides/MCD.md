@@ -46,6 +46,7 @@ which equals $t_{-1}$ on McDiarmid's limit.
 
 **Repository choices**
 
+- *Polygonal paths (d151, d152).* On a closed polygonal path, the same circumscribed circle on the vertices of the shear polygon (Papadopoulos 1998 defines it for any closed path) and the vertex maximum of $\sigma_n$.
 - *Case A only:* $t_A = t_{-1}$ (fully reversed torsion limit); case-B strength is not supplied by
   the workbooks.
 - *Validity range not enforced:* $\sigma_{n,\max} > \sigma_u$ is evaluated; $\sigma_{n,\max} < 0$ is

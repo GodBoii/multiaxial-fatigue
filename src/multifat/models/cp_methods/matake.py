@@ -14,7 +14,10 @@ Repository choices:
     (``mcc``; half the longest chord for one harmonic, d150), as Papadopoulos et al. (1997)
     restate Matake; their Table 1 is reproduced only with it (maintainer decision, 17 Nov 2026;
     the rss rule was used before);
-  - life from the shared master curve DP = A N^b.
+  - life from the shared master curve DP = A N^b;
+  - closed polygonal paths (d151, d152): the same circumscribed circle on the vertices of the
+    shear polygon (Papadopoulos 1998 defines it for any closed path) and the vertex maximum of
+    sigma_n.
 
 User guide: docs/method-guides/MATAKE.md.
 """
@@ -92,6 +95,8 @@ class Matake:
 
     name = "MATAKE"
     np_shear_rule = "mcc"
+    # closed polygonal paths (d151): the shear rule above and the vertex extrema of sigma_n
+    path_support = "polygon"
 
     def required_params(self) -> set[str]:
         return {"Sigm1", "Taum1"}

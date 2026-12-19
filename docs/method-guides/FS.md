@@ -63,6 +63,7 @@ is the engineering shear strain **amplitude**, so no factor 2 is applied. DP is 
 
 **Repository choices**
 
+- *Polygonal paths (d151, d152).* On a closed polygonal path, $\Delta\gamma_{\max}$ is the longest chord of the shear-strain polygon on the plane and $\sigma_{n,\max}$ its vertex maximum: the range and peak over the cycle of Eq. (1), exact from the vertices.
 - *Compression clipped.* $\sigma_{n,\max} < 0$ is set to 0, so compression never reduces the DP.
 - *Monotonic yield strength.* The workbook `Sy` replaces the cyclic yield strength.
 - *Elastic strains.* Strains are computed from the stresses with isotropic linear elasticity (`E`,

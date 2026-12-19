@@ -50,6 +50,7 @@ imposes no cut-off for $\rho > 1$), and 0 when $\tau_a = 0$ with no tension.
 
 **Repository choices**
 
+- *Polygonal paths (d151, d152).* On a closed polygonal path, $\tau_a$ is the radius of the smallest circle enclosing the shear polygon on the plane (the definition of p. 66 on its vertices) and $\sigma_{n,\max}$ the vertex maximum. The variable-amplitude form of Susmel & Tovo (2011, maximum variance plane) is not implemented.
 - *No `_ext` variant* (`ext_variant = False`): $\rho$ diverges where $\tau_a \to 0$, so a maximum of
   DP over all planes is not meaningful.
 - *Tie rule.* Planes with equal maximum $\tau_a$ are resolved towards the larger DP; the paper

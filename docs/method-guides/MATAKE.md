@@ -47,6 +47,7 @@ in MPa; $\mathrm{DP} = t_{-1}$ at both fatigue limits.
 
 **Repository choices**
 
+- *Polygonal paths (d151, d152).* On a closed polygonal path, the same circumscribed circle on the vertices of the shear polygon (Papadopoulos 1998 defines it for any closed path) and the vertex maximum of $\sigma_n$.
 - *Compression clipped.* $\sigma_{n,\max} < 0$ is set to 0; Matake's linear relation is not claimed
   for compressive normal stresses.
 - *Out-of-phase amplitude.* The circumscribed-circle amplitude (`mcc`) with which

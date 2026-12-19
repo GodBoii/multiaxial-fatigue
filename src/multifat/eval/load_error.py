@@ -32,7 +32,7 @@ import numpy as np
 
 from multifat.models.errors import LoadingScopeError
 
-from multifat.eval.endurance import load_factor, scaled_case, scaled_damage
+from multifat.eval.endurance import evaluate, load_factor, scaled_case, scaled_damage
 
 HOMOGENEITY_TOL = 1e-9
 LOAD_ERROR_METHODS = ("auto", "direct", "path")
@@ -116,10 +116,7 @@ def _native_life_load_error(model, params, case, R_list, fit, Nf, variant):
 
     def log_life(x: float) -> float:
         scaled = scaled_case(case, math.exp(x))
-        result = model.evaluate_case(
-            S0=scaled["S0"], E0=scaled["E0"], S1=scaled["S1"], E1=scaled["E1"], params=params,
-            R_list=R_list, harmonics=scaled["H"],
-        )  # fmt: skip
+        result = evaluate(model, params, scaled, R_list)
         aux = {"dp": float(result.values.get(variant, np.nan)), **result.aux}
         Nf_scaled = float(np.asarray(model.native_life(aux, params, fit), dtype=float))
         if math.isnan(Nf_scaled):

@@ -1,7 +1,9 @@
 # Arbitrary periodic loading: design note
 
-Status: in progress, 18 December 2026. Implemented: the `mcc` shear rule (d150) and the `Paths`
-sheet with the per-test out-of-scope skip (d151). Next: the polygon reductions (step 2b). Decisions taken by the
+Status: in progress, 19 December 2026. Implemented: the `mcc` shear rule (d150), the `Paths`
+sheet with the per-test out-of-scope skip (d151), and the polygon reductions for FS, MWCM,
+MATAKE and MCD with common-test comparisons (d152). Next: the Kim and Gates data and the Gates
+Fig. 6 reproduction (step 2c). Decisions taken by the
 maintainer on 18 December 2026:
 
 - **Q1:** the vertex sheet `Paths`.

@@ -83,6 +83,12 @@ def reference_cases(Sigm1: float, Taum1: float, E, nu) -> dict[str, dict]:
 
 def case_from_block(case: dict) -> dict:
     """An imported case (failure or run-out) converted to the layout used here."""
+    if "path" in case:  # closed polygonal path (d151): no load steps, no harmonics
+        zero = np.zeros((3, 3))
+        return {
+            "S0": zero, "E0": zero, "S1": zero, "E1": zero, "H": None,
+            "path": case["path"], "meta": case["meta"],
+        }  # fmt: skip
     return {
         "S0": case[1][1]["stress"],
         "E0": case[1][1]["strain"],
@@ -93,11 +99,17 @@ def case_from_block(case: dict) -> dict:
     }
 
 
-def damage(model, params: dict, case: dict, R_list, *, variant: str = "") -> float:
-    result = model.evaluate_case(
+def evaluate(model, params: dict, case: dict, R_list):
+    """``model.evaluate_case`` on a case of this layout; a polygonal path goes as ``path``."""
+    extra = {"path": case["path"]} if case.get("path") is not None else {}
+    return model.evaluate_case(
         S0=case["S0"], E0=case["E0"], S1=case["S1"], E1=case["E1"], params=params,
-        R_list=R_list, harmonics=case["H"],
+        R_list=R_list, harmonics=case["H"], **extra,
     )  # fmt: skip
+
+
+def damage(model, params: dict, case: dict, R_list, *, variant: str = "") -> float:
+    result = evaluate(model, params, case, R_list)
     return float(result.values.get(variant, np.nan))
 
 
@@ -155,14 +167,18 @@ def calibrate_endurance_constant(
 
 def scaled_case(case: dict, factor: float) -> dict:
     """All stresses and strains (means included) times `factor`; being elastic, strains follow stresses."""
-    return {
+    scaled = {
         "S0": factor * case["S0"],
         "S1": factor * case["S1"],
         "E0": factor * case["E0"],
         "E1": factor * case["E1"],
-        "H": {k: factor * v for k, v in case["H"].items()},
+        "H": None if case["H"] is None else {k: factor * v for k, v in case["H"].items()},
         "meta": case.get("meta", {}),
     }
+    if case.get("path") is not None:  # polygonal path (d151): every vertex scales
+        path = case["path"]
+        scaled["path"] = {**path, "S": factor * path["S"], "E": factor * path["E"]}
+    return scaled
 
 
 def load_factor(
@@ -242,10 +258,18 @@ def fatigue_index_summary(df, material: str):
     """Per-method statistics of the fatigue index errors, taken over the finite values only.
 
     A model may be infinite on some loads by design (MWCM beyond its rho cut-off): such rows are
-    counted in ``n_nonfinite`` and kept out of the statistics.
+    counted in ``n_nonfinite`` and kept out of the statistics. Polygonal-path limits outside some
+    method's scope (``Validation_level`` ``out_of_scope``) are removed for every method (d152).
     """
     import pandas as pd
 
+    if "Validation_level" in df and (df["Validation_level"] == "out_of_scope").any():
+        # polygonal-path limits some method cannot evaluate are left out for every method, so
+        # that the statistics compare the methods on the same tests (d152)
+        key = ["Specimen_id", "N_ref"]
+        skipped = df.loc[df["Validation_level"] == "out_of_scope", key].drop_duplicates()
+        marked = df[key].merge(skipped.assign(_s=True), on=key, how="left")["_s"].notna()
+        df = df.loc[~marked.to_numpy()]
     records = []
     for method, group in df.groupby("Method"):
         fine = group[np.isfinite(group.FI_axial) & np.isfinite(group.FI_torsion)]
@@ -273,6 +297,8 @@ def fatigue_index_summary(df, material: str):
 
 
 def _pure_reversed(case: dict, slot: tuple[int, int], tol: float) -> bool:
+    if "path" in case:  # a non-proportional polygon is never a pure reversed test (d151)
+        return False
     h = case["harmonics"]
     amplitude = np.hypot(np.asarray(h["S_sin"], float), np.asarray(h["S_cos"], float))
     others = amplitude.copy()

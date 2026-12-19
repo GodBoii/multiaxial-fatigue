@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Polygon reductions for FS, MWCM, MATAKE and MCD; common-test comparisons (d152)
+
+- On a closed polygonal path the plane quantities come from the vertices: normal stress at its
+  extrema, shear by the method's rule (longest chord or minimum circumscribed circle, exact).
+  FS, MWCM, MATAKE and MCD evaluate polygon tests; the other models skip them per test.
+- Rankings, comparison statistics and fatigue-index summaries use only the tests every method
+  evaluates; the other polygon results go to `Comparison/polygon_path_results.csv`.
+- No output changes for the existing workbooks.
+
 ### Closed polygonal load paths: the `Paths` sheet (d151)
 
 - A Dataset row can name a closed polygonal path in an optional `Paths` sheet (vertices of one

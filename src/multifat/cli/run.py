@@ -648,6 +648,16 @@ def evaluate_model(
                 {"kind": "case", "id": int(case_id), "Nexp": float(record["meta"]["Nf_cycles"])}
             )
             continue
+        if is_polygon_case(record):  # a polygon-capable model on a polygonal path (d151)
+            from multifat.eval.endurance import case_from_block, evaluate
+
+            case_res = evaluate(mdl, params, case_from_block(record), R_list)
+            result.values.append(dict(case_res.values))
+            result.aux.append(dict(case_res.aux))
+            result.Nexp.append(float(record["meta"]["Nf_cycles"]))
+            result.loading_type.append("Multiaxial non-proportional")
+            result.case_ids.append(int(case_id))
+            continue
         if amplitude and not harmonic_case_or_skip(
             data_without_uniax[material]["cases"][int(case_id)],
             material,
@@ -694,6 +704,16 @@ def evaluate_model(
             result.out_of_scope.append(
                 {"kind": "runout", "id": int(rid), "Nexp": float(record["meta"]["Nf_cycles"])}
             )
+            continue
+        if is_polygon_case(record):  # a polygon-capable model on a polygonal path (d151)
+            from multifat.eval.endurance import case_from_block, evaluate
+
+            case_res = evaluate(mdl, params, case_from_block(record), R_list)
+            result.runout["values"].append(dict(case_res.values))
+            result.runout["aux"].append(dict(case_res.aux))
+            result.runout["Nexp"].append(float(record["meta"]["Nf_cycles"]))
+            result.runout["lt"].append("Multiaxial non-proportional")
+            result.runout["ids"].append(int(rid))
             continue
         s_mean, e_mean, s_amp, e_amp, harm = exp.extract_tensor(
             runout_view, material, int(rid), node=1, include_harmonics=True
@@ -869,6 +889,11 @@ def write_native_variant(
 
 def _case_tensors(ev: Evaluation, case_id: int) -> dict:
     """The load case `case_id` in the layout of ``multifat.eval.endurance``."""
+    record = ev.data[ev.material]["cases"][int(case_id)]
+    if is_polygon_case(record):  # closed polygonal path (d151)
+        from multifat.eval.endurance import case_from_block
+
+        return {**case_from_block(record), "meta": {}}
     S0, E0, S1, E1, H = exp.extract_tensor(
         ev.data, ev.material, int(case_id), node=1, include_harmonics=True
     )
@@ -890,9 +915,10 @@ class _CachedModel:
     def __getattr__(self, name):
         return getattr(self._model, name)
 
-    def evaluate_case(self, *, S0, E0, S1, E1, params, R_list, harmonics=None):
+    def evaluate_case(self, *, S0, E0, S1, E1, params, R_list, harmonics=None, path=None):
         key = (
             tuple(np.ascontiguousarray(a, dtype=float).tobytes() for a in (S0, E0, S1, E1)),
+            None if path is None else np.ascontiguousarray(path["S"], dtype=float).tobytes(),
             tuple(
                 (k, np.ascontiguousarray(v, dtype=float).tobytes())
                 for k, v in sorted((harmonics or {}).items())
@@ -900,9 +926,10 @@ class _CachedModel:
         )
         if key not in self._cache:
             try:
+                extra = {} if path is None else {"path": path}
                 self._cache[key] = self._model.evaluate_case(
                     S0=S0, E0=E0, S1=S1, E1=E1, params=params, R_list=R_list,
-                    harmonics=harmonics,
+                    harmonics=harmonics, **extra,
                 )  # fmt: skip
             except Exception as exc:  # noqa: BLE001 - memoised and raised again below
                 self._cache[key] = exc

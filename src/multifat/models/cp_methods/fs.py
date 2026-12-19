@@ -16,7 +16,10 @@ Repository choices:
   - sigma_max is clipped at zero (compression never lowers DP);
   - the workbook (monotonic) yield strength Sy replaces the cyclic yield strength;
   - out-of-phase shear range: longest chord of the shear-strain path (``longest_chord``);
-  - strains are linear-elastic; life from the shared master curve DP = A N^b instead of Eq. (9).
+  - strains are linear-elastic; life from the shared master curve DP = A N^b instead of Eq. (9);
+  - closed polygonal paths (d151, d152): Delta gamma_max is the longest chord of the shear-strain
+    polygon on the plane and sigma_n^max its vertex maximum, the range and peak over the cycle
+    that Eq. (1) defines for any path.
 
 User guide: docs/method-guides/FS.md.
 """
@@ -88,6 +91,8 @@ class FatemiSocie:
     input_classes = ("elastic constants", "static strength")
     # Source defines the plane shear range over the cycle (longest chord), see SHEAR_RULES.
     np_shear_rule = "longest_chord"
+    # closed polygonal paths (d151): the shear rule above and the vertex extrema of sigma_n
+    path_support = "polygon"
 
     def required_params(self) -> set[str]:
         return {"Sy", "k_FS"}
