@@ -98,5 +98,9 @@
   "25_Al7075_T651_Karolczuk.xlsx": {
     "sha256": "3f9665cbfc2ffeb89cca45732885eba2622222739772e9ea6681a06233edd83f",
     "dataset_fingerprint": "f223300dac62d38c8d578c36622524d032bccd34d521294639f721ef997c6bb2"
+  },
+  "26_Cr5_WorkRoll_Kim.xlsx": {
+    "sha256": "1684e8c5410bac9f1c7ba30c41e704f8c6388baaeaaab895181ea17d7660f0b2",
+    "dataset_fingerprint": "29b0ca2d928da530ea99e6c4ee9e2b60ad3c2f099b5e721eca66593b251417c8"
   }
 }
