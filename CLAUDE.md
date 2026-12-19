@@ -151,7 +151,8 @@ the generators after touching the catalogue or a model's declared parameters.
      the Summary, constants, design set and master curve come from batch A, and only the tests
      of the other batch are scored; outputs are `<material>_from_<A>`.
 5. **Write** (`run.write_variant`). One CSV per model and variant.
-   - `Flag`: 0 = design, 1 = assessed, 2 = run-out.
+   - `Flag`: 0 = design, 1 = assessed, 2 = run-out, 3 = out of scope (a polygonal-path test the
+     model has no reduction for, d151; written only when such tests exist).
    - Error columns: `Error_ln`, `Error_log10_dp` and `Error_load`, the load-equivalent error
      from `eval/load_error.py`.
    - Life predictions are suppressed when the curve is too flat (`dp_degree * k > 15`, with

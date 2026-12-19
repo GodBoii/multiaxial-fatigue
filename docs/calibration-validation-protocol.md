@@ -76,6 +76,7 @@ Every result CSV ends with `Validation_level`:
 | `within_batch` | Flag = 1 | assessed rows of the batch whose constants and master curve are used: unused by any fit of the result, but from the same batch |
 | `cross_batch` | Flag = 1 of a transfer | assessed failures of another batch, with constants, design set and master curve of the design batch (`--design-material`, issue #71) |
 | `runout` | Flag = 2 | censored, outside every error statistic |
+| `out_of_scope` | Flag = 3 | a polygonal-path test (Paths sheet, d151) the model has no reduction for: no value, outside every fit and statistic |
 
 The R = -1 fatigue limits are material properties, used as the original papers use them; they
 may come from the same campaign as the assessed tests. `<MATERIAL>_validation.json` records the

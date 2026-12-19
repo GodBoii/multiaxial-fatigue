@@ -14,6 +14,11 @@ import numpy as np
 
 import multifat
 import multifat.imp.experimental_data as exp
+from multifat.imp.paths import (
+    HarmonicsUnavailable,
+    is_polygon_case,
+    path_support_of,
+)
 import multifat.eval.fat_cycles as fatc
 from multifat.imp.schema import (
     ValidationReport,
@@ -139,7 +144,11 @@ def classify_loading_type(
       * Shear stress alone -> Torsion.
       * Several components -> proportional when every relevant phase shift is 0°, else
         non-proportional.
+    A polygonal path case (decision d151, no harmonics) is non-proportional by construction:
+    the importer converts every proportional path to a sinusoid.
     """
+    if isinstance(H, HarmonicsUnavailable):
+        return "Multiaxial non-proportional"
     try:
         mean_t = np.asarray(H.get("S_mean"), dtype=float)
         sin_t = np.asarray(H.get("S_sin"), dtype=float)
@@ -354,6 +363,9 @@ class Evaluation:
             "ids": [],
         }
     )
+    # Polygonal path cases outside the model's loading scope (d151): written with Flag = 3, no
+    # prediction; ("case" | "runout", id) and the reason
+    out_of_scope: list[dict] = field(default_factory=list)
     # Run-outs: scored with the same constants, written out with Flag = 2, never fitted
     runout: dict = field(
         default_factory=lambda: {
@@ -628,7 +640,14 @@ def evaluate_model(
         known = set(map(int, design_data[material]["cases"])) - (extra_set - series)
         excluded = {material: {"points": [{"case_id": i} for i in sorted(known)]}}
     data_without_uniax = exp.exclude_subdataset(data, excluded)
+    polygon_capable = path_support_of(mdl) == "polygon"
     for case_id in data_without_uniax[material]["cases"].keys():
+        record = data_without_uniax[material]["cases"][int(case_id)]
+        if is_polygon_case(record) and not polygon_capable:
+            result.out_of_scope.append(
+                {"kind": "case", "id": int(case_id), "Nexp": float(record["meta"]["Nf_cycles"])}
+            )
+            continue
         if amplitude and not harmonic_case_or_skip(
             data_without_uniax[material]["cases"][int(case_id)],
             material,
@@ -671,6 +690,11 @@ def evaluate_model(
     runout_cases = data[material].get("runouts", {})
     runout_view = {material: {"material": data[material]["material"], "cases": runout_cases}}
     for rid, record in runout_cases.items():
+        if is_polygon_case(record) and not polygon_capable:
+            result.out_of_scope.append(
+                {"kind": "runout", "id": int(rid), "Nexp": float(record["meta"]["Nf_cycles"])}
+            )
+            continue
         s_mean, e_mean, s_amp, e_amp, harm = exp.extract_tensor(
             runout_view, material, int(rid), node=1, include_harmonics=True
         )
@@ -832,6 +856,13 @@ def write_native_variant(
             dp_fit=dp_fit_runouts,
             native=native_runouts,
             observation_ids=([obs[("runout", i)] for i in ev.runout["ids"]] if obs else None),
+        ),
+        out_of_scope=RowGroup(
+            cycles=[entry["Nexp"] for entry in ev.out_of_scope],
+            loading_type=["Multiaxial non-proportional"] * len(ev.out_of_scope),
+            observation_ids=(
+                [obs[(entry["kind"], entry["id"])] for entry in ev.out_of_scope] if obs else None
+            ),
         ),
     )
 
@@ -1224,6 +1255,13 @@ def write_variant(
             loading_type=ev.runout["lt"],
             native=N_native_r,
             observation_ids=([obs[("runout", i)] for i in ev.runout["ids"]] if obs else None),
+        ),
+        out_of_scope=RowGroup(
+            cycles=[entry["Nexp"] for entry in ev.out_of_scope],
+            loading_type=["Multiaxial non-proportional"] * len(ev.out_of_scope),
+            observation_ids=(
+                [obs[(entry["kind"], entry["id"])] for entry in ev.out_of_scope] if obs else None
+            ),
         ),
         basquin_meta=basquin_meta,
         material_meta=material_meta,

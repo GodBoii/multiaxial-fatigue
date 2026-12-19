@@ -1073,6 +1073,8 @@ def plot_normal_curves(
     out_tex.write_text(body.strip(), encoding="utf-8")
 
 
+from multifat.report.export_csv import OUT_OF_SCOPE_FLAG  # noqa: E402
+
 RUNOUT_FLAG = 2  # censored rows: Nf_exp is a lower bound on life (see report/export_csv.py)
 RUNOUT_ARROW = 1.8  # arrow length expressed as a factor on the log axis
 
@@ -1861,7 +1863,10 @@ def compute_stats_table_by_role(df: pd.DataFrame, plot_kind: str = "both") -> pd
         partitions = (
             ("design", flag == 0),
             ("assessment", flag == 1),
-            ("unclassified", flag.isna() | ~flag.isin((0, 1, RUNOUT_FLAG))),
+            (
+                "unclassified",
+                flag.isna() | ~flag.isin((0, 1, RUNOUT_FLAG, OUT_OF_SCOPE_FLAG)),
+            ),
         )
     else:
         partitions = (("unclassified", pd.Series(True, index=df.index)),)

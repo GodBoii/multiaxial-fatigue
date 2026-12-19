@@ -95,6 +95,8 @@ DATASET_OPTIONAL = {
     "specimen": ["specimen"],
     # Decision d113 (issue #18): failure, run-out (censored life) or fatigue limit (limit state)
     "observation_type": ["observation", "type"],
+    # Decision d151: identifier of a closed polygonal path in the optional Paths sheet
+    "path": ["path"],
 }
 
 # Values of the Observation type column (decision d113). A blank cell leaves the row undeclared:

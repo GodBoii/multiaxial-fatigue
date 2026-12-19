@@ -29,6 +29,7 @@ class CPModelAdapter:
             "fitted_constants",
             "input_classes",
             "dp_degree",
+            "path_support",
         ):
             if hasattr(method, attr):
                 setattr(self, attr, getattr(method, attr))

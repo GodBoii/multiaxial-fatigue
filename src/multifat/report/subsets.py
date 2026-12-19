@@ -49,6 +49,11 @@ def _sha(content) -> str:
 
 
 def _history(case) -> dict:
+    if "path" in case:  # polygonal path (d151): its vertices are the history
+        path = case["path"]
+        return {
+            "path": {"stress": path["S"], "time": path.get("time"), "period": path.get("period")}
+        }
     harm = case.get("harmonics") or {}
     return {
         "stress": {step: case[1][step]["stress"] for step in (1, 2)},

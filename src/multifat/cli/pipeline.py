@@ -38,6 +38,7 @@ from multifat.eval.j2_amplitude_option import SELECTIONS as J2_SELECTIONS
 from multifat.eval.j2_amplitude_option import apply_j2_amplitude
 from multifat.eval.shear_amplitude_option import resolved_algorithm
 from multifat.imp.schema import WorkbookError, material_id, workbook_files
+from multifat.imp.paths import is_polygon_case, path_support_of
 from multifat.models.errors import (
     DesignSetError,
     LoadingScopeError,
@@ -62,6 +63,8 @@ class Outcome:
     mode: str = "life"  # "fatigue_index" on a fatigue-limit dataset, "out_of_scope" for a skip
     # because the loading lies outside the criterion's scope
     fit: dict | None = None  # master curve of the variant (issue #74); None for native life laws
+    # tests outside the model's loading scope, written with Flag = 3 (polygonal paths, d151)
+    n_out_of_scope: int = 0
 
 
 # Optional constants that a calibrated value may fill; required constants are always filled.
@@ -351,6 +354,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
                     fitted_label,
                     notes=_life_notes(model, evaluation, suffix, adopted, calibration),
                     fit=curve,
+                    n_out_of_scope=len(evaluation.out_of_scope),
                 )
             )
         except (LoadingScopeError, MaterialScopeError) as exc:  # e.g. a run-out out of scope
@@ -400,6 +404,9 @@ def _life_notes(model, evaluation, suffix: str, adopted, calibration: dict) -> s
     for name in sorted(set(adopted) & set(calibration.get("at_bound", {}))):
         low, high = calibration["at_bound"][name]
         notes.append(f"{name} at the search bound of [{low:g}, {high:g}]: not a calibrated optimum")
+    skipped = getattr(evaluation, "out_of_scope", ())
+    if skipped:
+        notes.append(f"{len(skipped)} polygonal-path test(s) out of scope, Flag = 3 (d151)")
     return " | ".join(notes)
 
 
@@ -1072,6 +1079,10 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
 
             # the limit states only: declared interrupted tests are not limits (d113, #18)
             limits = list(limit_state_runouts(block, material).values())
+            # polygonal paths the model has no reduction for (d151): Flag-free rows, no index
+            polygon_capable = path_support_of(model) == "polygon"
+            skipped = [c for c in limits if is_polygon_case(c) and not polygon_capable]
+            limits = [c for c in limits if not (is_polygon_case(c) and not polygon_capable)]
             rows = fatigue_index(
                 model,
                 params,
@@ -1095,6 +1106,14 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
                          citation["url"] or citation["citation"],
                          "design" if is_reference(case) else "within_batch"]
                     )  # fmt: skip
+                nan = float("nan")
+                for case in skipped:
+                    writer.writerow(
+                        [material, model_tag, "Multiaxial non-proportional",
+                         case["meta"].get("specimen_id", ""), case["meta"]["Nf_cycles"],
+                         nan, nan, nan, nan, nan, nan, IMPLEMENTATION_REVISION,
+                         citation["url"] or citation["citation"], "out_of_scope"]
+                    )  # fmt: skip
             outcome = Outcome(
                 model_tag,
                 "ok",
@@ -1102,6 +1121,7 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
                 len(rows),
                 time.perf_counter() - start,
                 ",".join(adopted),
+                n_out_of_scope=len(skipped),
             )
             outcome.mode = "fatigue_index"
         except MissingParamsError as exc:
@@ -1243,16 +1263,17 @@ def write_eligibility(runs: dict, out_dir: Path, *, calibrate: bool, models=None
             count = (
                 0 if outcome.mode == "fatigue_index" else outcome.n_cases
             )  # limit states are not failures
-            rows.append(
-                dict(
-                    method=outcome.model,
-                    material=material,
-                    status=state,
-                    reason=outcome.reason,
-                    n_cases=count,
-                    calibration_status=calibration.get("status", ""),
-                )
+            row = dict(
+                method=outcome.model,
+                material=material,
+                status=state,
+                reason=outcome.reason,
+                n_cases=count,
+                calibration_status=calibration.get("status", ""),
             )
+            if outcome.n_out_of_scope:  # polygonal paths without a reduction (d151)
+                row["n_out_of_scope"] = outcome.n_out_of_scope
+            rows.append(row)
     out_dir.mkdir(parents=True, exist_ok=True)
     frame = pd.DataFrame(rows)
     (out_dir / "eligibility.json").write_text(
