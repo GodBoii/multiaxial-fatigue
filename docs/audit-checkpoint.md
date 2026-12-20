@@ -1,5 +1,15 @@
 # Development continuation checkpoint
 
+## Frozen v15 comparison cohort, shared assessment IDs and article tables (20 December 2026)
+
+- Branch `feat/freeze-v15-cohort` from `main` (`788f5a0`), completing backlog item 3 (decision d155).
+- Added `src/multifat/report/cohort.py` (`ObservationRecord`, `MaterialCohort`, `FrozenCohort`, `CohortEvaluation`, `freeze_cohort`, `score_frozen_cohort`) and `examples/freeze_v15_cohort.py`:
+  - Pins exact Git commit (`788f5a0a100d88a1177e9b0e4e36ba2337a3c105`), `IMPLEMENTATION_REVISION` (`2026-12-19`), calibration mode (`scatter`), J2/shear rules (`mcc` / `default`), `RANKING_HOLD`, `UNDER_REVIEW`, workbook/overlay SHA-256 hashes, dataset fingerprints, and every specimen/observation ID (`assessed`, `reference_axial`, `reference_torsion`, `out_of_scope_polygon`, `runout`).
+  - Scores every method on the exact shared assessment IDs per material (excluding pure R = -1 axial/bending and torsion reference tests and out-of-scope polygons for all methods: Susmel = 28 Tables 4-5 tests, Gates = 24 shared tests, Kim = 13 shared tests; complete-cell rule enforced; cross-batch strictly rejected from within-batch scoring and reported separately).
+  - Recomputed from a full 23-material `--models all` pipeline snapshot on `WorkstationUniPi` (477 life CSVs, 407 fatigue-limit FI CSVs), NOT from the live gallery: 20/23 materials ranked (11 life, 9 limit; `AISI316L`, `Ti6Al4V_Meneghetti`, `Ti6Al4V_Delahay` excluded and recorded), 813 cells, 58 exclusions, paired dataset bootstrap (`paired_se_*.csv`, `paired_pairs_*.csv`), life diagnostics, separate cross-batch summary, and booktabs LaTeX tables in `examples/data/v15_cohort/tables/` with canonical LF SHA-256 verification (`artifact_hashes.json`, `--check`).
+- Added `tests/test_cohort.py` (Susmel/Gates/exclusions pinning, shared-ID trimming, incomplete/non-finite/cross-batch/RANKING_HOLD exclusions, tamper detection, committed artifact integrity).
+- Next action: review/PR `feat/freeze-v15-cohort`; next backlog item is #14 (calibration manifests & Findley author vs scatter on identical held-out IDs).
+
 ## Polygon reductions for invariant criteria: CROSSLAND and SINES (20 December 2026)
 
 - Branch `feat/polygon-invariants` from `main` (`ea59775`).
