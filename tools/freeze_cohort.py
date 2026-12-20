@@ -63,7 +63,6 @@ def _sha256(path: Path) -> str:
 
 
 def _workbooks(materials) -> list[dict]:
-    from examples.homepage_data import RANKING_MATERIALS  # noqa: F401  (documented scope)
     from multifat.cli import run as runmod
     from multifat.imp.design_basis import declaration_path
     from multifat.imp.overlays import overlay_path
@@ -139,8 +138,11 @@ REASONS = {0: "design row (master curve, fitted or supplied constant)", 2: "run-
 
 
 def freeze(results: Path, out: Path) -> dict:
+    from examples.homepage_data import RANKING_MATERIALS
+
     life, limits = _life_rows(results), _limit_rows(results)
     rows = pd.concat([life.assign(View="life"), limits.assign(View="fatigue_index")])
+    rows = rows[rows["Material"].isin(RANKING_MATERIALS)]  # the cohort scope (d155)
     materials = sorted(rows["Material"].dropna().unique())
     out.mkdir(parents=True, exist_ok=True)
     rows.to_csv(out / "assessments.csv", index=False)
