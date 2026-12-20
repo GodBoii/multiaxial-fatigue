@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### TVEIT2025 held out of the rankings while stage 2 is reviewed (d154)
+
+- `references.RANKING_HOLD` keeps a method out of every ranking input (cell statistics, medians,
+  bootstrap, life diagnostics, homepage ranking, NP-error pooling); TVEIT2025 is held until the
+  stage-2 calibration (PR #114) is accepted. No committed output changes.
+
 ### Ranking: life diagnostics on every assessed failure (#183 follow-up)
 
 - The life view (`n_inf_pred`, `f3`) of the ranking tables is computed on all assessed failures,

@@ -604,8 +604,11 @@ def evaluate_ranking(
     Polygonal-path tests that some method cannot evaluate are left out for every method, so
     that all methods are ranked on the same tests (decision d152, ``subsets.common_scope``).
     """
+    from multifat.models.references import ranking_hold
     from multifat.report.subsets import common_scope
 
+    # held methods leave every input, not only the printed table (RANKING_HOLD)
+    df = df[[ranking_hold(m) is None for m in df["Method"]]]
     df = common_scope(df)[0]
     cell_stats = compute_cell_stats(df, min_tests=min_tests)
     method_ranking = compute_method_ranking(cell_stats, seed=seed, n_boot=n_boot)
