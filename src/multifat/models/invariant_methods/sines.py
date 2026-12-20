@@ -49,6 +49,11 @@ class Sines:
     name = "SINES"
     np_j2_rule = "mcc"  # sqrt(J2,a) rule; see multifat.eval.j2_amplitude_option
 
+    @property
+    def path_support(self) -> str:
+        # MCE is defined only for single-harmonic ellipses (decision Q3).
+        return "polygon" if self.np_j2_rule == "mcc" else "harmonic"
+
     def required_params(self) -> set[str]:
         return {"Sigm1", "Taum1", "Su"}
 
@@ -62,8 +67,19 @@ class Sines:
         params: Mapping[str, float],
         R_list=None,
         harmonics=None,
+        path=None,
     ) -> CaseResult:
         f_m1, t_m1, su = (float(params[k]) for k in ("Sigm1", "Taum1", "Su"))
+        if path is not None:
+            from .polygon_invariants import (
+                polygon_hydrostatic_extrema,
+                polygon_sqrt_j2_amplitude,
+            )
+
+            S_path = np.asarray(path["S"], dtype=float)
+            _, sigma_H_m, _ = polygon_hydrostatic_extrema(S_path)
+            j2_a = polygon_sqrt_j2_amplitude(S_path, self.np_j2_rule)
+            return CaseResult(values={"": float((j2_a + sines_kappa(f_m1, su) * sigma_H_m) / t_m1)})
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(
             values={
