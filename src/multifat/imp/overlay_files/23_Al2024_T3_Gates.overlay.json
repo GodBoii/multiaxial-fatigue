@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "workbook": "23_Al2024_T3_Gates.xlsx",
- "base_sha256": "0789ed73621a16d6587e8a8ec979be5aa5c6a9280b94dd5ca3fd9ffb8336f04a",
- "expected_fingerprint": "21eca67ccc21c7efdb64534a42c8c72dbcf8b2990f8c47f5c16f7bc804226360",
+ "base_sha256": "5d93c74779d45f81710fbb5c5c5ea79b9f2949640babc2a4610f9d7c06944d59",
+ "expected_fingerprint": "1fccecb6747197a6193c4797b32e68beed963a075c569af7bc9ef8fc188944b8",
  "operations": [
   {
    "op": "set_summary",

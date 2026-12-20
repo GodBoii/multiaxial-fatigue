@@ -5,7 +5,7 @@ Error_load = ln(1/s*) on the assessed failures (Flag = 1), and the fraction with
 the load. Regenerate after any model or dataset change:
 
     uv run multifat-pipeline --material 42CrMo4_Santus --material 42CrMo4_Reis --material AISI316L \
-        --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST --material 42CrMo4_FABEST_bar --material Al2024_T3_Gates --material Al6082_T6_Susmel --material Al7075_T651_Karolczuk \
+        --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST --material 42CrMo4_FABEST_bar --material Al2024_T3_Gates --material Al6082_T6_Susmel --material Al7075_T651_Karolczuk --material Cr5_WorkRoll_Kim \
         --models all \
         --jobs 4 --results-dir <tmp_dir>
     uv run python examples/build_load_error_ranking.py <tmp_dir>
@@ -103,7 +103,11 @@ def _limit_states(material: str) -> tuple[list[bool], list[str]]:
 
 
 def build(results_dir: Path) -> pd.DataFrame:
+    from multifat.report.subsets import out_of_scope_observations
+
     rows = []
+    # polygonal-path tests some method cannot evaluate leave every method's cell (d152)
+    skipped = out_of_scope_observations(sorted(results_dir.glob("*.csv")))
     for path in sorted(results_dir.glob("*.csv")):
         frame = pd.read_csv(path)
         if "Error_load" not in frame or "Flag" not in frame:
@@ -111,6 +115,10 @@ def build(results_dir: Path) -> pd.DataFrame:
         method = str(frame["Method"].iloc[0])
         if method.endswith("_ext"):
             continue
+        if "Observation_id" in frame:
+            frame = frame[
+                ~frame["Observation_id"].isin(skipped.get(str(frame["Material"].iloc[0]), ()))
+            ]
         errors = pd.to_numeric(frame.loc[frame["Flag"] == 1, "Error_load"], errors="coerce")
         if not np.isfinite(errors).all():
             continue  # incomplete cell: not every assessed test has a finite error (d125)

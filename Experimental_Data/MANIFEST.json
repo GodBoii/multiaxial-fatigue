@@ -88,8 +88,8 @@
     "dataset_fingerprint": "1483f79643b681b4e854ba57b934c047185c68ab93edd7aae37be52eb3124cca"
   },
   "23_Al2024_T3_Gates.xlsx": {
-    "sha256": "0789ed73621a16d6587e8a8ec979be5aa5c6a9280b94dd5ca3fd9ffb8336f04a",
-    "dataset_fingerprint": "21eca67ccc21c7efdb64534a42c8c72dbcf8b2990f8c47f5c16f7bc804226360"
+    "sha256": "5d93c74779d45f81710fbb5c5c5ea79b9f2949640babc2a4610f9d7c06944d59",
+    "dataset_fingerprint": "1fccecb6747197a6193c4797b32e68beed963a075c569af7bc9ef8fc188944b8"
   },
   "24_Al6082_T6_Susmel.xlsx": {
     "sha256": "97c22695096b976821d7c4cf0515e04f7336a161c7db25b87ad048f9fc96542d",
@@ -98,5 +98,9 @@
   "25_Al7075_T651_Karolczuk.xlsx": {
     "sha256": "3f9665cbfc2ffeb89cca45732885eba2622222739772e9ea6681a06233edd83f",
     "dataset_fingerprint": "f223300dac62d38c8d578c36622524d032bccd34d521294639f721ef997c6bb2"
+  },
+  "26_Cr5_WorkRoll_Kim.xlsx": {
+    "sha256": "1684e8c5410bac9f1c7ba30c41e704f8c6388baaeaaab895181ea17d7660f0b2",
+    "dataset_fingerprint": "29b0ca2d928da530ea99e6c4ee9e2b60ad3c2f099b5e721eca66593b251417c8"
   }
 }

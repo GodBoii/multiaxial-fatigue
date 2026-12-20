@@ -10,9 +10,13 @@ Scope (decision d143, following d142): 2024-T3 aluminium alloy, thin-walled tube
 inner 26 mm), fully reversed constant-amplitude tests:
 
   - Dataset: the 48 single-harmonic tests of Table 2 (uniaxial 12, of which 3 run-outs; torsion 15;
-    in-phase 6; 90 deg out-of-phase 7; cyclic torsion with static axial stress, STSA, 8). The 4
-    "Tri" tests follow a triangular path in the shear-axial plane (Fig. 5), which one harmonic does
-    not represent; they stay in the transcription only (d142). Stresses are the outer-surface,
+    in-phase 6; 90 deg out-of-phase 7; cyclic torsion with static axial stress, STSA, 8), then the
+    4 "Tri" tests, which follow the triangular path of Fig. 5 in the shear-axial plane: one period
+    visits (-sigma_a, 0), (sigma_a, tau_a), (sigma_a, -tau_a); the axial stress is held while the
+    shear reverses. They name their path in the `Path` column and the `Paths` sheet holds its
+    three vertices (decision d153, after d151; appended after the other rows so that those keep
+    their order). Vertex times are not given: Fig. 5(a) is normalised and no criterion enabled on
+    polygons needs them. Stresses are the outer-surface,
     midlife values of Table 2, including the small stable mean stresses of the three
     strain-controlled uniaxial tests. Life = 3 % change in displacement or rotation amplitude
     (Section 2), entered as "stiffness decrease".
@@ -65,8 +69,9 @@ DATASET_HEADERS = [
     "Mean RADIAL stress  (MPa)", "Amplitute RADIAL stress  (MPa)",
     "Mean AXIAL stress  (MPa)", "Amplitute AXIAL stress  (MPa)", "derived from (AXIAL/BENDING) load",
     "Mean SHEAR stress  (MPa)", "Amplitute SHEAR stress  (MPa)",
-    "Observation type (failure/run-out/fatigue limit)",
+    "Observation type (failure/run-out/fatigue limit)", "Path",
 ]  # fmt: skip
+PATH_HEADERS = ["Path", "Vertex", "Radial (MPa)", "Axial (MPa)", "Shear (MPa)"]
 
 
 def read_transcription(path: Path = SOURCE) -> tuple[dict[str, float], list[dict]]:
@@ -123,10 +128,35 @@ def build(source: Path = SOURCE, output: Path = OUTPUT) -> dict:
             "stiffness decrease", "hollow cylinder", "No", INNER_D, OUTER_D,
             "Null", 0 if axial else "Null", phase_t if shear else "Null",
             0, 0, t["sm"], t["sa"], "AXIAL", 0, t["ta"],
-            "run-out" if t["runout"] else "failure",
+            "run-out" if t["runout"] else "failure", None,
+        ])  # fmt: skip
+    # Triangular paths of Fig. 5 (d153): vertices in (radial, axial, shear), one period
+    paths = ws_paths = None
+    tri = [t for t in tests if t["path"] == "triangular"]
+    for t in tri:
+        count["triangular"] = count.get("triangular", 0) + 1
+        name = f"TRI_{count['triangular']}"
+        path_id = f"TRI_{t['sa']:g}_{t['ta']:g}"
+        if ws_paths is None:
+            ws_paths, paths = out.create_sheet("Paths"), set()
+            ws_paths.append(PATH_HEADERS)
+        if path_id not in paths:
+            paths.add(path_id)
+            vertices = ((-t["sa"], 0.0), (t["sa"], t["ta"]), (t["sa"], -t["ta"]))
+            for k, (axial, shear) in enumerate(vertices, start=1):
+                ws_paths.append([path_id, k, 0.0, axial, shear])
+        # mean and amplitude columns: mid-range and half range of each component (d151)
+        ds.append([
+            AUTHORS, YEAR, f"doi:{DOI}", name, t["N"], "Yes" if t["runout"] else "No",
+            "stiffness decrease", "hollow cylinder", "No", INNER_D, OUTER_D,
+            "Null", "Null", "Null", 0, 0, 0.0, t["sa"], "AXIAL", 0.0, t["ta"],
+            "run-out" if t["runout"] else "failure", path_id,
         ])  # fmt: skip
     out.save(output)
-    return dict(Sigm1=sigm1, Taum1=taum1, rows=len(kept), left_out=len(tests) - len(kept))
+    left_out = len(tests) - len(kept) - len(tri)
+    return dict(
+        Sigm1=sigm1, Taum1=taum1, rows=len(kept) + len(tri), paths=len(tri), left_out=left_out
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:

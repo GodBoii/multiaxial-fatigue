@@ -44,7 +44,9 @@ def test_committed_workbook_is_the_build(tmp_path):
     info = build(SOURCE, tmp_path / "gates.xlsx")
     for sheet in ("Summary", "Dataset"):
         assert _rows(tmp_path / "gates.xlsx", sheet) == _rows(WORKBOOK, sheet)
-    assert (info["Sigm1"], info["Taum1"], info["rows"], info["left_out"]) == (173.4, 141.6, 48, 4)
+    assert (info["Sigm1"], info["Taum1"], info["rows"], info["left_out"]) == (173.4, 141.6, 52, 0)
+    assert info["paths"] == 4  # the triangular tests of Fig. 5 (d153)
+    assert _rows(tmp_path / "gates.xlsx", "Paths") == _rows(WORKBOOK, "Paths")
 
 
 def test_table2_counts():
@@ -96,7 +98,21 @@ def test_summary_limits_are_the_authors_basquin_strengths():
 
 def test_workbook_imports_every_single_harmonic_test():
     data = load_material_workbook(WORKBOOK)["Al2024_T3_Gates"]
-    assert (len(data["cases"]), len(data["runouts"])) == (45, 3)
+    # 45 single-harmonic failures, then the 4 triangular paths (d153), and 3 run-outs
+    assert (len(data["cases"]), len(data["runouts"])) == (49, 3)
     assert data["excluded_observations"] == []
     material = data["material"]
     assert (material["b_fat"], material["b0"], material["E_MPa"]) == (-0.133, -0.078, 73400.0)
+
+
+def test_triangular_tests_are_the_fig5_polygons():
+    """d153: Fig. 5, one period (-sigma_a, 0) -> (sigma_a, tau_a) -> (sigma_a, -tau_a)."""
+    from multifat.imp.paths import is_polygon_case
+
+    data = load_material_workbook(WORKBOOK)["Al2024_T3_Gates"]
+    tri = [c for c in data["cases"].values() if is_polygon_case(c)]
+    assert [c["meta"]["Nf_cycles"] for c in tri] == [14806, 15000, 70818, 81119]
+    for case, (sa, ta) in zip(tri, [(214, 107), (214, 107), (79, 159), (79, 159)]):
+        S = case["path"]["S"]
+        assert [(v[1, 1], v[0, 1]) for v in S] == [(-sa, 0), (sa, ta), (sa, -ta)]
+        assert case["meta"]["path_kind"] == "polygon"

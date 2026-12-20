@@ -12,6 +12,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   including +inf predictions without a load error; cells left out of the load ranking (d125)
   keep their life diagnostics in `ranking_life_diagnostics.csv`. New columns `n_load` and
   `n_life`, appended last. The load ranking itself is unchanged.
+### Triangular-wave tests as polygonal paths: Gates Tri and Kim 2004 (d153)
+
+- `23_Al2024_T3_Gates` now holds the 4 triangular-path tests of Fig. 5 (Paths sheet); the other
+  48 tests are unchanged.
+- New life workbook `26_Cr5_WorkRoll_Kim` (Kim et al. 2004, 5 % Cr work roll steel, 42 tests,
+  all triangular waves; nu = 0.3 declared; Sigm1 and Taum1 from Basquin fits at 1e6).
+- Paper reproduction: FS reproduces the predicted lives of Gates & Fatemi Fig. 6 on the plane of
+  largest damage (`tests/methods/test_gates2017_fig6.py`).
+- The homepage ranking and NP-error scripts apply the common-test rule of d152 across result
+  files. `IMPLEMENTATION_REVISION` is 2026-12-19.
 
 ### Polygon reductions for FS, MWCM, MATAKE and MCD; common-test comparisons (d152)
 

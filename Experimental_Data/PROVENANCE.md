@@ -119,7 +119,7 @@ so that family-specific empirical estimates are applied only where they hold (is
 
 | Class | Workbooks |
 |---|---|
-| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105` |
+| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim` |
 | cast iron | `11_GJS600`, `12_GGG60` |
 | aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
 | titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
@@ -275,7 +275,7 @@ fully reversed paths, stresses at the outer surface (midlife values):
 | in-phase, k = 0.58-0.62 | 6 | 0 | yes |
 | 90 deg out-of-phase, k = 0.58-0.61 | 7 | 0 | yes |
 | cyclic torsion with static axial stress (STSA), +-92 and +-150 MPa | 8 | 0 | yes |
-| triangular path (Fig. 5), k = 0.5 and 2 | 4 | 0 | no: not one harmonic (d142) |
+| triangular path (Fig. 5), k = 0.5 and 2 | 4 | 0 | yes, since d153: Paths sheet, vertices (-sigma_a, 0), (sigma_a, tau_a), (sigma_a, -tau_a), appended after the other rows |
 
 **Summary.** E 73.4 GPa (Table 1; the text of Section 2 says 73.7 GPa), nu 0.343, Su 495, Sy 330 MPa,
 strain-life constants of Table 1 on reversals (sigma_f 1194 MPa, b -0.133, epsilon_f 0.066,
@@ -290,8 +290,12 @@ choice, d142/d143: the paper gives no fatigue limits).
   strength 415 MPa) are low-cycle fatigue; the repository builds strains elastically from E and nu.
 - Taum1/Sigm1 = 0.82, high for an aluminium alloy; the 170-174 MPa uniaxial run-outs lie about at
   Sigm1.
+- d153 (19 December 2026): the workbook was rebuilt by `tools/build_gates_al2024.py` with the four
+  triangular tests; the 45 single-harmonic failures and 3 run-outs are unchanged (bitwise), the
+  overlay points to the new file. With them, FS reproduces the lives of Fig. 6
+  (`tests/methods/test_gates2017_fig6.py`).
 
-## Kim et al. 2004, 5 % Cr work roll steel: transcribed, not imported (15 December 2026)
+## 26_Cr5_WorkRoll_Kim.xlsx (Kim et al. 2004, 5 % Cr work roll steel; transcribed 15 December 2026, imported 19 December 2026)
 
 **Source.** Kim, Nam, Kwak & Hwang, Int J Fatigue 26 (2004) 683-689,
 doi:10.1016/j.ijfatigue.2003.11.005 (paper supplied by the maintainer). Transcription:
@@ -301,9 +305,19 @@ reversed axial-torsional tests with measured phases 7-108 deg). The minus signs 
 read on the page image (text extraction drops them). Solid specimens, d = 6 mm, ground and
 polished, HRC 64-65, load control, triangular waveform, all tests to separation.
 
-**Not a workbook (d142).** The triangular out-of-phase paths are not single harmonics; the import
-waits for arbitrary periodic loading. When imported, Sigm1 and Taum1 come from Basquin fits of the
-R = -1 series at 1e6 cycles (repository choice). Section 5 quotes a test at Delta sigma = 350 MPa,
+**Workbook (d153, after d142 and d151).** Built by `tools/build_kim_work_roll.py`; checked by
+`tests/test_kim_dataset.py`. Every test is a closed polygonal path in the Paths sheet: the peaks of
+the triangular axial and shear waves over one period, at the measured phase. The 25 tests of
+Table 2 are segments, stored as the sinusoid of the same extrema; the 17 combined tests are convex
+parallelograms (4 vertices). Summary: E 197 GPa, Su 1400, Sy 900 MPa; nu = 0.3, not given by the
+paper (declared, maintainer decision of 19 December 2026); Material class steel (overlay, d147).
+Sigm1 = 536.6 and Taum1 = 650.8 MPa are the repository's Basquin fits of the R = -1 series U1
+(6 tests, 290-128 175 cycles) and T (6 tests, 8 595-1 017 325 cycles) at 1e6 cycles (d142): the
+torsion value is interpolated, the axial one extrapolated about one decade.
+
+**Open points.** t_-1/f_-1 = 1.21: the torsional strength exceeds the axial one at 1e6 cycles, as
+the data show (T-650 reaches 1.0e6 cycles, U1-650 1.0e5). Criteria with a validity range on this
+ratio are skipped (`MaterialScopeError`). Section 5 quotes a test at Delta sigma = 350 MPa,
 R = 0.125 that matches no row of Table 2. The Chen et al. (2024) files of these tests scale the
 R = -1 uniaxial and torsion peaks by pi/2 (`docs/research/chen2024-dataset-assessment.md`).
 

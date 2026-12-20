@@ -41,12 +41,14 @@ def test_polygon_case_scope_and_the_rest_unchanged(polygon_data, tmp_path, model
     R_list = runmod.build_R_list(n1=runmod.DCMESH_N1, n2=runmod.DCMESH_N2)
     ev = runmod.evaluate_model(data, material, model, params, R_list)
     tri = [c for c, b in data[material]["cases"].items() if b["meta"]["specimen_id"] == "PATH_TRI"]
+    ours = {"kind": "case", "id": tri[0], "Nexp": 20000.0}
     if capable:
         assert ev.out_of_scope == [] and tri[0] in ev.case_ids
         value = ev.values[ev.case_ids.index(tri[0])][""]
         assert np.isfinite(value) and value > 0
     else:
-        assert ev.out_of_scope == [{"kind": "case", "id": tri[0], "Nexp": 20000.0}]
+        # with the four Gates Tri tests of the workbook itself (d153)
+        assert ours in ev.out_of_scope and len(ev.out_of_scope) == 5
         assert tri[0] not in ev.case_ids
     # the proportional path is an ordinary (converted) test
     prop = [
