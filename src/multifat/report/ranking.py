@@ -55,6 +55,8 @@ class RankingResult:
     loading_type_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
     # life diagnostics of every cell, including those left out of the load ranking (#183)
     life_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
+    # optional measured-life cut applied to error statistics only (issue #14)
+    min_life: float | None = None
 
 
 def _get_model_family(method_name: str) -> str:
@@ -591,6 +593,27 @@ def compute_loading_type_stats(
     return out[cols].sort_values(keys).reset_index(drop=True)
 
 
+def filter_measured_life(df: pd.DataFrame, min_life: float | None) -> pd.DataFrame:
+    """Apply an optional lower cut on measured failure life for error statistics only (issue #14).
+
+    Filters only assessed failure rows (``Flag == 1``) that carry a finite measured life
+    (``Nf_exp`` or ``N_exp``) strictly below ``min_life``. Design rows, run-outs, fatigue-limit
+    rows without a measured failure life, and predicted lives are never touched.
+    """
+    if min_life is None:
+        return df
+    cut = float(min_life)
+    if not (math.isfinite(cut) and cut > 0.0):
+        raise ValueError(f"min_life must be a positive finite cycle count, got {min_life!r}")
+    exp_col = next((c for c in ("Nf_exp", "N_exp") if c in df.columns), None)
+    if exp_col is None or "Flag" not in df.columns:
+        return df
+    flag = pd.to_numeric(df["Flag"], errors="coerce")
+    nf_exp = pd.to_numeric(df[exp_col], errors="coerce")
+    drop = (flag == 1) & np.isfinite(nf_exp) & (nf_exp < cut)
+    return df.loc[~drop].copy()
+
+
 def evaluate_ranking(
     df: pd.DataFrame,
     *,
@@ -598,11 +621,14 @@ def evaluate_ranking(
     min_coverage: int = 4,
     seed: int = 0,
     n_boot: int = 1000,
+    min_life: float | None = None,
 ) -> RankingResult:
     """Run full ranking pipeline on a results DataFrame.
 
     Polygonal-path tests that some method cannot evaluate are left out for every method, so
     that all methods are ranked on the same tests (decision d152, ``subsets.common_scope``).
+    When ``min_life`` is set (e.g. ``1e4``), assessed failures with measured life below
+    ``min_life`` are excluded from the statistics only (issue #14).
     """
     from multifat.models.references import ranking_hold
     from multifat.report.subsets import common_scope
@@ -610,6 +636,7 @@ def evaluate_ranking(
     # held methods leave every input, not only the printed table (RANKING_HOLD)
     df = df[[ranking_hold(m) is None for m in df["Method"]]]
     df = common_scope(df)[0]
+    df = filter_measured_life(df, min_life)
     cell_stats = compute_cell_stats(df, min_tests=min_tests)
     method_ranking = compute_method_ranking(cell_stats, seed=seed, n_boot=n_boot)
     family_selection = select_family_candidates(method_ranking, min_coverage=min_coverage)
@@ -636,4 +663,5 @@ def evaluate_ranking(
         paired_bootstrap=paired,
         loading_type_stats=loading_type_stats,
         life_stats=life_stats,
+        min_life=None if min_life is None else float(min_life),
     )

@@ -2,7 +2,13 @@
 
 Status: source passages reviewed in the three papers supplied by the maintainer on 28 October 2026. Fatemi-Socie is a separate maintainer-prescribed calibration. These findings establish the intended scientific procedures but **do not claim that the existing production code reproduces them**.
 
-Update (14 December 2026, decision d140): the Findley and Li procedures are implemented as the optional `--calibration-mode author` (`multifat.eval.author_calibration`, tests in `tests/test_author_calibration.py`); production keeps scatter minimisation. Their first comparison is in [the protocol, section 7a](calibration-validation-protocol.md#7a-first-comparison-author-procedures-against-scatter-minimisation-decision-d140).
+Update (20 December 2026, Issue #14 closure): the Findley (using fitted R = -1 reference
+strengths `Sigm1`/`Taum1` at a common reference life) and Li procedures are implemented as the
+optional `--calibration-mode author` (`multifat.eval.author_calibration`, tests in
+`tests/test_author_calibration.py`); production keeps scatter minimisation as the default. The
+full comparison on identical held-out Observation_ids across all fatigue-life datasets and
+cross-batch transfers is in
+[the protocol, section 7a](calibration-validation-protocol.md#7a-comparison-author-procedures-against-scatter-minimisation-decision-d140-issue-14).
 
 ## Fatemi-Socie (FS)
 

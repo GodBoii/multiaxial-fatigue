@@ -719,19 +719,29 @@ def run_workbook(
     )
     if classification["workflow"] not in ("fatigue_life", "fatigue_limit"):
         raise WorkbookError(workbook.name, "", "", "; ".join(classification["reasons"]))
-    _dump_validation_manifest(
-        results_dir,
-        material,
-        data[material],
-        classification["workflow"],
-        None if design_workbook is None else material_id(design_workbook.stem),
-    )
     if classification["workflow"] == "fatigue_limit" and design_workbook is not None:
         raise WorkbookError(workbook.name, "", "", "a transfer needs fatigue-life datasets")
     if classification["workflow"] == "fatigue_limit":
+        from multifat.cli.records import (
+            RECORD_SCHEMA,
+            describe_censoring,
+            describe_summary_constants,
+        )
+
+        _dump_validation_manifest(
+            results_dir,
+            material,
+            data[material],
+            classification["workflow"],
+            None,
+        )
         results, sidecar = _evaluate_fatigue_limit(
             workbook, material, requested, results_dir, jobs, j2_amplitude
         )
+        sidecar["record_schema"] = RECORD_SCHEMA
+        sidecar.setdefault("calibration_mode", calibration_mode)
+        sidecar["summary_manifest"] = describe_summary_constants(data[material])
+        sidecar["censoring"] = describe_censoring(data[material], "fatigue_limit")
         sidecar["provenance"] = provenance(workbook, data, survival_probability, sn_model)
         if j2_amplitude != "method_default":  # recorded only when selected: default runs unchanged
             sidecar["provenance"]["settings"]["j2_amplitude"] = j2_amplitude
@@ -816,18 +826,23 @@ def run_workbook(
         CALIBRATION_PROCEDURE,
         RECORD_SCHEMA,
         archive_record,
+        describe_censoring,
         describe_procedures,
+        describe_summary_constants,
     )
 
     sidecar["calibration_procedure"] = CALIBRATION_PROCEDURE
     # Issue #14 (protocol 6a): the mode is recorded for every run, and each constant states how
-    # it was obtained and how that relates to its source.
+    # it was obtained and how that relates to its source; Summary-supplied constants and censoring
+    # rules are recorded alongside the fitted procedures (record schema 1.2).
     sidecar["record_schema"] = RECORD_SCHEMA
     sidecar.setdefault("calibration_mode", calibration_mode)
     if sidecar.get("params"):
         sidecar["procedures"] = describe_procedures(
             sidecar, (data.get(material) or {}).get("material")
         )
+    sidecar["summary_manifest"] = describe_summary_constants(data[material])
+    sidecar["censoring"] = describe_censoring(data[material], classification["workflow"])
     if sidecar.get("params"):
         # A persistent, never-overwritten copy; the results refer to it by calibration_id
         archive = calibration_archive or results_dir / "calibrations"
@@ -838,6 +853,14 @@ def run_workbook(
         ] = j2_amplitude
     (results_dir / f"{material}_calibration.json").write_text(
         json.dumps(sidecar, indent=1, default=float), encoding="utf-8"
+    )
+    _dump_validation_manifest(
+        results_dir,
+        material,
+        data[material],
+        classification["workflow"],
+        None if design_workbook is None else material_id(design_workbook.stem),
+        calibration_design_ids=sidecar.get("design_case_ids"),
     )
     overrides = sidecar.get("params", {})
     design_ids = sidecar.get("design_case_ids", {})
@@ -887,30 +910,98 @@ VALIDATION_LEVELS = {
     "cross_batch": "assessed failures of another batch: constants, design set and master curve "
     "come from the design batch (cross-batch transfer, issue #71) (Flag = 1)",
     "runout": "censored observations, outside every error statistic (Flag = 2)",
+    "out_of_scope": "polygonal-path tests a criterion has no reduction for, outside every fit "
+    "and error statistic (Flag = 3, decision d151)",
 }
 
 
-def _dump_validation_manifest(
-    dest: Path, material: str, block: dict, workflow: str, design_material: str | None
-) -> Path:
-    """``<MATERIAL>_validation.json``: independence level and R = -1 limit provenance (d139).
+def _observation_roles_manifest(
+    block: dict,
+    material: str,
+    workflow: str,
+    design_material: str | None,
+    calibration_design_ids: dict | None = None,
+) -> dict:
+    """Explicit observation-role split (design, held-out, runout, polygon) for issue #14."""
+    from multifat.imp.classification import limit_state_runouts
+    from multifat.imp.experimental_data import DESIGN_RTOL_R, is_design_test
 
-    The level of the assessed rows of every result of this run, the definitions of the levels,
-    and where the R = -1 fatigue limits come from. The limits are material properties, used as
-    the original papers use them; they may come from the same campaign as the assessed tests,
-    which this record discloses rather than excludes (issue #14). The tests behind each fitted
-    constant are in ``<MATERIAL>_calibration.json`` (``design_case_ids``).
+    cases = block.get("cases") or {}
+    runouts = block.get("runouts") or {}
+    polygon_case_ids = sorted(
+        int(cid) for cid, case in {**cases, **runouts}.items() if is_polygon_case(case)
+    )
+    if workflow == "fatigue_limit":
+        limits = limit_state_runouts(block, material)
+        ref_ids = sorted(int(cid) for cid, c in limits.items() if is_reference(c))
+        held_out = sorted(int(cid) for cid, c in limits.items() if not is_reference(c))
+        return {
+            "reference_limit_case_ids": ref_ids,
+            "held_out_case_ids": held_out,
+            "runout_case_ids": sorted(int(cid) for cid in runouts if cid not in limits),
+            "polygon_case_ids": polygon_case_ids,
+        }
+    if design_material is not None:
+        return {
+            "master_curve_design_case_ids": [],
+            "calibration_design_case_ids": {},
+            "held_out_case_ids": sorted(int(cid) for cid in cases),
+            "runout_case_ids": sorted(int(cid) for cid in runouts),
+            "polygon_case_ids": polygon_case_ids,
+        }
+    mc_ids = sorted(
+        int(cid)
+        for cid, case in cases.items()
+        if is_design_test(case, "tension", r_target=-1.0, rtol_R=DESIGN_RTOL_R)
+    )
+    if not mc_ids:
+        mc_ids = sorted(
+            int(cid)
+            for cid, case in cases.items()
+            if is_design_test(case, "torsion", r_target=-1.0, rtol_R=DESIGN_RTOL_R)
+        )
+    cal_ids = {str(k): sorted(int(i) for i in v) for k, v in (calibration_design_ids or {}).items()}
+    used_for_fit = set(mc_ids).union(*cal_ids.values()) if cal_ids else set(mc_ids)
+    held_out = sorted(int(cid) for cid in cases if int(cid) not in used_for_fit)
+    return {
+        "master_curve_design_case_ids": mc_ids,
+        "calibration_design_case_ids": cal_ids,
+        "held_out_case_ids": held_out,
+        "runout_case_ids": sorted(int(cid) for cid in runouts),
+        "polygon_case_ids": polygon_case_ids,
+    }
+
+
+def _dump_validation_manifest(
+    dest: Path,
+    material: str,
+    block: dict,
+    workflow: str,
+    design_material: str | None,
+    *,
+    calibration_design_ids: dict | None = None,
+) -> Path:
+    """``<MATERIAL>_validation.json``: independence level, held-out IDs, censoring and limits.
+
+    Records the level of the assessed rows of every result of this run, the definitions of the
+    levels, the explicit observation-role split (design vs. held-out vs. runout), censoring rules,
+    and where the R = -1 fatigue limits come from (d139, issue #14).
     """
+    from multifat.cli.records import describe_censoring
     from multifat.models.references import IMPLEMENTATION_REVISION
     from multifat.report.subsets import dataset_fingerprint
 
     record = {
-        "schema": "multifat-validation-manifest/1",
+        "schema": "multifat-validation-manifest/1.1",
         "material": material,
         "workflow": workflow,
         "validation_level": "within_batch" if design_material is None else "cross_batch",
         "design_material": design_material,
         "levels": VALIDATION_LEVELS,
+        "observation_roles": _observation_roles_manifest(
+            block, material, workflow, design_material, calibration_design_ids
+        ),
+        "censoring": describe_censoring(block, workflow),
         "fatigue_limits": block.get("fatigue_limit_sources") or {},
         "fatigue_limit_policy": (
             "R = -1 fatigue limits are material properties (decision d139): they may come from "
