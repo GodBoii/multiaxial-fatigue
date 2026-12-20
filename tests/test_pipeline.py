@@ -559,7 +559,13 @@ def test_fatigue_limit_only_run_finishes_with_the_comparison(tmp_path, capsys):
     manifest = json.loads((out / "CX18_validation.json").read_text("utf-8"))
     assert manifest["validation_level"] == "within_batch" and manifest["design_material"] is None
     assert manifest["fatigue_limits"]["Sigm1"][0]["value_MPa"] == 310.0
-    assert set(manifest["levels"]) == {"design", "within_batch", "cross_batch", "runout"}
+    assert set(manifest["levels"]) == {
+        "design",
+        "within_batch",
+        "cross_batch",
+        "runout",
+        "out_of_scope",
+    }
 
 
 def test_compare_still_rejects_a_folder_without_results(tmp_path):

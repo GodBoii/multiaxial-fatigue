@@ -1089,7 +1089,11 @@ def _apply_author_calibration(out: dict, data: dict, material: str) -> None:
         )
         out["params"]["k_FI"] = rec["k_FI"]
         out["source"]["k_FI"] = rec["procedure"]
-        out["design_case_ids"]["k_FI"] = []  # from the R = -1 limits, material properties
+        out["design_case_ids"][
+            "k_FI"
+        ] = (
+            []
+        )  # from fitted R = -1 reference strengths (provenance in summary_manifest / author.k_FI)
         out["author"]["k_FI"] = rec
     except AuthorCalibrationUnavailable as exc:
         out["unidentified"]["k_FI"] = f"author procedure unavailable: {exc}"

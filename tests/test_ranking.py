@@ -318,3 +318,79 @@ def test_paired_dataset_bootstrap():
     again = paired_dataset_bootstrap(cells, min_coverage=5, seed=0, n_boot=500)
     assert again.se.equals(paired.se) and again.pairs.equals(paired.pairs)
     assert paired_dataset_bootstrap(cells, min_coverage=9).se.empty
+
+
+def test_measured_life_cut_filters_only_assessed_short_life_failures():
+    """Issue #14: optional measured-life cut filters statistics on Nf_exp, never predicted life."""
+    from multifat.report.ranking import evaluate_ranking, filter_measured_life
+
+    df = pd.DataFrame(
+        [
+            # Design row below 1e4 must stay untouched
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 0,
+                "Error_load": 0.01,
+                "Nf_exp": 2000.0,
+                "Nf_expected": 2100.0,
+            },
+            # Assessed failure below 1e4 -> dropped by min_life=1e4
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.50,
+                "Nf_exp": 2500.0,
+                "Nf_expected": 5e5,
+            },
+            # Assessed failures >= 1e4 (even if predicted life < 1e4) -> kept
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.05,
+                "Nf_exp": 1.0e4,
+                "Nf_expected": 5000.0,
+            },
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": -0.05,
+                "Nf_exp": 5.0e4,
+                "Nf_expected": 4.5e4,
+            },
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.02,
+                "Nf_exp": 2.0e5,
+                "Nf_expected": 2.1e5,
+            },
+            # Fatigue-limit row (no Nf_exp) -> kept untouched
+            {
+                "Method": "FIN",
+                "Material": "MatLim",
+                "Flag": 1,
+                "Error_load": 0.03,
+                "Nf_exp": np.nan,
+                "Nf_expected": np.nan,
+            },
+        ]
+    )
+
+    filtered = filter_measured_life(df, 1e4)
+    assert len(filtered) == 5
+    assert (filtered["Flag"] == 0).sum() == 1
+    assert filtered[filtered["Material"] == "MatLim"].shape[0] == 1
+
+    uncut = evaluate_ranking(df, min_tests=3, min_coverage=1, n_boot=50)
+    cut = evaluate_ranking(df, min_tests=3, min_coverage=1, n_boot=50, min_life=1e4)
+    assert uncut.min_life is None and cut.min_life == pytest.approx(1e4)
+    assert int(uncut.cell_stats.iloc[0]["n"]) == 4
+    assert int(cut.cell_stats.iloc[0]["n"]) == 3
+    assert cut.cell_stats.iloc[0]["rms"] < uncut.cell_stats.iloc[0]["rms"]
+    with pytest.raises(ValueError, match="positive finite"):
+        filter_measured_life(df, 0.0)

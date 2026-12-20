@@ -16,10 +16,13 @@ over the fully reversed uniaxial failures, and L is the value of 0, 0.01, ..., 1
 P_F.
 
 Repository choices:
-  - Findley: r is the ratio of the workbook R = -1 fatigue limits Sigm1 / Taum1 (maintainer
-    decision d140), which must refer to the same number of cycles; outside 1 < r < 2, or with
-    limits at different cycles, the procedure is unavailable and no constant is returned (never
-    a fall-back to the scatter fit);
+  - Findley: r is the ratio of the workbook R = -1 fitted reference strengths Sigm1 / Taum1
+    (maintainer decision d140), which must refer to the same number of cycles; outside
+    1 < r < 2, or with reference strengths at different cycles, the procedure is unavailable
+    and no constant is returned (never a fall-back to the scatter fit). Because Sigm1 and Taum1
+    on fatigue-life workbooks are typically fitted from R = -1 axial and torsion S-N curves at
+    a reference life, they are labelled as fitted reference strengths rather than test-free
+    constants, and their Summary provenance is retained in the calibration record;
   - Li: the workbooks give elastic strains only, so the plastic term tau_f' gamma_f'
     (2 N)^(b0 + c0) cannot be fitted and is omitted; tau_f' and b0 are the Basquin fit of the
     R = -1 torsion failures (2 N convention), G = E / (2 (1 + nu)); the left-hand side of each
@@ -52,23 +55,37 @@ def findley_k_from_limits(f_m1: float, t_m1: float) -> float:
 
 
 def findley_author(limit_sources: dict, f_m1: float | None, t_m1: float | None) -> dict:
-    """k_FI from the workbook R = -1 limits, with the record of the procedure."""
+    """k_FI from the workbook R = -1 fitted reference strengths, with the record of the procedure."""
     if f_m1 is None or t_m1 is None:
-        raise AuthorCalibrationUnavailable("Findley Eq. (30) needs both R = -1 fatigue limits")
+        raise AuthorCalibrationUnavailable(
+            "Findley Eq. (30) needs both R = -1 fitted reference strengths"
+        )
     cycles = {
         key: {s.get("reference_cycles") for s in (limit_sources or {}).get(key, [])}
         for key in ("Sigm1", "Taum1")
     }
     if cycles["Sigm1"] and cycles["Taum1"] and cycles["Sigm1"] != cycles["Taum1"]:
         raise AuthorCalibrationUnavailable(
-            "Findley Eq. (30) needs the two R = -1 limits at the same life; the workbook gives "
-            f"{sorted(cycles['Sigm1'], key=str)} and {sorted(cycles['Taum1'], key=str)} cycles"
+            "Findley Eq. (30) needs the two R = -1 fitted reference strengths at the same life; "
+            f"the workbook gives {sorted(cycles['Sigm1'], key=str)} and "
+            f"{sorted(cycles['Taum1'], key=str)} cycles"
         )
     k = findley_k_from_limits(f_m1, t_m1)
     return {
         "k_FI": k,
-        "procedure": "Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life",
-        "inputs": {"Sigm1": float(f_m1), "Taum1": float(t_m1), "ratio": float(f_m1) / float(t_m1)},
+        "procedure": "Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life",
+        "input_role": "fitted_reference_strengths",
+        "inputs": {
+            "Sigm1": float(f_m1),
+            "Taum1": float(t_m1),
+            "ratio": float(f_m1) / float(t_m1),
+            "reference_cycles": {
+                key: sorted(c for c in vals if c is not None) for key, vals in cycles.items()
+            },
+        },
+        "limit_sources": {
+            key: list((limit_sources or {}).get(key, [])) for key in ("Sigm1", "Taum1")
+        },
     }
 
 

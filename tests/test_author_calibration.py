@@ -37,6 +37,9 @@ def test_findley_needs_limits_at_the_same_life():
     same = {"Sigm1": [{"reference_cycles": 2e6}], "Taum1": [{"reference_cycles": 2e6}]}
     record = findley_author(same, 400.0, 260.0)
     assert record["k_FI"] == pytest.approx(findley_k_from_limits(400.0, 260.0))
+    assert record["input_role"] == "fitted_reference_strengths"
+    assert "fitted reference strengths" in record["procedure"]
+    assert record["limit_sources"]["Sigm1"][0]["reference_cycles"] == 2e6
     with pytest.raises(AuthorCalibrationUnavailable, match="both"):
         findley_author(same, 400.0, None)
 

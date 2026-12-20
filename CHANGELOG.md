@@ -6,6 +6,27 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Calibration manifests, censoring rules, measured-life cut and full author-vs-scatter comparison (closes #14)
+
+- Record schema bumped to `1.2` (`multifat.cli.records`): `<MATERIAL>_calibration.json` and its
+  archived copy now record `summary_manifest` (per-constant provenance for `Summary`-supplied
+  reference strengths and constants, including `fatigue_limit_sources`, `same_workbook_r_m1_case_ids`
+  and explicit `untraced_in_workbook` markers) and `censoring` (run-out and limit-state policies
+  with exact `runout_case_ids`); `procedures` carries `design_case_ids` where present.
+- `<MATERIAL>_validation.json` bumped to `multifat-validation-manifest/1.1` with explicit
+  `observation_roles` (`master_curve_design_case_ids`, `calibration_design_case_ids`,
+  `held_out_case_ids`, `runout_case_ids`, `polygon_case_ids`) and `censoring`.
+- Findley author calibration (`multifat.eval.author_calibration.findley_author`) explicitly
+  describes its inputs as fitted R = -1 reference strengths (`input_role = "fitted_reference_strengths"`),
+  carrying `limit_sources` and `reference_cycles`.
+- `examples/calibration_experiment.py` expanded to all 13 fatigue-life workbooks and 5 cross-batch
+  transfers on identical held-out `Observation_id`s, exporting `calibration_experiment_manifest.json`.
+- Optional measured-life cut (`--min-life`, e.g. `10000` cycles) added to `multifat-rank` and
+  `report.ranking.evaluate_ranking`: filters only assessed failures (`Flag == 1`) with measured
+  life below the cut, leaving calibration, predictions, design rows and fatigue-limit rows
+  unchanged, and reports both uncut and filtered rankings when requested.
+- No numerical change to default calibration, model outputs or rankings.
+
 ### TVEIT2025 held out of the rankings while stage 2 is reviewed (d154)
 
 - `references.RANKING_HOLD` keeps a method out of every ranking input (cell statistics, medians,

@@ -1,33 +1,73 @@
 mode,run,constant,value,source
-scatter,42CrMo4_Santus,k_FI,0.896213,scatter minimisation on uniaxial + torsion tests
-scatter,42CrMo4_Santus,L_LI,7.072515,scatter minimisation on uniaxial + torsion tests
 scatter,Ti6Al4V_Meneghetti,k_FI,,
 scatter,Ti6Al4V_Meneghetti,L_LI,,
-scatter,Ti6Al4V_Berto,k_FI,0.451414,scatter minimisation on uniaxial + torsion tests
-scatter,Ti6Al4V_Berto,L_LI,3.726565,scatter minimisation on uniaxial + torsion tests
-scatter,AISI316L,k_FI,0.097605,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_Santus,k_FI,0.8962132499999999,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_Santus,L_LI,7.072515,scatter minimisation on uniaxial + torsion tests
+scatter,AISI316L,k_FI,0.09760500000000001,scatter minimisation on uniaxial + torsion tests
 scatter,AISI316L,L_LI,0.77946,scatter minimisation on uniaxial + torsion tests
-scatter,42CrMo4_Reis_from_42CrMo4_Santus,k_FI,0.896213,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_Reis,k_FI,0.6806332499999999,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_Reis,L_LI,5.362715000000001,scatter minimisation on uniaxial + torsion tests
+scatter,Ti6Al4V_Berto,k_FI,0.45141374999999995,scatter minimisation on uniaxial + torsion tests
+scatter,Ti6Al4V_Berto,L_LI,3.726565,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST,k_FI,0.30028499999999997,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST,L_LI,2.423935,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T651_Wang,k_FI,0.18319725,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T651_Wang,L_LI,1.470865,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST_bar,k_FI,0.0,"scatter minimisation on uniaxial + torsion tests (flat minimum on [0, 3]: smallest point) (at the search bound of [0, 3])"
+scatter,42CrMo4_FABEST_bar,L_LI,0.0,"scatter minimisation on uniaxial + torsion tests (flat minimum on [0, 20]: smallest point) (at the search bound of [0, 20])"
+scatter,Al2024_T3_Gates,k_FI,0.403443,scatter minimisation on uniaxial + torsion tests
+scatter,Al2024_T3_Gates,L_LI,3.6354650000000004,scatter minimisation on uniaxial + torsion tests
+scatter,Al6082_T6_Susmel,k_FI,0.10496868749999999,scatter minimisation on uniaxial + torsion tests
+scatter,Al6082_T6_Susmel,L_LI,0.893435,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T651_Karolczuk,k_FI,0.26029125,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T651_Karolczuk,L_LI,2.2735950000000003,scatter minimisation on uniaxial + torsion tests
+scatter,Cr5_WorkRoll_Kim,k_FI,,scatter minimum at the upper search bound 3 (not identifiable from these tests)
+scatter,Cr5_WorkRoll_Kim,L_LI,19.648936250000002,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T6,k_FI,0.39179250000000004,scatter minimisation on uniaxial + torsion tests
+scatter,Al7075_T6,L_LI,3.426065,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_Reis_from_42CrMo4_Santus,k_FI,0.8962132499999999,scatter minimisation on uniaxial + torsion tests
 scatter,42CrMo4_Reis_from_42CrMo4_Santus,L_LI,7.072515,scatter minimisation on uniaxial + torsion tests
-scatter,42CrMo4_FABEST_from_42CrMo4_Santus,k_FI,0.896213,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST_from_42CrMo4_Santus,k_FI,0.8962132499999999,scatter minimisation on uniaxial + torsion tests
 scatter,42CrMo4_FABEST_from_42CrMo4_Santus,L_LI,7.072515,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST_bar_from_42CrMo4_Santus,k_FI,0.8962132499999999,scatter minimisation on uniaxial + torsion tests
+scatter,42CrMo4_FABEST_bar_from_42CrMo4_Santus,L_LI,7.072515,scatter minimisation on uniaxial + torsion tests
 scatter,Ti6Al4V_Berto_from_Ti6Al4V_Meneghetti,k_FI,,
 scatter,Ti6Al4V_Berto_from_Ti6Al4V_Meneghetti,L_LI,,
-scatter,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,k_FI,0.451414,scatter minimisation on uniaxial + torsion tests
+scatter,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,k_FI,0.45141374999999995,scatter minimisation on uniaxial + torsion tests
 scatter,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,L_LI,3.726565,scatter minimisation on uniaxial + torsion tests
-author,42CrMo4_Santus,k_FI,0.734993,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
-author,42CrMo4_Santus,L_LI,6.7,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
-author,Ti6Al4V_Meneghetti,k_FI,0.95329,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,Ti6Al4V_Meneghetti,k_FI,0.9532896799882666,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,Ti6Al4V_Meneghetti,L_LI,,author procedure unavailable: Li Eq. (31) needs an identifiable R = -1 torsion curve: 4 < 5 tests; 0.79 < 1.0 decades of life
-author,Ti6Al4V_Berto,k_FI,0.815934,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
-author,Ti6Al4V_Berto,L_LI,3.24,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
-author,AISI316L,k_FI,0.060493,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,42CrMo4_Santus,k_FI,0.7349931063856168,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,42CrMo4_Santus,L_LI,6.7,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,AISI316L,k_FI,0.06049329896595188,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,AISI316L,L_LI,,author procedure unavailable: Li Eq. (31) needs an identifiable R = -1 torsion curve: slope -0.0213 not distinct from 0 (SE 0.0111)
-author,42CrMo4_Reis_from_42CrMo4_Santus,k_FI,0.734993,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,42CrMo4_Reis,k_FI,0.846323484762307,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,42CrMo4_Reis,L_LI,5.11,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Ti6Al4V_Berto,k_FI,0.815934205630506,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Ti6Al4V_Berto,L_LI,3.24,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,42CrMo4_FABEST,k_FI,0.4588518402546535,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,42CrMo4_FABEST,L_LI,2.52,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Al7075_T651_Wang,k_FI,0.1466485355972648,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Al7075_T651_Wang,L_LI,1.61,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,42CrMo4_FABEST_bar,k_FI,1.2381903230866602,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,42CrMo4_FABEST_bar,L_LI,,author procedure unavailable: Li Eq. (31) needs an identifiable R = -1 torsion curve: 0 tests
+author,Al2024_T3_Gates,k_FI,0.8181391171227673,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Al2024_T3_Gates,L_LI,2.48,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Al6082_T6_Susmel,k_FI,0.1567792046461835,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Al6082_T6_Susmel,L_LI,0.87,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Al7075_T651_Karolczuk,k_FI,0.08689336039000825,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Al7075_T651_Karolczuk,L_LI,3.42,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Cr5_WorkRoll_Kim,k_FI,,author procedure unavailable: Findley Eq. (30) needs 1 < f_-1/t_-1 < 2; the R = -1 limits give 0.8245
+author,Cr5_WorkRoll_Kim,L_LI,10.0,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Al7075_T6,k_FI,0.4407819163231165,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,Al7075_T6,L_LI,2.86,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,42CrMo4_Reis_from_42CrMo4_Santus,k_FI,0.7349931063856168,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,42CrMo4_Reis_from_42CrMo4_Santus,L_LI,6.7,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
-author,42CrMo4_FABEST_from_42CrMo4_Santus,k_FI,0.734993,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,42CrMo4_FABEST_from_42CrMo4_Santus,k_FI,0.7349931063856168,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,42CrMo4_FABEST_from_42CrMo4_Santus,L_LI,6.7,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
-author,Ti6Al4V_Berto_from_Ti6Al4V_Meneghetti,k_FI,0.95329,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,42CrMo4_FABEST_bar_from_42CrMo4_Santus,k_FI,0.7349931063856168,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
+author,42CrMo4_FABEST_bar_from_42CrMo4_Santus,L_LI,6.7,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"
+author,Ti6Al4V_Berto_from_Ti6Al4V_Meneghetti,k_FI,0.9532896799882666,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,Ti6Al4V_Berto_from_Ti6Al4V_Meneghetti,L_LI,,author procedure unavailable: Li Eq. (31) needs an identifiable R = -1 torsion curve: 4 < 5 tests; 0.79 < 1.0 decades of life
-author,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,k_FI,0.815934,Findley (1959) Eq. (30): k from f_-1/t_-1 at the same life
+author,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,k_FI,0.815934205630506,Findley (1959) Eq. (30): k from fitted reference strengths f_-1/t_-1 at the same life
 author,Ti6Al4V_Meneghetti_from_Ti6Al4V_Berto,L_LI,3.24,"Li et al. (2021) Eqs. (31)-(32): L on 0..10 step 0.01, elastic torsion curve"

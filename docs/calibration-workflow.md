@@ -2,10 +2,10 @@
 
 For the current distinction between native-life models and fitted DP-based assessment, see [method comparison capabilities](comparison-capabilities.md). The `Nf_direct` route bypasses an unnecessary DP master curve only for native-life models; the DP comparison remains method-dependent.
 
-> **Scientific review proposal:** The planned source-prescribed defaults, optional
-> all-eligible/subset calibration, and independent-validation safeguards are defined in
-> [the Issue #14 protocol](calibration-validation-protocol.md). The procedures proposed
-> there are not yet implemented in production.
+> **Production calibration policy (Issue #14):** Scatter minimisation stays the production default;
+> original-author calibration procedures (`k_FI` from Findley Eq. 30 using fitted reference
+> strengths, `L_LI` from Li et al. Eqs. 31–32) are available as a labelled option
+> (`--calibration-mode author`). See [the Issue #14 protocol](calibration-validation-protocol.md).
 
 > **In this repository.** This document tracks upstream PRs #5-#6 (commits dc4fe6d-f0df0a7, and the
 > Findley amplitude section of PR #9, 36ff0a1, 0105b69) and
@@ -37,9 +37,15 @@ file. Archived files are created exclusively and never replaced. The run report 
 in its `calibration_id` column, and `calibration_procedure` records the version of the calibration
 rules (2 since PR #34).
 
-Since record schema 1.1 (issue #14, protocol section 6a) every record also holds
+Since record schema 1.2 (issue #14, protocol section 6a) every record holds
 `record_schema`, the `calibration_mode` of the run (`scatter`, the production default, or
-`author`) and a `procedures` block with one entry per constant in `params`:
+`author`), a `procedures` block with one entry per constant in `params`, a `summary_manifest`
+block documenting every constant supplied in the workbook `Summary` (including `Sigm1`/`Taum1`
+fitted/experimental reference strengths with their `fatigue_limit_sources`, `same_workbook_r_m1_case_ids`,
+and explicit `untraced_in_workbook` markers when specimen IDs are not encoded), and a `censoring`
+block stating the run-out and limit-state policies with the exact `runout_case_ids`.
+
+In `procedures`, each fitted or supplied constant carries:
 
 | Field | Meaning |
 |---|---|
@@ -47,11 +53,14 @@ Since record schema 1.1 (issue #14, protocol section 6a) every record also holds
 | `verification` | relation to the constant's original source: `maintainer_defined` (k_FS), `repository_alternative` (k_FI, L_LI, scatter k_MGSE: the source prescribes another procedure), `repository_choice` (a_MSWT, k_PDS: no reproducible source objective), `source_equation_repository_interval` (k_MGSE from Zhu Eq. 12 over 1e4-2e6 cycles), `implementation_tested` (author procedures), `repository_fit`, `estimate_not_identifiable`, `inherited` |
 | `reference`, `label` | where the procedure is defined, and the record's own `source` text |
 | `objective`, `search` | for scatter minimisation: the objective and the search interval |
+| `design_case_ids` | failure case IDs used to fit the constant (when present) |
 | `used` | `false` when the workbook already supplies the constant: the models take the workbook's value, so the calibrated one is recorded but not applied |
 
-The observations behind each value stay in `design_case_ids`, the held-out ones in
-`<MATERIAL>_validation.json` (d139). The descriptors are derived from labels the calibration
-already writes; an unrecognised label gives `unknown`, never an invented procedure.
+The explicit observation-role split (`master_curve_design_case_ids`, `calibration_design_case_ids`,
+`held_out_case_ids`, `runout_case_ids`, `polygon_case_ids`) and censoring rules are written to
+`<MATERIAL>_validation.json` (schema `multifat-validation-manifest/1.1`, d139, issue #14). The
+descriptors are derived from labels the calibration already writes; an unrecognised label gives
+`unknown`, never an invented procedure.
 
 Reuse a record with `--calibration-id ID` (one workbook; the same archive) or `--constants FILE`.
 A pipeline record is **rejected** when its provenance lacks `implementation_revision` or

@@ -59,6 +59,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=1000,
         help="Number of bootstrap iterations (default: 1000)",
     )
+    parser.add_argument(
+        "--min-life",
+        type=float,
+        default=None,
+        help="Optional measured-life cut (cycles, e.g. 10000) for error statistics only; "
+        "when set, reports both uncut and filtered rankings (issue #14)",
+    )
     return parser
 
 
@@ -66,7 +73,10 @@ def format_ranking_summary(res) -> str:
     """Format ranking result into a human-readable text report."""
     lines: list[str] = []
     lines.append("=" * 80)
-    lines.append("MULTIFAT CRITERIA RANKING & COMPLEXITY REPORT")
+    header = "MULTIFAT CRITERIA RANKING & COMPLEXITY REPORT"
+    if getattr(res, "min_life", None) is not None:
+        header += f" (measured life >= {res.min_life:g} cycles)"
+    lines.append(header)
     lines.append("=" * 80)
 
     # 1. Method ranking table
@@ -142,6 +152,18 @@ def format_ranking_summary(res) -> str:
     return "\n".join(lines)
 
 
+def _write_ranking_outputs(res, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res.method_ranking.to_csv(out_dir / "summary_ranking.csv", index=False)
+    res.family_selection.to_csv(out_dir / "family_selection.csv", index=False)
+    res.cell_stats.drop(columns=["_errors"]).to_csv(out_dir / "ranking_cell_stats.csv", index=False)
+    write_paired_bootstrap(res.paired_bootstrap, out_dir)
+    if not res.loading_type_stats.empty:
+        res.loading_type_stats.to_csv(out_dir / "ranking_loading_type_stats.csv", index=False)
+    if not res.life_stats.empty:  # every cell, including those out of the load ranking
+        res.life_stats.to_csv(out_dir / "ranking_life_diagnostics.csv", index=False)
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     """CLI entry point for multifat-rank."""
     parser = build_parser()
@@ -180,26 +202,28 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.stderr.write(f"No qualifying methods met the criteria (min_tests={args.min_tests}).\n")
         sys.exit(1)
 
-    # Export CSVs
-    summary_path = out_dir / "summary_ranking.csv"
-    res.method_ranking.to_csv(summary_path, index=False)
-
-    selection_path = out_dir / "family_selection.csv"
-    res.family_selection.to_csv(selection_path, index=False)
-
-    cells_path = out_dir / "ranking_cell_stats.csv"
-    res.cell_stats.drop(columns=["_errors"]).to_csv(cells_path, index=False)
-    write_paired_bootstrap(res.paired_bootstrap, out_dir)
-
-    if not res.loading_type_stats.empty:
-        lt_path = out_dir / "ranking_loading_type_stats.csv"
-        res.loading_type_stats.to_csv(lt_path, index=False)
-    if not res.life_stats.empty:  # every cell, including those out of the load ranking
-        res.life_stats.to_csv(out_dir / "ranking_life_diagnostics.csv", index=False)
-
-    # Print report
+    _write_ranking_outputs(res, out_dir)
     print(format_ranking_summary(res))
     print(f"\n[INFO] Ranking tables saved to: {out_dir}")
+
+    if args.min_life is not None:
+        res_cut = evaluate_ranking(
+            df,
+            min_tests=args.min_tests,
+            min_coverage=args.min_coverage,
+            seed=args.seed,
+            n_boot=args.n_boot,
+            min_life=args.min_life,
+        )
+        if not res_cut.method_ranking.empty:
+            cut_dir = out_dir / f"min_life_{args.min_life:g}"
+            _write_ranking_outputs(res_cut, cut_dir)
+            print("\n" + format_ranking_summary(res_cut))
+            print(f"\n[INFO] Filtered ranking tables saved to: {cut_dir}")
+        else:
+            sys.stderr.write(
+                f"Warning: No qualifying methods after measured-life cut >= {args.min_life:g}.\n"
+            )
 
 
 if __name__ == "__main__":

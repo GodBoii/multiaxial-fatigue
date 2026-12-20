@@ -1,5 +1,17 @@
 # Development continuation checkpoint
 
+## Issue #14 closure: per-constant manifests, censoring, measured-life cut and full Findley/Li comparison (20 December 2026)
+
+- Branch `feat/close-issue-14-calibration-manifests` from `main` (`c556f49`), completing backlog item 4 (closes #14).
+- Production keeps `scatter` minimisation as the default, with `--calibration-mode author` as a labelled option; zero numerical change to default outputs, constants, or rankings.
+- Record schema `1.2` (`src/multifat/cli/records.py`, `src/multifat/cli/pipeline.py`):
+  - Added `describe_summary_constants()` (`summary_manifest`: per-constant provenance of `Summary`-supplied reference strengths `Sigm1`/`Taum1`/`Sig0`/`Tau0` and constants `sigma_f`, `b_fat`, `tau_f`, `b0`, `k_FS`, `k_FI`, etc., recording `fatigue_limit_sources`, `same_workbook_r_m1_case_ids`, and explicit `untraced_in_workbook` markers without inventing specimen IDs) and `describe_censoring()` (`censoring`: run-out and limit-state policies with `runout_case_ids`).
+  - `procedures` now carries `design_case_ids` when present; `<MATERIAL>_validation.json` bumped to `multifat-validation-manifest/1.1` with explicit disjoint `observation_roles` (`master_curve_design_case_ids`, `calibration_design_case_ids`, `held_out_case_ids`, `runout_case_ids`, `polygon_case_ids`) and `censoring`.
+- Findley author calibration (`src/multifat/eval/author_calibration.py`, `src/multifat/cli/calibrate.py`): inputs explicitly described and tagged as `fitted_reference_strengths` (`Sigm1`, `Taum1` at a common reference life) with `limit_sources` and `reference_cycles`.
+- Expanded `examples/calibration_experiment.py` (parallelised across jobs with `ProcessPoolExecutor`, run on `Aurora`) to all 13 fatigue-life workbooks and 5 cross-batch transfers, comparing `FIN` and `LI` (`author` vs `scatter`) on identical held-out `Observation_id`s and exporting `examples/data/calibration_experiment/calibration_experiment_manifest.json`; updated `docs/calibration-validation-protocol.md` Section 7a, `docs/calibration-workflow.md`, `docs/calibration-source-audit.md`, and `CHANGELOG.md`.
+- Added optional measured-life cut (`--min-life`, e.g. `10000` cycles) to `src/multifat/report/ranking.py` (`filter_measured_life`, `evaluate_ranking(..., min_life=...)`) and `src/multifat/cli/rank.py`, filtering assessed failures (`Flag == 1`) on measured life only and reporting both uncut and cut rankings when requested.
+- Next action: open PR for Issue #14 closure; next backlog item is #24 (batch audit: CX18 vs 30NCD16, AISI316L Janssens vs Braun).
+
 ## Frozen v15 comparison cohort, shared assessment IDs and article tables (20 December 2026)
 
 - Branch `feat/freeze-v15-cohort` from `main` (`788f5a0`), completing backlog item 3 (decision d155).
