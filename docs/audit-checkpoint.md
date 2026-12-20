@@ -1,5 +1,72 @@
 # Development continuation checkpoint
 
+## Arbitrary periodic loading, phase 1 (d150-d153), and the maintainer's backlog (19 December 2026)
+
+- Merged: #185 (design note), #186 (d149), #187 (checkpoint), #188 (literature dossiers A-E),
+  #189 (d150: `mcc` shear rule beside `longest_chord`, no output change), #190 (d151: `Paths`
+  sheet, closed polygonal paths, `Flag = 3` per-test skip), #191 (d152: polygon reductions for
+  FS, MWCM, MATAKE, MCD; comparisons on the tests every method evaluates, `common_scope`).
+- **In progress, branch `data/kim-gates-polygons` (no PR yet), d153:**
+  - done and committed: Gates Tri tests in `23_Al2024_T3_Gates` (builder, overlay and MANIFEST
+    repointed; 45 failures and 3 run-outs bitwise unchanged); new `26_Cr5_WorkRoll_Kim`
+    (`tools/build_kim_work_roll.py`, overlay, MANIFEST, nu = 0.3 declared, Sigm1 536.6 /
+    Taum1 650.8 MPa, t/f = 1.21); `tests/methods/test_gates2017_fig6.py` (FS, Eq. 2, k = 1:
+    Fig. 6 lives reproduced on the plane of largest damage, `_ext`, +0.1/+1.9/+0.4 %; the
+    max-shear-range plane `""` does not reproduce them); `tests/test_kim_dataset.py`; common-test
+    rule applied in `examples/build_load_error_ranking.py` and `examples/np_errors.py`
+    (`subsets.out_of_scope_observations`; np_errors now skips the `Comparison/` folder);
+    `IMPLEMENTATION_REVISION` 2026-12-19; d153, CHANGELOG, PROVENANCE, README.
+  - docs fixed after the maintainer's review: proportional-path timing stays in the workbook;
+    fatigue-index output marks skipped polygons with `Validation_level = out_of_scope`.
+  - running when this was written (scratchpad, may be lost): snapshot main vs branch on Santus
+    and Gates (`snap153_*`), then derived-data regeneration (`regen153.sh`, results `rank153`,
+    `j2m153`, `j2e153`, `batch153`).
+  - run result (19 December 2026): regeneration stopped in `examples/np_errors.py`
+    (`path_measures`/`_history`, line ~63) on the polygon cases of Gates and Kim, which refuse
+    harmonic access: compute f_NP from the vertices or skip polygon cases there (and check the
+    other derived scripts for the same access). The partial outputs were discarded. Snapshot
+    Santus+Gates: 219/1162 outputs differ (Gates Tri rows, `polygon_path_results.csv`); still
+    to be checked file by file (Santus must be unchanged).
+  - **next action:** fix np_errors first, then rerun if lost: regression snapshot (Santus, Gates; expect only the Gates Tri
+    rows and `polygon_path_results.csv` to change), regenerate derived data (ranking, NP errors,
+    J2, batch, gallery) on this branch, check that Kim runs end to end and that existing
+    materials' ranking rows are unchanged, full pytest, open the PR.
+- **Maintainer's backlog (review of 19 December 2026), in this order:**
+  1. *Ranking life diagnostics* (#183 follow-up): `report/ranking.py` drops a whole
+     method/material cell from the load ranking when an assessed failure has a non-finite
+     `Error_load`, and the loading-type report drops those rows. Keep the all-or-nothing load
+     rule, but report life diagnostics separately, including valid +inf predictions of excluded
+     cells; show `n_load` and `n_life`. Regression case: 4 failures, 1 infinite prediction
+     without a load error, 2 within x3 -> life report 1 infinite and 2/4 (not 0 and 2/3).
+  2. *TVEIT2025 stage 2 with Arda* (PR #114 open): rebase; check the same-batch reference
+     strengths, the three axial calibration IDs, whether the other fully reversed axial failures
+     are scored; direct inversion vs path interpolation on a few cases (a step, an unbracketed
+     case); runtime for `--models all`. Until then keep stage 1 out of the inputs of the main
+     ranking, not only out of the printed table. (Do not modify TVEIT2025 code ourselves.)
+  3. *Freeze the v15 comparison cohort*: pin commit, workbooks/overlays, calibration mode,
+     specimen IDs; compare methods on shared assessment IDs (start with Susmel Tables 4-5, the 8
+     torsion tests inform the reference strength, and Gates, whose method cohorts differ);
+     record exclusions, run-outs, coverage; keep cross-batch separate; recompute the article
+     tables and paired bootstrap from that snapshot, not from the live gallery.
+  4. *Close #14*: scatter minimisation stays default, author mode a labelled option; finish
+     per-constant source and observation manifests (tests behind supplied Summary values,
+     held-out IDs, censoring rules); Findley: author vs scatter on identical held-out IDs, and
+     describe author inputs as fitted reference strengths.
+  5. *Close #24* (batch audit): CX18 vs 30NCD16 (duplicated observations, borrowed limits),
+     AISI316L (Janssens vs Braun, no cross-use of parameters without justification); keep open
+     30NCD16 rows 17-28 (E.21 405 vs 450 MPa), 25CrMo4 run-outs below the reference life and
+     pressure provenance, 34Cr4 legacy HRZ rows (HRZ15-17). Meneghetti/Delahay already recorded.
+  6. *Polygons*: Kim as second experimental check after Gates; keep unsupported paths out of
+     scope and the common-specimen rule; timing-dependent multi-loop counting stays separate.
+  7. *Triage #65 (data) and #13 (methods)* after the release checks: verify waveform, control
+     mode, endpoint, censoring; Lee SM45C on hold until the original confirms control mode and
+     stress basis; new methods need a distinct formulation, traceable calibration, a numerical
+     reference.
+  - Do not redo: taxonomy #184, steel-only fallback guard #180, MGSE_ZHU coefficient source #181.
+- Library: the 15 counting papers and the 8 variable-amplitude sources were received and read
+  (dossiers A-G in `docs/research/periodic-loading-literature/`); still wanted: Wang & Brown
+  1993/1994, Mamiya, Araújo & Castro 2009, Zenner et al. 1983/1985, Konstruktion 1980.
+
 ## Issue #61 completion: Taxonomy-driven CSV outputs and approach-grouped catalogue docs (18 December 2026)
 
 - Branch `feat/issue-61-taxonomy-wrapup` (merged with `main` at `0315a39`).

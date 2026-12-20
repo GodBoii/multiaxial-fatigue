@@ -66,6 +66,32 @@ def _history(harmonics: dict, prefix: str) -> np.ndarray:
     )
 
 
+def _polygon_history(path: dict) -> np.ndarray | None:
+    """Strain history of a closed polygonal path sampled uniformly in time, or None.
+
+    The factors are time integrals: without vertex times the timing of a polygon is not defined,
+    so such a test is left out (d153).
+    """
+    if path.get("time") is None or path.get("period") is None:
+        return None
+    t = np.append(np.asarray(path["time"], float), float(path["period"]))
+    E = np.asarray(path["E"], float)
+    E = np.concatenate([E, E[:1]])
+    ts = np.linspace(0.0, float(path["period"]), N_TIME, endpoint=False)
+    flat = np.stack([np.interp(ts, t, E[:, i, j]) for i in range(3) for j in range(3)], axis=1)
+    return flat.reshape(N_TIME, 3, 3)
+
+
+def case_measures(case: dict) -> tuple[float, float]:
+    """(f_NP, F) of an imported case: harmonic, or polygonal path with vertex times (d153)."""
+    if "path" not in case:
+        return path_measures(case["harmonics"])
+    E = _polygon_history(case["path"])
+    if E is None or not np.all(np.isfinite(E)):
+        return np.nan, np.nan
+    return itoh_np_factor(E).f_np, kanazawa_rotation_factor(E)
+
+
 def path_measures(harmonics: dict) -> tuple[float, float]:
     """(f_NP, F) of the elastic strain history E_mean + E_sin sin wt + E_cos cos wt.
 
@@ -102,17 +128,24 @@ def tests(results_dir: Path) -> pd.DataFrame:
             by_obs = {}
             for (kind, cid), ident in index.items():
                 entries = block["cases"] if kind == "case" else block["runouts"]
-                by_obs[ident["Observation_id"]] = path_measures(entries[cid]["harmonics"])
+                by_obs[ident["Observation_id"]] = case_measures(entries[cid])
             limits = [
-                (is_reference(c), path_measures(c["harmonics"]))
-                for c in (block.get("runouts") or {}).values()
+                (is_reference(c), case_measures(c)) for c in (block.get("runouts") or {}).values()
             ]
             blocks[material], measures[material] = by_obs, limits
         return blocks[material], measures[material]
 
-    for path in sorted(results_dir.rglob("*.csv")):
-        if path.parent.name == "FatigueLimit" or path.name.startswith(("_", "comparison")):
-            continue
+    from multifat.report.subsets import out_of_scope_observations
+
+    life_csvs = [
+        p
+        for p in sorted(results_dir.rglob("*.csv"))
+        if p.parent.name != "FatigueLimit"
+        and "Comparison" not in p.parts
+        and not p.name.startswith(("_", "comparison"))
+    ]
+    skipped = out_of_scope_observations(life_csvs)
+    for path in life_csvs:
         frame = pd.read_csv(path)
         if not {"Error_load", "Flag", "Observation_id", "Method", "Material"} <= set(frame):
             continue
@@ -124,6 +157,8 @@ def tests(results_dir: Path) -> pd.DataFrame:
             continue
         by_obs, _ = described(material)
         assessed = frame[frame["Flag"] == 1]
+        # polygonal-path tests some method cannot evaluate leave every method (d152)
+        assessed = assessed[~assessed["Observation_id"].isin(skipped.get(material, ()))]
         for obs, err in zip(assessed["Observation_id"], assessed["Error_load"]):
             if np.isfinite(err) and obs in by_obs:
                 f_np, F = by_obs[obs]

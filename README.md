@@ -48,7 +48,8 @@ number, e.g. `AISI316L` for `8_AISI316L.xlsx`) or `--all`. For each material it
    FILE` reads them from a `Calibrations/` record or an earlier sidecar instead;
 3. runs every registered model and its `_ext` variant, one CSV per model. Run-outs stay censored
    observations (`Flag = 2`), outside every fit and statistic; a polygonal-path test that a model
-   cannot evaluate is written with `Flag = 3` and no value (d151); every row keeps its specimen
+   cannot evaluate is written with no value, as `Flag = 3` in the life CSVs and
+   `Validation_level = out_of_scope` in the fatigue-index CSVs (d151); every row keeps its specimen
    and observation identity;
 4. compares the results (statistics, plots and LaTeX tables) and, across workbooks, writes the
    method-by-material eligibility matrix.
@@ -286,12 +287,16 @@ Wang et al. 2018 (doi:10.1016/j.tafmec.2017.10.007), and the life set `19_42CrMo
 The fatigue-limit set `20_34CrNiMo6_Pallares` (axial and torsional strengths with mean stresses at
 2e6 cycles) is built from Pallares-Santasmartas et al. 2018 (doi:10.3390/met8040213 and
 doi:10.1016/j.ijfatigue.2018.04.008).
-The life set `23_Al2024_T3_Gates` (48 fully reversed tension-torsion tests on 2024-T3 tubes) is
+The life set `23_Al2024_T3_Gates` (52 fully reversed tension-torsion tests on 2024-T3 tubes) is
 built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
 The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
 built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
 The life set `25_Al7075_T651_Karolczuk` (82 bending-torsion tests on 7075-T651, in phase) is
 built from Karolczuk, Kluger & Palin-Luc 2021 (doi:10.1016/j.ijfatigue.2021.106174).
+The life set `26_Cr5_WorkRoll_Kim` (42 tension-torsion tests on a 5 % Cr work roll steel, all with
+triangular waveforms, given as closed polygonal paths in a `Paths` sheet) is built from Kim et al.
+2004 (doi:10.1016/j.ijfatigue.2003.11.005); `23_Al2024_T3_Gates` also holds the 4 triangular-path
+tests of Fig. 5 since d153.
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

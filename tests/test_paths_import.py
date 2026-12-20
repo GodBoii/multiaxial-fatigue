@@ -36,7 +36,9 @@ def _path_workbook(tmp_path, paths, rows, with_time=None):
     shutil.copy(GATES, out)
     wb = openpyxl.load_workbook(out)
     ws = wb["Dataset"]
-    col = ws.max_column + 1
+    header_row = [c.value for c in ws[1]]
+    # the workbook may already name paths (the Gates Tri tests, d153): reuse its column and sheet
+    col = header_row.index("Path") + 1 if "Path" in header_row else ws.max_column + 1
     ws.cell(row=1, column=col, value="Path")
     template = [c.value for c in ws[2]]
     for name, (mean, amp), life in rows:
@@ -52,11 +54,16 @@ def _path_workbook(tmp_path, paths, rows, with_time=None):
         ):
             ws.cell(row=r, column=j, value=v)
         ws.cell(row=r, column=col, value=name)
-    sheet = wb.create_sheet("Paths")
-    header = ["Path", "Vertex", "Radial (MPa)", "Axial (MPa)", "Shear (MPa)"]
-    if with_time:
-        header.append("Time (s)")
-    sheet.append(header)
+    if "Paths" in wb.sheetnames:
+        sheet = wb["Paths"]
+        if with_time:
+            sheet.cell(row=1, column=6, value="Time (s)")
+    else:
+        sheet = wb.create_sheet("Paths")
+        header = ["Path", "Vertex", "Radial (MPa)", "Axial (MPa)", "Shear (MPa)"]
+        if with_time:
+            header.append("Time (s)")
+        sheet.append(header)
     for name, verts in paths.items():
         times = (with_time or {}).get(name)
         for k, v in enumerate(verts):
@@ -142,6 +149,9 @@ def test_existing_rows_are_untouched(tmp_path):
     assert len(block["cases"]) == len(plain["cases"]) + 2
     for cid, case in plain["cases"].items():
         other = block["cases"][cid]
+        if is_polygon_case(case):  # the Gates Tri tests of the workbook itself (d153)
+            np.testing.assert_array_equal(case["path"]["S"], other["path"]["S"])
+            continue
         for key in ("S_mean", "S_sin", "S_cos", "E_mean", "E_sin", "E_cos"):
             np.testing.assert_array_equal(case["harmonics"][key], other["harmonics"][key])
 

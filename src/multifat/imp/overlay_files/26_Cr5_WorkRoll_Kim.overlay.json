@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "26_Cr5_WorkRoll_Kim.xlsx",
+ "base_sha256": "1684e8c5410bac9f1c7ba30c41e704f8c6388baaeaaab895181ea17d7660f0b2",
+ "expected_fingerprint": "29b0ca2d928da530ea99e6c4ee9e2b60ad3c2f099b5e721eca66593b251417c8",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a 5 % Cr work roll steel (Kim et al. 2004, Section 2); decides whether the steel-form uniform material law may be applied (d153)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a 5 % Cr work roll steel (Kim et al. 2004, Section 2); decides whether the steel-form uniform material law may be applied (d153)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a 5 % Cr work roll steel (Kim et al. 2004, Section 2); decides whether the steel-form uniform material law may be applied (d153)"
+  }
+ ]
+}
