@@ -150,8 +150,8 @@ def compute_cell_stats(
     if "Error_load" not in df or "Flag" not in df:
         raise ValueError("DataFrame must contain 'Error_load' and 'Flag' columns")
 
-    life = compute_life_stats(df, exclude_ext=exclude_ext)
-    life = life.set_index(["Method", "Material"]) if not life.empty else life
+    life_view = compute_life_stats(df, exclude_ext=exclude_ext)
+    life_view = life_view.set_index(["Method", "Material"]) if not life_view.empty else life_view
     valid = df.copy()
     valid["Error_load_num"] = pd.to_numeric(valid["Error_load"], errors="coerce")
     valid["Flag_num"] = pd.to_numeric(valid["Flag"], errors="coerce")
@@ -189,7 +189,7 @@ def compute_cell_stats(
         # life view on every assessed failure of the cell (here all have a finite load error)
         key = (str(meth), str(material))
         n_inf_pred, f3 = _life_view_stats(a_frame)
-        n_life = int(life.loc[key, "n_life"]) if key in getattr(life, "index", ()) else 0
+        n_life = int(life_view.loc[key, "n_life"]) if key in getattr(life_view, "index", ()) else 0
 
         rows.append(
             {
@@ -567,16 +567,16 @@ def compute_loading_type_stats(
             }
         )
 
-    life = compute_life_stats(
+    life_view = compute_life_stats(
         df, by=("Method", "Material", "Loading_type"), exclude_ext=exclude_ext
     )
     out = pd.DataFrame(rows)
     keys = ["Method", "Material", "Loading_type"]
-    if not life.empty:
+    if not life_view.empty:
         # the life view keeps every group, including those without usable load errors
-        life_cols = life.rename(columns={"n_life": "n_life", "n_inf_pred": "_n_inf", "f3": "_f3"})[
-            keys + ["n_life", "_n_inf", "_f3"]
-        ]
+        life_cols = life_view.rename(
+            columns={"n_life": "n_life", "n_inf_pred": "_n_inf", "f3": "_f3"}
+        )[keys + ["n_life", "_n_inf", "_f3"]]
         out = life_cols if out.empty else out.merge(life_cols, on=keys, how="outer")
         out["n_inf_pred"] = out["_n_inf"]
         out["f3"] = out["_f3"]
@@ -620,7 +620,8 @@ def evaluate_ranking(
     if not life_stats.empty:
         ranked = set(zip(cell_stats.get("Method", []), cell_stats.get("Material", [])))
         life_stats["in_load_ranking"] = [
-            (m, mat) in ranked for m, mat in zip(life_stats["Method"], life_stats["Material"])
+            (method, material) in ranked
+            for method, material in zip(life_stats["Method"], life_stats["Material"])
         ]
 
     return RankingResult(
