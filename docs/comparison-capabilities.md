@@ -130,7 +130,11 @@ $\pm10\,\%$ and $\pm20\,\%$ of the load (`Within_10pct`, `Within_20pct`) for eve
 complexity of a method (constants fitted on fatigue data, required inputs) is reported alongside
 via `multifat-rank`, which also exports per-loading-type error shares and life-view diagnostics
 (`n_inf_pred`, `f3`: failures predicted infinite and share within a factor of 3 in life) in
-`ranking_loading_type_stats.csv`. Complexity is best penalised by held-out validation (#14).
+`ranking_loading_type_stats.csv`. The life view is computed on every assessed failure, whatever
+its load error: a +inf prediction counts in `n_inf_pred` and in the denominator of `f3`. A cell
+that the load ranking leaves out (a non-finite load error, d125) keeps its life diagnostics in
+`ranking_life_diagnostics.csv` (column `in_load_ranking`); `n_load` and `n_life` give the number
+of tests behind each view. Complexity is best penalised by held-out validation (#14).
 
 ## Cross-material ranking KPI and complexity axis (issue #57, decision d116)
 
