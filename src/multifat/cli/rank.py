@@ -194,6 +194,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     if not res.loading_type_stats.empty:
         lt_path = out_dir / "ranking_loading_type_stats.csv"
         res.loading_type_stats.to_csv(lt_path, index=False)
+    if not res.life_stats.empty:  # every cell, including those out of the load ranking
+        res.life_stats.to_csv(out_dir / "ranking_life_diagnostics.csv", index=False)
 
     # Print report
     print(format_ranking_summary(res))
