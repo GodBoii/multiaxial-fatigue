@@ -103,6 +103,7 @@ def _limit_states(material: str) -> tuple[list[bool], list[str]]:
 
 
 def build(results_dir: Path) -> pd.DataFrame:
+    from multifat.models.references import ranking_hold
     from multifat.report.subsets import out_of_scope_observations
 
     rows = []
@@ -115,6 +116,8 @@ def build(results_dir: Path) -> pd.DataFrame:
         method = str(frame["Method"].iloc[0])
         if method.endswith("_ext"):
             continue
+        if ranking_hold(method) is not None:
+            continue  # held out of every ranking input while under review (RANKING_HOLD)
         if "Observation_id" in frame:
             frame = frame[
                 ~frame["Observation_id"].isin(skipped.get(str(frame["Material"].iloc[0]), ()))
@@ -132,7 +135,7 @@ def build(results_dir: Path) -> pd.DataFrame:
         if head.empty:
             continue
         material, method = str(head["Material"].iloc[0]), str(head["Method"].iloc[0])
-        if method.endswith("_ext") or material in UNDER_REVIEW:
+        if method.endswith("_ext") or material in UNDER_REVIEW or ranking_hold(method):
             continue
         if material not in states:
             states[material] = _limit_states(material)

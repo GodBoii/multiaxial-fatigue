@@ -135,6 +135,7 @@ def tests(results_dir: Path) -> pd.DataFrame:
             blocks[material], measures[material] = by_obs, limits
         return blocks[material], measures[material]
 
+    from multifat.models.references import ranking_hold
     from multifat.report.subsets import out_of_scope_observations
 
     life_csvs = [
@@ -150,8 +151,8 @@ def tests(results_dir: Path) -> pd.DataFrame:
         if not {"Error_load", "Flag", "Observation_id", "Method", "Material"} <= set(frame):
             continue
         method = str(frame["Method"].iloc[0])
-        if method.endswith("_ext"):
-            continue
+        if method.endswith("_ext") or ranking_hold(method) is not None:
+            continue  # held methods stay out of the comparisons (RANKING_HOLD)
         material = str(frame["Material"].iloc[0])
         if "_from_" in material:  # cross-batch transfer runs (issue #71) are not assessed here
             continue
@@ -168,7 +169,7 @@ def tests(results_dir: Path) -> pd.DataFrame:
         if frame.empty:
             continue
         material, method = str(frame["Material"].iloc[0]), str(frame["Method"].iloc[0])
-        if method.endswith("_ext") or material in UNDER_REVIEW:
+        if method.endswith("_ext") or material in UNDER_REVIEW or ranking_hold(method):
             continue
         _, limits = described(material)
         if len(limits) != len(frame):

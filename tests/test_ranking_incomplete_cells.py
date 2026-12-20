@@ -6,6 +6,7 @@ Dropping only that test would compare the method with the others on an easier su
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from multifat.report.ranking import compute_cell_stats
 
@@ -59,3 +60,22 @@ def test_life_diagnostics_survive_an_excluded_cell():
         and lt.loc["FIN", "f3"] == 0.5
     )
     assert lt.loc["FIN", "n_load"] == 3  # three finite load errors in that group
+
+
+def test_held_method_leaves_every_ranking_input():
+    """RANKING_HOLD: TVEIT2025 (stage 1 under review, PR #114) is not in the cell statistics,
+    so it does not move the material medians, the bootstrap or the life diagnostics either."""
+    from multifat.models.references import ranking_hold
+    from multifat.report.ranking import evaluate_ranking
+
+    assert ranking_hold("TVEIT2025") and ranking_hold("TVEIT2025_ext") and not ranking_hold("FS")
+    rows = []
+    for method, e in (("FS", 0.1), ("FIN", 0.2), ("TVEIT2025", 0.01)):
+        rows += _cell(method, [e, -e, e, -e], [1e5, 1e5, 1e5, 1e5])
+    res = evaluate_ranking(pd.DataFrame(rows), min_tests=3, min_coverage=1, n_boot=10)
+    assert set(res.cell_stats["Method"]) == {"FS", "FIN"}
+    assert "TVEIT2025" not in set(res.life_stats["Method"])
+    # the material median of the RMS is taken over FS and FIN only (0.15); with TVEIT2025 it
+    # would be 0.1 and z_FS = 0
+    z = res.cell_stats.set_index("Method")["z"]
+    assert z["FS"] == pytest.approx(np.log(0.1 / 0.15))

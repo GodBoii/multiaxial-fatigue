@@ -228,6 +228,20 @@ DISABLED_METHODS = {
 }
 
 
+# Methods kept out of every ranking input (cell statistics, material medians, bootstrap,
+# equivalence classes, the homepage ranking and the NP-error pooling) while a review is open.
+# The models still run and write their results; only the comparison leaves them out.
+RANKING_HOLD = {
+    "TVEIT2025": "stage-1 constants (Calibrations/*/TVEIT2025_stage1.json) are under review with "
+    "the stage-2 calibration (PR #114): out of every ranking input until it is accepted",
+}
+
+
+def ranking_hold(method: str) -> str | None:
+    """The reason a method (or its ``_ext`` variant) is held out of the rankings, or None."""
+    return RANKING_HOLD.get(str(method).removesuffix("_ext"))
+
+
 class WithdrawnMethodWarning(UserWarning):
     """A requested or registered method has been withdrawn from the repository."""
 
