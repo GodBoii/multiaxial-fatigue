@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### The v15 comparison cohort (d155)
+
+- Tests behind a constant supplied in the Summary are design rows for every method, declared in
+  `src/multifat/imp/design_basis/`: the 8 Susmel torsion tests behind Taum1.
+- `tools/freeze_cohort.py` freezes a comparison cohort from one pipeline run (commit, revision,
+  calibration mode, workbooks, overlays, per-test assessments, exclusions, coverage) and
+  recomputes the ranking and paired bootstrap on shared observations, per comparison.
+- `IMPLEMENTATION_REVISION` is 2026-12-20.
+
 ### Calibration manifests, censoring rules, measured-life cut and full author-vs-scatter comparison (closes #14)
 
 - Record schema bumped to `1.2` (`multifat.cli.records`): `<MATERIAL>_calibration.json` and its
