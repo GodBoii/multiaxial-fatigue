@@ -1,0 +1,59 @@
+Material,Method,Assessment,Reason,Detail
+34Cr4_FKM105,PDS_FS,fatigue_limit,nonfinite_error_load,2/15 limit states have non-finite Error_load
+42CrMo4_FABEST,BOLCHOUN,fatigue_life,missing_shared_assessed_ids,scored 18/39 shared IDs (21 missing or used as design)
+42CrMo4_FABEST_bar,MWCM,fatigue_life,nonfinite_error_load,8/38 shared IDs have non-finite Error_load
+42CrMo4_Reis,BOLCHOUN,fatigue_life,missing_shared_assessed_ids,scored 8/14 shared IDs (6 missing or used as design)
+42CrMo4_Reis,MMCCM,fatigue_life,nonfinite_error_load,6/14 shared IDs have non-finite Error_load
+AISI316L,MOREL,fatigue_life,insufficient_methods_on_material,only 1 method(s) scored (< 2)
+Al2024_T3_Gates,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,7/24 shared IDs have non-finite Error_load
+Al2024_T3_Gates,MMCCM,fatigue_life,nonfinite_error_load,7/24 shared IDs have non-finite Error_load
+Al6082_T6_Susmel,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,1/28 shared IDs have non-finite Error_load
+Cr5_WorkRoll_Kim,MMCCM,fatigue_life,nonfinite_error_load,3/13 shared IDs have non-finite Error_load
+Cr5_WorkRoll_Kim,MOREL,fatigue_life,nonfinite_error_load,1/13 shared IDs have non-finite Error_load
+Cr5_WorkRoll_Kim,MWCM,fatigue_life,nonfinite_error_load,2/13 shared IDs have non-finite Error_load
+S65A,ZHANGYAO,fatigue_limit,nonfinite_error_load,1/9 limit states have non-finite Error_load
+Ti6Al4V_Berto,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,17/31 shared IDs have non-finite Error_load
+Ti6Al4V_Berto,ZHANGYAO,fatigue_life,nonfinite_error_load,9/31 shared IDs have non-finite Error_load
+Ti6Al4V_Delahay,BP,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,CAIM,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,COIN,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,CROSSLAND,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,DANGVAN,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,EK,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,FIN,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,FS,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,GAM,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,GSE,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,KHALIJ,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,KUJAWSKI2021,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,LI,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,LIU2025,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MATAKE,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MCD,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MGSE_YU,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MGSE_ZHU,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MKBM,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MMMH,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MMP,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MOREL,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MSWT,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MWCM,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,MWHS,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,NINIC,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,OTT,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,PAPADOPOULOS,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,PBP,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,PDS_FS,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,PDS_SWT,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,PI,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,RFB,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,SIH,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,SINES,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,SWT,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,SWTD,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,VHN,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,VSE,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,WANG2018,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,WANG2022,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Delahay,ZHANGYAO,fatigue_limit,material_excluded,insufficient_shared_tests: 2 < 3
+Ti6Al4V_Meneghetti,MOREL,fatigue_life,material_excluded,insufficient_shared_tests: 0 < 3
