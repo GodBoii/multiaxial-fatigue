@@ -33,9 +33,9 @@ def polygon_data(tmp_path_factory):
     return runmod.load_material("23_Al2024_T3_Gates", data_folder=folder), plain
 
 
-@pytest.mark.parametrize("model,capable", [("CROSSLAND", False), ("MWCM", True)])
+@pytest.mark.parametrize("model,capable", [("SWT", False), ("MWCM", True), ("CROSSLAND", True)])
 def test_polygon_case_scope_and_the_rest_unchanged(polygon_data, tmp_path, model, capable):
-    """CROSSLAND has no polygon reduction (the Tri test is Flag 3); MWCM has one (d152)."""
+    """SWT has no polygon reduction (the Tri test is Flag 3); MWCM and CROSSLAND have one."""
     (data, material), plain = polygon_data
     params = runmod.build_params(runmod.exp.get_material_properties(data, material=material))
     R_list = runmod.build_R_list(n1=runmod.DCMESH_N1, n2=runmod.DCMESH_N2)

@@ -46,6 +46,11 @@ class Crossland:
     name = "CROSSLAND"
     np_j2_rule = "mcc"  # sqrt(J2,a) rule; see multifat.eval.j2_amplitude_option
 
+    @property
+    def path_support(self) -> str:
+        # MCE is defined only for single-harmonic ellipses (decision Q3).
+        return "polygon" if self.np_j2_rule == "mcc" else "harmonic"
+
     def required_params(self) -> set[str]:
         return {"Sigm1", "Taum1"}
 
@@ -59,10 +64,21 @@ class Crossland:
         params: Mapping[str, float],
         R_list=None,
         harmonics=None,
+        path=None,
     ) -> CaseResult:
-        require_positive_hydrostatic_weight(
-            self.name, float(params["Sigm1"]), float(params["Taum1"])
-        )
+        f_m1, t_m1 = float(params["Sigm1"]), float(params["Taum1"])
+        require_positive_hydrostatic_weight(self.name, f_m1, t_m1)
+        if path is not None:
+            from .polygon_invariants import (
+                polygon_hydrostatic_extrema,
+                polygon_sqrt_j2_amplitude,
+            )
+
+            S_path = np.asarray(path["S"], dtype=float)
+            kappa = 3.0 * t_m1 / f_m1 - np.sqrt(3.0)
+            _, _, sigma_H_max = polygon_hydrostatic_extrema(S_path)
+            j2_a = polygon_sqrt_j2_amplitude(S_path, self.np_j2_rule)
+            return CaseResult(values={"": float((j2_a + kappa * sigma_H_max) / t_m1)})
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(
             values={
@@ -70,8 +86,8 @@ class Crossland:
                     S_mean,
                     S_sin,
                     S_cos,
-                    float(params["Sigm1"]),
-                    float(params["Taum1"]),
+                    f_m1,
+                    t_m1,
                     self.np_j2_rule,
                 )
             }

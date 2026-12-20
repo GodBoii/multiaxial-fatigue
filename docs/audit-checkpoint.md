@@ -1,5 +1,14 @@
 # Development continuation checkpoint
 
+## Polygon reductions for invariant criteria: CROSSLAND and SINES (20 December 2026)
+
+- Branch `feat/polygon-invariants` from `main` (`ea59775`).
+- Extended polygon path support beyond the four CP criteria of PR #191 to the MCC invariant criteria:
+  - Added `src/multifat/models/invariant_methods/polygon_invariants.py`: exact 5-D isometric $J_2$ map (`deviatoric_to_5d`), deterministic Welzl minimum enclosing ball (`enclosing_ball`), `polygon_sqrt_j2_amplitude` (`rule="mcc"` exact; `rule="mce"` raises `LoadingScopeError` per Q3), `polygon_hydrostatic_extrema`, and `polygon_peak_principal_stress`.
+  - Enabled `path_support` on `CROSSLAND` and `SINES` (`"polygon"` when `np_j2_rule == "mcc"`, `"harmonic"` when `"mce"`), plugging directly into PR #191's `evaluate_case(..., path=None)` contract with zero change to harmonic numerics.
+  - Added `tests/test_polygon_invariants.py` (Gates triangle & Kim diamond closed forms, quadratic $O(K^{-2})$ convergence to harmonic ellipses, Q3 `mce` skip with `Flag = 3`, end-to-end `Paths`-sheet workbook evaluation and `Error_load` round-trip) and updated `tests/test_paths_scope.py` (`SWT` out-of-scope, `MWCM` and `CROSSLAND` capable).
+- Next action: open PR for invariant polygon reductions.
+
 ## Arbitrary periodic loading, phase 1 (d150-d153), and the maintainer's backlog (19 December 2026)
 
 - Merged: #185 (design note), #186 (d149), #187 (checkpoint), #188 (literature dossiers A-E),
