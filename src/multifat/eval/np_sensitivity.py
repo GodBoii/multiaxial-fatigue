@@ -158,6 +158,8 @@ def _records(
         meta = entry.get("meta", {})
         if meta.get("observation_type") != observation:
             continue
+        if "path" in entry:  # a polygonal path has no (lambda, delta) description (d153)
+            continue
         path = axial_torsion_path(entry["harmonics"])
         if path is None:
             continue
