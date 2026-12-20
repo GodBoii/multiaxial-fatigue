@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Ranking: life diagnostics on every assessed failure (#183 follow-up)
+
+- The life view (`n_inf_pred`, `f3`) of the ranking tables is computed on all assessed failures,
+  including +inf predictions without a load error; cells left out of the load ranking (d125)
+  keep their life diagnostics in `ranking_life_diagnostics.csv`. New columns `n_load` and
+  `n_life`, appended last. The load ranking itself is unchanged.
 ### Triangular-wave tests as polygonal paths: Gates Tri and Kim 2004 (d153)
 
 - `23_Al2024_T3_Gates` now holds the 4 triangular-path tests of Fig. 5 (Paths sheet); the other

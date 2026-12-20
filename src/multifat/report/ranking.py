@@ -53,6 +53,8 @@ class RankingResult:
     lomo_stability: dict[str, dict[str, int]]
     paired_bootstrap: PairedBootstrap | None = None
     loading_type_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
+    # life diagnostics of every cell, including those left out of the load ranking (#183)
+    life_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
 def _get_model_family(method_name: str) -> str:
@@ -84,6 +86,60 @@ def _life_view_stats(frame: pd.DataFrame) -> tuple[int, float]:
     return n_inf, float(np.mean(within_3))
 
 
+def _assessed(df: pd.DataFrame, exclude_ext: bool) -> pd.DataFrame:
+    """Assessed failures (Flag = 1), whatever their load error."""
+    frame = df[pd.to_numeric(df["Flag"], errors="coerce") == 1]
+    if exclude_ext:
+        frame = frame[~frame["Method"].astype(str).str.endswith("_ext")]
+    return frame
+
+
+def compute_life_stats(
+    df: pd.DataFrame,
+    *,
+    by: tuple[str, ...] = ("Method", "Material"),
+    exclude_ext: bool = True,
+) -> pd.DataFrame:
+    """Life diagnostics on every assessed failure, whatever its load error (#183 follow-up).
+
+    The load ranking scores a cell on all its assessed tests or not at all (d125), so a test with
+    a non-finite ``Error_load`` removes the cell from it. The life view does not depend on the
+    load error: a prediction of +inf (the damage parameter below the master curve's range) is a
+    valid life diagnostic, counted in ``n_inf_pred`` and in the denominator of ``f3``. Reported
+    for every cell: ``n_life`` failures with a life prediction (finite or +inf), ``n_inf_pred``,
+    ``n_within3`` and ``f3 = n_within3 / n_life``.
+    """
+    if "Flag" not in df or any(c not in df for c in by):
+        return pd.DataFrame()
+    frame = _assessed(df, exclude_ext)
+    rows = []
+    for key, g in frame.groupby(list(by)):
+        key = key if isinstance(key, tuple) else (key,)
+        n_inf, f3 = _life_view_stats(g)
+        n_life = _life_count(g)
+        rows.append(
+            {
+                **{c: str(v) for c, v in zip(by, key)},
+                "n_life": n_life,
+                "n_inf_pred": n_inf,
+                "n_within3": int(round(f3 * n_life)) if n_life else 0,
+                "f3": f3,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _life_count(frame: pd.DataFrame) -> int:
+    """Failures with a life prediction (finite or +inf): the denominator of ``f3``."""
+    exp_col = next((c for c in ("Nf_exp", "N_exp") if c in frame.columns), None)
+    pred_col = next((c for c in ("Nf_expected", "Nf_native") if c in frame.columns), None)
+    if exp_col is None or pred_col is None:
+        return 0
+    nf_exp = pd.to_numeric(frame[exp_col], errors="coerce").to_numpy(dtype=float)
+    nf_pred = pd.to_numeric(frame[pred_col], errors="coerce").to_numpy(dtype=float)
+    return int(np.sum(np.isfinite(nf_exp) & (nf_exp > 0.0) & ~np.isnan(nf_pred)))
+
+
 def compute_cell_stats(
     df: pd.DataFrame,
     *,
@@ -94,6 +150,8 @@ def compute_cell_stats(
     if "Error_load" not in df or "Flag" not in df:
         raise ValueError("DataFrame must contain 'Error_load' and 'Flag' columns")
 
+    life_view = compute_life_stats(df, exclude_ext=exclude_ext)
+    life_view = life_view.set_index(["Method", "Material"]) if not life_view.empty else life_view
     valid = df.copy()
     valid["Error_load_num"] = pd.to_numeric(valid["Error_load"], errors="coerce")
     valid["Flag_num"] = pd.to_numeric(valid["Flag"], errors="coerce")
@@ -128,7 +186,10 @@ def compute_cell_stats(
         w20 = float(np.mean(np.abs(np.expm1(a)) <= 0.20))
         noncons = float(np.mean(a < -LN11))
         rms_design = float(math.sqrt(np.mean(d**2))) if d.size > 0 else np.nan
+        # life view on every assessed failure of the cell (here all have a finite load error)
+        key = (str(meth), str(material))
         n_inf_pred, f3 = _life_view_stats(a_frame)
+        n_life = int(life_view.loc[key, "n_life"]) if key in getattr(life_view, "index", ()) else 0
 
         rows.append(
             {
@@ -145,6 +206,7 @@ def compute_cell_stats(
                 "f3": f3,
                 "rms_design": rms_design,
                 "_errors": a,
+                "_n_life": n_life,
             }
         )
 
@@ -155,6 +217,9 @@ def compute_cell_stats(
     # Relative log-RMS against material median
     med_by_mat = res.groupby("Material")["rms"].transform("median")
     res["z"] = np.log(res["rms"] / med_by_mat)
+    # appended last: earlier columns keep their positions (regression snapshot)
+    res["n_load"] = res["n"]
+    res["n_life"] = res.pop("_n_life")
     return res
 
 
@@ -502,13 +567,28 @@ def compute_loading_type_stats(
             }
         )
 
-    if not rows:
-        return pd.DataFrame()
-    return (
-        pd.DataFrame(rows)
-        .sort_values(["Material", "Method", "Loading_type"])
-        .reset_index(drop=True)
+    life_view = compute_life_stats(
+        df, by=("Method", "Material", "Loading_type"), exclude_ext=exclude_ext
     )
+    out = pd.DataFrame(rows)
+    keys = ["Method", "Material", "Loading_type"]
+    if not life_view.empty:
+        # the life view keeps every group, including those without usable load errors
+        life_cols = life_view.rename(
+            columns={"n_life": "n_life", "n_inf_pred": "_n_inf", "f3": "_f3"}
+        )[keys + ["n_life", "_n_inf", "_f3"]]
+        out = life_cols if out.empty else out.merge(life_cols, on=keys, how="outer")
+        out["n_inf_pred"] = out["_n_inf"]
+        out["f3"] = out["_f3"]
+        out = out.drop(columns=["_n_inf", "_f3"])
+    if out.empty:
+        return pd.DataFrame()
+    if "n" not in out:
+        out["n"] = 0
+    out["n_load"] = out["n"].fillna(0).astype(int)
+    out["n"] = out["n_load"]
+    cols = [c for c in out.columns if c not in ("n_load", "n_life")] + ["n_load", "n_life"]
+    return out[cols].sort_values(keys).reset_index(drop=True)
 
 
 def evaluate_ranking(
@@ -536,6 +616,13 @@ def evaluate_ranking(
     )
     paired = paired_dataset_bootstrap(cell_stats, min_coverage=min_coverage, seed=seed)
     loading_type_stats = compute_loading_type_stats(df)
+    life_stats = compute_life_stats(df)
+    if not life_stats.empty:
+        ranked = set(zip(cell_stats.get("Method", []), cell_stats.get("Material", [])))
+        life_stats["in_load_ranking"] = [
+            (method, material) in ranked
+            for method, material in zip(life_stats["Method"], life_stats["Material"])
+        ]
 
     return RankingResult(
         cell_stats=cell_stats,
@@ -545,4 +632,5 @@ def evaluate_ranking(
         lomo_stability=stability,
         paired_bootstrap=paired,
         loading_type_stats=loading_type_stats,
+        life_stats=life_stats,
     )

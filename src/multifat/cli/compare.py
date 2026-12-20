@@ -2334,6 +2334,10 @@ def main(argv=None) -> None:
                 output_root / "ranking_cell_stats.csv", index=False
             )
             write_paired_bootstrap(rank_res.paired_bootstrap, output_root)
+            if not rank_res.life_stats.empty:
+                rank_res.life_stats.to_csv(
+                    output_root / "ranking_life_diagnostics.csv", index=False
+                )
             print("\n" + format_ranking_summary(rank_res))
 
     materials = sorted(frame["Material"].dropna().unique().tolist())
