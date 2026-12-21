@@ -856,6 +856,10 @@ def load_material_workbook(
     if verbose:
         print(f"[{material_name}] cases kept: {case_id}")
 
+    # tests behind constants supplied in the Summary (d156): design rows for every method
+    from multifat.imp.design_basis import resolve_design_basis
+
+    data[material_name]["design_basis"] = resolve_design_basis(fp, data[material_name])
     return data
 
 

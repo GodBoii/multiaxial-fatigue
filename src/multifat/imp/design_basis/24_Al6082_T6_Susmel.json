@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "workbook": "24_Al6082_T6_Susmel.xlsx",
+ "expected_fingerprint": "53cefded951a61364e5f82c852a578c8a3bee02cb74434d64e9bb1eb1fd2e22c",
+ "constants": [
+  {
+   "constant": "Taum1",
+   "specimens": ["P9T1", "P10T2", "P11T3", "P12T3", "P13T1", "P14T2", "P15T4", "P16T4"],
+   "source": "Susmel & Petrone 2003, Fig. 13: Taum1 = tau_A,Ref(rho = 0) = 76.8 MPa at 2e6 cycles, the authors' Woehler curve fitted on the 8 torsion tests of Table 3",
+   "decision": "d156"
+  }
+ ]
+}
