@@ -34,16 +34,16 @@ def resolve_design_basis(workbook: str | Path, block: dict) -> dict[str, list[in
         return {}
     from multifat.report.subsets import dataset_fingerprint
 
-    spec = json.loads(path.read_text(encoding="utf-8"))
+    declaration = json.loads(path.read_text(encoding="utf-8"))
     found = dataset_fingerprint(block)
-    if spec.get("expected_fingerprint") != found:
+    if declaration.get("expected_fingerprint") != found:
         raise DesignBasisError(
             f"{path.name}: dataset fingerprint {found} differs from the declared "
-            f"{spec.get('expected_fingerprint')}; review the declaration for the new data"
+            f"{declaration.get('expected_fingerprint')}; review the declaration for the new data"
         )
     by_specimen = {str(c["meta"].get("specimen_id")): int(k) for k, c in block["cases"].items()}
     out = {}
-    for entry in spec["constants"]:
+    for entry in declaration["constants"]:
         missing = [s for s in entry["specimens"] if s not in by_specimen]
         if missing:
             raise DesignBasisError(
