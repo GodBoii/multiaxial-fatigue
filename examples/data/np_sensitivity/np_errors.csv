@@ -1,5 +1,5 @@
 level,assessment,approach,material,method,np_class,n,n_materials,bias,sd,rms,f_np_median,F_median,materials
-approach,fatigue_life,Critical plane,,,proportional,8089,13,-0.0238507,0.24691,0.248044,2.10622e-08,1.66194e-08,25CrMo4;30NCD16;34Cr4;34Cr4_FKM105;34Cr4_Zenner1983;34CrNiMo6_Pallares;42CrMo4_FABEST;42CrMo4_FABEST_bar;42CrMo4_Reis;42CrMo4_Santus;982FA;AISI316L;Al2024_T3_Gates;Al6082_T6_Susmel;Al7075_T6;Al7075_T651_Karolczuk;Al7075_T651_Wang;CX18;Cr5_WorkRoll_Kim;S65A;Ti6Al4V_Berto;Ti6Al4V_Delahay;Ti6Al4V_Meneghetti
+approach,fatigue_life,Critical plane,,,proportional,8075,13,-0.0236966,0.247088,0.248206,2.10622e-08,1.66649e-08,25CrMo4;30NCD16;34Cr4;34Cr4_FKM105;34Cr4_Zenner1983;34CrNiMo6_Pallares;42CrMo4_FABEST;42CrMo4_FABEST_bar;42CrMo4_Reis;42CrMo4_Santus;982FA;AISI316L;Al2024_T3_Gates;Al6082_T6_Susmel;Al7075_T6;Al7075_T651_Karolczuk;Al7075_T651_Wang;CX18;Cr5_WorkRoll_Kim;S65A;Ti6Al4V_Berto;Ti6Al4V_Delahay;Ti6Al4V_Meneghetti
 approach,fatigue_life,Critical plane,,,moderate,1123,4,-0.0489249,0.190268,0.196376,0.182197,0.264792,
 approach,fatigue_life,Critical plane,,,strong,1671,7,0.0338032,0.219944,0.222462,0.935785,0.866551,
 approach,fatigue_life,Integral,,,proportional,1338,10,-0.0632319,0.195275,0.205188,2.10622e-08,1.69216e-08,
@@ -23,7 +23,7 @@ approach_material,fatigue_life,Critical plane,42CrMo4_FABEST_bar,,proportional,9
 approach_material,fatigue_life,Critical plane,42CrMo4_Reis,,proportional,353,1,0.11238,0.14299,0.181707,2.10622e-08,1.08668e-08,
 approach_material,fatigue_life,Critical plane,42CrMo4_Reis,,strong,174,1,0.232157,0.183862,0.295817,0.937581,0.866051,
 approach_material,fatigue_life,Critical plane,42CrMo4_Santus,,proportional,522,1,0.0370401,0.268846,0.27113,3.63938e-08,1.93177e-08,
-approach_material,fatigue_life,Critical plane,AISI316L,,proportional,19,1,-0.0766502,0.0760329,0.106546,0,1.61405e-08,
+approach_material,fatigue_life,Critical plane,AISI316L,,proportional,5,1,0.0244456,0.0234908,0.0322342,2.10622e-08,2.05138e-08,
 approach_material,fatigue_life,Critical plane,AISI316L,,strong,6,1,0.0980549,0.0397841,0.104565,0.823791,0.998973,
 approach_material,fatigue_life,Critical plane,Al2024_T3_Gates,,proportional,593,1,-0.0360423,0.258721,0.261004,2.10622e-08,1.66014e-08,
 approach_material,fatigue_life,Critical plane,Al2024_T3_Gates,,moderate,109,1,-0.153771,0.196121,0.248508,0.393186,1.86372e-08,
@@ -212,7 +212,7 @@ method,fatigue_life,Critical plane,,MKBM,strong,61,6,0.215923,0.165479,0.271215,
 method,fatigue_life,Critical plane,,MMCCM,proportional,115,6,-0.0781232,0.247892,0.258881,2.63836e-08,1.24854e-08,
 method,fatigue_life,Critical plane,,MMCCM,moderate,10,2,0.340188,0.403168,0.511877,0.288585,0.5,
 method,fatigue_life,Critical plane,,MMCCM,strong,37,3,0.268183,0.118976,0.292737,0.935785,0.866551,
-method,fatigue_life,Critical plane,,MOREL,proportional,356,12,-0.113372,0.389114,0.404769,2.10622e-08,1.68247e-08,
+method,fatigue_life,Critical plane,,MOREL,proportional,342,12,-0.113397,0.396901,0.412225,2.10622e-08,1.69257e-08,
 method,fatigue_life,Critical plane,,MOREL,moderate,46,4,-0.165631,0.275942,0.319253,0.182197,0.264792,
 method,fatigue_life,Critical plane,,MOREL,strong,67,7,-0.0615404,0.575642,0.574635,0.935785,0.866551,
 method,fatigue_life,Critical plane,,MSWT,proportional,232,10,-0.0340143,0.144892,0.148527,1.41888e-08,1.5546e-08,
@@ -438,7 +438,7 @@ method,fatigue_limit,Invariant,,SWTD,strong,32,9,-0.132338,0.113789,0.173368,0.6
 method,fatigue_limit,Invariant,,VHN,proportional,40,8,-0.127703,0.148822,0.194685,0,9.03688e-09,
 method,fatigue_limit,Invariant,,VHN,moderate,33,8,-0.0107578,0.106201,0.105131,0.338126,0.25,
 method,fatigue_limit,Invariant,,VHN,strong,32,9,0.0630756,0.129242,0.141986,0.640257,0.5,
-contrast,fatigue_life,Critical plane,42CrMo4_FABEST;42CrMo4_Reis;AISI316L;Al2024_T3_Gates;Al6082_T6_Susmel;Al7075_T6;Al7075_T651_Wang,,strong-proportional,5614,7,0.0499986,0.0976391,1.0753,,,
+contrast,fatigue_life,Critical plane,42CrMo4_FABEST;42CrMo4_Reis;AISI316L;Al2024_T3_Gates;Al6082_T6_Susmel;Al7075_T6;Al7075_T651_Wang,,strong-proportional,5600,7,0.0499986,0.0796225,1.33638,,,
 contrast,fatigue_life,Integral,42CrMo4_FABEST;42CrMo4_Reis;Al2024_T3_Gates;Al7075_T6;Al7075_T651_Wang,,strong-proportional,977,5,0.0395593,0.0660717,0.933224,,,
 contrast,fatigue_life,Invariant,42CrMo4_FABEST;42CrMo4_Reis;Al2024_T3_Gates;Al7075_T6;Al7075_T651_Wang,,strong-proportional,2436,5,-0.0913515,0.0350392,1.32972,,,
 contrast,fatigue_limit,Critical plane,30NCD16;34Cr4;34Cr4_FKM105;982FA;CX18;S65A;Ti6Al4V_Delahay,,strong-proportional,1366,7,-0.0175568,0.0909292,1.83819,,,
