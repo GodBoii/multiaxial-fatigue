@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Material and batch consistency of the datasets (closes #24; d157-d160)
+
+- `3_25CrMo4`: the 11 limit states carry the source's staircase life N = 2e6 (d157); only
+  `N_ref` changes in its outputs.
+- Importer: declared material-name aliases and batch suffixes no longer raise false identity
+  warnings; R = -1 limits averaged across different authors raise an identity warning unless the
+  material declares them one batch (d158). No numerical change.
+- `42CrMo4_Santus`: the unsourced Benedetti R = 0.1 torsion rows are kept and flagged (d159).
+- The Braun et al. 2024 rows of `8_AISI316L` are the new workbook `27_AISI316L_Braun`
+  (`tools/build_braun_aisi316l.py`); `8_AISI316L` keeps Janssens' tubes (d160).
+- `IMPLEMENTATION_REVISION` is 2026-12-21; derived data regenerated.
+
 ### Tests behind supplied constants are design rows (d156)
 
 - Tests behind a constant supplied in the Summary are design rows (Flag 0) for every method,
