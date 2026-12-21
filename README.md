@@ -297,6 +297,8 @@ The life set `26_Cr5_WorkRoll_Kim` (42 tension-torsion tests on a 5 % Cr work ro
 triangular waveforms, given as closed polygonal paths in a `Paths` sheet) is built from Kim et al.
 2004 (doi:10.1016/j.ijfatigue.2003.11.005); `23_Al2024_T3_Gates` also holds the 4 triangular-path
 tests of Fig. 5 since d153.
+The Braun et al. 2024 rows of `8_AISI316L` (hot-rolled 316L sheet, R = 0) are the separate set
+`27_AISI316L_Braun` since d160; `8_AISI316L` keeps Janssens' tubes.
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

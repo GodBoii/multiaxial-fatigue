@@ -119,7 +119,7 @@ so that family-specific empirical estimates are applied only where they hold (is
 
 | Class | Workbooks |
 |---|---|
-| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim` |
+| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim`, `27_AISI316L_Braun` |
 | cast iron | `11_GJS600`, `12_GGG60` |
 | aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
 | titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
@@ -131,6 +131,28 @@ A workbook with an overlay is re-saved in memory before its Dataset sheet is rea
 the last binary digit of a formula cell. For `15_Ti6Al4V_Berto`, which had no overlay before, this
 moves a few stresses by less than 1e-12 (relative) and therefore changes their `Case_id` and
 `Observation_id` hashes; no reported number changes at the printed precision.
+
+## 27_AISI316L_Braun.xlsx: the Braun rows of 8_AISI316L as their own batch (d160, 21 December 2026)
+
+**Decision (maintainer, issue #24).** Janssens 2018 (SA-312 316L tubes) and Braun et al. 2024
+(hot-rolled 316L sheet, Mater. Des. 244, 113122, doi:10.1016/j.matdes.2024.113122) are different
+batches under the author rule (d101). Until now the 59 Braun rows of `8_AISI316L` were assessed with
+Janssens' constants (Su 585, Sigm1 271.6, Taum1 144 MPa).
+
+- `8_AISI316L`: the overlay clears the 59 Braun Dataset rows (rows 29-87, `drop_case`, each checked
+  against its authors and specimen name) and the R = 0 limit of the Braun Summary row (387.8 MPa,
+  1e6 cycles, R = 0). The dataset keeps Janssens' 17 failures and 10 run-outs; its constants are
+  unchanged (the importer used only Janssens' R = -1 row).
+- `27_AISI316L_Braun.xlsx` is built by `tools/build_braun_aisi316l.py` from the supplied
+  `8_AISI316L.xlsx` (SHA-256 checked): the Braun Summary row (E and nu Null, d056; reference cell
+  reduced to the DOI, the supplied cell also holds a pasted Delahay title) and the 59 Dataset rows
+  with every column as cached in the supplied file. The rows are those digitised from Fig. 13 and
+  checked against the paper on 2026-10-18 (section AISI316L below); they are not re-read.
+- Content: 14 plain R = 0 failures and 3 run-outs (Fig. 13(i), sigma_a = sigma_m = Delta
+  sigma_nom / 2) and 42 V- and U-notched rows (out of scope of the plain-specimen criteria). The
+  Summary gives no R = -1 limits, no Su or Sy and no bulk E or nu, so the methods that need them,
+  or an R = -1 uniaxial design set, skip this dataset; it is not in the homepage ranking.
+  Material class: steel (overlay, d147).
 
 ## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
 
@@ -160,7 +182,9 @@ Findings and decisions (maintainer, 16 December 2026, d146):
   surface (Eq. 1: sigma_x, sigma_y, tau_xy); no radial stress is used. The workbook's "RADIAL"
   columns hold the tangential stress (hoop slot), consistent with this.
 - The workbook enters the limit states with N = 1e6 cycles; the paper's limit life is
-  N_G = 2e6 (the Summary has 2e6). Not changed (the limit states are read as limits).
+  N_G = 2e6 (the Summary has 2e6). First left unchanged; corrected by overlay to 2e6 on the 11 rows
+  (d157, 21 December 2026, issue #24), so the classifier no longer reports them as run-outs stopped
+  below the reference life. The default dataset fingerprint (failures only) is unchanged.
 
 **FKM-105 (Table 3).** Table 3 lists, as data of others, six series of Heidenreich, Zenner and
 Richter on 34Cr4 tubes (D 34, d 32, L_0 50 mm; Rm 710, Rp0.2 550, sigma_W 343, sigma_zSchw 530,
@@ -802,13 +826,17 @@ Known issues:
 1. The Santus row of the Summary sheet carries k_FS = 2.07, k_FI = 0.83, L_LI = 5, k_MGSE = 1.15,
    a_MSWT = 0.53, alpha_w = 0 and xi_ZHU = 1. Santus 2018 reports axial tests only, and none of these values
    appears in it. ν = 0.33 is not printed there either.
-2. The Summary average mixes two heat treatments: Su 987.5 = (875 + 1100)/2 and Sy 853.5 = (727 + 980)/2
-   (Santus QT vs Anes/Reis). The E standard deviation (5900 MPa) is Santus' printed st. dev.
+2. The Summary average mixed two heat treatments: Su 987.5 = (875 + 1100)/2 and Sy 853.5 = (727 + 980)/2
+   (Santus QT vs Anes/Reis). Resolved by the Reis split (d055): the Anes/Reis rows are `14_42CrMo4_Reis`, and
+   the importer reads Su 875 MPa (Santus Table 1). The E standard deviation (5900 MPa) is Santus' printed st. dev.
 3. The Benedetti 2022 fatigue limits in the Summary (433 / 344 MPa) differ from Table 12 (412 / 328 MPa). Resolved 2026-12-09 (d126): the overlay sets 412 / 328 MPa at 5x10^6 cycles.
 4. The 9 plain torsion R = 0.1 failures and 2 run-outs credited to Benedetti 2022 are not in that paper. The
    points at 600 MPa / 3620 cycles (axial) and 480 MPa / 2113 cycles (torsion) lie outside Fig. 11 (its axis
    starts at 10^4 cycles). The paper's supplementary files are MATLAB scripts for the control-radius
    search and contain no test data, so these rows and the 433 / 344 MPa limits remain unsourced.
+   **Decision d159 (maintainer, 21 December 2026, issue #24):** the rows stay in the dataset (one batch
+   with Santus 2018, d101/d105) and are flagged here as unsourced until the data owner names their source; no
+   numerical change. The 433 / 344 MPa limits are no longer used (d126).
 5. Row `Plain_multiaxial_9` (σa 610, τa 352.2 MPa, N 4114) was tagged 90° but is a proportional test (PP /
    case 1). Fixed on 2026-10-18 (phase 0).
 6. The Anes 2013 Summary row leaves Su and Sy empty, although Table 1 prints 1100 and 980 MPa.
@@ -854,7 +882,7 @@ to the new dataset fingerprint.
 
 This correction changes experimental stress histories for all fatigue
 criteria, not only TVEIT2025. The distinct Janssens tube and Braun
-wrought-sheet material/batch sources remain subject to Issue #24.
+wrought-sheet material/batch sources are separated by d160 (issue #24).
 
 **Janssens final revision, supplied 28 October 2026.** The final author workbook (`8_AISI316L(1).xlsx`, original SHA-256 `a70a09f76fb8fa22f0d6ef9843512eefd20db8fae980639067ef6d207187a35a`) replaces the previous revision. Its reported R = -1 tensile fatigue limit is 278.5 MPa (previously 241); the torsional limit remains 144 MPa. Its first uniaxial run-out is 17,225,000 cycles (previously 11,000,000), and non-proportional torsional phases in Dataset rows 18-28 are now 90 degrees. The Summary averages and derived values are also updated. All underlying ZIP members of the workbook are preserved verbatim, although the repository copy is recompressed at ZIP-container level. The repository XLSX SHA-256 is `26a97aec4603aa19df29bbd6576c3b72259cc3792eaa6e60df1d5e977f52017c`. Because the 11 phase corrections are now part of the source, the active overlay has 15 remaining operations. The new post-overlay fingerprint is `a63f9325d41155bb7611b2c6272e0bbee9a46e33fefe4bc33faa47f8470f4750` (39 failure observations and 13 run-outs). The previous overlay mapping remains in the historical overlay JSON. No other experimental workbooks are changed.
 
@@ -914,7 +942,7 @@ Known issues:
 3. Braun's text gives the run-out limit as 2×10^6 cycles, but Fig. 13(i) draws the run-outs near 10^7, where
    they were digitised.
 4. Janssens (tube) and Braun (hot-rolled sheet) are different batches, and the Summary has Janssens values
-   only.
+   only. Resolved 2026-12-21 (d160): the Braun rows are `27_AISI316L_Braun`.
 
 ## Al7075_T6.xlsx
 
@@ -1005,11 +1033,11 @@ The Average rows are formulas and now read the converted a_MSWT values.
 
 ## TODO
 
-- [ ] **Benedetti 2022 data in `42CrMo4_Santus.xlsx` (source verification needed):** The paper and its
-  supplementary files (two MATLAB scripts, no test data) do not contain: the 9 plain torsion R = 0.1
-  failures and 2 run-outs; the points at 600 MPa / 3620 cycles (axial) and 480 MPa / 2113 cycles (torsion);
-  the Summary fatigue limits 433 / 344 MPa (Table 12 prints 412 / 328 MPa). All are kept unchanged until the
-  source is known.
+- [ ] **Benedetti 2022 data in `42CrMo4_Santus.xlsx` (source verification needed, d159):** the paper and its
+  supplementary files (two MATLAB scripts, no test data) do not contain the 9 plain torsion R = 0.1
+  failures and 2 run-outs, nor the points at 600 MPa / 3620 cycles (axial) and 480 MPa / 2113 cycles (torsion).
+  Kept and flagged until the data owner names the source. (The Summary limits 433 / 344 MPa were replaced by
+  Table 12, 412 / 328 MPa at 5x10^6 cycles, d126.)
 - [ ] Open numerical decisions on the other workbooks (A7 Su/Sy mix, misattributed calibration constants,
   Pedranz and Meneghetti fatigue limits,
   untranscribed run-outs): listed in the issues above, with evidence in the local audit notes
