@@ -14,8 +14,9 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   warnings; R = -1 limits averaged across different authors raise an identity warning unless the
   material declares them one batch (d158). No numerical change.
 - `42CrMo4_Santus`: the unsourced Benedetti R = 0.1 torsion rows are kept and flagged (d159).
-- The Braun et al. 2024 rows of `8_AISI316L` are the new workbook `27_AISI316L_Braun`
-  (`tools/build_braun_aisi316l.py`); `8_AISI316L` keeps Janssens' tubes (d160).
+- The Braun et al. 2024 rows of `8_AISI316L` leave it; the plain wrought specimens form the new
+  workbook `27_AISI316L_Braun` (`tools/build_braun_aisi316l.py`), checked on Fig. 13(i);
+  `8_AISI316L` keeps Janssens' tubes (d160).
 - `IMPLEMENTATION_REVISION` is 2026-12-21; derived data regenerated.
 
 ### Tests behind supplied constants are design rows (d156)

@@ -144,15 +144,27 @@ Janssens' constants (Su 585, Sigm1 271.6, Taum1 144 MPa).
   1e6 cycles, R = 0). The dataset keeps Janssens' 17 failures and 10 run-outs; its constants are
   unchanged (the importer used only Janssens' R = -1 row).
 - `27_AISI316L_Braun.xlsx` is built by `tools/build_braun_aisi316l.py` from the supplied
-  `8_AISI316L.xlsx` (SHA-256 checked): the Braun Summary row (E and nu Null, d056; reference cell
-  reduced to the DOI, the supplied cell also holds a pasted Delahay title) and the 59 Dataset rows
-  with every column as cached in the supplied file. The rows are those digitised from Fig. 13 and
-  checked against the paper on 2026-10-18 (section AISI316L below); they are not re-read.
-- Content: 14 plain R = 0 failures and 3 run-outs (Fig. 13(i), sigma_a = sigma_m = Delta
-  sigma_nom / 2) and 42 V- and U-notched rows (out of scope of the plain-specimen criteria). The
-  Summary gives no R = -1 limits, no Su or Sy and no bulk E or nu, so the methods that need them,
-  or an R = -1 uniaxial design set, skip this dataset; it is not in the homepage ranking.
-  Material class: steel (overlay, d147).
+  `8_AISI316L.xlsx` (SHA-256 checked). Only the base material in plain specimens is kept
+  (maintainer, 21 December 2026): the 17 plain wrought rows (14 failures, 3 run-outs; Fig. 13(i),
+  R = 0, 8 Hz, sigma_a = sigma_m = Delta sigma_nom / 2, round specimens d = 4 mm, Fig. 2), with
+  every column as cached in the supplied file, and the Braun Summary row (E and nu Null, d056;
+  reference cell reduced to the DOI, the supplied cell also holds a pasted Delahay title). The
+  paper's PBF-LB/M and WAAM specimens were never imported; the 42 notched wrought rows are left
+  out (outside the scope of the plain-specimen criteria).
+- Check on the paper (library copy supplied by the maintainer, not committed): the Basquin fit
+  (Eq. 2, log N on log Delta sigma) of the 13 digitised failures below 1e6 cycles (the paper
+  leaves out failures between 1e6 and 2e6) gives Delta sigma_R,50% = 384.6 MPa and k = 7.84,
+  against 387.8 MPa and k = 8.33 in Fig. 13(i): within digitisation (`tests/test_braun_dataset.py`).
+  The material constants (Su, Sy) are those of ref. [35] of the paper, not printed in it; they stay
+  Null.
+- The notched rows, left out, differ from Tables 5-6 (p. 13) in 10 cells, recorded for whoever
+  imports them: V-notched (Table 5) row 5 N 261,733 (table 281,733), row 14 Delta sigma 206 (208),
+  run-outs 2,591,273 (2,571,273), 2,673,283 (2,673,288), 170 MPa / 2,700,129 (180 MPa), 180 MPa /
+  2,770,129 (170 MPa / 10,000,000), 190 MPa / 1e7 (200 MPa); U-notched (Table 6) 306 (308), 293
+  (283), 2,596,329 (2,598,329).
+- Content: no R = -1 limits, no Su or Sy and no bulk E or nu, so the methods that need them, or an
+  R = -1 uniaxial design set, skip this dataset; it is not in the homepage ranking. Material
+  class: steel (overlay, d147).
 
 ## 3_25CrMo4.xlsx checked on Troost, Akin & Klubberg 1987 (16 December 2026)
 

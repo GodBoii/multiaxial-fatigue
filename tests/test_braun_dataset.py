@@ -46,3 +46,37 @@ def test_builder_reproduces_the_committed_rows(tmp_path):
         a = load_workbook(rebuilt, data_only=True)[sheet]
         b = load_workbook(FOLDER / "27_AISI316L_Braun.xlsx", data_only=True)[sheet]
         assert list(a.iter_rows(values_only=True)) == list(b.iter_rows(values_only=True))
+
+
+def test_only_plain_base_material_rows():
+    ws = load_workbook(FOLDER / "27_AISI316L_Braun.xlsx", data_only=True)["Dataset"]
+    header = [c.value for c in ws[1]]
+    rows = list(ws.iter_rows(min_row=2, values_only=True))
+    assert len(rows) == 17
+    assert {r[header.index("Notched")] for r in rows} == {"No"}
+
+
+def test_digitised_rows_reproduce_fig13i():
+    """Braun et al. 2024, Fig. 13(i), wrought plain, R = 0: Delta sigma_R,50% = 387.8 MPa, k = 8.33.
+
+    Eq. (2), N = 1e6 (Delta sigma / Delta sigma_R)^-k, fitted as log N on log Delta sigma on the
+    failures below 1e6 cycles (the paper leaves out those between 1e6 and 2e6). The rows are
+    digitised from the figure, which bounds the agreement: 384.6 MPa (-0.8 %) and k = 7.84.
+    """
+    import numpy as np
+
+    block = load_material_workbook(FOLDER / "27_AISI316L_Braun.xlsx")["AISI316L_Braun"]
+    points = []
+    for case in block["cases"].values():
+        n_f = case["meta"]["Nf_cycles"]
+        if n_f < 1e6:
+            h = case["harmonics"]
+            amplitude = float(np.hypot(h["S_sin"][1, 1], h["S_cos"][1, 1]))  # axial: sigma_yy
+            assert h["S_mean"][1, 1] == amplitude  # R = 0
+            points.append((2.0 * amplitude, n_f))
+    assert len(points) == 13
+    slope, intercept = np.polyfit(*np.log10(np.array(points)).T, 1)
+    k = -slope
+    delta_sigma_r = 10 ** ((intercept - 6.0) / k)
+    assert abs(delta_sigma_r / 387.8 - 1.0) < 0.01
+    assert abs(k / 8.33 - 1.0) < 0.07

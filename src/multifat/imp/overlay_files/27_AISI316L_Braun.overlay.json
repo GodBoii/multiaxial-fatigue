@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "workbook": "27_AISI316L_Braun.xlsx",
- "base_sha256": "8ab88c36c058a06bddfe8a1f91d5189949837f0106ff53052106bdc5ac64c249",
+ "base_sha256": "c74f55159dee17f4b60cccbdecbf6ea9e39267fcb3e7928d0923dc5f278a103d",
  "expected_fingerprint": "55f9c679654e228b9ec5c4393ac989b7ffdf689f6adad74121c8be3c64a95150",
  "operations": [
   {
