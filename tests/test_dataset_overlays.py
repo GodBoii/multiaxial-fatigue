@@ -60,8 +60,8 @@ def test_overlay_reproduces_expected_fingerprint(stem):
 
 def test_aisi316l_counts_match_provenance():
     block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    assert len(block["cases"]) == 31  # d128: the author's corrected workbook, no added rows
-    assert len(block["runouts"]) == 13
+    assert len(block["cases"]) == 17  # d128 author workbook; d160 Braun rows moved out
+    assert len(block["runouts"]) == 10
 
 
 def test_overlay_off_gives_the_as_supplied_dataset():
@@ -183,7 +183,7 @@ def test_renamed_copy_keeps_its_overlay(tmp_path):
     copy.write_bytes((FOLDER / "8_AISI316L.xlsx").read_bytes())
     (block,) = load_material_workbook(copy).values()
     assert block["overlay"]["name"] == "8_AISI316L.overlay.json"
-    assert len(block["cases"]) == 31
+    assert len(block["cases"]) == 17
 
 
 def test_modified_workbook_is_not_overlaid(tmp_path):

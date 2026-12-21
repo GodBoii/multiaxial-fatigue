@@ -61,7 +61,7 @@
   },
   "8_AISI316L.xlsx": {
     "sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
-    "dataset_fingerprint": "7b23cb4e64650a56fab69c460d41f6683714c08720da61e8b1bce93833a98a82"
+    "dataset_fingerprint": "ea3bd6b174c3a896ca94f9c6155da9365eb1d9ada5bbf555c114d99a8a9fc90a"
   },
   "Al7075_T6.xlsx": {
     "sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
@@ -102,5 +102,9 @@
   "26_Cr5_WorkRoll_Kim.xlsx": {
     "sha256": "1684e8c5410bac9f1c7ba30c41e704f8c6388baaeaaab895181ea17d7660f0b2",
     "dataset_fingerprint": "29b0ca2d928da530ea99e6c4ee9e2b60ad3c2f099b5e721eca66593b251417c8"
+  },
+  "27_AISI316L_Braun.xlsx": {
+    "sha256": "c74f55159dee17f4b60cccbdecbf6ea9e39267fcb3e7928d0923dc5f278a103d",
+    "dataset_fingerprint": "55f9c679654e228b9ec5c4393ac989b7ffdf689f6adad74121c8be3c64a95150"
   }
 }

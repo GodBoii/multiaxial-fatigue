@@ -187,6 +187,85 @@ def _alloy_token(name: Any) -> str:
     return re.sub(r"[^a-z0-9]", "", str(name).split("(")[0].lower())
 
 
+# Declared aliases of a material name, as pairs (name used in a Summary, name it stands for),
+# each justified by a decision (d158). A pair matches in both directions, on the alloy token.
+#   XC18 <-> CX18: `2_CX18` is the file name of the XC18 of Lasserre & Froustey 1992 (d121).
+#   Ti64Al4V <-> Ti6Al4V: the Delahay 2006 row of `1_Ti6Al4V_Meneghetti` names Ti-6Al-4V
+#     Ti64Al4V; it is the same nominal alloy, another batch (d108, d112: `Ti6Al4V_Delahay`).
+#   42CrMo4_QT <-> 42CrMo4_Santus: the batch was renamed from 42CrMo4_QT (d112).
+# S65A and SAE 52100 are not aliases: d124 keeps the file name S65A for Bomas' SAE 52100,
+# a different steel from Gough's S65A, so that identity warning stays a review cue.
+MATERIAL_NAME_ALIASES: tuple[tuple[str, str], ...] = (
+    ("XC18", "CX18"),
+    ("Ti64Al4V", "Ti6Al4V"),
+    ("42CrMo4_QT", "42CrMo4_Santus"),
+)
+
+
+def _with_aliases(tokens: set[str]) -> set[str]:
+    """Alloy tokens extended by the declared aliases (MATERIAL_NAME_ALIASES)."""
+    out = set(tokens)
+    for alias, target in MATERIAL_NAME_ALIASES:
+        pair = {_alloy_token(alias), _alloy_token(target)}
+        if out & pair:
+            out |= pair
+    return out
+
+
+def _names_agree(declared: Any, material: str) -> bool:
+    """True when a Summary material name names the workbook's material or its batch base.
+
+    A batch ID is the nominal material followed by ``_<first author or project>`` (d112), so the
+    workbook ID is also compared without its last ``_`` segment; the Summary name is compared
+    whole, so two different batch names of one material still disagree (d158).
+    """
+    own = {_alloy_token(material)}
+    if "_" in material:
+        own.add(_alloy_token(material.rsplit("_", 1)[0]))
+    return bool(_with_aliases({_alloy_token(declared)}) & _with_aliases(own))
+
+
+# Author groups declared compatible for averaging R = -1 Summary fatigue limits, per material
+# ID: each entry is a set of normalised author cells (see `_author_group`) that form one batch
+# (d158). Tests by different author groups are different batches (d101); its one exception,
+# Santus 2018 and Benedetti 2022 (`42CrMo4_Santus`, d101, d105), needs no entry: only the
+# Benedetti row of that Summary carries R = -1 limits, so nothing is averaged across them.
+COMPATIBLE_LIMIT_AUTHORS: dict[str, tuple[frozenset[str], ...]] = {}
+
+
+def _author_group(raw: Any) -> str:
+    """Normalised Authors cell: case-folded, without "et al." and punctuation."""
+    if is_nullish(raw):
+        return ""
+    text = str(raw).strip().casefold()
+    text = re.sub(r"\bet\s+al\b\.?", " ", text)
+    text = re.sub(r"[^\w\s]", " ", text)
+    return " ".join(text.split())
+
+
+def _cross_author_issue(material: str, key: str, compatible: list[dict]) -> str | None:
+    """Diagnostic when the averaged R = -1 rows of one limit come from different authors (d158)."""
+    declared = COMPATIBLE_LIMIT_AUTHORS.get(material, ())
+    groups: dict[Any, list[dict]] = {}
+    for item in compatible:
+        group = _author_group(item.get("authors"))
+        batch = next((g for g in declared if group in g), group)
+        groups.setdefault(batch, []).append(item)
+    if len(groups) < 2:
+        return None
+    parts = "; ".join(
+        f"{item['value_MPa']:g} MPa (row {item['excel_row']}, "
+        f"{item.get('authors') if not is_nullish(item.get('authors')) else 'no authors'})"
+        for items in groups.values()
+        for item in items
+    )
+    return (
+        f"{key} is averaged across {len(groups)} author groups: {parts}; tests by different "
+        "authors are different batches (d101), so the sources need review or a declaration "
+        "in COMPATIBLE_LIMIT_AUTHORS (d158)"
+    )
+
+
 def _summary_sources(ws, header_row: int, avg_row: int) -> list[dict]:
     """Source rows of the Summary (between the header and the Average row), by header."""
     heads = [str(c.value).strip() if c.value is not None else "" for c in ws[header_row]]
@@ -292,7 +371,7 @@ def _summary_fatigue_limits(
     declared = [str(r.get(material_column, "")).strip() for r in sources]
     declared = [name for name in declared if name and norm_text(name) != "null"]
     identity: list[str] = []
-    if any(_alloy_token(n) != _alloy_token(material) for n in declared):
+    if any(not _names_agree(n, material) for n in declared):
         identity.append(
             f"file material {material} conflicts with Summary names {declared}; "
             "fatigue limits are read from this workbook, but source identity needs review"
@@ -351,6 +430,11 @@ def _summary_fatigue_limits(
         if compatible:
             selected[key] = math.fsum(item["value_MPa"] for item in compatible) / len(compatible)
             provenance[key] = compatible
+            # The average is kept; a cross-author mean is a batch-identity question (d101), so
+            # it is reported with the identity issues, which never discard a property (d158).
+            cross_author = _cross_author_issue(material, key, compatible)
+            if cross_author is not None:
+                identity.append(cross_author)
         elif present:
             issues[key] = "no usable R = -1 source fatigue limit; the Summary average is not used"
     return identity, issues, selected, provenance

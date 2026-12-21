@@ -967,3 +967,35 @@ ledgers.
 * **Decision (maintainer, 20-21 December 2026):** a constant of the Summary fitted on tests of the same Dataset makes those tests design rows (Flag 0) for every method, outside every assessed statistic of the pipeline, the homepage ranking and the derived data. The tests are declared in `src/multifat/imp/design_basis/<workbook>.json`, bound to the dataset fingerprint (a stale declaration raises `DesignBasisError`); the importer attaches them as `design_basis`, and `evaluate_model` adds them to the design set when the material is its own design source. First case: the 8 torsion tests of `24_Al6082_T6_Susmel` (P9T1-P16T4), behind Taum1 (Fig. 13 of the source). The frozen v15 cohort of d155 already leaves these tests out at the report level; this decision applies the same rule in the pipeline itself. The separate freeze tool first drafted with this decision was dropped in favour of d155.
 * **Rationale:** a reference strength fitted on tests makes those tests in-sample for every criterion that uses it.
 * **Effect:** `IMPLEMENTATION_REVISION` 2026-12-20. Susmel: the 8 torsion tests move from Flag 1 to Flag 0 for every method (36 to 28 assessed tests for the methods that scored them); no other dataset changes. Derived data (ranking, NP errors, J2, batch manifests) regenerated.
+
+### d157
+* **Date:** 2026-12-21
+* **Topic:** 25CrMo4 limit states at the staircase life of the source
+* **Status:** Active
+* **Decision (maintainer, issue #24):** by overlay on `3_25CrMo4`, the 11 limit-state rows carry N = 2e6 cycles instead of 1e6: Troost, Akin & Klubberg (1987), Table 1 p. 482, give the staircase limits at N_G = 2e6 (P = 50 %), and the Table 2 values sigma_xA50 are limits at the same N_G (d146).
+* **Rationale:** with N = 1e6 the classifier reported the rows as run-outs stopped below the 2e6 reference life of the Summary limits, i.e. as unproven limits; they are proven limits at 2e6.
+* **Effect:** `IMPLEMENTATION_REVISION` 2026-12-21. The 25CrMo4 fatigue-index outputs change only in the `N_ref` column (DP and every index identical, checked on `--models all`); the classification diagnostic disappears; the default dataset fingerprint (failures only) is unchanged.
+
+### d158
+* **Date:** 2026-12-21
+* **Topic:** batch identity diagnostics of the importer: aliases, batch suffixes, cross-author limit averages
+* **Status:** Active
+* **Decision (maintainer, issue #24, "warn across authors"):** the importer keeps averaging the R = -1 Summary limit rows of one quantity, but when they come from different author groups (Authors cell normalised: case, punctuation, "et al.") it records an identity issue and a validation warning naming the rows, unless the workbook's material declares the groups one batch (`experimental_data.COMPATIBLE_LIMIT_AUTHORS`, empty today). The material-name check compares the Summary names with the workbook ID and with its batch base (the ID without its last `_<source>` segment, d112), and accepts the declared aliases XC18/CX18 (d121), Ti64Al4V/Ti6Al4V (d108, d112) and 42CrMo4_QT/42CrMo4_Santus (d112). S65A/SAE 52100 still warns (d124: different steels).
+* **Rationale:** tests by different authors are different batches (d101); a limit averaged across them must not pass silently. The name check gave false warnings on every batch-suffixed workbook, which hid the real ones.
+* **Effect:** no numerical change (Sigm1, Taum1, Su and both dataset fingerprints identical on every workbook). No current workbook averages limits across authors (30NCD16 averages two rows of the same authors, 685/430 MPa). Identity warnings disappear for Ti6Al4V_Meneghetti, 34Cr4_Zenner1983, 34Cr4_FKM105, CX18 and 42CrMo4_Santus.
+
+### d159
+* **Date:** 2026-12-21
+* **Topic:** unsourced Benedetti rows of `42CrMo4_Santus`
+* **Status:** Active
+* **Decision (maintainer, issue #24):** Santus 2018 and Benedetti 2022 stay one batch (d101, d105). The 9 plain torsion R = 0.1 failures and 2 run-outs credited to Benedetti 2022, which are not in that paper or its supplementary files, are kept and flagged in `Experimental_Data/PROVENANCE.md` until the data owner names their source.
+* **Rationale:** neither the sources nor the data separate the two series; removing tests without evidence that they are wrong would be a data change without a source.
+* **Effect:** none on the outputs.
+
+### d160
+* **Date:** 2026-12-21
+* **Topic:** Braun et al. 2024 rows of `8_AISI316L` as their own batch
+* **Status:** Active
+* **Decision (maintainer, issue #24):** the 59 Braun et al. 2024 rows (hot-rolled 316L sheet; 14 plain R = 0 failures, 3 run-outs, 42 notched) leave `8_AISI316L` by its overlay (`drop_case`, with the R = 0 limit of the Braun Summary row) and form `27_AISI316L_Braun.xlsx`, built by `tools/build_braun_aisi316l.py` from the supplied workbook. Only the base material in plain specimens is kept (17 rows, as cached; E and nu Null, d056; Material class steel by overlay); the 42 notched rows are left out, and their 10 differences from Tables 5-6 of the paper are recorded in PROVENANCE. The plain rows reproduce Fig. 13(i) within digitisation (384.6 MPa and k = 7.84 against 387.8 MPa and 8.33).
+* **Rationale:** Janssens' SA-312 tubes and Braun's sheet are different batches (d101); Braun's mean-stress tests were assessed with Janssens' constants.
+* **Effect:** `IMPLEMENTATION_REVISION` 2026-12-21. `8_AISI316L` keeps Janssens' 17 failures and 10 run-outs with unchanged constants; its dataset fingerprint changes. `27_AISI316L_Braun` (14 failures, 3 run-outs) has no R = -1 limits, no Su/Sy and no bulk E/nu, so the methods that need them or an R = -1 uniaxial design set skip it; it is not in the homepage ranking. Derived data regenerated.

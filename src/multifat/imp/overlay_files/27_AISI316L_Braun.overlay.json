@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "27_AISI316L_Braun.xlsx",
+ "base_sha256": "c74f55159dee17f4b60cccbdecbf6ea9e39267fcb3e7928d0923dc5f278a103d",
+ "expected_fingerprint": "55f9c679654e228b9ec5c4393ac989b7ffdf689f6adad74121c8be3c64a95150",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): AISI 316L austenitic stainless steel (Braun et al. 2024); decides whether the steel-form uniform material law may be applied (d160)"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): AISI 316L austenitic stainless steel (Braun et al. 2024); decides whether the steel-form uniform material law may be applied (d160)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): AISI 316L austenitic stainless steel (Braun et al. 2024); decides whether the steel-form uniform material law may be applied (d160)"
+  }
+ ]
+}

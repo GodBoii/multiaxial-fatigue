@@ -146,6 +146,127 @@
    "to": "steel",
    "decision": "d147",
    "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_case",
+   "row": 2,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 3,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 4,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 6,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 7,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 8,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 9,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 10,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 11,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
+  },
+  {
+   "op": "set_case",
+   "row": 12,
+   "authors": "Troost A",
+   "specimen": "SPECIMEN_3",
+   "field": "Number of cycles to failure",
+   "from": 1000000,
+   "to": 2000000,
+   "decision": "d157",
+   "source": "Troost, Akin & Klubberg, Konstruktion 39 (1987) 479-488, Table 1 p. 482: staircase limits at N_G = 2e6 cycles (P = 50 %); Table 2 sigma_xA50 values are limits at the same N_G"
   }
  ]
 }

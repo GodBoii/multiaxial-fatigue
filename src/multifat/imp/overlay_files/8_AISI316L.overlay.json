@@ -2,7 +2,7 @@
  "schema_version": 1,
  "workbook": "8_AISI316L.xlsx",
  "base_sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
- "expected_fingerprint": "7b23cb4e64650a56fab69c460d41f6683714c08720da61e8b1bce93833a98a82",
+ "expected_fingerprint": "ea3bd6b174c3a896ca94f9c6155da9365eb1d9ada5bbf555c114d99a8a9fc90a",
  "operations": [
   {
    "op": "set_summary",
@@ -123,6 +123,508 @@
    "to": "steel",
    "decision": "d147",
    "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "drop_case",
+   "row": 29,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_1",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 30,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_2",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 31,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_3",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 32,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_4",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 33,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_5",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 34,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_6",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 35,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_7",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 36,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_8",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 37,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_9",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 38,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_10",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 39,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_11",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 40,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_12",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 41,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_13",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 42,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_14",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 43,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_15",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 44,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_16",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 45,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_17",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 46,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_18",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 47,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_19",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 48,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_20",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 49,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_21",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 50,
+   "authors": "Braun et al.",
+   "specimen": "V_notched_22",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 51,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_1",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 52,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_2",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 53,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_3",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 54,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_4",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 55,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_5",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 56,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_6",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 57,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_7",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 58,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_8",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 59,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_9",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 60,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_10",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 61,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_11",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 62,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_12",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 63,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_13",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 64,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_14",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 65,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_15",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 66,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_16",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 67,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_17",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 68,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_18",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 69,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_19",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 70,
+   "authors": "Braun et al.",
+   "specimen": "U_notched_20",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 71,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_1",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 72,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_2",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 73,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_3",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 74,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_4",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 75,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_5",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 76,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_6",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 77,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_7",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 78,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_8",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 79,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_9",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 80,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_10",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 81,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_11",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 82,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_12",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 83,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_13",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 84,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_14",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 85,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_15",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 86,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_16",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "drop_case",
+   "row": 87,
+   "authors": "Braun et al.",
+   "specimen": "Plain_axial_17",
+   "decision": "d160",
+   "source": "Braun et al. 2024 (hot-rolled 316L sheet) is another batch than Janssens 2018 (SA-312 316L tube), author rule d101; the row is in 27_AISI316L_Braun.xlsx (tools/build_braun_aisi316l.py)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 387.8,
+   "to": "Null",
+   "decision": "d160",
+   "source": "Braun source row moved to 27_AISI316L_Braun.xlsx (d160)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "K",
+   "field": "Number of Cycles (cycles)",
+   "from": 1000000,
+   "to": "Null",
+   "decision": "d160",
+   "source": "Braun source row moved to 27_AISI316L_Braun.xlsx (d160)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "L",
+   "field": "Stress ratio R",
+   "from": 0,
+   "to": "Null",
+   "decision": "d160",
+   "source": "Braun source row moved to 27_AISI316L_Braun.xlsx (d160)"
   }
  ]
 }
