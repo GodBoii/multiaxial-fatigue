@@ -29,8 +29,16 @@
   run-outs, 25CrMo4 run-outs, 42CrMo4_QT limits); Kim as a second polygon check; triage #65 and
   #13; arbitrary periodic loading phase 2 (Modified Wang-Brown counting). Proposals for new issues
   that other contributors can take are being prepared for the maintainer.
-- Exact next action: inventory #24 against PROVENANCE.md, the overlays and the decision log, then
-  ask the maintainer the open data decisions and close the issue with diagnostics and tests.
+- #24 (branch `data/issue-24-batches`, 21 December 2026): d157 (25CrMo4 limit states at
+  N_G = 2e6), d158 (importer aliases, batch suffixes, cross-author limit warning), d159
+  (unsourced Benedetti R = 0.1 rows flagged), d160 (Braun plain wrought rows as
+  `27_AISI316L_Braun`, checked on Fig. 13(i); notched rows left out). Revision 2026-12-21,
+  derived data regenerated (AISI316L: MOREL on 11 Janssens tests instead of 25). Issues #200-#209
+  opened for outside contributors.
+- Remaining for #24: provenance reviews of `7_982FA`, `12_GGG60` and the unsourced rows 17-28 of
+  `4_30NCD16`; S65A/SAE 52100 name warning kept (d124).
+- Exact next action: merge the #24 PR when green; then the remaining #24 reviews or the backlog
+  (Kim as second polygon check, triage #65/#13).
 
 ## Issue #14 closure: per-constant manifests, censoring, measured-life cut and full Findley/Li comparison (20 December 2026)
 

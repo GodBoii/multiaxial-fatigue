@@ -6,7 +6,7 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
-### Material and batch consistency of the datasets (closes #24; d157-d160)
+### Material and batch consistency of the datasets (issue #24; d157-d160)
 
 - `3_25CrMo4`: the 11 limit states carry the source's staircase life N = 2e6 (d157); only
   `N_ref` changes in its outputs.
