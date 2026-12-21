@@ -90,10 +90,14 @@ def test_pipeline_writes_the_classification_and_routes_on_it(tmp_path):
 
 
 def test_runouts_below_the_reference_life_are_reported():
-    """25CrMo4: every run-out stopped below the 2e6-cycle reference of its Summary limits."""
+    """25CrMo4 as supplied: every run-out stopped below the 2e6-cycle reference of its limits.
+
+    The overlay sets the source's staircase life 2e6 (d157), which removes the diagnostic.
+    """
     from pathlib import Path
 
     path = Path(__file__).resolve().parents[1] / "Experimental_Data" / "3_25CrMo4.xlsx"
-    result = _classify(path)
+    ((material, block),) = load_material_workbook(path, overlay=False).items()
+    result = classify_dataset(block, material)
     assert result["workflow"] == "fatigue_limit"
     assert any("finite-cycle survivals" in d for d in result["diagnostics"])
