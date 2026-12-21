@@ -960,14 +960,10 @@ ledgers.
 * **Rationale:** comparing criteria on differing per-method assessment cohorts (e.g. 36 vs 28 on Susmel, 39 vs 30 vs 24 on Gates) mixes criterion accuracy with whether uniaxial reference tests are included in the error metric. Pinning the snapshot ensures every article table and bootstrap interval is reproducible independently of subsequent repository changes.
 * **Effect:** zero change to model equations or existing regression outputs; adds `src/multifat/report/cohort.py`, `examples/freeze_v15_cohort.py`, `examples/data/v15_cohort/`, and `tests/test_cohort.py`.
 
-### d155
+### d156
 * **Date:** 2026-12-20
-* **Topic:** the v15 comparison cohort: tests behind supplied constants, a frozen snapshot, comparisons on shared observations
+* **Topic:** tests behind constants supplied in the Summary are design rows for every method
 * **Status:** Active
-* **Decision (maintainer, 20 December 2026):**
-  - *Scope:* the homepage ranking set (`examples/homepage_data.RANKING_MATERIALS`, GGG60 left out) with every registered method except those held (TVEIT2025, d154); cross-batch transfers are reported separately.
-  - *Tests behind supplied constants:* a constant of the Summary fitted on tests of the same Dataset makes those tests design rows (Flag 0) for every method, outside every assessed statistic. They are declared in `src/multifat/imp/design_basis/<workbook>.json`, bound to the dataset fingerprint. First case: the 8 torsion tests of `24_Al6082_T6_Susmel` (P9T1-P16T4), behind Taum1 (Fig. 13).
-  - *Frozen cohort:* `tools/freeze_cohort.py freeze` records the commit, implementation revision, calibration mode (scatter), every workbook with its bytes, overlay, design basis and fingerprint, and which method assessed which observation (`examples/data/v15_cohort/`). Article tables and the paired bootstrap are recomputed from that snapshot (`tools/freeze_cohort.py tables`), not from the live gallery.
-  - *Shared observations, per comparison:* in each material the compared methods are compared on the observations every one of them assesses; a method with a non-finite load error on one of its tests leaves that material (d125) rather than shrinking the others' set.
-* **Rationale:** a reference strength fitted on tests makes those tests in-sample for every criterion that uses it; comparisons on different subsets of tests are not comparisons of the methods.
-* **Effect:** `IMPLEMENTATION_REVISION` 2026-12-20. Susmel: 8 torsion tests move from Flag 1 to Flag 0 for every method; no other dataset changes.
+* **Decision (maintainer, 20-21 December 2026):** a constant of the Summary fitted on tests of the same Dataset makes those tests design rows (Flag 0) for every method, outside every assessed statistic of the pipeline, the homepage ranking and the derived data. The tests are declared in `src/multifat/imp/design_basis/<workbook>.json`, bound to the dataset fingerprint (a stale declaration raises `DesignBasisError`); the importer attaches them as `design_basis`, and `evaluate_model` adds them to the design set when the material is its own design source. First case: the 8 torsion tests of `24_Al6082_T6_Susmel` (P9T1-P16T4), behind Taum1 (Fig. 13 of the source). The frozen v15 cohort of d155 already leaves these tests out at the report level; this decision applies the same rule in the pipeline itself. The separate freeze tool first drafted with this decision was dropped in favour of d155.
+* **Rationale:** a reference strength fitted on tests makes those tests in-sample for every criterion that uses it.
+* **Effect:** `IMPLEMENTATION_REVISION` 2026-12-20. Susmel: the 8 torsion tests move from Flag 1 to Flag 0 for every method (36 to 28 assessed tests for the methods that scored them); no other dataset changes. Derived data (ranking, NP errors, J2, batch manifests) regenerated.

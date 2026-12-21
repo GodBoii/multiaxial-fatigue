@@ -630,7 +630,7 @@ def evaluate_model(
             if np.isfinite(val) and val > 0:
                 result.design_aux.append(dict(case_res.aux))
     extra_set = {int(i) for i in extra_design_ids}
-    # tests behind constants supplied in the Summary (d155): design rows for every method; a
+    # tests behind constants supplied in the Summary (d156): design rows for every method; a
     # cross-batch transfer scores only the other batch, which has no such tests
     if design_data is None:
         for ids in (data[material].get("design_basis") or {}).values():

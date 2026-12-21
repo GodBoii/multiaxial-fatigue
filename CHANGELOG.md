@@ -6,14 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
-### The v15 comparison cohort (d155)
+### Tests behind supplied constants are design rows (d156)
 
-- Tests behind a constant supplied in the Summary are design rows for every method, declared in
-  `src/multifat/imp/design_basis/`: the 8 Susmel torsion tests behind Taum1.
-- `tools/freeze_cohort.py` freezes a comparison cohort from one pipeline run (commit, revision,
-  calibration mode, workbooks, overlays, per-test assessments, exclusions, coverage) and
-  recomputes the ranking and paired bootstrap on shared observations, per comparison.
-- `IMPLEMENTATION_REVISION` is 2026-12-20.
+- Tests behind a constant supplied in the Summary are design rows (Flag 0) for every method,
+  declared in `src/multifat/imp/design_basis/` and bound to the dataset fingerprint: the 8 Susmel
+  torsion tests behind Taum1.
+- `IMPLEMENTATION_REVISION` is 2026-12-20; derived data regenerated.
 
 ### Calibration manifests, censoring rules, measured-life cut and full author-vs-scatter comparison (closes #14)
 

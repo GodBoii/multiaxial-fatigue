@@ -7,7 +7,7 @@
    "constant": "Taum1",
    "specimens": ["P9T1", "P10T2", "P11T3", "P12T3", "P13T1", "P14T2", "P15T4", "P16T4"],
    "source": "Susmel & Petrone 2003, Fig. 13: Taum1 = tau_A,Ref(rho = 0) = 76.8 MPa at 2e6 cycles, the authors' Woehler curve fitted on the 8 torsion tests of Table 3",
-   "decision": "d155"
+   "decision": "d156"
   }
  ]
 }

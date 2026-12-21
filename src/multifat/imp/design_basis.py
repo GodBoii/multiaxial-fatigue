@@ -1,4 +1,4 @@
-"""Tests behind constants supplied in a workbook Summary (decision d155, issue #14).
+"""Tests behind constants supplied in a workbook Summary (decision d156, issue #14).
 
 A fatigue limit or another constant of the Summary may come from tests of the same Dataset (for
 example the authors' torsion curve fitted on the torsion tests). Those tests then informed the
