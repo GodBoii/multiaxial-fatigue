@@ -38,6 +38,21 @@ jobs:
       - run: uv run pytest
       - name: Console entry points resolve
         run: |
+          uv run multifat-calibrate --help
           uv run multifat-run --help
           uv run multifat-compare --help
           uv run multifat-pipeline --help
+          uv run multifat-rank --help
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv build --wheel
+      - name: Verify installed package data
+        run: |
+          uv venv "$RUNNER_TEMP/multifat-wheel"
+          uv pip install --python "$RUNNER_TEMP/multifat-wheel/bin/python" dist/*.whl
+          "$RUNNER_TEMP/multifat-wheel/bin/python" -I -c 'from multifat.data.fatpy import to_fatpy; assert to_fatpy({"E": 210000}) == {"elastic_modulus": 210.0}'

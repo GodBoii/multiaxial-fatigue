@@ -34,17 +34,20 @@ an elastic thick-walled tube at two load steps (the unloaded state and the maxim
 strain. The committed file is exactly the generated one (`tests/test_fecsv_import.py`). Its values are
 the output of the analytical oracle, so figures such as `7.3e-16` are rounding noise, not data.
 
+From the repository root, with the `fe` extra installed (`uv sync --extra fe`):
+
+<!-- smoke-test -->
 ```python
-import numpy as np
 from multifat.fe.csvio import import_fe_csv
 from multifat.history.accumulate import SNCurve
 from multifat.history.nodes import MaterialSetup, assess_nodes
 from multifat.models.registry import get_models
 from multifat.planes.sampling import build_R_list
 
-import_fe_csv("docs/examples/fe-csv/tube_two_steps.csv", "tube.h5")     # needs h5py (extra fe)
+import_fe_csv("docs/examples/fe-csv/tube_two_steps.csv", "tube.h5")
 (model,) = get_models(["FS"])
-setup = MaterialSetup(model, params, SNCurve(A=2000.0, b=-0.12, method="FS"))   # params: your constants
+params = {"Sy": 700.0, "k_FS": 1.0}  # Synthetic example values, not fitted material constants
+setup = MaterialSetup(model, params, SNCurve(A=2000.0, b=-0.12, method="FS"))
 rows = assess_nodes("tube.h5", setup, R_list=build_R_list(n1=3, n2=6))
 ```
 
@@ -263,6 +266,7 @@ single file. It writes the header (`format` first), the column line and the rows
 digits, and checks that the required header keys are present, that every row has exactly the declared
 columns and that numbers are finite. It does not validate units or conventions; the importer does.
 
+<!-- smoke-test -->
 ```python
 from multifat.fe.csvwriter import FeCsvWriter
 

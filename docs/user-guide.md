@@ -94,7 +94,7 @@ uv run multifat-pipeline --all --jobs 4
 
 1. **Validation**: the workbook is checked against the schema contract ([`docs/workbook-format.md`](workbook-format.md)). Execution stops at once when strict errors are found; warnings, by contrast, end up in `<MATERIAL>_validation.txt`.
 2. **Calibration**: which constants the models require but the workbook does not provide is identified first. Uniaxial Basquin curves are then fitted on $R=-1$ tests, the interaction coefficients that are needed get calculated, and all of this is stored in `<MATERIAL>_calibration.json`, together with a cryptographic fingerprint of the dataset. **No modification is ever applied to the original Excel file.**
-3. **Execution**: every one of the 46 registered criteria (along with their `_ext` variants) is evaluated over all failure and run-out observations. Should a model be missing required parameters, it is marked as skipped in `<MATERIAL>_run_report.tsv`, and the remaining models keep running.
+3. **Execution**: each selected criterion is evaluated over the failure and run-out observations. By default it runs one variant per criterion. Use `--all-variants` to also compare available `_ext` variants. Should a model be missing required parameters, it is marked as skipped in `<MATERIAL>_run_report.tsv`, and the remaining models keep running.
 4. **Comparison**: experimental lives and predicted lives are set against each other, log-error statistics ($\mu_{\log_{10}}, \sigma_{\log_{10}}$) are computed, and comparison plots plus summary tables are written out. On `--all` runs, the global eligibility matrix `Comparison/eligibility_matrix.csv` is produced as well.
 
 Every output goes to `Results/current/`.
@@ -183,6 +183,19 @@ is at least $10^4$ cycles (`summary_error_stats_min_life.csv`, its `_by_role` co
 figures and `summary_error_stats.csv` keep every failure, and the cut is never applied to the
 predicted life (issue #14). Report both sets of statistics.
 
+### 4. Cross-Material Ranking (`multifat-rank`)
+
+Rank criteria from existing per-test result CSVs produced by `multifat-run` or `multifat-pipeline`.
+The input CSVs must contain `Error_load`; the command does not recalibrate or rerun any models.
+
+```bash
+uv run multifat-rank Results/current --out-dir Results/Ranking
+```
+
+The output includes `summary_ranking.csv` and `family_selection.csv`. If `--out-dir` is omitted,
+the ranking is written to a `Ranking/` directory under the input directory. Add `--min-life 10000`
+to also report statistics limited to measured lives of at least 10,000 cycles.
+
 ### Direct Script Invocation
 Standalone execution shims also exist in `scripts/` matching upstream naming (`0_calibrate_material_params.py`, `1_run_material.py`, `2_compare_results.py`, `3_pipeline.py`, and `3_review_subsets.py`). See [`scripts/README.md`](../scripts/README.md).
 
@@ -236,6 +249,7 @@ Testing your own fatigue data with `multifat` requires the following steps:
 
 ### Recipe 1: Evaluate a Specific Criterion on Stress Tensors
 
+<!-- smoke-test -->
 ```python
 import numpy as np
 from multifat.models.registry import get_models
@@ -264,6 +278,7 @@ print(f"Calculated damage parameter (DP): {result.values['']:.4f}")
 
 A critical-plane criterion (e.g. Findley, Fatemi–Socie) is evaluated on a finite set of candidate planes. `build_R_list` returns the production set, as rotation matrices whose third column is the plane normal:
 
+<!-- smoke-test -->
 ```python
 from multifat.planes.sampling import build_R_list
 

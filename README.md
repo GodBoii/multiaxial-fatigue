@@ -46,7 +46,8 @@ number, e.g. `AISI316L` for `8_AISI316L.xlsx`) or `--all`. For each material it
    `<MATERIAL>_calibration.json` with the run's provenance (workbook hash, failure-only
    `failure_fingerprint`, code revision, settings). The workbook is never modified; `--constants
    FILE` reads them from a `Calibrations/` record or an earlier sidecar instead;
-3. runs every registered model and its `_ext` variant, one CSV per model. Run-outs stay censored
+3. runs each selected model's declared default variant unless another is requested. Use
+   `--all-variants` to compare available `_ext` variants as well. Run-outs stay censored
    observations (`Flag = 2`), outside every fit and statistic; a polygonal-path test that a model
    cannot evaluate is written with no value, as `Flag = 3` in the life CSVs and
    `Validation_level = out_of_scope` in the fatigue-index CSVs (d151); every row keeps its specimen
@@ -64,8 +65,9 @@ unidentifiable fit) is listed as skipped in `<MATERIAL>_run_report.tsv` with its
 still run.
 
 Run single steps with `multifat-run --model BP --material Al7075_T6` (workbook constants only),
-`multifat-calibrate` or `multifat-compare`. Without uv, `python -m pip install -e .` installs the
-same console scripts. The numbered scripts in `scripts/` (from
+`multifat-calibrate` or `multifat-compare`. Use [`multifat-rank`](docs/user-guide.md#4-cross-material-ranking-multifat-rank)
+to rank criteria from existing per-test results. Without uv, `python -m pip install -e .` installs
+the same console scripts. The numbered scripts in `scripts/` (from
 `scripts/0_calibrate_material_params.py` to `scripts/3_pipeline.py`) are thin shims for them.
 
 ### Python API
