@@ -232,7 +232,7 @@ def test_batch_workbook_counts():
     assert (len(reis["cases"]), len(reis["runouts"])) == (25, 4)
     assert reis["material"]["sigma_f"] == 1154 and reis["material"]["Tensile_strength_MPa"] == 1100
     assert (len(berto["cases"]), len(berto["runouts"])) == (48, 0)
-    assert (len(ss["cases"]), len(ss["runouts"])) == (31, 13)  # d128
+    assert (len(ss["cases"]), len(ss["runouts"])) == (17, 10)  # d128; d160: Braun rows moved out
     jan90 = [c for c in list(ss["cases"].values()) + list(ss["runouts"].values())
              if c["meta"]["phase_tor_deg"] == 90]  # fmt: skip
     assert len(jan90) == 11  # d128: Non_prop_12 (paper Table 4) no longer added
